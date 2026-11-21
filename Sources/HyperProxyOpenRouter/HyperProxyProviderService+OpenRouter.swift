@@ -29,6 +29,14 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   public var createAudioSpeech: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.createAudioSpeech)
   }
+  /// `GET api/v1/audio/speech/models`
+  public var listSpeechModels: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listSpeechModels)
+  }
+  /// `GET api/v1/audio/speech/models/{author}/{slug}`
+  public var getSpeechModel: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getSpeechModel)
+  }
   /// `POST api/v1/audio/transcriptions`
   public var createAudioTranscriptions: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.createAudioTranscriptions)
@@ -93,6 +101,26 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   public var createCoinbaseCharge: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.createCoinbaseCharge)
   }
+  /// `GET api/v1/credits/purchases`
+  public var getCreditPurchasesSetupGuide: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getCreditPurchasesSetupGuide)
+  }
+  /// `POST api/v1/credits/purchases`
+  public var createCreditsPurchases: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.createCreditsPurchases)
+  }
+  /// `GET api/v1/credits/purchases/SKILL.md`
+  public var listCreditsPurchasesSkillMd: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listCreditsPurchasesSkillMd)
+  }
+  /// `GET api/v1/credits/purchases/setup`
+  public var listCreditsPurchasesSetup: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listCreditsPurchasesSetup)
+  }
+  /// `GET api/v1/credits/purchases/{id}`
+  public var listCreditsPurchases: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listCreditsPurchases)
+  }
   /// `GET api/v1/datasets/app-rankings`
   public var getAppRankings: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.getAppRankings)
@@ -140,6 +168,90 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   /// `GET api/v1/generation/content`
   public var listGenerationContent: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.listGenerationContent)
+  }
+  /// `GET api/v1/guardrails/policies/account`
+  public var listAccountPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listAccountPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/account`
+  public var createAccountPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.createAccountPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/account/{id}`
+  public var deleteAccountPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.deleteAccountPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/account/{id}`
+  public var updateAccountPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.updateAccountPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/assignments/members/{member_id}`
+  public var getMemberPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getMemberPolicyAssignment)
+  }
+  /// `PUT api/v1/guardrails/policies/assignments/members/{member_id}`
+  public var changeMemberPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.changeMemberPolicyAssignment)
+  }
+  /// `GET api/v1/guardrails/policies/budget`
+  public var listBudgetPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listBudgetPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/budget`
+  public var createBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.createBudgetPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/budget/{id}`
+  public var deleteBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.deleteBudgetPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/budget/{id}`
+  public var getBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getBudgetPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/budget/{id}`
+  public var updateBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.updateBudgetPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/model-availability`
+  public var listModelAvailabilityPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listModelAvailabilityPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/model-availability`
+  public var createModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.createModelAvailabilityPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/model-availability/{id}`
+  public var deleteModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.deleteModelAvailabilityPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/model-availability/{id}`
+  public var getModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getModelAvailabilityPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/model-availability/{id}`
+  public var updateModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.updateModelAvailabilityPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/moderation`
+  public var listModerationPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.listModerationPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/moderation`
+  public var createModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.createModerationPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/moderation/{id}`
+  public var deleteModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.deleteModerationPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/moderation/{id}`
+  public var getModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getModerationPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/moderation/{id}`
+  public var updateModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.updateModerationPolicy)
   }
   /// `POST api/v1/images`
   public var createImages: HyperProxyProviderCall<OpenRouterOperation> {
@@ -193,6 +305,10 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   public var listPresets: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.listPresets)
   }
+  /// `DELETE api/v1/presets/{slug}`
+  public var deletePreset: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.deletePreset)
+  }
   /// `GET api/v1/presets/{slug}`
   public var getPreset: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.getPreset)
@@ -209,6 +325,10 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   public var createPresetsResponses: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.createPresetsResponses)
   }
+  /// `POST api/v1/presets/{slug}/restore`
+  public var restorePreset: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.restorePreset)
+  }
   /// `GET api/v1/presets/{slug}/versions`
   public var listPresetVersions: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.listPresetVersions)
@@ -220,10 +340,6 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   /// `GET api/v1/providers`
   public var listProviders: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.listProviders)
-  }
-  /// `GET api/v1/providers/{provider_slug}/endpoints`
-  public var listProviderEndpoints: HyperProxyProviderCall<OpenRouterOperation> {
-    self.call(.listProviderEndpoints)
   }
   /// `POST api/v1/rerank`
   public var createRerank: HyperProxyProviderCall<OpenRouterOperation> {

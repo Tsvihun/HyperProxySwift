@@ -13,6 +13,23 @@ import HyperProxyCore
 public struct ElevenLabsBodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost:
   Codable, Sendable
 {
+  public var branchTipId: String?
+  public var conflictResolutions: [ElevenLabsConflictResolution]?
+  public var sourceTipId: String?
 
-  public init() {}
+  public init(
+    branchTipId: String? = nil,
+    conflictResolutions: [ElevenLabsConflictResolution]? = nil,
+    sourceTipId: String? = nil
+  ) {
+    self.branchTipId = branchTipId
+    self.conflictResolutions = conflictResolutions
+    self.sourceTipId = sourceTipId
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case branchTipId = "branch_tip_id"
+    case conflictResolutions = "conflict_resolutions"
+    case sourceTipId = "source_tip_id"
+  }
 }

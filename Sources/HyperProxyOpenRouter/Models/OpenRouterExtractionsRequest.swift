@@ -17,18 +17,18 @@ public struct OpenRouterExtractionsRequest: Codable, Sendable {
   public var provider: OpenRouterProviderPreferences?
   public var referenceDate: String?
   public var sessionId: String?
-  public var state: String
+  public var state: String?
   public var trace: OpenRouterTraceConfig?
   public var user: String?
 
   public init(
     fields: [String: OpenRouterExtractionsRequest.FieldsValue],
     model: String,
-    state: String,
     assets: [String: OpenRouterExtractionAsset]? = nil,
     provider: OpenRouterProviderPreferences? = nil,
     referenceDate: String? = nil,
     sessionId: String? = nil,
+    state: String? = nil,
     trace: OpenRouterTraceConfig? = nil,
     user: String? = nil
   ) {

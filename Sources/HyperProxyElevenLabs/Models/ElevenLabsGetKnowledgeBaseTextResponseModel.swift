@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsGetKnowledgeBaseTextResponseModel: Codable, Sendable {
   public var accessInfo: ElevenLabsResourceAccessInfo
+  public var chunkingOverride: ElevenLabsChunkingOverride?
   public var contentFormat: ElevenLabsContentFormat?
   public var extractedInnerHtml: String
   public var folderParentId: String?
@@ -30,11 +31,13 @@ public struct ElevenLabsGetKnowledgeBaseTextResponseModel: Codable, Sendable {
     name: String,
     supportedUsages: [ElevenLabsDocumentUsageModeEnum],
     kind: ElevenLabsTextKind = .text,
+    chunkingOverride: ElevenLabsChunkingOverride? = nil,
     contentFormat: ElevenLabsContentFormat? = nil,
     folderParentId: String? = nil,
     folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentResponseModel]? = nil
   ) {
     self.accessInfo = accessInfo
+    self.chunkingOverride = chunkingOverride
     self.contentFormat = contentFormat
     self.extractedInnerHtml = extractedInnerHtml
     self.folderParentId = folderParentId
@@ -48,6 +51,7 @@ public struct ElevenLabsGetKnowledgeBaseTextResponseModel: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case accessInfo = "access_info"
+    case chunkingOverride = "chunking_override"
     case contentFormat = "content_format"
     case extractedInnerHtml = "extracted_inner_html"
     case folderParentId = "folder_parent_id"

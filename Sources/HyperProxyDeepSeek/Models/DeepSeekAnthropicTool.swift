@@ -46,5 +46,7 @@ public struct DeepSeekAnthropicTool: Codable, Sendable {
   public enum Kind: String, Codable, Hashable, Sendable {
     case webSearch20250305 = "web_search_20250305"
     case webSearch20260209 = "web_search_20260209"
+    case deepseekWebSearch = "deepseek_web_search"
+    case deepseekReadUrl = "deepseek_read_url"
   }
 }

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct ElevenLabsPodcastConversationMode: Codable, Sendable {
   public var conversation: ElevenLabsPodcastConversationModeData
-  public var kind: ElevenLabsConversationKind
+  public var kind: ElevenLabsPodcastConversationMode.Kind
 
   public init(
     conversation: ElevenLabsPodcastConversationModeData,
-    kind: ElevenLabsConversationKind = .conversation
+    kind: ElevenLabsPodcastConversationMode.Kind = .conversation
   ) {
     self.conversation = conversation
     self.kind = kind
@@ -25,5 +25,9 @@ public struct ElevenLabsPodcastConversationMode: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case conversation
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case conversation = "conversation"
   }
 }

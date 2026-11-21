@@ -15,6 +15,7 @@ public struct PerplexityInputContentPart: Codable, Sendable {
   public var fileUrl: String?
   public var filename: String?
   public var imageUrl: String?
+  public var promptCacheBreakpoint: PerplexityPromptCacheBreakpoint?
   public var text: String?
   public var kind: PerplexityInputContentPart.Kind
 
@@ -24,12 +25,14 @@ public struct PerplexityInputContentPart: Codable, Sendable {
     fileUrl: String? = nil,
     filename: String? = nil,
     imageUrl: String? = nil,
+    promptCacheBreakpoint: PerplexityPromptCacheBreakpoint? = nil,
     text: String? = nil
   ) {
     self.fileData = fileData
     self.fileUrl = fileUrl
     self.filename = filename
     self.imageUrl = imageUrl
+    self.promptCacheBreakpoint = promptCacheBreakpoint
     self.text = text
     self.kind = kind
   }
@@ -39,6 +42,7 @@ public struct PerplexityInputContentPart: Codable, Sendable {
     case fileUrl = "file_url"
     case filename
     case imageUrl = "image_url"
+    case promptCacheBreakpoint = "prompt_cache_breakpoint"
     case text
     case kind = "type"
   }

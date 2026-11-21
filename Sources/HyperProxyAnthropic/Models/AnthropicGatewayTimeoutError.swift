@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicGatewayTimeoutError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicGatewayTimeoutError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicGatewayTimeoutError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case timeoutError = "timeout_error"
-  }
-}
+public typealias AnthropicGatewayTimeoutError = AnthropicGatewayTimeoutErrorObject

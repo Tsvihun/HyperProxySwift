@@ -17,8 +17,6 @@ public struct OpenRouterCreateAuthKeysCodeRequest: Codable, Sendable {
   public var expiresAt: String?
   public var keyLabel: String?
   public var limit: Double?
-  public var spawnAgent: String?
-  public var spawnCloud: String?
   public var usageLimitType: OpenRouterCreateAuthKeysCodeRequest.UsageLimitType?
   public var workspaceId: String?
 
@@ -29,8 +27,6 @@ public struct OpenRouterCreateAuthKeysCodeRequest: Codable, Sendable {
     expiresAt: String? = nil,
     keyLabel: String? = nil,
     limit: Double? = nil,
-    spawnAgent: String? = nil,
-    spawnCloud: String? = nil,
     usageLimitType: OpenRouterCreateAuthKeysCodeRequest.UsageLimitType? = nil,
     workspaceId: String? = nil
   ) {
@@ -40,8 +36,6 @@ public struct OpenRouterCreateAuthKeysCodeRequest: Codable, Sendable {
     self.expiresAt = expiresAt
     self.keyLabel = keyLabel
     self.limit = limit
-    self.spawnAgent = spawnAgent
-    self.spawnCloud = spawnCloud
     self.usageLimitType = usageLimitType
     self.workspaceId = workspaceId
   }
@@ -53,8 +47,6 @@ public struct OpenRouterCreateAuthKeysCodeRequest: Codable, Sendable {
     case expiresAt = "expires_at"
     case keyLabel = "key_label"
     case limit
-    case spawnAgent = "spawn_agent"
-    case spawnCloud = "spawn_cloud"
     case usageLimitType = "usage_limit_type"
     case workspaceId = "workspace_id"
   }

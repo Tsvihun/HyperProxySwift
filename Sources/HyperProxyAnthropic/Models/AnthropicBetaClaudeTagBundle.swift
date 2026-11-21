@@ -15,6 +15,7 @@ public struct AnthropicBetaClaudeTagBundle: Codable, Sendable {
   public var description: String?
   public var displayName: String
   public var id: String
+  public var instructions: String?
   public var kind: AnthropicBetaClaudeTagBundle.Kind
   public var updatedAt: String
 
@@ -24,12 +25,14 @@ public struct AnthropicBetaClaudeTagBundle: Codable, Sendable {
     id: String,
     kind: AnthropicBetaClaudeTagBundle.Kind,
     updatedAt: String,
-    description: String? = nil
+    description: String? = nil,
+    instructions: String? = nil
   ) {
     self.createdAt = createdAt
     self.description = description
     self.displayName = displayName
     self.id = id
+    self.instructions = instructions
     self.kind = kind
     self.updatedAt = updatedAt
   }
@@ -39,6 +42,7 @@ public struct AnthropicBetaClaudeTagBundle: Codable, Sendable {
     case description
     case displayName = "display_name"
     case id
+    case instructions
     case kind = "type"
     case updatedAt = "updated_at"
   }

@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIBatchFileExpirationAfter: Codable, Sendable {
-  public var anchor: OpenAIBatchFileExpirationAfter.Anchor
+  public var anchor: OpenAICreatedAtAnchor
   public var seconds: Int64
 
   public init(
-    anchor: OpenAIBatchFileExpirationAfter.Anchor,
-    seconds: Int64
+    seconds: Int64,
+    anchor: OpenAICreatedAtAnchor = .createdAt
   ) {
     self.anchor = anchor
     self.seconds = seconds
@@ -25,9 +25,5 @@ public struct OpenAIBatchFileExpirationAfter: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case anchor
     case seconds
-  }
-
-  public enum Anchor: String, Codable, Hashable, Sendable {
-    case createdAt = "created_at"
   }
 }

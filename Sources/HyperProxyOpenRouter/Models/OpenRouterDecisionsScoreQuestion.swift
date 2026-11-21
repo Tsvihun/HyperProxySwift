@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct OpenRouterDecisionsScoreQuestion: Codable, Sendable {
   public var criteria: [OpenRouterDecisionsScoreQuestion.CriteriaElement]
-  public var instructions: OpenRouterDecisionsScoreQuestion.Instructions
+  public var instructions: OpenRouterDecisionsScoreQuestion.Instructions?
   public var kind: OpenRouterDecisionsScoreQuestion.Kind
 
   public init(
     criteria: [OpenRouterDecisionsScoreQuestion.CriteriaElement],
-    instructions: OpenRouterDecisionsScoreQuestion.Instructions,
-    kind: OpenRouterDecisionsScoreQuestion.Kind
+    kind: OpenRouterDecisionsScoreQuestion.Kind,
+    instructions: OpenRouterDecisionsScoreQuestion.Instructions? = nil
   ) {
     self.criteria = criteria
     self.instructions = instructions

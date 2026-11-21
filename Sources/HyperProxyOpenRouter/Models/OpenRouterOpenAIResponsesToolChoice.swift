@@ -19,6 +19,7 @@ public enum OpenRouterOpenAIResponsesToolChoice: Codable, Sendable {
   case toolChoiceAllowed(OpenRouterToolChoiceAllowed)
   case applyPatch(OpenRouterOpenAIResponsesToolChoice.ApplyPatch)
   case shell(OpenRouterOpenAIResponsesToolChoice.Shell)
+  case toolChoiceMcp(OpenRouterToolChoiceMcp)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -50,8 +51,11 @@ public enum OpenRouterOpenAIResponsesToolChoice: Codable, Sendable {
       self = .applyPatch(value)
       return
     }
-    self = .shell(
-      try container.decode(OpenRouterOpenAIResponsesToolChoice.Shell.self))
+    if let value = try? container.decode(OpenRouterOpenAIResponsesToolChoice.Shell.self) {
+      self = .shell(value)
+      return
+    }
+    self = .toolChoiceMcp(try container.decode(OpenRouterToolChoiceMcp.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -72,6 +76,8 @@ public enum OpenRouterOpenAIResponsesToolChoice: Codable, Sendable {
     case .applyPatch(let value):
       try container.encode(value)
     case .shell(let value):
+      try container.encode(value)
+    case .toolChoiceMcp(let value):
       try container.encode(value)
     }
   }

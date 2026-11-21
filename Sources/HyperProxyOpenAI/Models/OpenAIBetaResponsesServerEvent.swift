@@ -623,12 +623,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var delta: String
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseAudioDeltaEventKind
+    public var kind: OpenAIResponseAudioDeltaKind
 
     public init(
       delta: String,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseAudioDeltaEventKind,
+      kind: OpenAIResponseAudioDeltaKind = .responseAudioDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -715,12 +715,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var response: OpenAIBetaResponse
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCompletedEventKind
+    public var kind: OpenAIResponseCompletedKind
 
     public init(
       response: OpenAIBetaResponse,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCompletedEventKind,
+      kind: OpenAIResponseCompletedKind = .responseCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -762,7 +762,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var part: OpenAIBetaOutputContent
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseContentPartAddedEventKind
+    public var kind: OpenAIResponseContentPartAddedKind
 
     public init(
       contentIndex: Int,
@@ -770,7 +770,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       outputIndex: Int,
       part: OpenAIBetaOutputContent,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseContentPartAddedEventKind,
+      kind: OpenAIResponseContentPartAddedKind = .responseContentPartAdded,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -818,7 +818,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var part: OpenAIBetaOutputContent
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseContentPartDoneEventKind
+    public var kind: OpenAIResponseContentPartDoneKind
 
     public init(
       contentIndex: Int,
@@ -826,7 +826,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       outputIndex: Int,
       part: OpenAIBetaOutputContent,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseContentPartDoneEventKind,
+      kind: OpenAIResponseContentPartDoneKind = .responseContentPartDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -871,12 +871,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var response: OpenAIBetaResponse
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCreatedEventKind
+    public var kind: OpenAIResponseCreatedKind
 
     public init(
       response: OpenAIBetaResponse,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCreatedEventKind,
+      kind: OpenAIResponseCreatedKind = .responseCreated,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -916,13 +916,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseFileSearchCallCompletedEventKind
+    public var kind: OpenAIResponseFileSearchCallCompletedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseFileSearchCallCompletedEventKind,
+      kind: OpenAIResponseFileSearchCallCompletedKind = .responseFileSearchCallCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -964,13 +964,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseFileSearchCallInProgressEventKind
+    public var kind: OpenAIResponseFileSearchCallInProgressKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseFileSearchCallInProgressEventKind,
+      kind: OpenAIResponseFileSearchCallInProgressKind = .responseFileSearchCallInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1012,13 +1012,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseFileSearchCallSearchingEventKind
+    public var kind: OpenAIResponseFileSearchCallSearchingKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseFileSearchCallSearchingEventKind,
+      kind: OpenAIResponseFileSearchCallSearchingKind = .responseFileSearchCallSearching,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1061,14 +1061,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseFunctionCallArgumentsDeltaEventKind
+    public var kind: OpenAIResponseFunctionCallArgumentsDeltaKind
 
     public init(
       delta: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseFunctionCallArgumentsDeltaEventKind,
+      kind: OpenAIResponseFunctionCallArgumentsDeltaKind = .responseFunctionCallArgumentsDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1113,14 +1113,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseFunctionCallArgumentsDoneEventKind
+    public var kind: OpenAIResponseFunctionCallArgumentsDoneKind
 
     public init(
       arguments: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseFunctionCallArgumentsDoneEventKind,
+      kind: OpenAIResponseFunctionCallArgumentsDoneKind = .responseFunctionCallArgumentsDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1162,11 +1162,11 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var agent: OpenAIBetaAgentTag?
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseAudioDoneEventKind
+    public var kind: OpenAIResponseAudioDoneKind
 
     public init(
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseAudioDoneEventKind,
+      kind: OpenAIResponseAudioDoneKind = .responseAudioDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1475,12 +1475,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var response: OpenAIBetaResponse
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseInProgressEventKind
+    public var kind: OpenAIResponseInProgressKind
 
     public init(
       response: OpenAIBetaResponse,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseInProgressEventKind,
+      kind: OpenAIResponseInProgressKind = .responseInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1519,12 +1519,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var response: OpenAIBetaResponse
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseFailedEventKind
+    public var kind: OpenAIResponseFailedKind
 
     public init(
       response: OpenAIBetaResponse,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseFailedEventKind,
+      kind: OpenAIResponseFailedKind = .responseFailed,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1563,12 +1563,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var response: OpenAIBetaResponse
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseIncompleteEventKind
+    public var kind: OpenAIResponseIncompleteKind
 
     public init(
       response: OpenAIBetaResponse,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseIncompleteEventKind,
+      kind: OpenAIResponseIncompleteKind = .responseIncomplete,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1608,13 +1608,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseOutputItemAddedEventKind
+    public var kind: OpenAIResponseOutputItemAddedKind
 
     public init(
       item: OpenAIBetaOutputItem,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseOutputItemAddedEventKind,
+      kind: OpenAIResponseOutputItemAddedKind = .responseOutputItemAdded,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1656,13 +1656,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseOutputItemDoneEventKind
+    public var kind: OpenAIResponseOutputItemDoneKind
 
     public init(
       item: OpenAIBetaOutputItem,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseOutputItemDoneEventKind,
+      kind: OpenAIResponseOutputItemDoneKind = .responseOutputItemDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1703,12 +1703,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var delta: String
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseAudioTranscriptDeltaEventKind
+    public var kind: OpenAIResponseAudioTranscriptDeltaKind
 
     public init(
       delta: String,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseAudioTranscriptDeltaEventKind,
+      kind: OpenAIResponseAudioTranscriptDeltaKind = .responseAudioTranscriptDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1750,7 +1750,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var sequenceNumber: Int
     public var streamId: String?
     public var summaryIndex: Int
-    public var kind: OpenAIBetaResponseReasoningSummaryPartAddedEventKind
+    public var kind: OpenAIResponseReasoningSummaryPartAddedKind
 
     public init(
       itemId: String,
@@ -1758,7 +1758,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       part: OpenAIBetaResponseReasoningSummaryPartAddedEventPart,
       sequenceNumber: Int,
       summaryIndex: Int,
-      kind: OpenAIBetaResponseReasoningSummaryPartAddedEventKind,
+      kind: OpenAIResponseReasoningSummaryPartAddedKind = .responseReasoningSummaryPartAdded,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1807,7 +1807,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var status: OpenAIBetaResponseReasoningSummaryPartDoneEventStatus?
     public var streamId: String?
     public var summaryIndex: Int
-    public var kind: OpenAIBetaResponseReasoningSummaryPartDoneEventKind
+    public var kind: OpenAIResponseReasoningSummaryPartDoneKind
 
     public init(
       itemId: String,
@@ -1815,7 +1815,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       part: OpenAIBetaResponseReasoningSummaryPartDoneEventPart,
       sequenceNumber: Int,
       summaryIndex: Int,
-      kind: OpenAIBetaResponseReasoningSummaryPartDoneEventKind,
+      kind: OpenAIResponseReasoningSummaryPartDoneKind = .responseReasoningSummaryPartDone,
       agent: OpenAIBetaAgentTag? = nil,
       status: OpenAIBetaResponseReasoningSummaryPartDoneEventStatus? = nil,
       streamId: String? = nil
@@ -1866,7 +1866,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var sequenceNumber: Int
     public var streamId: String?
     public var summaryIndex: Int
-    public var kind: OpenAIBetaResponseReasoningSummaryTextDeltaEventKind
+    public var kind: OpenAIResponseReasoningSummaryTextDeltaKind
 
     public init(
       delta: String,
@@ -1874,7 +1874,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       outputIndex: Int,
       sequenceNumber: Int,
       summaryIndex: Int,
-      kind: OpenAIBetaResponseReasoningSummaryTextDeltaEventKind,
+      kind: OpenAIResponseReasoningSummaryTextDeltaKind = .responseReasoningSummaryTextDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1922,7 +1922,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var streamId: String?
     public var summaryIndex: Int
     public var text: String
-    public var kind: OpenAIBetaResponseReasoningSummaryTextDoneEventKind
+    public var kind: OpenAIResponseReasoningSummaryTextDoneKind
 
     public init(
       itemId: String,
@@ -1930,7 +1930,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       sequenceNumber: Int,
       summaryIndex: Int,
       text: String,
-      kind: OpenAIBetaResponseReasoningSummaryTextDoneEventKind,
+      kind: OpenAIResponseReasoningSummaryTextDoneKind = .responseReasoningSummaryTextDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -1978,7 +1978,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseReasoningTextDeltaEventKind
+    public var kind: OpenAIResponseReasoningTextDeltaKind
 
     public init(
       contentIndex: Int,
@@ -1986,7 +1986,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseReasoningTextDeltaEventKind,
+      kind: OpenAIResponseReasoningTextDeltaKind = .responseReasoningTextDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2034,7 +2034,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var sequenceNumber: Int
     public var streamId: String?
     public var text: String
-    public var kind: OpenAIBetaResponseReasoningTextDoneEventKind
+    public var kind: OpenAIResponseReasoningTextDoneKind
 
     public init(
       contentIndex: Int,
@@ -2042,7 +2042,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       outputIndex: Int,
       sequenceNumber: Int,
       text: String,
-      kind: OpenAIBetaResponseReasoningTextDoneEventKind,
+      kind: OpenAIResponseReasoningTextDoneKind = .responseReasoningTextDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2090,7 +2090,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseRefusalDeltaEventKind
+    public var kind: OpenAIResponseRefusalDeltaKind
 
     public init(
       contentIndex: Int,
@@ -2098,7 +2098,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseRefusalDeltaEventKind,
+      kind: OpenAIResponseRefusalDeltaKind = .responseRefusalDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2146,7 +2146,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var refusal: String
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseRefusalDoneEventKind
+    public var kind: OpenAIResponseRefusalDoneKind
 
     public init(
       contentIndex: Int,
@@ -2154,7 +2154,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       outputIndex: Int,
       refusal: String,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseRefusalDoneEventKind,
+      kind: OpenAIResponseRefusalDoneKind = .responseRefusalDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2203,7 +2203,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseTextDeltaEventKind
+    public var kind: OpenAIResponseOutputTextDeltaKind
 
     public init(
       contentIndex: Int,
@@ -2212,7 +2212,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       logprobs: [OpenAIBetaResponseLogProb],
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseTextDeltaEventKind,
+      kind: OpenAIResponseOutputTextDeltaKind = .responseOutputTextDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2263,7 +2263,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var sequenceNumber: Int
     public var streamId: String?
     public var text: String
-    public var kind: OpenAIBetaResponseTextDoneEventKind
+    public var kind: OpenAIResponseOutputTextDoneKind
 
     public init(
       contentIndex: Int,
@@ -2272,7 +2272,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       outputIndex: Int,
       sequenceNumber: Int,
       text: String,
-      kind: OpenAIBetaResponseTextDoneEventKind,
+      kind: OpenAIResponseOutputTextDoneKind = .responseOutputTextDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2318,11 +2318,11 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var agent: OpenAIBetaAgentTag?
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseAudioTranscriptDoneEventKind
+    public var kind: OpenAIResponseAudioTranscriptDoneKind
 
     public init(
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseAudioTranscriptDoneEventKind,
+      kind: OpenAIResponseAudioTranscriptDoneKind = .responseAudioTranscriptDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2360,13 +2360,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseWebSearchCallCompletedEventKind
+    public var kind: OpenAIResponseWebSearchCallCompletedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseWebSearchCallCompletedEventKind,
+      kind: OpenAIResponseWebSearchCallCompletedKind = .responseWebSearchCallCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2408,13 +2408,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseWebSearchCallInProgressEventKind
+    public var kind: OpenAIResponseWebSearchCallInProgressKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseWebSearchCallInProgressEventKind,
+      kind: OpenAIResponseWebSearchCallInProgressKind = .responseWebSearchCallInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2456,13 +2456,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseWebSearchCallSearchingEventKind
+    public var kind: OpenAIResponseWebSearchCallSearchingKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseWebSearchCallSearchingEventKind,
+      kind: OpenAIResponseWebSearchCallSearchingKind = .responseWebSearchCallSearching,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2504,13 +2504,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseImageGenCallCompletedEventKind
+    public var kind: OpenAIResponseImageGenerationCallCompletedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseImageGenCallCompletedEventKind,
+      kind: OpenAIResponseImageGenerationCallCompletedKind = .responseImageGenerationCallCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2552,13 +2552,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseImageGenCallGeneratingEventKind
+    public var kind: OpenAIResponseImageGenerationCallGeneratingKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseImageGenCallGeneratingEventKind,
+      kind: OpenAIResponseImageGenerationCallGeneratingKind =
+        .responseImageGenerationCallGenerating,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2600,13 +2601,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseImageGenCallInProgressEventKind
+    public var kind: OpenAIResponseImageGenerationCallInProgressKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseImageGenCallInProgressEventKind,
+      kind: OpenAIResponseImageGenerationCallInProgressKind =
+        .responseImageGenerationCallInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2654,7 +2656,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var sequenceNumber: Int
     public var size: String?
     public var streamId: String?
-    public var kind: OpenAIBetaResponseImageGenCallPartialImageEventKind
+    public var kind: OpenAIResponseImageGenerationCallPartialImageKind
 
     public init(
       itemId: String,
@@ -2662,7 +2664,8 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       partialImageB64: String,
       partialImageIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseImageGenCallPartialImageEventKind,
+      kind: OpenAIResponseImageGenerationCallPartialImageKind =
+        .responseImageGenerationCallPartialImage,
       agent: OpenAIBetaAgentTag? = nil,
       background: String? = nil,
       outputFormat: String? = nil,
@@ -2721,14 +2724,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPCallArgumentsDeltaEventKind
+    public var kind: OpenAIResponseMcpCallArgumentsDeltaKind
 
     public init(
       delta: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPCallArgumentsDeltaEventKind,
+      kind: OpenAIResponseMcpCallArgumentsDeltaKind = .responseMcpCallArgumentsDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2773,14 +2776,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPCallArgumentsDoneEventKind
+    public var kind: OpenAIResponseMcpCallArgumentsDoneKind
 
     public init(
       arguments: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPCallArgumentsDoneEventKind,
+      kind: OpenAIResponseMcpCallArgumentsDoneKind = .responseMcpCallArgumentsDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2824,13 +2827,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPCallCompletedEventKind
+    public var kind: OpenAIResponseMcpCallCompletedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPCallCompletedEventKind,
+      kind: OpenAIResponseMcpCallCompletedKind = .responseMcpCallCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2873,14 +2876,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCodeInterpreterCallCodeDeltaEventKind
+    public var kind: OpenAIResponseCodeInterpreterCallCodeDeltaKind
 
     public init(
       delta: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCodeInterpreterCallCodeDeltaEventKind,
+      kind: OpenAIResponseCodeInterpreterCallCodeDeltaKind = .responseCodeInterpreterCallCodeDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2924,13 +2927,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPCallFailedEventKind
+    public var kind: OpenAIResponseMcpCallFailedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPCallFailedEventKind,
+      kind: OpenAIResponseMcpCallFailedKind = .responseMcpCallFailed,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -2972,13 +2975,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPCallInProgressEventKind
+    public var kind: OpenAIResponseMcpCallInProgressKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPCallInProgressEventKind,
+      kind: OpenAIResponseMcpCallInProgressKind = .responseMcpCallInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3020,13 +3023,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPListToolsCompletedEventKind
+    public var kind: OpenAIResponseMcpListToolsCompletedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPListToolsCompletedEventKind,
+      kind: OpenAIResponseMcpListToolsCompletedKind = .responseMcpListToolsCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3068,13 +3071,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPListToolsFailedEventKind
+    public var kind: OpenAIResponseMcpListToolsFailedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPListToolsFailedEventKind,
+      kind: OpenAIResponseMcpListToolsFailedKind = .responseMcpListToolsFailed,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3116,13 +3119,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseMCPListToolsInProgressEventKind
+    public var kind: OpenAIResponseMcpListToolsInProgressKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseMCPListToolsInProgressEventKind,
+      kind: OpenAIResponseMcpListToolsInProgressKind = .responseMcpListToolsInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3167,7 +3170,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseOutputTextAnnotationAddedEventKind
+    public var kind: OpenAIResponseOutputTextAnnotationAddedKind
 
     public init(
       annotation: OpenAIBetaAnnotation?,
@@ -3176,7 +3179,7 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseOutputTextAnnotationAddedEventKind,
+      kind: OpenAIResponseOutputTextAnnotationAddedKind = .responseOutputTextAnnotationAdded,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3223,12 +3226,12 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var response: OpenAIBetaResponse
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseQueuedEventKind
+    public var kind: OpenAIResponseQueuedKind
 
     public init(
       response: OpenAIBetaResponse,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseQueuedEventKind,
+      kind: OpenAIResponseQueuedKind = .responseQueued,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3269,14 +3272,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCustomToolCallInputDeltaEventKind
+    public var kind: OpenAIResponseCustomToolCallInputDeltaKind
 
     public init(
       delta: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCustomToolCallInputDeltaEventKind,
+      kind: OpenAIResponseCustomToolCallInputDeltaKind = .responseCustomToolCallInputDelta,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3321,14 +3324,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCustomToolCallInputDoneEventKind
+    public var kind: OpenAIResponseCustomToolCallInputDoneKind
 
     public init(
       input: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCustomToolCallInputDoneEventKind,
+      kind: OpenAIResponseCustomToolCallInputDoneKind = .responseCustomToolCallInputDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3373,14 +3376,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCodeInterpreterCallCodeDoneEventKind
+    public var kind: OpenAIResponseCodeInterpreterCallCodeDoneKind
 
     public init(
       code: String,
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCodeInterpreterCallCodeDoneEventKind,
+      kind: OpenAIResponseCodeInterpreterCallCodeDoneKind = .responseCodeInterpreterCallCodeDone,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3424,13 +3427,13 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCodeInterpreterCallCompletedEventKind
+    public var kind: OpenAIResponseCodeInterpreterCallCompletedKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCodeInterpreterCallCompletedEventKind,
+      kind: OpenAIResponseCodeInterpreterCallCompletedKind = .responseCodeInterpreterCallCompleted,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3472,13 +3475,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCodeInterpreterCallInProgressEventKind
+    public var kind: OpenAIResponseCodeInterpreterCallInProgressKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCodeInterpreterCallInProgressEventKind,
+      kind: OpenAIResponseCodeInterpreterCallInProgressKind =
+        .responseCodeInterpreterCallInProgress,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {
@@ -3520,13 +3524,14 @@ public enum OpenAIBetaResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIBetaResponseCodeInterpreterCallInterpretingEventKind
+    public var kind: OpenAIResponseCodeInterpreterCallInterpretingKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIBetaResponseCodeInterpreterCallInterpretingEventKind,
+      kind: OpenAIResponseCodeInterpreterCallInterpretingKind =
+        .responseCodeInterpreterCallInterpreting,
       agent: OpenAIBetaAgentTag? = nil,
       streamId: String? = nil
     ) {

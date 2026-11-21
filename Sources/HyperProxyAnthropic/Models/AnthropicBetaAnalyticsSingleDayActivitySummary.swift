@@ -24,6 +24,9 @@ public struct AnthropicBetaAnalyticsSingleDayActivitySummary: Codable, Sendable 
   public var claudeDesignDailyActiveUserCount: Int?
   public var claudeDesignMonthlyActiveUserCount: Int?
   public var claudeDesignWeeklyActiveUserCount: Int?
+  public var claudeTagDailyActiveUserCount: Int?
+  public var claudeTagMonthlyActiveUserCount: Int?
+  public var claudeTagWeeklyActiveUserCount: Int?
   public var coworkDailyActiveUserCount: Int
   public var coworkMonthlyActiveUserCount: Int
   public var coworkWeeklyActiveUserCount: Int
@@ -66,6 +69,9 @@ public struct AnthropicBetaAnalyticsSingleDayActivitySummary: Codable, Sendable 
     claudeDesignDailyActiveUserCount: Int? = nil,
     claudeDesignMonthlyActiveUserCount: Int? = nil,
     claudeDesignWeeklyActiveUserCount: Int? = nil,
+    claudeTagDailyActiveUserCount: Int? = nil,
+    claudeTagMonthlyActiveUserCount: Int? = nil,
+    claudeTagWeeklyActiveUserCount: Int? = nil,
     dailyAdoptionRate: Double? = nil,
     monthlyAdoptionRate: Double? = nil,
     officeAgentDailyActiveUserCount: Int? = nil,
@@ -91,6 +97,9 @@ public struct AnthropicBetaAnalyticsSingleDayActivitySummary: Codable, Sendable 
     self.claudeDesignDailyActiveUserCount = claudeDesignDailyActiveUserCount
     self.claudeDesignMonthlyActiveUserCount = claudeDesignMonthlyActiveUserCount
     self.claudeDesignWeeklyActiveUserCount = claudeDesignWeeklyActiveUserCount
+    self.claudeTagDailyActiveUserCount = claudeTagDailyActiveUserCount
+    self.claudeTagMonthlyActiveUserCount = claudeTagMonthlyActiveUserCount
+    self.claudeTagWeeklyActiveUserCount = claudeTagWeeklyActiveUserCount
     self.coworkDailyActiveUserCount = coworkDailyActiveUserCount
     self.coworkMonthlyActiveUserCount = coworkMonthlyActiveUserCount
     self.coworkWeeklyActiveUserCount = coworkWeeklyActiveUserCount
@@ -126,6 +135,9 @@ public struct AnthropicBetaAnalyticsSingleDayActivitySummary: Codable, Sendable 
     case claudeDesignDailyActiveUserCount = "claude_design_daily_active_user_count"
     case claudeDesignMonthlyActiveUserCount = "claude_design_monthly_active_user_count"
     case claudeDesignWeeklyActiveUserCount = "claude_design_weekly_active_user_count"
+    case claudeTagDailyActiveUserCount = "claude_tag_daily_active_user_count"
+    case claudeTagMonthlyActiveUserCount = "claude_tag_monthly_active_user_count"
+    case claudeTagWeeklyActiveUserCount = "claude_tag_weekly_active_user_count"
     case coworkDailyActiveUserCount = "cowork_daily_active_user_count"
     case coworkMonthlyActiveUserCount = "cowork_monthly_active_user_count"
     case coworkWeeklyActiveUserCount = "cowork_weekly_active_user_count"

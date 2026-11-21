@@ -51,4 +51,20 @@ extension TogetherAdminCalls {
       .timeout(timeout)
     return try await call.decoded(TogetherDEListModelsResponse.self)
   }
+
+  public func volumeServiceGetOrganizationModel(
+    organizationId: String,
+    modelId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> TogetherDEModel {
+    let call = self.service.call(.volumeServiceGetOrganizationModel)
+      .path("organizationId", organizationId)
+      .path("modelId", modelId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(TogetherDEModel.self)
+  }
 }

@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct MistralDatasetImportTask: Codable, Sendable {
   public var createdAt: String
   public var creatorId: String
+  public var creatorType: MistralPrincipalType?
   public var datasetId: String
   public var deletedAt: String?
   public var id: String
@@ -32,12 +33,14 @@ public struct MistralDatasetImportTask: Codable, Sendable {
     status: MistralBaseTaskStatus,
     updatedAt: String,
     workspaceId: String,
+    creatorType: MistralPrincipalType? = nil,
     message: String? = nil,
     progress: Int? = nil,
     result: MistralDatasetImportResult? = nil
   ) {
     self.createdAt = createdAt
     self.creatorId = creatorId
+    self.creatorType = creatorType
     self.datasetId = datasetId
     self.deletedAt = deletedAt
     self.id = id
@@ -52,6 +55,7 @@ public struct MistralDatasetImportTask: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case createdAt = "created_at"
     case creatorId = "creator_id"
+    case creatorType = "creator_type"
     case datasetId = "dataset_id"
     case deletedAt = "deleted_at"
     case id

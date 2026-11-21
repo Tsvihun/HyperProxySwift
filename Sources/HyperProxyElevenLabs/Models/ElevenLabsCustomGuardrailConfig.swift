@@ -19,6 +19,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
   public var model: ElevenLabsCustomGuardrailConfig.Model?
   public var name: String
   public var prompt: String
+  public var serviceTier: ElevenLabsLLMServiceTier?
   public var triggerAction: ElevenLabsCustomGuardrailConfig.TriggerAction?
 
   public init(
@@ -30,6 +31,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
     historyMessageCount: Int? = nil,
     isEnabled: Bool? = nil,
     model: ElevenLabsCustomGuardrailConfig.Model? = nil,
+    serviceTier: ElevenLabsLLMServiceTier? = nil,
     triggerAction: ElevenLabsCustomGuardrailConfig.TriggerAction? = nil
   ) {
     self.evaluateFullResponseOnly = evaluateFullResponseOnly
@@ -40,6 +42,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
     self.model = model
     self.name = name
     self.prompt = prompt
+    self.serviceTier = serviceTier
     self.triggerAction = triggerAction
   }
 
@@ -52,6 +55,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
     case model
     case name
     case prompt
+    case serviceTier = "service_tier"
     case triggerAction = "trigger_action"
   }
 

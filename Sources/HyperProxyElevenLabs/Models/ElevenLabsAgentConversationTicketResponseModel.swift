@@ -17,7 +17,7 @@ public struct ElevenLabsAgentConversationTicketResponseModel: Codable, Sendable 
   public var conversationIds: [String]
   public var createdAtUnixSecs: Int
   public var firstSeenUnixSecs: Int?
-  public var issueType: ElevenLabsAgentConversationTicketIssueType?
+  public var issueType: HyperProxyJSONNull?
   public var labels: [String]
   public var lastSeenUnixSecs: Int?
   public var mergedIntoTicketId: String?
@@ -43,7 +43,6 @@ public struct ElevenLabsAgentConversationTicketResponseModel: Codable, Sendable 
     conversationIds: [String],
     createdAtUnixSecs: Int,
     firstSeenUnixSecs: Int?,
-    issueType: ElevenLabsAgentConversationTicketIssueType?,
     labels: [String],
     lastSeenUnixSecs: Int?,
     needsClustering: Bool,
@@ -59,6 +58,7 @@ public struct ElevenLabsAgentConversationTicketResponseModel: Codable, Sendable 
     turnComments: [ElevenLabsTurnCommentResponseModel],
     updatedAtUnixSecs: Int,
     workspaceId: String,
+    issueType: HyperProxyJSONNull? = nil,
     mergedIntoTicketId: String? = nil,
     searchMatch: ElevenLabsTicketSearchMatchResponseModel? = nil
   ) {

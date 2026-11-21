@@ -18,7 +18,7 @@ public struct OpenAIBetaResponseTextDeltaEvent: Codable, Sendable {
   public var logprobs: [OpenAIBetaResponseLogProb]
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseTextDeltaEventKind
+  public var kind: OpenAIResponseOutputTextDeltaKind
 
   public init(
     contentIndex: Int,
@@ -27,7 +27,7 @@ public struct OpenAIBetaResponseTextDeltaEvent: Codable, Sendable {
     logprobs: [OpenAIBetaResponseLogProb],
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseTextDeltaEventKind,
+    kind: OpenAIResponseOutputTextDeltaKind = .responseOutputTextDelta,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

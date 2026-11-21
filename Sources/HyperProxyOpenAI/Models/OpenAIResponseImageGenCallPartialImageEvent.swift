@@ -20,7 +20,7 @@ public struct OpenAIResponseImageGenCallPartialImageEvent: Codable, Sendable {
   public var quality: String?
   public var sequenceNumber: Int
   public var size: String?
-  public var kind: OpenAIResponseImageGenCallPartialImageEventKind
+  public var kind: OpenAIResponseImageGenerationCallPartialImageKind
 
   public init(
     itemId: String,
@@ -28,7 +28,8 @@ public struct OpenAIResponseImageGenCallPartialImageEvent: Codable, Sendable {
     partialImageB64: String,
     partialImageIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseImageGenCallPartialImageEventKind,
+    kind: OpenAIResponseImageGenerationCallPartialImageKind =
+      .responseImageGenerationCallPartialImage,
     background: String? = nil,
     outputFormat: String? = nil,
     quality: String? = nil,

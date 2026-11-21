@@ -17,7 +17,7 @@ public struct OpenAIChatCompletionRequestMessageContentPartFile: Codable, Sendab
 
   public init(
     file: OpenAIChatCompletionRequestMessageContentPartFile.File,
-    kind: OpenAIChatCompletionRequestMessageContentPartFile.Kind,
+    kind: OpenAIChatCompletionRequestMessageContentPartFile.Kind = .file,
     promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam? = nil
   ) {
     self.file = file
@@ -53,9 +53,7 @@ public struct OpenAIChatCompletionRequestMessageContentPartFile: Codable, Sendab
     }
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case file = "file"
   }
 }

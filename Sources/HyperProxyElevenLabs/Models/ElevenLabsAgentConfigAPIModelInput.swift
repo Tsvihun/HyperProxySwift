@@ -18,6 +18,7 @@ public struct ElevenLabsAgentConfigAPIModelInput: Codable, Sendable {
   public var language: String?
   public var maxConversationDurationMessage: String?
   public var prompt: ElevenLabsPromptAgentAPIModelInput?
+  public var subagentConfig: ElevenLabsSubagentConfigInput?
   public var textBehaviorOverrides: [String: ElevenLabsBehaviorOverride]?
 
   public init(
@@ -28,6 +29,7 @@ public struct ElevenLabsAgentConfigAPIModelInput: Codable, Sendable {
     language: String? = nil,
     maxConversationDurationMessage: String? = nil,
     prompt: ElevenLabsPromptAgentAPIModelInput? = nil,
+    subagentConfig: ElevenLabsSubagentConfigInput? = nil,
     textBehaviorOverrides: [String: ElevenLabsBehaviorOverride]? = nil
   ) {
     self.disableFirstMessageInterruptions = disableFirstMessageInterruptions
@@ -37,6 +39,7 @@ public struct ElevenLabsAgentConfigAPIModelInput: Codable, Sendable {
     self.language = language
     self.maxConversationDurationMessage = maxConversationDurationMessage
     self.prompt = prompt
+    self.subagentConfig = subagentConfig
     self.textBehaviorOverrides = textBehaviorOverrides
   }
 
@@ -48,6 +51,7 @@ public struct ElevenLabsAgentConfigAPIModelInput: Codable, Sendable {
     case language
     case maxConversationDurationMessage = "max_conversation_duration_message"
     case prompt
+    case subagentConfig = "subagent_config"
     case textBehaviorOverrides = "text_behavior_overrides"
   }
 }

@@ -15,14 +15,14 @@ public struct OpenAIRealtimeBetaServerEventConversationItemTruncated: Codable, S
   public var contentIndex: Int
   public var eventId: String
   public var itemId: String
-  public var kind: OpenAIRealtimeBetaServerEventConversationItemTruncated.Kind
+  public var kind: OpenAIConversationItemTruncatedKind
 
   public init(
     audioEndMs: Int,
     contentIndex: Int,
     eventId: String,
     itemId: String,
-    kind: OpenAIRealtimeBetaServerEventConversationItemTruncated.Kind
+    kind: OpenAIConversationItemTruncatedKind = .conversationItemTruncated
   ) {
     self.audioEndMs = audioEndMs
     self.contentIndex = contentIndex
@@ -37,11 +37,5 @@ public struct OpenAIRealtimeBetaServerEventConversationItemTruncated: Codable, S
     case eventId = "event_id"
     case itemId = "item_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case conversationItemTruncated = "conversation.item.truncated"
   }
 }

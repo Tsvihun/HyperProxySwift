@@ -29,6 +29,7 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
   public var timestamp: String?
   public var untracked: Bool?
   public var usageType: String?
+  public var userAgent: String?
   public var userId: String?
   public var value: Int?
   public var workspaceId: String?
@@ -52,6 +53,7 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
     timestamp: String? = nil,
     untracked: Bool? = nil,
     usageType: String? = nil,
+    userAgent: String? = nil,
     userId: String? = nil,
     value: Int? = nil,
     workspaceId: String? = nil
@@ -74,6 +76,7 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
     self.timestamp = timestamp
     self.untracked = untracked
     self.usageType = usageType
+    self.userAgent = userAgent
     self.userId = userId
     self.value = value
     self.workspaceId = workspaceId
@@ -98,6 +101,7 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
     case timestamp
     case untracked
     case usageType = "usage_type"
+    case userAgent = "user_agent"
     case userId = "user_id"
     case value
     case workspaceId = "workspace_id"

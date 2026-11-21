@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   public var accessPrograms: OpenAIAccessProgramsParam?
   public var background: Bool?
+  public var backgroundOptions: OpenAIBackgroundOptionsParam?
   public var contextManagement: [OpenAIContextManagementParam]?
   public var conversation: OpenAIConversationParam?
   public var generate: Bool?
@@ -45,13 +46,14 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   public var topLogprobs: Int?
   public var topP: Double?
   public var truncation: OpenAICreateResponseTruncation?
-  public var kind: OpenAIResponsesClientEventResponseCreateKind
+  public var kind: OpenAIResponseCreateKind
   public var user: String?
 
   public init(
-    kind: OpenAIResponsesClientEventResponseCreateKind,
+    kind: OpenAIResponseCreateKind = .responseCreate,
     accessPrograms: OpenAIAccessProgramsParam? = nil,
     background: Bool? = nil,
+    backgroundOptions: OpenAIBackgroundOptionsParam? = nil,
     contextManagement: [OpenAIContextManagementParam]? = nil,
     conversation: OpenAIConversationParam? = nil,
     generate: Bool? = nil,
@@ -88,6 +90,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   ) {
     self.accessPrograms = accessPrograms
     self.background = background
+    self.backgroundOptions = backgroundOptions
     self.contextManagement = contextManagement
     self.conversation = conversation
     self.generate = generate
@@ -127,6 +130,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case accessPrograms = "access_programs"
     case background
+    case backgroundOptions = "background_options"
     case contextManagement = "context_management"
     case conversation
     case generate
@@ -166,10 +170,10 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   public struct ResponseCreate: Codable, Sendable {
     public var generate: Bool?
     public var streamId: String?
-    public var kind: OpenAIResponsesClientEventResponseCreateKind
+    public var kind: OpenAIResponseCreateKind
 
     public init(
-      kind: OpenAIResponsesClientEventResponseCreateKind,
+      kind: OpenAIResponseCreateKind = .responseCreate,
       generate: Bool? = nil,
       streamId: String? = nil
     ) {

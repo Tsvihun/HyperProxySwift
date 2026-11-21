@@ -15,13 +15,13 @@ public struct OpenAIBetaResponseWebSearchCallCompletedEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseWebSearchCallCompletedEventKind
+  public var kind: OpenAIResponseWebSearchCallCompletedKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseWebSearchCallCompletedEventKind,
+    kind: OpenAIResponseWebSearchCallCompletedKind = .responseWebSearchCallCompleted,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

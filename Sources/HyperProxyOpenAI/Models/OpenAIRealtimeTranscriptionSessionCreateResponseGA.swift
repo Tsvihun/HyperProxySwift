@@ -16,12 +16,12 @@ public struct OpenAIRealtimeTranscriptionSessionCreateResponseGA: Codable, Senda
   public var id: String
   public var include: [OpenAIRealtimeTranscriptionSessionCreateResponseGA.IncludeElement]?
   public var object: String
-  public var kind: OpenAIRealtimeTranscriptionSessionCreateResponseGA.Kind
+  public var kind: OpenAITranscriptionKind
 
   public init(
     id: String,
     object: String,
-    kind: OpenAIRealtimeTranscriptionSessionCreateResponseGA.Kind,
+    kind: OpenAITranscriptionKind = .transcription,
     audio: OpenAIRealtimeTranscriptionSessionCreateResponseGA.Audio? = nil,
     expiresAt: Int? = nil,
     include: [OpenAIRealtimeTranscriptionSessionCreateResponseGA.IncludeElement]? = nil
@@ -113,11 +113,5 @@ public struct OpenAIRealtimeTranscriptionSessionCreateResponseGA: Codable, Senda
     Hashable, Sendable
   {
     case itemInputAudioTranscriptionLogprobs = "item.input_audio_transcription.logprobs"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case transcription = "transcription"
   }
 }

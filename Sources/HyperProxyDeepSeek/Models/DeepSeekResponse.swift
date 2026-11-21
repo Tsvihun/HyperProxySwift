@@ -22,6 +22,7 @@ public struct DeepSeekResponse: Codable, Sendable {
   public var previousResponseId: String?
   public var status: DeepSeekResponseStatus
   public var store: Bool?
+  public var title: String?
   public var usage: DeepSeekUsage?
 
   public init(
@@ -36,7 +37,8 @@ public struct DeepSeekResponse: Codable, Sendable {
     incompleteDetails: DeepSeekIncompleteDetails? = nil,
     parallelToolCalls: Bool? = nil,
     previousResponseId: String? = nil,
-    store: Bool? = nil
+    store: Bool? = nil,
+    title: String? = nil
   ) {
     self.createdAt = createdAt
     self.error = error
@@ -49,6 +51,7 @@ public struct DeepSeekResponse: Codable, Sendable {
     self.previousResponseId = previousResponseId
     self.status = status
     self.store = store
+    self.title = title
     self.usage = usage
   }
 
@@ -64,6 +67,7 @@ public struct DeepSeekResponse: Codable, Sendable {
     case previousResponseId = "previous_response_id"
     case status
     case store
+    case title
     case usage
   }
 }

@@ -14,12 +14,12 @@ public struct OpenAIWebSearchToolCall: Codable, Sendable {
   public var action: OpenAIWebSearchToolCall.Action?
   public var id: String
   public var status: OpenAIWebSearchCallStatus
-  public var kind: OpenAIWebSearchToolCall.Kind
+  public var kind: OpenAIWebSearchCallKind
 
   public init(
     id: String,
     status: OpenAIWebSearchCallStatus,
-    kind: OpenAIWebSearchToolCall.Kind,
+    kind: OpenAIWebSearchCallKind = .webSearchCall,
     action: OpenAIWebSearchToolCall.Action? = nil
   ) {
     self.action = action
@@ -64,9 +64,5 @@ public struct OpenAIWebSearchToolCall: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case webSearchCall = "web_search_call"
   }
 }

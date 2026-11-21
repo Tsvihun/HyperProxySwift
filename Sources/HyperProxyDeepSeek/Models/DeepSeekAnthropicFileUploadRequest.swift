@@ -29,5 +29,7 @@ public struct DeepSeekAnthropicFileUploadRequest: Codable, Sendable {
 
   public enum Purpose: String, Codable, Hashable, Sendable {
     case userData = "user_data"
+    case textRecognition = "text_recognition"
+    case richLayoutRecognition = "rich_layout_recognition"
   }
 }

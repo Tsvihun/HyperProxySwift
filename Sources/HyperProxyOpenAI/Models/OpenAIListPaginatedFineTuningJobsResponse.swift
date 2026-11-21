@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIListPaginatedFineTuningJobsResponse: Codable, Sendable {
   public var data: [OpenAIFineTuningJob]
   public var hasMore: Bool
-  public var object: OpenAIListPaginatedFineTuningJobsResponse.Object
+  public var object: OpenAIListObject
 
   public init(
     data: [OpenAIFineTuningJob],
     hasMore: Bool,
-    object: OpenAIListPaginatedFineTuningJobsResponse.Object
+    object: OpenAIListObject = .list
   ) {
     self.data = data
     self.hasMore = hasMore
@@ -29,9 +29,5 @@ public struct OpenAIListPaginatedFineTuningJobsResponse: Codable, Sendable {
     case data
     case hasMore = "has_more"
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 }

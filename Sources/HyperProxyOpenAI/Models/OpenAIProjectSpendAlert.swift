@@ -23,8 +23,8 @@ public struct OpenAIProjectSpendAlert: Codable, Sendable {
     id: String,
     interval: OpenAIProjectSpendAlert.Interval,
     notificationChannel: OpenAISpendAlertNotificationChannel,
-    object: OpenAIProjectSpendAlert.Object,
-    thresholdAmount: Int
+    thresholdAmount: Int,
+    object: OpenAIProjectSpendAlert.Object = .projectSpendAlert
   ) {
     self.currency = currency
     self.id = id

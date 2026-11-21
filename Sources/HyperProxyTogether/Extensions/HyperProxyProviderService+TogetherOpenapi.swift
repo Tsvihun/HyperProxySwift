@@ -1362,6 +1362,20 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
     return try await call.decoded(TogetherRLModelResources.self)
   }
 
+  public func estimateRollout(
+    _ body: TogetherRLEstimateRolloutRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> TogetherRLEstimateRolloutResponse {
+    let call = self.call(.estimateRollout)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(TogetherRLEstimateRolloutResponse.self)
+  }
+
   public func listSupportedModels(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

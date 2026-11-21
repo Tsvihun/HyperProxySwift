@@ -18,14 +18,14 @@ public struct OpenAIBetaComputerToolCallOutputResource: Codable, Sendable {
   public var id: String
   public var output: OpenAIBetaComputerScreenshotImage
   public var status: OpenAIBetaComputerToolCallOutputStatus
-  public var kind: OpenAIBetaComputerToolCallOutputKind
+  public var kind: OpenAIComputerCallOutputKind
 
   public init(
     callId: String,
     id: String,
     output: OpenAIBetaComputerScreenshotImage,
     status: OpenAIBetaComputerToolCallOutputStatus,
-    kind: OpenAIBetaComputerToolCallOutputKind,
+    kind: OpenAIComputerCallOutputKind = .computerCallOutput,
     acknowledgedSafetyChecks: [OpenAIBetaComputerCallSafetyCheckParam]? = nil,
     agent: OpenAIBetaAgentTag? = nil,
     createdBy: String? = nil

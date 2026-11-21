@@ -25,10 +25,10 @@ public struct OpenAIVectorStoreFileObject: Codable, Sendable {
     createdAt: Int,
     id: String,
     lastError: OpenAIVectorStoreFileObjectLastErrorWithCodeAndMessage?,
-    object: OpenAIVectorStoreFileObject.Object,
     status: OpenAIVectorStoreFileObject.Status,
     usageBytes: Int,
     vectorStoreId: String,
+    object: OpenAIVectorStoreFileObject.Object = .vectorStoreFile,
     attributes: OpenAIVectorStoreFileAttributes? = nil,
     chunkingStrategy: OpenAIVectorStoreFileObject.ChunkingStrategy? = nil
   ) {
@@ -80,14 +80,14 @@ public struct OpenAIVectorStoreFileObject: Codable, Sendable {
     }
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
-    case vectorStoreFile = "vector_store.file"
-  }
-
   public enum Status: String, Codable, Hashable, Sendable {
     case inProgress = "in_progress"
     case completed = "completed"
     case cancelled = "cancelled"
     case failed = "failed"
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case vectorStoreFile = "vector_store.file"
   }
 }

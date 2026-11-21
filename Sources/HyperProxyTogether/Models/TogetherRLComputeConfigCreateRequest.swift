@@ -13,18 +13,22 @@ import HyperProxyCore
 public struct TogetherRLComputeConfigCreateRequest: Codable, Sendable {
   public var gpuType: TogetherRLComputeConfigCreateRequest.GpuType?
   public var numGeneratorReplicas: Int?
+  public var numTrainerReplicas: Int?
 
   public init(
     gpuType: TogetherRLComputeConfigCreateRequest.GpuType? = nil,
-    numGeneratorReplicas: Int? = nil
+    numGeneratorReplicas: Int? = nil,
+    numTrainerReplicas: Int? = nil
   ) {
     self.gpuType = gpuType
     self.numGeneratorReplicas = numGeneratorReplicas
+    self.numTrainerReplicas = numTrainerReplicas
   }
 
   enum CodingKeys: String, CodingKey {
     case gpuType = "gpu_type"
     case numGeneratorReplicas = "num_generator_replicas"
+    case numTrainerReplicas = "num_trainer_replicas"
   }
 
   public enum GpuType: String, Codable, Hashable, Sendable {

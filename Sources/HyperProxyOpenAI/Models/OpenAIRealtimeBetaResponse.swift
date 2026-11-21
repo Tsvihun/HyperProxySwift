@@ -16,7 +16,7 @@ public struct OpenAIRealtimeBetaResponse: Codable, Sendable {
   public var maxOutputTokens: OpenAIRealtimeBetaResponse.MaxOutputTokens?
   public var metadata: OpenAIMetadata?
   public var modalities: [OpenAIRealtimeBetaResponse.ModalitiesElement]?
-  public var object: OpenAIRealtimeBetaResponse.Object?
+  public var object: OpenAIRealtimeResponseObject?
   public var output: [OpenAIRealtimeConversationItem]?
   public var outputAudioFormat: OpenAIRealtimeBetaResponse.OutputAudioFormat?
   public var status: OpenAIRealtimeBetaResponse.Status?
@@ -31,7 +31,7 @@ public struct OpenAIRealtimeBetaResponse: Codable, Sendable {
     maxOutputTokens: OpenAIRealtimeBetaResponse.MaxOutputTokens? = nil,
     metadata: OpenAIMetadata? = nil,
     modalities: [OpenAIRealtimeBetaResponse.ModalitiesElement]? = nil,
-    object: OpenAIRealtimeBetaResponse.Object? = nil,
+    object: OpenAIRealtimeResponseObject? = nil,
     output: [OpenAIRealtimeConversationItem]? = nil,
     outputAudioFormat: OpenAIRealtimeBetaResponse.OutputAudioFormat? = nil,
     status: OpenAIRealtimeBetaResponse.Status? = nil,
@@ -106,10 +106,6 @@ public struct OpenAIRealtimeBetaResponse: Codable, Sendable {
   public enum ModalitiesElement: String, Codable, Hashable, Sendable {
     case text = "text"
     case audio = "audio"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case realtimeResponse = "realtime.response"
   }
 
   public enum OutputAudioFormat: String, Codable, Hashable, Sendable {

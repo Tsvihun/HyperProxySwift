@@ -13,14 +13,14 @@ import HyperProxyCore
 public struct OpenAICreateEmbeddingResponse: Codable, Sendable {
   public var data: [OpenAIEmbedding]
   public var model: String
-  public var object: OpenAICreateEmbeddingResponse.Object
+  public var object: OpenAIListObject
   public var usage: OpenAICreateEmbeddingResponse.Usage
 
   public init(
     data: [OpenAIEmbedding],
     model: String,
-    object: OpenAICreateEmbeddingResponse.Object,
-    usage: OpenAICreateEmbeddingResponse.Usage
+    usage: OpenAICreateEmbeddingResponse.Usage,
+    object: OpenAIListObject = .list
   ) {
     self.data = data
     self.model = model
@@ -33,10 +33,6 @@ public struct OpenAICreateEmbeddingResponse: Codable, Sendable {
     case model
     case object
     case usage
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 
   public struct Usage: Codable, Sendable {

@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct MistralResponsesFunctionTool: Codable, Sendable {
   public var allowedCallers: [MistralResponsesFunctionToolAllowedCallersItem]?
+  public var async: Bool?
   public var deferLoading: Bool?
   public var description: String?
   public var name: String
@@ -24,6 +25,7 @@ public struct MistralResponsesFunctionTool: Codable, Sendable {
     name: String,
     kind: MistralFunctionKind = .function,
     allowedCallers: [MistralResponsesFunctionToolAllowedCallersItem]? = nil,
+    async: Bool? = nil,
     deferLoading: Bool? = nil,
     description: String? = nil,
     outputSchema: [String: HyperProxyJSONValue]? = nil,
@@ -31,6 +33,7 @@ public struct MistralResponsesFunctionTool: Codable, Sendable {
     strict: Bool? = nil
   ) {
     self.allowedCallers = allowedCallers
+    self.async = async
     self.deferLoading = deferLoading
     self.description = description
     self.name = name
@@ -42,6 +45,7 @@ public struct MistralResponsesFunctionTool: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case allowedCallers = "allowed_callers"
+    case async
     case deferLoading = "defer_loading"
     case description
     case name

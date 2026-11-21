@@ -12,11 +12,14 @@ import HyperProxyCore
 
 public struct OpenAICreateImageRequest: Codable, Sendable {
   public var background: OpenAICreateImageRequest.Background?
+  public var complexity: OpenAIComplexity?
+  public var frameCount: Int?
+  public var frameDurationMs: Int?
   public var model: OpenAICreateImageRequest.Model
   public var moderation: OpenAICreateImageRequest.Moderation?
   public var n: Int?
   public var outputCompression: Int?
-  public var outputFormat: OpenAICreateImageRequest.OutputFormat?
+  public var outputFormat: OpenAIImagesApiOutputFormat?
   public var partialImages: Int?
   public var prompt: String
   public var quality: OpenAICreateImageRequest.Quality?
@@ -25,16 +28,20 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
   public var size: OpenAICreateImageRequest.Size?
   public var stream: Bool?
   public var style: OpenAICreateImageRequest.Style?
+  public var svg: OpenAISvg?
   public var user: String?
 
   public init(
     model: OpenAICreateImageRequest.Model,
     prompt: String,
     background: OpenAICreateImageRequest.Background? = nil,
+    complexity: OpenAIComplexity? = nil,
+    frameCount: Int? = nil,
+    frameDurationMs: Int? = nil,
     moderation: OpenAICreateImageRequest.Moderation? = nil,
     n: Int? = nil,
     outputCompression: Int? = nil,
-    outputFormat: OpenAICreateImageRequest.OutputFormat? = nil,
+    outputFormat: OpenAIImagesApiOutputFormat? = nil,
     partialImages: Int? = nil,
     quality: OpenAICreateImageRequest.Quality? = nil,
     responseFormat: OpenAICreateImageRequest.ResponseFormat? = nil,
@@ -42,9 +49,13 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
     size: OpenAICreateImageRequest.Size? = nil,
     stream: Bool? = nil,
     style: OpenAICreateImageRequest.Style? = nil,
+    svg: OpenAISvg? = nil,
     user: String? = nil
   ) {
     self.background = background
+    self.complexity = complexity
+    self.frameCount = frameCount
+    self.frameDurationMs = frameDurationMs
     self.model = model
     self.moderation = moderation
     self.n = n
@@ -58,11 +69,15 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
     self.size = size
     self.stream = stream
     self.style = style
+    self.svg = svg
     self.user = user
   }
 
   enum CodingKeys: String, CodingKey {
     case background
+    case complexity
+    case frameCount = "frame_count"
+    case frameDurationMs = "frame_duration_ms"
     case model
     case moderation
     case n
@@ -76,6 +91,7 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
     case size
     case stream
     case style
+    case svg
     case user
   }
 
@@ -93,6 +109,8 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
     case gptImage2_5Sunburst2026_09_08
     case gptImage2_5Flare
     case gptImage2_5Flare2026_09_08
+    case gptImage2_6Sunburst
+    case gptImage2_6Flare
     case gptImage1
     case gptImage1Mini
     case chatgptImageLatest
@@ -116,6 +134,10 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
         self = .gptImage2_5Flare
       case "gpt-image-2.5-flare-2026-09-08":
         self = .gptImage2_5Flare2026_09_08
+      case "gpt-image-2.6-sunburst":
+        self = .gptImage2_6Sunburst
+      case "gpt-image-2.6-flare":
+        self = .gptImage2_6Flare
       case "gpt-image-1":
         self = .gptImage1
       case "gpt-image-1-mini":
@@ -147,6 +169,10 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
         return "gpt-image-2.5-flare"
       case .gptImage2_5Flare2026_09_08:
         return "gpt-image-2.5-flare-2026-09-08"
+      case .gptImage2_6Sunburst:
+        return "gpt-image-2.6-sunburst"
+      case .gptImage2_6Flare:
+        return "gpt-image-2.6-flare"
       case .gptImage1:
         return "gpt-image-1"
       case .gptImage1Mini:
@@ -180,6 +206,8 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
       case gptImage2_5Sunburst2026_09_08 = "gpt-image-2.5-sunburst-2026-09-08"
       case gptImage2_5Flare = "gpt-image-2.5-flare"
       case gptImage2_5Flare2026_09_08 = "gpt-image-2.5-flare-2026-09-08"
+      case gptImage2_6Sunburst = "gpt-image-2.6-sunburst"
+      case gptImage2_6Flare = "gpt-image-2.6-flare"
       case gptImage1 = "gpt-image-1"
       case gptImage1Mini = "gpt-image-1-mini"
       case chatgptImageLatest = "chatgpt-image-latest"
@@ -191,12 +219,6 @@ public struct OpenAICreateImageRequest: Codable, Sendable {
   public enum Moderation: String, Codable, Hashable, Sendable {
     case low = "low"
     case auto = "auto"
-  }
-
-  public enum OutputFormat: String, Codable, Hashable, Sendable {
-    case png = "png"
-    case jpeg = "jpeg"
-    case webp = "webp"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {

@@ -53,6 +53,10 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case listKeyAssignments = "listKeyAssignments"
   /// `GET api/v1/guardrails/assignments/members`
   case listMemberAssignments = "listMemberAssignments"
+  /// `GET api/v1/guardrails/policies/assignments/api-keys/{hash}`
+  case getApiKeyPolicyAssignment = "getApiKeyPolicyAssignment"
+  /// `PUT api/v1/guardrails/policies/assignments/api-keys/{hash}`
+  case changeApiKeyPolicyAssignment = "changeApiKeyPolicyAssignment"
   /// `DELETE api/v1/guardrails/{id}`
   case deleteGuardrail = "deleteGuardrail"
   /// `GET api/v1/guardrails/{id}`
@@ -175,6 +179,10 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case listEndpointsZdr = "listEndpointsZdr"
   /// `POST api/v1/audio/speech`
   case createAudioSpeech = "createAudioSpeech"
+  /// `GET api/v1/audio/speech/models`
+  case listSpeechModels = "listSpeechModels"
+  /// `GET api/v1/audio/speech/models/{author}/{slug}`
+  case getSpeechModel = "getSpeechModel"
   /// `POST api/v1/audio/transcriptions`
   case createAudioTranscriptions = "createAudioTranscriptions"
   /// `POST api/v1/auth/keys`
@@ -207,6 +215,16 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case promoteContainerFile = "promoteContainerFile"
   /// `POST api/v1/credits/coinbase`
   case createCoinbaseCharge = "createCoinbaseCharge"
+  /// `GET api/v1/credits/purchases`
+  case getCreditPurchasesSetupGuide = "getCreditPurchasesSetupGuide"
+  /// `POST api/v1/credits/purchases`
+  case createCreditsPurchases = "createCreditsPurchases"
+  /// `GET api/v1/credits/purchases/SKILL.md`
+  case listCreditsPurchasesSkillMd = "listCreditsPurchasesSKILL.md"
+  /// `GET api/v1/credits/purchases/setup`
+  case listCreditsPurchasesSetup = "listCreditsPurchasesSetup"
+  /// `GET api/v1/credits/purchases/{id}`
+  case listCreditsPurchases = "listCreditsPurchases"
   /// `GET api/v1/datasets/app-rankings`
   case getAppRankings = "getAppRankings"
   /// `GET api/v1/datasets/rankings-daily`
@@ -231,6 +249,48 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case generationRetrieve = "generation.retrieve"
   /// `GET api/v1/generation/content`
   case listGenerationContent = "listGenerationContent"
+  /// `GET api/v1/guardrails/policies/account`
+  case listAccountPolicies = "listAccountPolicies"
+  /// `POST api/v1/guardrails/policies/account`
+  case createAccountPolicy = "createAccountPolicy"
+  /// `DELETE api/v1/guardrails/policies/account/{id}`
+  case deleteAccountPolicy = "deleteAccountPolicy"
+  /// `PUT api/v1/guardrails/policies/account/{id}`
+  case updateAccountPolicy = "updateAccountPolicy"
+  /// `GET api/v1/guardrails/policies/assignments/members/{member_id}`
+  case getMemberPolicyAssignment = "getMemberPolicyAssignment"
+  /// `PUT api/v1/guardrails/policies/assignments/members/{member_id}`
+  case changeMemberPolicyAssignment = "changeMemberPolicyAssignment"
+  /// `GET api/v1/guardrails/policies/budget`
+  case listBudgetPolicies = "listBudgetPolicies"
+  /// `POST api/v1/guardrails/policies/budget`
+  case createBudgetPolicy = "createBudgetPolicy"
+  /// `DELETE api/v1/guardrails/policies/budget/{id}`
+  case deleteBudgetPolicy = "deleteBudgetPolicy"
+  /// `GET api/v1/guardrails/policies/budget/{id}`
+  case getBudgetPolicy = "getBudgetPolicy"
+  /// `PUT api/v1/guardrails/policies/budget/{id}`
+  case updateBudgetPolicy = "updateBudgetPolicy"
+  /// `GET api/v1/guardrails/policies/model-availability`
+  case listModelAvailabilityPolicies = "listModelAvailabilityPolicies"
+  /// `POST api/v1/guardrails/policies/model-availability`
+  case createModelAvailabilityPolicy = "createModelAvailabilityPolicy"
+  /// `DELETE api/v1/guardrails/policies/model-availability/{id}`
+  case deleteModelAvailabilityPolicy = "deleteModelAvailabilityPolicy"
+  /// `GET api/v1/guardrails/policies/model-availability/{id}`
+  case getModelAvailabilityPolicy = "getModelAvailabilityPolicy"
+  /// `PUT api/v1/guardrails/policies/model-availability/{id}`
+  case updateModelAvailabilityPolicy = "updateModelAvailabilityPolicy"
+  /// `GET api/v1/guardrails/policies/moderation`
+  case listModerationPolicies = "listModerationPolicies"
+  /// `POST api/v1/guardrails/policies/moderation`
+  case createModerationPolicy = "createModerationPolicy"
+  /// `DELETE api/v1/guardrails/policies/moderation/{id}`
+  case deleteModerationPolicy = "deleteModerationPolicy"
+  /// `GET api/v1/guardrails/policies/moderation/{id}`
+  case getModerationPolicy = "getModerationPolicy"
+  /// `PUT api/v1/guardrails/policies/moderation/{id}`
+  case updateModerationPolicy = "updateModerationPolicy"
   /// `POST api/v1/images`
   case createImages = "createImages"
   /// `GET api/v1/images/models`
@@ -257,6 +317,8 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case createOauthToken = "createOauthToken"
   /// `GET api/v1/presets`
   case listPresets = "listPresets"
+  /// `DELETE api/v1/presets/{slug}`
+  case deletePreset = "deletePreset"
   /// `GET api/v1/presets/{slug}`
   case getPreset = "getPreset"
   /// `POST api/v1/presets/{slug}/chat/completions`
@@ -265,14 +327,14 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case createPresetsMessages = "createPresetsMessages"
   /// `POST api/v1/presets/{slug}/responses`
   case createPresetsResponses = "createPresetsResponses"
+  /// `POST api/v1/presets/{slug}/restore`
+  case restorePreset = "restorePreset"
   /// `GET api/v1/presets/{slug}/versions`
   case listPresetVersions = "listPresetVersions"
   /// `GET api/v1/presets/{slug}/versions/{version}`
   case getPresetVersion = "getPresetVersion"
   /// `GET api/v1/providers`
   case listProviders = "listProviders"
-  /// `GET api/v1/providers/{provider_slug}/endpoints`
-  case listProviderEndpoints = "listProviderEndpoints"
   /// `POST api/v1/rerank`
   case createRerank = "createRerank"
   /// `POST api/v1/responses`

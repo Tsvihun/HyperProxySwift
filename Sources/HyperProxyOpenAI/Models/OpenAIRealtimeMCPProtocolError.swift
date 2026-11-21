@@ -18,7 +18,7 @@ public struct OpenAIRealtimeMCPProtocolError: Codable, Sendable {
   public init(
     code: Int,
     message: String,
-    kind: OpenAIRealtimeMCPProtocolError.Kind
+    kind: OpenAIRealtimeMCPProtocolError.Kind = .protocolError
   ) {
     self.code = code
     self.message = message

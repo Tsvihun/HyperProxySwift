@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct MistralTransferCallTool: Codable, Sendable {
   public var destinations: [MistralTransferTarget]
-  public var filler: MistralStaticToolFiller?
+  public var filler: MistralTransferCallToolFillerVariant?
   public var kind: MistralTransferCallTool.Kind?
 
   public init(
     destinations: [MistralTransferTarget],
-    filler: MistralStaticToolFiller? = nil,
+    filler: MistralTransferCallToolFillerVariant? = nil,
     kind: MistralTransferCallTool.Kind? = nil
   ) {
     self.destinations = destinations

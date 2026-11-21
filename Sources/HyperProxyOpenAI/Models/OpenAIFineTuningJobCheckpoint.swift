@@ -25,8 +25,8 @@ public struct OpenAIFineTuningJobCheckpoint: Codable, Sendable {
     fineTuningJobId: String,
     id: String,
     metrics: OpenAIFineTuningJobCheckpoint.Metrics,
-    object: OpenAIFineTuningJobCheckpoint.Object,
-    stepNumber: Int
+    stepNumber: Int,
+    object: OpenAIFineTuningJobCheckpoint.Object = .fineTuningJobCheckpoint
   ) {
     self.createdAt = createdAt
     self.fineTunedModelCheckpoint = fineTunedModelCheckpoint

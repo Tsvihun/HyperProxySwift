@@ -13,6 +13,9 @@ import HyperProxyCore
 public struct OpenAIBetaImageGenTool: Codable, Sendable {
   public var action: OpenAIBetaImageGenActionEnum?
   public var background: OpenAIBetaImageGenTool.Background?
+  public var complexity: OpenAIBetaImageGenTool.Complexity?
+  public var frameCount: Int?
+  public var frameDurationMs: Int?
   public var inputFidelity: OpenAIBetaInputFidelity?
   public var inputImageMask: OpenAIBetaImageGenTool.InputImageMask?
   public var model: OpenAIBetaImageGenTool.Model?
@@ -22,12 +25,16 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
   public var partialImages: Int?
   public var quality: OpenAIBetaImageGenTool.Quality?
   public var size: OpenAIBetaImageGenTool.Size?
+  public var svg: OpenAIBetaSvgParam?
   public var kind: OpenAIBetaImageGenTool.Kind
 
   public init(
     kind: OpenAIBetaImageGenTool.Kind,
     action: OpenAIBetaImageGenActionEnum? = nil,
     background: OpenAIBetaImageGenTool.Background? = nil,
+    complexity: OpenAIBetaImageGenTool.Complexity? = nil,
+    frameCount: Int? = nil,
+    frameDurationMs: Int? = nil,
     inputFidelity: OpenAIBetaInputFidelity? = nil,
     inputImageMask: OpenAIBetaImageGenTool.InputImageMask? = nil,
     model: OpenAIBetaImageGenTool.Model? = nil,
@@ -36,10 +43,14 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
     outputFormat: OpenAIBetaImageGenTool.OutputFormat? = nil,
     partialImages: Int? = nil,
     quality: OpenAIBetaImageGenTool.Quality? = nil,
-    size: OpenAIBetaImageGenTool.Size? = nil
+    size: OpenAIBetaImageGenTool.Size? = nil,
+    svg: OpenAIBetaSvgParam? = nil
   ) {
     self.action = action
     self.background = background
+    self.complexity = complexity
+    self.frameCount = frameCount
+    self.frameDurationMs = frameDurationMs
     self.inputFidelity = inputFidelity
     self.inputImageMask = inputImageMask
     self.model = model
@@ -49,12 +60,16 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
     self.partialImages = partialImages
     self.quality = quality
     self.size = size
+    self.svg = svg
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case action
     case background
+    case complexity
+    case frameCount = "frame_count"
+    case frameDurationMs = "frame_duration_ms"
     case inputFidelity = "input_fidelity"
     case inputImageMask = "input_image_mask"
     case model
@@ -64,6 +79,7 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
     case partialImages = "partial_images"
     case quality
     case size
+    case svg
     case kind = "type"
   }
 
@@ -71,6 +87,12 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
     case transparent = "transparent"
     case opaque = "opaque"
     case auto = "auto"
+  }
+
+  public enum Complexity: String, Codable, Hashable, Sendable {
+    case low = "low"
+    case medium = "medium"
+    case high = "high"
   }
 
   public struct InputImageMask: Codable, Sendable {
@@ -98,13 +120,16 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
   public enum Model: RawRepresentable, Codable, Hashable, Sendable {
     case gptImage1
     case gptImage1Mini
-    case gptImage1_5
     case gptImage2
     case gptImage2_2026_04_21
     case gptImage2_5Sunburst
     case gptImage2_5Sunburst2026_09_08
     case gptImage2_5Flare
     case gptImage2_5Flare2026_09_08
+    case gptImage2_6Sunburst
+    case gptImage2_6Flare
+    case gptImage1_5
+    case chatgptImageLatest
     case custom(String)
 
     public init(rawValue: String) {
@@ -113,8 +138,6 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
         self = .gptImage1
       case "gpt-image-1-mini":
         self = .gptImage1Mini
-      case "gpt-image-1.5":
-        self = .gptImage1_5
       case "gpt-image-2":
         self = .gptImage2
       case "gpt-image-2-2026-04-21":
@@ -127,6 +150,14 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
         self = .gptImage2_5Flare
       case "gpt-image-2.5-flare-2026-09-08":
         self = .gptImage2_5Flare2026_09_08
+      case "gpt-image-2.6-sunburst":
+        self = .gptImage2_6Sunburst
+      case "gpt-image-2.6-flare":
+        self = .gptImage2_6Flare
+      case "gpt-image-1.5":
+        self = .gptImage1_5
+      case "chatgpt-image-latest":
+        self = .chatgptImageLatest
       default:
         self = .custom(rawValue)
       }
@@ -138,8 +169,6 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
         return "gpt-image-1"
       case .gptImage1Mini:
         return "gpt-image-1-mini"
-      case .gptImage1_5:
-        return "gpt-image-1.5"
       case .gptImage2:
         return "gpt-image-2"
       case .gptImage2_2026_04_21:
@@ -152,6 +181,14 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
         return "gpt-image-2.5-flare"
       case .gptImage2_5Flare2026_09_08:
         return "gpt-image-2.5-flare-2026-09-08"
+      case .gptImage2_6Sunburst:
+        return "gpt-image-2.6-sunburst"
+      case .gptImage2_6Flare:
+        return "gpt-image-2.6-flare"
+      case .gptImage1_5:
+        return "gpt-image-1.5"
+      case .chatgptImageLatest:
+        return "chatgpt-image-latest"
       case .custom(let value):
         return value
       }
@@ -170,13 +207,16 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
     public enum Preset: String, Codable, Hashable, Sendable {
       case gptImage1 = "gpt-image-1"
       case gptImage1Mini = "gpt-image-1-mini"
-      case gptImage1_5 = "gpt-image-1.5"
       case gptImage2 = "gpt-image-2"
       case gptImage2_2026_04_21 = "gpt-image-2-2026-04-21"
       case gptImage2_5Sunburst = "gpt-image-2.5-sunburst"
       case gptImage2_5Sunburst2026_09_08 = "gpt-image-2.5-sunburst-2026-09-08"
       case gptImage2_5Flare = "gpt-image-2.5-flare"
       case gptImage2_5Flare2026_09_08 = "gpt-image-2.5-flare-2026-09-08"
+      case gptImage2_6Sunburst = "gpt-image-2.6-sunburst"
+      case gptImage2_6Flare = "gpt-image-2.6-flare"
+      case gptImage1_5 = "gpt-image-1.5"
+      case chatgptImageLatest = "chatgpt-image-latest"
     }
   }
 
@@ -189,6 +229,8 @@ public struct OpenAIBetaImageGenTool: Codable, Sendable {
     case png = "png"
     case webp = "webp"
     case jpeg = "jpeg"
+    case gif = "gif"
+    case svg = "svg"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {

@@ -16,7 +16,7 @@ public struct OpenAIRealtimeConversationItemWithReference: Codable, Sendable {
   public var content: [OpenAIRealtimeConversationItemWithReference.ContentElement]?
   public var id: String?
   public var name: String?
-  public var object: OpenAIRealtimeConversationItemWithReference.Object?
+  public var object: OpenAIRealtimeItemObject?
   public var output: String?
   public var role: OpenAIRealtimeConversationItemWithReference.Role?
   public var status: OpenAIRealtimeConversationItemWithReference.Status?
@@ -28,7 +28,7 @@ public struct OpenAIRealtimeConversationItemWithReference: Codable, Sendable {
     content: [OpenAIRealtimeConversationItemWithReference.ContentElement]? = nil,
     id: String? = nil,
     name: String? = nil,
-    object: OpenAIRealtimeConversationItemWithReference.Object? = nil,
+    object: OpenAIRealtimeItemObject? = nil,
     output: String? = nil,
     role: OpenAIRealtimeConversationItemWithReference.Role? = nil,
     status: OpenAIRealtimeConversationItemWithReference.Status? = nil,
@@ -102,10 +102,6 @@ public struct OpenAIRealtimeConversationItemWithReference: Codable, Sendable {
     case message = "message"
     case functionCall = "function_call"
     case functionCallOutput = "function_call_output"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case realtimeItem = "realtime.item"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

@@ -83,6 +83,54 @@ public struct AnthropicAdminCalls: Sendable {
   public var organizationApiKeysUpdate: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationApiKeysUpdate)
   }
+  /// `GET v1/organizations/claude_code/managed_settings/configuration`
+  public var betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve)
+  }
+  /// `POST v1/organizations/claude_code/managed_settings/configuration`
+  public var betaOrganizationClaudeCodeManagedSettingsConfigurationUpdate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsConfigurationUpdate)
+  }
+  /// `GET v1/organizations/claude_code/managed_settings/rbac_group_default`
+  public var betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultRetrieve)
+  }
+  /// `POST v1/organizations/claude_code/managed_settings/rbac_group_default`
+  public var betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdate)
+  }
+  /// `GET v1/organizations/claude_code/managed_settings/rbac_groups`
+  public var betaOrganizationClaudeCodeManagedSettingsRbacGroupsList:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsList)
+  }
+  /// `DELETE v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}`
+  public var betaOrganizationClaudeCodeManagedSettingsRbacGroupsDelete:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsDelete)
+  }
+  /// `GET v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}`
+  public var betaOrganizationClaudeCodeManagedSettingsRbacGroupsRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsRetrieve)
+  }
+  /// `POST v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}`
+  public var betaOrganizationClaudeCodeManagedSettingsRbacGroupsSet:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsSet)
+  }
   /// `GET v1/organizations/claude_tag/bundles`
   public var betaOrganizationClaudeTagBundlesList: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.betaOrganizationClaudeTagBundlesList)
@@ -90,6 +138,10 @@ public struct AnthropicAdminCalls: Sendable {
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}`
   public var betaOrganizationClaudeTagBundlesRetrieve: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.betaOrganizationClaudeTagBundlesRetrieve)
+  }
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}`
+  public var betaOrganizationClaudeTagBundlesUpdate: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationClaudeTagBundlesUpdate)
   }
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/targets`
   public var betaOrganizationClaudeTagBundlesTargetsList: HyperProxyProviderCall<AnthropicOperation>
@@ -582,6 +634,10 @@ public struct AnthropicAdminCalls: Sendable {
   /// `POST v1/organizations/users/{user_id}`
   public var organizationUsersUpdate: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationUsersUpdate)
+  }
+  /// `POST v1/organizations/users/{user_id}/sign_out`
+  public var betaOrganizationUsersSignOut: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationUsersSignOut)
   }
   /// `GET v1/organizations/webhooks`
   public var betaOrganizationWebhooksList: HyperProxyProviderCall<AnthropicOperation> {

@@ -15,4 +15,5 @@ public enum OpenAISessionStatusResource: String, Codable, Hashable, Sendable {
   case inProgress = "in_progress"
   case requiresAction = "requires_action"
   case failed = "failed"
+  case budgetReached = "budget_reached"
 }

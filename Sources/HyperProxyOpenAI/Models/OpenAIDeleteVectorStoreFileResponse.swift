@@ -18,7 +18,7 @@ public struct OpenAIDeleteVectorStoreFileResponse: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeleteVectorStoreFileResponse.Object
+    object: OpenAIDeleteVectorStoreFileResponse.Object = .vectorStoreFileDeleted
   ) {
     self.deleted = deleted
     self.id = id

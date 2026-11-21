@@ -22,7 +22,8 @@ public struct OpenAIRealtimeServerEventInputAudioBufferTimeoutTriggered: Codable
     audioStartMs: Int,
     eventId: String,
     itemId: String,
-    kind: OpenAIRealtimeServerEventInputAudioBufferTimeoutTriggered.Kind
+    kind: OpenAIRealtimeServerEventInputAudioBufferTimeoutTriggered.Kind =
+      .inputAudioBufferTimeoutTriggered
   ) {
     self.audioEndMs = audioEndMs
     self.audioStartMs = audioStartMs
@@ -39,9 +40,7 @@ public struct OpenAIRealtimeServerEventInputAudioBufferTimeoutTriggered: Codable
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case inputAudioBufferTimeoutTriggered = "input_audio_buffer.timeout_triggered"
   }
 }

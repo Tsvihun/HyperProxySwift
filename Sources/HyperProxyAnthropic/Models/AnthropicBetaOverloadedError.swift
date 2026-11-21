@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaOverloadedError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaOverloadedError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaOverloadedError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case overloadedError = "overloaded_error"
-  }
-}
+public typealias AnthropicBetaOverloadedError = AnthropicBetaOverloadedErrorObject

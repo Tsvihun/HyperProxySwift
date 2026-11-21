@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaNotFoundError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaNotFoundError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaNotFoundError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case notFoundError = "not_found_error"
-  }
-}
+public typealias AnthropicBetaNotFoundError = AnthropicBetaNotFoundErrorObject

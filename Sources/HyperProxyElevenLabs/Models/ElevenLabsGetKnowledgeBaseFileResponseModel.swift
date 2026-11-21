@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsGetKnowledgeBaseFileResponseModel: Codable, Sendable {
   public var accessInfo: ElevenLabsResourceAccessInfo
   public var autoSyncInfo: ElevenLabsAutoSyncInfo?
+  public var chunkingOverride: ElevenLabsChunkingOverride?
   public var contentFormat: ElevenLabsContentFormat?
   public var externalSyncInfo: ElevenLabsExternalFileSyncInfo?
   public var extractedInnerHtml: String
@@ -37,6 +38,7 @@ public struct ElevenLabsGetKnowledgeBaseFileResponseModel: Codable, Sendable {
     supportedUsages: [ElevenLabsDocumentUsageModeEnum],
     kind: ElevenLabsFileKind = .file,
     autoSyncInfo: ElevenLabsAutoSyncInfo? = nil,
+    chunkingOverride: ElevenLabsChunkingOverride? = nil,
     contentFormat: ElevenLabsContentFormat? = nil,
     externalSyncInfo: ElevenLabsExternalFileSyncInfo? = nil,
     folderParentId: String? = nil,
@@ -46,6 +48,7 @@ public struct ElevenLabsGetKnowledgeBaseFileResponseModel: Codable, Sendable {
   ) {
     self.accessInfo = accessInfo
     self.autoSyncInfo = autoSyncInfo
+    self.chunkingOverride = chunkingOverride
     self.contentFormat = contentFormat
     self.externalSyncInfo = externalSyncInfo
     self.extractedInnerHtml = extractedInnerHtml
@@ -64,6 +67,7 @@ public struct ElevenLabsGetKnowledgeBaseFileResponseModel: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case accessInfo = "access_info"
     case autoSyncInfo = "auto_sync_info"
+    case chunkingOverride = "chunking_override"
     case contentFormat = "content_format"
     case externalSyncInfo = "external_sync_info"
     case extractedInnerHtml = "extracted_inner_html"

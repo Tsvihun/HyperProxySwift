@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIResponseFormatJsonObject: Codable, Sendable {
-  public var kind: OpenAIResponseFormatJsonObject.Kind
+  public var kind: OpenAIJsonObjectKind
 
   public init(
-    kind: OpenAIResponseFormatJsonObject.Kind
+    kind: OpenAIJsonObjectKind = .jsonObject
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case jsonObject = "json_object"
   }
 }

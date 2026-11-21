@@ -22,6 +22,7 @@ public struct ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonMo
   public var result: ElevenLabsWorkflowToolResponseModelOutput?
   public var resultValue: String
   public var toolHasBeenCalled: Bool
+  public var toolId: String?
   public var toolLatencySecs: Double?
   public var toolName: String
   public var kind: ElevenLabsWorkflowKind
@@ -38,6 +39,7 @@ public struct ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonMo
     isBlocked: Bool? = nil,
     rawErrorMessage: String? = nil,
     result: ElevenLabsWorkflowToolResponseModelOutput? = nil,
+    toolId: String? = nil,
     toolLatencySecs: Double? = nil
   ) {
     self.dynamicVariableUpdates = dynamicVariableUpdates
@@ -49,6 +51,7 @@ public struct ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonMo
     self.result = result
     self.resultValue = resultValue
     self.toolHasBeenCalled = toolHasBeenCalled
+    self.toolId = toolId
     self.toolLatencySecs = toolLatencySecs
     self.toolName = toolName
     self.kind = kind
@@ -64,6 +67,7 @@ public struct ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonMo
     case result
     case resultValue = "result_value"
     case toolHasBeenCalled = "tool_has_been_called"
+    case toolId = "tool_id"
     case toolLatencySecs = "tool_latency_secs"
     case toolName = "tool_name"
     case kind = "type"

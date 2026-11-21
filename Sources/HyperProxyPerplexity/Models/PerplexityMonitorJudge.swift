@@ -1,0 +1,25 @@
+//
+//  PerplexityMonitorJudge.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public struct PerplexityMonitorJudge: Codable, Sendable {
+  public var threshold: Double?
+
+  public init(
+    threshold: Double? = nil
+  ) {
+    self.threshold = threshold
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case threshold
+  }
+}

@@ -14,10 +14,10 @@ public struct OpenAIBetaWebSearchActionSearch: Codable, Sendable {
   public var queries: [String]?
   public var query: String?
   public var sources: [OpenAIBetaWebSearchActionSearch.SourcesElement]?
-  public var kind: OpenAIBetaWebSearchActionSearch.Kind
+  public var kind: OpenAISearchKind
 
   public init(
-    kind: OpenAIBetaWebSearchActionSearch.Kind,
+    kind: OpenAISearchKind = .search,
     queries: [String]? = nil,
     query: String? = nil,
     sources: [OpenAIBetaWebSearchActionSearch.SourcesElement]? = nil
@@ -35,17 +35,13 @@ public struct OpenAIBetaWebSearchActionSearch: Codable, Sendable {
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case search = "search"
-  }
-
   public struct SourcesElement: Codable, Sendable {
-    public var kind: OpenAIBetaWebSearchActionSearch.SourcesElement.Kind
+    public var kind: OpenAIUrlKind
     public var url: String
 
     public init(
-      kind: OpenAIBetaWebSearchActionSearch.SourcesElement.Kind,
-      url: String
+      url: String,
+      kind: OpenAIUrlKind = .url
     ) {
       self.kind = kind
       self.url = url
@@ -54,10 +50,6 @@ public struct OpenAIBetaWebSearchActionSearch: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case kind = "type"
       case url
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case url = "url"
     }
   }
 }

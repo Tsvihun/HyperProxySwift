@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIResponseInProgressEvent: Codable, Sendable {
   public var response: OpenAIResponse
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseInProgressEventKind
+  public var kind: OpenAIResponseInProgressKind
 
   public init(
     response: OpenAIResponse,
     sequenceNumber: Int,
-    kind: OpenAIResponseInProgressEventKind
+    kind: OpenAIResponseInProgressKind = .responseInProgress
   ) {
     self.response = response
     self.sequenceNumber = sequenceNumber

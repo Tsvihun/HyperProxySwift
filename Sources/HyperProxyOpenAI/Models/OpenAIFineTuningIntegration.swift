@@ -15,8 +15,8 @@ public struct OpenAIFineTuningIntegration: Codable, Sendable {
   public var wandb: OpenAIFineTuningIntegration.Wandb
 
   public init(
-    kind: OpenAIFineTuningIntegration.Kind,
-    wandb: OpenAIFineTuningIntegration.Wandb
+    wandb: OpenAIFineTuningIntegration.Wandb,
+    kind: OpenAIFineTuningIntegration.Kind = .wandb
   ) {
     self.kind = kind
     self.wandb = wandb
@@ -25,10 +25,6 @@ public struct OpenAIFineTuningIntegration: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case kind = "type"
     case wandb
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case wandb = "wandb"
   }
 
   public struct Wandb: Codable, Sendable {
@@ -55,5 +51,9 @@ public struct OpenAIFineTuningIntegration: Codable, Sendable {
       case project
       case tags
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case wandb = "wandb"
   }
 }

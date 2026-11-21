@@ -15,8 +15,8 @@ public struct OpenAIOrganizationDataRetention: Codable, Sendable {
   public var kind: OpenAIOrganizationDataRetention.Kind
 
   public init(
-    object: OpenAIOrganizationDataRetention.Object,
-    kind: OpenAIOrganizationDataRetention.Kind
+    kind: OpenAIOrganizationDataRetention.Kind,
+    object: OpenAIOrganizationDataRetention.Object = .organizationDataRetention
   ) {
     self.object = object
     self.kind = kind

@@ -15,6 +15,16 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   public static var providerDefinition: HyperProxyProviderDefinition {
     HyperProxyProviders.elevenLabs
   }
+  /// `GET v1/reception/reseller/billing/invoices`
+  case smbListResellerInvoices = "smb.list.reseller.invoices"
+  /// `GET v1/reception/reseller/billing/invoices/{invoice_id}`
+  case smbGetResellerInvoice = "smb.get.reseller.invoice"
+  /// `GET v1/reception/reseller/billing/upcoming`
+  case smbListResellerUpcomingPayments = "smb.list.reseller.upcoming.payments"
+  /// `DELETE v1/reception/team/invites`
+  case smbCancelTeamInvite = "smb.cancel.team.invite"
+  /// `POST v1/reception/team/invites`
+  case smbInviteTeamMember = "smb.invite.team.member"
   /// `GET v1/service-accounts`
   case getWorkspaceServiceAccounts = "get.workspace.service.accounts"
   /// `POST v1/service-accounts`
@@ -79,6 +89,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case audioNativeProjectUpdateContentEndpoint = "audio.native.project.update.content.endpoint"
   /// `GET v1/audio-native/{project_id}/settings`
   case getAudioNativeProjectSettingsEndpoint = "get.audio.native.project.settings.endpoint"
+  /// `POST v1/content-provenance/watermark`
+  case checkContentProvenanceWatermark = "check.content.provenance.watermark"
   /// `GET v1/convai/agent-testing`
   case listChatResponseTestsRoute = "list.chat.response.tests.route"
   /// `POST v1/convai/agent-testing/bulk-move`
@@ -185,6 +197,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case runConversationSimulationRoute = "run.conversation.simulation.route"
   /// `POST v1/convai/agents/{agent_id}/simulate-conversation/stream`
   case runConversationSimulationRouteStream = "run.conversation.simulation.route.stream"
+  /// `GET v1/convai/agents/{agent_id}/subagent-dependents`
+  case getAgentSubagentDependentsRoute = "get.agent.subagent.dependents.route"
   /// `GET v1/convai/agents/{agent_id}/topics`
   case getAgentTopicsRoute = "get.agent.topics.route"
   /// `GET v1/convai/agents/{agent_id}/triage-tickets`
@@ -241,6 +255,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case getLivekitToken = "get.livekit.token"
   /// `GET v1/convai/conversations`
   case getConversationHistoriesRoute = "get.conversation.histories.route"
+  /// `POST v1/convai/conversations`
+  case createAgentConversationRoute = "create.agent.conversation.route"
   /// `GET v1/convai/conversations/messages/smart-search`
   case smartSearchConversationMessagesRoute = "smart.search.conversation.messages.route"
   /// `GET v1/convai/conversations/messages/text-search`
@@ -263,6 +279,12 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case uploadFileRoute = "upload.file.route"
   /// `DELETE v1/convai/conversations/{conversation_id}/files/{file_id}`
   case cancelFileUploadRoute = "cancel.file.upload.route"
+  /// `GET v1/convai/conversations/{conversation_id}/files/{file_id}`
+  case getConversationFileRoute = "get.conversation.file.route"
+  /// `POST v1/convai/conversations/{conversation_id}/messages`
+  case sendConversationMessageRoute = "send.conversation.message.route"
+  /// `POST v1/convai/conversations/{conversation_id}/messages/stream`
+  case sendConversationMessageStreamRoute = "send.conversation.message.stream.route"
   /// `GET v1/convai/conversations/{conversation_id}/sip-messages`
   case getConversationSipMessages = "get.conversation.sip.messages"
   /// `GET v1/convai/conversations/{conversation_id}/summary`
@@ -271,6 +293,10 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case assignConversationTagsRoute = "assign.conversation.tags.route"
   /// `DELETE v1/convai/conversations/{conversation_id}/tags/{tag_id}`
   case unassignConversationTagRoute = "unassign.conversation.tag.route"
+  /// `GET v1/convai/conversations/{conversation_id}/turns/{turn_id}`
+  case getConversationTurnRoute = "get.conversation.turn.route"
+  /// `GET v1/convai/conversations/{conversation_id}/turns/{turn_id}/events`
+  case streamConversationTurnEventsRoute = "stream.conversation.turn.events.route"
   /// `GET v1/convai/environment-variables`
   case listEnvironmentVariables = "list.environment.variables"
   /// `POST v1/convai/environment-variables`
@@ -333,6 +359,10 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case updateDocumentRoute = "update.document.route"
   /// `GET v1/convai/knowledge-base/{documentation_id}/chunk/{chunk_id}`
   case getDocumentationChunkFromKnowledgeBase = "get.documentation.chunk.from.knowledge.base"
+  /// `GET v1/convai/knowledge-base/{documentation_id}/chunking-override`
+  case getChunkingOverrideRoute = "get.chunking.override.route"
+  /// `PATCH v1/convai/knowledge-base/{documentation_id}/chunking-override`
+  case updateChunkingOverrideRoute = "update.chunking.override.route"
   /// `GET v1/convai/knowledge-base/{documentation_id}/chunks`
   case getDocumentationChunksFromKnowledgeBase = "get.documentation.chunks.from.knowledge.base"
   /// `GET v1/convai/knowledge-base/{documentation_id}/content`
@@ -381,6 +411,46 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case updateMcpToolConfigOverrideRoute = "update.mcp.tool.config.override.route"
   /// `GET v1/convai/mcp-servers/{mcp_server_id}/tools`
   case listMcpServerToolsRoute = "list.mcp.server.tools.route"
+  /// `GET v1/convai/outbound-campaigns/attention`
+  case listAttention = "list.attention"
+  /// `POST v1/convai/outbound-campaigns/attention/{attention_id}/resolve`
+  case resolveAttention = "resolve.attention"
+  /// `POST v1/convai/outbound-campaigns/attention/{attention_id}/retry`
+  case retryAttention = "retry.attention"
+  /// `GET v1/convai/outbound-campaigns/campaigns`
+  case listCampaigns = "list.campaigns"
+  /// `POST v1/convai/outbound-campaigns/campaigns/pause-all`
+  case pauseAllCampaigns = "pause.all.campaigns"
+  /// `POST v1/convai/outbound-campaigns/campaigns/stop-all`
+  case stopAllCampaigns = "stop.all.campaigns"
+  /// `POST v1/convai/outbound-campaigns/campaigns/submit`
+  case submitCampaign = "submit.campaign"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}`
+  case getCampaign = "get.campaign"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/calls`
+  case listCampaignCalls = "list.campaign.calls"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/export`
+  case exportCampaign = "export.campaign"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/follow-up-requests`
+  case getCampaignFollowUpRequests = "get.campaign.follow.up.requests"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+  case listCampaignLeads = "list.campaign.leads"
+  /// `DELETE v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
+  case suppressLead = "suppress.lead"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
+  case getCampaignLead = "get.campaign.lead"
+  /// `POST v1/convai/outbound-campaigns/campaigns/{campaign_id}/pause`
+  case pauseCampaign = "pause.campaign"
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/progress`
+  case getCampaignProgress = "get.campaign.progress"
+  /// `POST v1/convai/outbound-campaigns/campaigns/{campaign_id}/resume`
+  case resumeCampaign = "resume.campaign"
+  /// `POST v1/convai/outbound-campaigns/campaigns/{campaign_id}/stop`
+  case stopCampaign = "stop.campaign"
+  /// `GET v1/convai/outbound-campaigns/config`
+  case getWorkspaceConfig = "get.workspace.config"
+  /// `PUT v1/convai/outbound-campaigns/config`
+  case replaceWorkspaceConfig = "replace.workspace.config"
   /// `GET v1/convai/phone-numbers`
   case listPhoneNumbersRoute = "list.phone.numbers.route"
   /// `POST v1/convai/phone-numbers`
@@ -683,6 +753,146 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case removeRules = "remove.rules"
   /// `POST v1/pronunciation-dictionaries/{pronunciation_dictionary_id}/set-rules`
   case setRules = "set.rules"
+  /// `GET v1/reception/agent-info`
+  case smbGetAgentInfo = "smb.get.agent.info"
+  /// `PUT v1/reception/agent-info`
+  case smbUpdateAgentInfo = "smb.update.agent.info"
+  /// `GET v1/reception/assets`
+  case smbListAssets = "smb.list.assets"
+  /// `POST v1/reception/assets`
+  case smbCreateAsset = "smb.create.asset"
+  /// `DELETE v1/reception/assets/{asset_id}`
+  case smbDeleteAsset = "smb.delete.asset"
+  /// `GET v1/reception/assets/{asset_id}`
+  case smbGetAsset = "smb.get.asset"
+  /// `PUT v1/reception/assets/{asset_id}`
+  case smbUpdateAsset = "smb.update.asset"
+  /// `GET v1/reception/customer-facing-agents`
+  case smbListCustomerFacingAgents = "smb.list.customer.facing.agents"
+  /// `PATCH v1/reception/customer-facing-agents/{agent_id}`
+  case smbUpdateCustomerFacingAgent = "smb.update.customer.facing.agent"
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/activate`
+  case smbActivateCustomerFacingAgent = "smb.activate.customer.facing.agent"
+  /// `GET v1/reception/customer-facing-agents/{agent_id}/procedures`
+  case smbListAgentProcedures = "smb.list.agent.procedures"
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/procedures`
+  case smbAddAgentProcedure = "smb.add.agent.procedure"
+  /// `DELETE v1/reception/customer-facing-agents/{agent_id}/procedures/{procedure_id}`
+  case smbDeleteAgentProcedure = "smb.delete.agent.procedure"
+  /// `PUT v1/reception/customer-facing-agents/{agent_id}/procedures/{procedure_id}`
+  case smbUpdateAgentProcedure = "smb.update.agent.procedure"
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/rules`
+  case smbAddAgentRule = "smb.add.agent.rule"
+  /// `DELETE v1/reception/customer-facing-agents/{agent_id}/rules/{rule_id}`
+  case smbDeleteAgentRule = "smb.delete.agent.rule"
+  /// `PUT v1/reception/customer-facing-agents/{agent_id}/rules/{rule_id}`
+  case smbUpdateAgentRule = "smb.update.agent.rule"
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/transfer-rules`
+  case smbAddTransferRule = "smb.add.transfer.rule"
+  /// `DELETE v1/reception/customer-facing-agents/{agent_id}/transfer-rules/{rule_id}`
+  case smbDeleteTransferRule = "smb.delete.transfer.rule"
+  /// `PUT v1/reception/customer-facing-agents/{agent_id}/transfer-rules/{rule_id}`
+  case smbUpdateTransferRule = "smb.update.transfer.rule"
+  /// `GET v1/reception/holidays`
+  case smbListHolidays = "smb.list.holidays"
+  /// `POST v1/reception/holidays`
+  case smbCreateHoliday = "smb.create.holiday"
+  /// `DELETE v1/reception/holidays/{holiday_id}`
+  case smbDeleteHoliday = "smb.delete.holiday"
+  /// `GET v1/reception/holidays/{holiday_id}`
+  case smbGetHoliday = "smb.get.holiday"
+  /// `PUT v1/reception/holidays/{holiday_id}`
+  case smbUpdateHoliday = "smb.update.holiday"
+  /// `GET v1/reception/knowledge-sources`
+  case smbListKnowledgeSources = "smb.list.knowledge.sources"
+  /// `POST v1/reception/knowledge-sources`
+  case smbUploadKnowledgeSource = "smb.upload.knowledge.source"
+  /// `POST v1/reception/knowledge-sources/urls`
+  case smbAddUrlSource = "smb.add.url.source"
+  /// `DELETE v1/reception/knowledge-sources/{source_id}`
+  case smbDeleteKnowledgeSource = "smb.delete.knowledge.source"
+  /// `GET v1/reception/knowledge-sources/{source_id}`
+  case smbGetKnowledgeSource = "smb.get.knowledge.source"
+  /// `GET v1/reception/locations`
+  case smbListLocations = "smb.list.locations"
+  /// `POST v1/reception/locations`
+  case smbCreateLocation = "smb.create.location"
+  /// `DELETE v1/reception/locations/{location_id}`
+  case smbDeleteLocation = "smb.delete.location"
+  /// `GET v1/reception/locations/{location_id}`
+  case smbGetLocation = "smb.get.location"
+  /// `PUT v1/reception/locations/{location_id}`
+  case smbUpdateLocation = "smb.update.location"
+  /// `GET v1/reception/phone-numbers/assignments`
+  case smbListWorkspacePhoneAssignments = "smb.list.workspace.phone.assignments"
+  /// `POST v1/reception/phone-numbers/assignments`
+  case smbAssignPhoneNumber = "smb.assign.phone.number"
+  /// `DELETE v1/reception/phone-numbers/assignments/{phone_assignment_id}`
+  case smbReleasePhoneAssignment = "smb.release.phone.assignment"
+  /// `PATCH v1/reception/phone-numbers/assignments/{phone_assignment_id}`
+  case smbReassignPhoneToAgent = "smb.reassign.phone.to.agent"
+  /// `GET v1/reception/products`
+  case smbListProducts = "smb.list.products"
+  /// `POST v1/reception/products`
+  case smbCreateProduct = "smb.create.product"
+  /// `DELETE v1/reception/products/{product_id}`
+  case smbDeleteProduct = "smb.delete.product"
+  /// `GET v1/reception/products/{product_id}`
+  case smbGetProduct = "smb.get.product"
+  /// `PUT v1/reception/products/{product_id}`
+  case smbUpdateProduct = "smb.update.product"
+  /// `PATCH v1/reception/products/{product_id}/stock`
+  case smbUpdateProductStock = "smb.update.product.stock"
+  /// `POST v1/reception/products/{product_id}/stock/adjust`
+  case smbAdjustProductStock = "smb.adjust.product.stock"
+  /// `GET v1/reception/reseller/tier-ladder`
+  case smbListResellerTierLadder = "smb.list.reseller.tier.ladder"
+  /// `GET v1/reception/reseller/workspaces`
+  case smbListResellerWorkspaces = "smb.list.reseller.workspaces"
+  /// `POST v1/reception/reseller/workspaces`
+  case smbResellerProvisionWorkspace = "smb.reseller.provision.workspace"
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding`
+  case smbResellerCompleteWorkspaceOnboarding = "smb.reseller.complete.workspace.onboarding"
+  /// `DELETE v1/reception/reseller/workspaces/{workspace_id}/subscription`
+  case smbUnassignResellerTier = "smb.unassign.reseller.tier"
+  /// `PATCH v1/reception/reseller/workspaces/{workspace_id}/subscription`
+  case smbChangeResellerTier = "smb.change.reseller.tier"
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/subscription`
+  case smbAssignResellerTier = "smb.assign.reseller.tier"
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/subscription/cancel-downgrade`
+  case smbCancelResellerPendingDowngrade = "smb.cancel.reseller.pending.downgrade"
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/subscription/restore`
+  case smbRestoreResellerSubscription = "smb.restore.reseller.subscription"
+  /// `GET v1/reception/services`
+  case smbListServices = "smb.list.services"
+  /// `POST v1/reception/services`
+  case smbCreateService = "smb.create.service"
+  /// `DELETE v1/reception/services/{service_id}`
+  case smbDeleteService = "smb.delete.service"
+  /// `GET v1/reception/services/{service_id}`
+  case smbGetService = "smb.get.service"
+  /// `PUT v1/reception/services/{service_id}`
+  case smbUpdateService = "smb.update.service"
+  /// `POST v1/reception/services/{service_id}/confirm-update`
+  case smbConfirmServiceUpdate = "smb.confirm.service.update"
+  /// `GET v1/reception/staff`
+  case smbListStaff = "smb.list.staff"
+  /// `POST v1/reception/staff`
+  case smbCreateStaffMember = "smb.create.staff.member"
+  /// `DELETE v1/reception/staff/{staff_id}`
+  case smbDeleteStaffMember = "smb.delete.staff.member"
+  /// `GET v1/reception/staff/{staff_id}`
+  case smbGetStaffMember = "smb.get.staff.member"
+  /// `PUT v1/reception/staff/{staff_id}`
+  case smbUpdateStaffMember = "smb.update.staff.member"
+  /// `GET v1/reception/team/invites`
+  case smbListTeamInvites = "smb.list.team.invites"
+  /// `GET v1/reception/team/members`
+  case smbListTeamMembers = "smb.list.team.members"
+  /// `DELETE v1/reception/team/members/{user_id}`
+  case smbRemoveTeamMember = "smb.remove.team.member"
+  /// `PATCH v1/reception/team/members/{user_id}`
+  case smbUpdateTeamMemberRole = "smb.update.team.member.role"
   /// `GET v1/shared-voices`
   case getLibraryVoices = "get.library.voices"
   /// `POST v1/similar-voices`
@@ -859,6 +1069,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case usageByProductOverTime = "usage.by.product.over.time"
   /// `POST v1/workspace/analytics/requests`
   case requestsList = "requests.list"
+  /// `POST v1/workspace/analytics/usage`
+  case workspaceUsage = "workspace.usage"
   /// `GET v1/workspace/auth-connections`
   case listAuthConnections = "list.auth.connections"
   /// `POST v1/workspace/auth-connections`
@@ -879,6 +1091,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case getWorkspaceMembers = "get.workspace.members"
   /// `POST v1/workspace/members`
   case updateWorkspaceMember = "update.workspace.member"
+  /// `PUT v1/workspace/members/{user_id}/usage-limit`
+  case updateWorkspaceMemberUsageLimit = "update.workspace.member.usage.limit"
   /// `GET v1/workspace/resources/{resource_id}`
   case getResourceMetadata = "get.resource.metadata"
   /// `POST v1/workspace/resources/{resource_id}/share`
@@ -893,6 +1107,10 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case deleteWorkspaceWebhookRoute = "delete.workspace.webhook.route"
   /// `PATCH v1/workspace/webhooks/{webhook_id}`
   case editWorkspaceWebhookRoute = "edit.workspace.webhook.route"
+  /// `POST v1/workspace/webhooks/{webhook_id}/deliveries/{delivery_id}/redeliver`
+  case redeliverWebhookDeliveryRoute = "redeliver.webhook.delivery.route"
+  /// `POST v1/workspace/webhooks/{webhook_id}/test`
+  case sendTestWebhookEventRoute = "send.test.webhook.event.route"
   /// `GET v2/voices`
   case voicesList = "voices.list"
 }

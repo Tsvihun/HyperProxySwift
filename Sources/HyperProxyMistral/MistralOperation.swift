@@ -75,10 +75,6 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/admin/user-groups/{group_uuid}/members`
   case usersApiAdminUserGroupsAssignUsersToGroup =
     "users.api.admin.user.groups.assign.users.to.group"
-  /// `GET v1/admin/user-groups/{group_uuid}/nested`
-  case usersApiAdminUserGroupsGetNestedGroups = "users.api.admin.user.groups.get.nested.groups"
-  /// `PATCH v1/admin/user-groups/{group_uuid}/nested`
-  case usersApiAdminUserGroupsSetNestedGroups = "users.api.admin.user.groups.set.nested.groups"
   /// `PATCH v1/admin/user-groups/{group_uuid}/organization-role`
   case usersAdminUserGroupsUpdateUserGroupOrganizationRole =
     "users.admin.user.groups.update.user.group.organization.role"
@@ -112,6 +108,10 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   case usersApiAdminUsersUpdateUser = "users.api.admin.users.update.user"
   /// `POST v1/admin/users/{user_id}/deactivate`
   case usersApiAdminUsersDeactivateUser = "users.api.admin.users.deactivate.user"
+  /// `POST v1/admin/users/{user_id}/reactivate`
+  case usersApiAdminUsersReactivateUser = "users.api.admin.users.reactivate.user"
+  /// `GET v1/admin/users/{user_id}/workspaces`
+  case usersApiAdminUsersGetUserWorkspaces = "users.api.admin.users.get.user.workspaces"
   /// `GET v1/admin/workspaces`
   case usersApiAdminWorkspacesGetWorkspaces = "users.api.admin.workspaces.get.workspaces"
   /// `POST v1/admin/workspaces`
@@ -339,9 +339,6 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/observability/dataset-records/{dataset_record_id}`
   case getDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGet =
     "get.dataset.record.v1.observability.dataset.records.dataset.record.id.get"
-  /// `POST v1/observability/dataset-records/{dataset_record_id}/live-judging`
-  case judgeDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdLiveJudgingPost =
-    "judge.dataset.record.v1.observability.dataset.records.dataset.record.id.live.judging.post"
   /// `PUT v1/observability/dataset-records/{dataset_record_id}/payload`
   case updateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPut =
     "update.dataset.record.payload.v1.observability.dataset.records.dataset.record.id.payload.put"
@@ -412,22 +409,6 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/observability/evaluations_v2/{evaluation_slug}/runs/search`
   case searchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPost =
     "search.evaluation.runs.v2.v1.observability.evaluations.v2.evaluation.slug.runs.search.post"
-  /// `GET v1/observability/judges`
-  case getJudgesV1ObservabilityJudgesGet = "get.judges.v1.observability.judges.get"
-  /// `POST v1/observability/judges`
-  case createJudgeV1ObservabilityJudgesPost = "create.judge.v1.observability.judges.post"
-  /// `DELETE v1/observability/judges/{judge_id}`
-  case deleteJudgeV1ObservabilityJudgesJudgeIdDelete =
-    "delete.judge.v1.observability.judges.judge.id.delete"
-  /// `GET v1/observability/judges/{judge_id}`
-  case getJudgeByIdV1ObservabilityJudgesJudgeIdGet =
-    "get.judge.by.id.v1.observability.judges.judge.id.get"
-  /// `PUT v1/observability/judges/{judge_id}`
-  case updateJudgeV1ObservabilityJudgesJudgeIdPut =
-    "update.judge.v1.observability.judges.judge.id.put"
-  /// `POST v1/observability/judges/{judge_id}/live-judging`
-  case judgeConversationV1ObservabilityJudgesJudgeIdLiveJudgingPost =
-    "judge.conversation.v1.observability.judges.judge.id.live.judging.post"
   /// `GET v1/observability/logs/fields`
   case getLogFieldsV1ObservabilityLogsFieldsGet = "get.log.fields.v1.observability.logs.fields.get"
   /// `GET v1/observability/logs/fields/{field_name}/options`
@@ -472,6 +453,16 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/observability/projects/{project_slug}/evaluations_v2`
   case getProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get =
     "get.project.evaluations.v2.v1.observability.projects.project.slug.evaluations.v2.get"
+  /// `GET v1/observability/scorers`
+  case listScorersV1ObservabilityScorersGet = "list.scorers.v1.observability.scorers.get"
+  /// `POST v1/observability/scorers`
+  case createScorerV1ObservabilityScorersPost = "create.scorer.v1.observability.scorers.post"
+  /// `GET v1/observability/scorers/{scorer_slug}`
+  case getScorerV1ObservabilityScorersScorerSlugGet =
+    "get.scorer.v1.observability.scorers.scorer.slug.get"
+  /// `PATCH v1/observability/scorers/{scorer_slug}`
+  case editScorerV1ObservabilityScorersScorerSlugPatch =
+    "edit.scorer.v1.observability.scorers.scorer.slug.patch"
   /// `POST v1/observability/spans/aggregate`
   case aggregateSpansV1ObservabilitySpansAggregatePost =
     "aggregate.spans.v1.observability.spans.aggregate.post"
@@ -627,6 +618,9 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
     "delete.session.v1.audio.sessions.session.id.delete"
   /// `GET v1/audio/sessions/{session_id}`
   case getSessionV1AudioSessionsSessionIdGet = "get.session.v1.audio.sessions.session.id.get"
+  /// `PATCH v1/audio/sessions/{session_id}`
+  case updateSessionV1AudioSessionsSessionIdPatch =
+    "update.session.v1.audio.sessions.session.id.patch"
   /// `POST v1/audio/speech`
   case audioSpeech = "audio.speech"
   /// `POST v1/audio/transcriptions`

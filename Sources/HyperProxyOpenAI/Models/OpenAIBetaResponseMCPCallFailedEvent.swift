@@ -15,13 +15,13 @@ public struct OpenAIBetaResponseMCPCallFailedEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseMCPCallFailedEventKind
+  public var kind: OpenAIResponseMcpCallFailedKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseMCPCallFailedEventKind,
+    kind: OpenAIResponseMcpCallFailedKind = .responseMcpCallFailed,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

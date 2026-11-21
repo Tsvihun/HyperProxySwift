@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct MistralEvaluationV2: Codable, Sendable {
   public var createdAt: String
   public var creatorId: String
+  public var creatorType: MistralPrincipalType?
   public var deletedAt: String?
   public var description: String?
   public var id: String
@@ -38,10 +39,12 @@ public struct MistralEvaluationV2: Codable, Sendable {
     tags: [String],
     updatedAt: String,
     workspaceId: String,
+    creatorType: MistralPrincipalType? = nil,
     isFavorite: Bool? = nil
   ) {
     self.createdAt = createdAt
     self.creatorId = creatorId
+    self.creatorType = creatorType
     self.deletedAt = deletedAt
     self.description = description
     self.id = id
@@ -58,6 +61,7 @@ public struct MistralEvaluationV2: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case createdAt = "created_at"
     case creatorId = "creator_id"
+    case creatorType = "creator_type"
     case deletedAt = "deleted_at"
     case description
     case id

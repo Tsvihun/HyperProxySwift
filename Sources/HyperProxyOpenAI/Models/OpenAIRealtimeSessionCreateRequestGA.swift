@@ -24,10 +24,10 @@ public struct OpenAIRealtimeSessionCreateRequestGA: Codable, Sendable {
   public var tools: [OpenAIRealtimeSessionCreateRequestGA.ToolsElement]?
   public var tracing: OpenAIRealtimeSessionCreateRequestGA.Tracing?
   public var truncation: OpenAIRealtimeTruncation?
-  public var kind: OpenAIRealtimeSessionCreateRequestGA.Kind
+  public var kind: OpenAIRealtimeKind
 
   public init(
-    kind: OpenAIRealtimeSessionCreateRequestGA.Kind,
+    kind: OpenAIRealtimeKind = .realtime,
     audio: OpenAIRealtimeSessionCreateRequestGA.Audio? = nil,
     include: [OpenAIRealtimeSessionCreateRequestGA.IncludeElement]? = nil,
     instructions: String? = nil,
@@ -161,10 +161,6 @@ public struct OpenAIRealtimeSessionCreateRequestGA: Codable, Sendable {
 
   public enum IncludeElement: String, Codable, Hashable, Sendable {
     case itemInputAudioTranscriptionLogprobs = "item.input_audio_transcription.logprobs"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case realtime = "realtime"
   }
 
   public enum MaxOutputTokens: Codable, Sendable {

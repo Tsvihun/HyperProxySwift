@@ -17,6 +17,7 @@ public struct DeepSeekChatUsage: Codable, Sendable {
   public var promptCacheMissTokens: Int
   public var promptTokens: Int
   public var promptTokensDetails: DeepSeekChatPromptTokenDetails?
+  public var serverToolUse: DeepSeekChatUsage.ServerToolUse?
   public var totalTokens: Int
 
   public init(
@@ -26,7 +27,8 @@ public struct DeepSeekChatUsage: Codable, Sendable {
     promptTokens: Int,
     totalTokens: Int,
     completionTokensDetails: DeepSeekChatCompletionTokenDetails? = nil,
-    promptTokensDetails: DeepSeekChatPromptTokenDetails? = nil
+    promptTokensDetails: DeepSeekChatPromptTokenDetails? = nil,
+    serverToolUse: DeepSeekChatUsage.ServerToolUse? = nil
   ) {
     self.completionTokens = completionTokens
     self.completionTokensDetails = completionTokensDetails
@@ -34,6 +36,7 @@ public struct DeepSeekChatUsage: Codable, Sendable {
     self.promptCacheMissTokens = promptCacheMissTokens
     self.promptTokens = promptTokens
     self.promptTokensDetails = promptTokensDetails
+    self.serverToolUse = serverToolUse
     self.totalTokens = totalTokens
   }
 
@@ -44,6 +47,29 @@ public struct DeepSeekChatUsage: Codable, Sendable {
     case promptCacheMissTokens = "prompt_cache_miss_tokens"
     case promptTokens = "prompt_tokens"
     case promptTokensDetails = "prompt_tokens_details"
+    case serverToolUse = "server_tool_use"
     case totalTokens = "total_tokens"
+  }
+
+  public struct ServerToolUse: Codable, Sendable {
+    public var toolFetch: Int?
+    public var toolImageSearch: Int?
+    public var toolSearch: Int?
+
+    public init(
+      toolFetch: Int? = nil,
+      toolImageSearch: Int? = nil,
+      toolSearch: Int? = nil
+    ) {
+      self.toolFetch = toolFetch
+      self.toolImageSearch = toolImageSearch
+      self.toolSearch = toolSearch
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case toolFetch = "tool_fetch"
+      case toolImageSearch = "tool_image_search"
+      case toolSearch = "tool_search"
+    }
   }
 }

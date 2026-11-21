@@ -10,26 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsTimeoutWorkflowRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsTimeoutWorkflowRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsTimeoutWorkflowRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case timeoutError = "timeout_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsTimeoutWorkflowRunError =
+  AnthropicBetaManagedAgentsTimeoutWorkflowRunErrorObject

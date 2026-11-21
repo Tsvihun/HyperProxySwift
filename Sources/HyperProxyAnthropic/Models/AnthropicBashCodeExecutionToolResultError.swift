@@ -10,24 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBashCodeExecutionToolResultError: Codable, Sendable {
-  public var errorCode: AnthropicBashCodeExecutionToolResultErrorCode
-  public var kind: AnthropicBashCodeExecutionToolResultError.Kind
-
-  public init(
-    errorCode: AnthropicBashCodeExecutionToolResultErrorCode,
-    kind: AnthropicBashCodeExecutionToolResultError.Kind
-  ) {
-    self.errorCode = errorCode
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case errorCode = "error_code"
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case bashCodeExecutionToolResultError = "bash_code_execution_tool_result_error"
-  }
-}
+public typealias AnthropicBashCodeExecutionToolResultError =
+  AnthropicBashCodeExecutionToolResultErrorObject

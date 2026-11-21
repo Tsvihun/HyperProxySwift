@@ -18,7 +18,7 @@ public struct OpenAIChatCompletionDeleted: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIChatCompletionDeleted.Object
+    object: OpenAIChatCompletionDeleted.Object = .chatCompletionDeleted
   ) {
     self.deleted = deleted
     self.id = id

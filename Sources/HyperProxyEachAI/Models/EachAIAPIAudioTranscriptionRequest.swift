@@ -15,6 +15,7 @@ public struct EachAIAPIAudioTranscriptionRequest: Codable, Sendable {
   public var language: String?
   public var model: String
   public var responseFormat: EachAIAPIAudioTranscriptionRequest.ResponseFormat?
+  public var safetyIdentifier: String
   public var temperature: Double?
   public var timestampGranularities:
     [EachAIAPIAudioTranscriptionRequest.TimestampGranularitiesElement]?
@@ -22,6 +23,7 @@ public struct EachAIAPIAudioTranscriptionRequest: Codable, Sendable {
   public init(
     file: String,
     model: String,
+    safetyIdentifier: String,
     language: String? = nil,
     responseFormat: EachAIAPIAudioTranscriptionRequest.ResponseFormat? = nil,
     temperature: Double? = nil,
@@ -32,6 +34,7 @@ public struct EachAIAPIAudioTranscriptionRequest: Codable, Sendable {
     self.language = language
     self.model = model
     self.responseFormat = responseFormat
+    self.safetyIdentifier = safetyIdentifier
     self.temperature = temperature
     self.timestampGranularities = timestampGranularities
   }
@@ -41,6 +44,7 @@ public struct EachAIAPIAudioTranscriptionRequest: Codable, Sendable {
     case language
     case model
     case responseFormat = "response_format"
+    case safetyIdentifier = "safety_identifier"
     case temperature
     case timestampGranularities = "timestamp_granularities[]"
   }

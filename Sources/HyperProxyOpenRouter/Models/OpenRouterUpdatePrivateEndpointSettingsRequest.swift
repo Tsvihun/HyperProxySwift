@@ -18,6 +18,7 @@ public struct OpenRouterUpdatePrivateEndpointSettingsRequest: Codable, Sendable 
   public var inputs: OpenRouterUpdatePrivateEndpointSettingsRequest.Inputs?
   public var maxCompletionTokens: Int?
   public var maxPromptTokens: Int?
+  public var promptCaching: OpenRouterUpdatePrivateEndpointPromptCaching?
   public var quantization: OpenRouterPrivateEndpointQuantization?
   public var reasoning: OpenRouterUpdatePrivateEndpointSettingsRequest.Reasoning?
   public var toolChoice: OpenRouterUpdatePrivateEndpointSettingsRequest.ToolChoice?
@@ -31,6 +32,7 @@ public struct OpenRouterUpdatePrivateEndpointSettingsRequest: Codable, Sendable 
     inputs: OpenRouterUpdatePrivateEndpointSettingsRequest.Inputs? = nil,
     maxCompletionTokens: Int? = nil,
     maxPromptTokens: Int? = nil,
+    promptCaching: OpenRouterUpdatePrivateEndpointPromptCaching? = nil,
     quantization: OpenRouterPrivateEndpointQuantization? = nil,
     reasoning: OpenRouterUpdatePrivateEndpointSettingsRequest.Reasoning? = nil,
     toolChoice: OpenRouterUpdatePrivateEndpointSettingsRequest.ToolChoice? = nil
@@ -41,6 +43,7 @@ public struct OpenRouterUpdatePrivateEndpointSettingsRequest: Codable, Sendable 
     self.inputs = inputs
     self.maxCompletionTokens = maxCompletionTokens
     self.maxPromptTokens = maxPromptTokens
+    self.promptCaching = promptCaching
     self.quantization = quantization
     self.reasoning = reasoning
     self.toolChoice = toolChoice
@@ -53,6 +56,7 @@ public struct OpenRouterUpdatePrivateEndpointSettingsRequest: Codable, Sendable 
     case inputs
     case maxCompletionTokens = "max_completion_tokens"
     case maxPromptTokens = "max_prompt_tokens"
+    case promptCaching = "prompt_caching"
     case quantization
     case reasoning
     case toolChoice = "tool_choice"
@@ -96,6 +100,7 @@ public struct OpenRouterUpdatePrivateEndpointSettingsRequest: Codable, Sendable 
     case seed = "seed"
     case responseFormat = "response_format"
     case structuredOutputs = "structured_outputs"
+    case strictToolSchemas = "strict_tool_schemas"
     case stop = "stop"
     case tools = "tools"
     case toolChoice = "tool_choice"

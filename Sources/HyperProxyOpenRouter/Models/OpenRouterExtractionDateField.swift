@@ -14,21 +14,25 @@ public struct OpenRouterExtractionDateField: Codable, Sendable {
   public var instructions: String?
   public var nullThreshold: Double?
   public var kind: OpenRouterExtractionDateField.Kind
+  public var unit: String?
 
   public init(
     kind: OpenRouterExtractionDateField.Kind,
     instructions: String? = nil,
-    nullThreshold: Double? = nil
+    nullThreshold: Double? = nil,
+    unit: String? = nil
   ) {
     self.instructions = instructions
     self.nullThreshold = nullThreshold
     self.kind = kind
+    self.unit = unit
   }
 
   enum CodingKeys: String, CodingKey {
     case instructions
     case nullThreshold = "null_threshold"
     case kind = "type"
+    case unit
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

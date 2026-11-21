@@ -69,12 +69,24 @@ extension HyperProxyProviderService where Operation == DeepSeekOperation {
   public var balanceRetrieve: HyperProxyProviderCall<DeepSeekOperation> {
     self.call(.balanceRetrieve)
   }
+  /// `POST v1/tools/asr`
+  public var toolsAsr: HyperProxyProviderCall<DeepSeekOperation> {
+    self.call(.toolsAsr)
+  }
   /// `POST v1/tools/fetch`
   public var toolsFetch: HyperProxyProviderCall<DeepSeekOperation> {
     self.call(.toolsFetch)
   }
+  /// `POST v1/tools/ocr`
+  public var toolsOcr: HyperProxyProviderCall<DeepSeekOperation> {
+    self.call(.toolsOcr)
+  }
   /// `POST v1/tools/search`
   public var toolsSearch: HyperProxyProviderCall<DeepSeekOperation> {
     self.call(.toolsSearch)
+  }
+  /// `POST v1/tools/tts`
+  public var toolsTts: HyperProxyProviderCall<DeepSeekOperation> {
+    self.call(.toolsTts)
   }
 }

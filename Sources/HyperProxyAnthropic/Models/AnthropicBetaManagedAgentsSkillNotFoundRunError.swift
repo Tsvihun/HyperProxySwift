@@ -10,24 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsSkillNotFoundRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsSkillNotFoundRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsSkillNotFoundRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case skillNotFoundError = "skill_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsSkillNotFoundRunError =
+  AnthropicBetaManagedAgentsSkillNotFoundRunErrorObject

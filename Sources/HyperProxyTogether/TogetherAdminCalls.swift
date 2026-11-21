@@ -28,4 +28,8 @@ public struct TogetherAdminCalls: Sendable {
   public var volumeServiceListOrganizationModels: HyperProxyProviderCall<TogetherOperation> {
     self.service.call(.volumeServiceListOrganizationModels)
   }
+  /// `GET v2/organizations/{organizationId}/models/{modelId}`
+  public var volumeServiceGetOrganizationModel: HyperProxyProviderCall<TogetherOperation> {
+    self.service.call(.volumeServiceGetOrganizationModel)
+  }
 }

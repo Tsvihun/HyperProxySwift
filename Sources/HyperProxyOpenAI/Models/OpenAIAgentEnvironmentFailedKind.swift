@@ -1,0 +1,15 @@
+//
+//  OpenAIAgentEnvironmentFailedKind.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public enum OpenAIAgentEnvironmentFailedKind: String, Codable, Hashable, Sendable {
+  case agentEnvironmentFailed = "agent.environment.failed"
+}

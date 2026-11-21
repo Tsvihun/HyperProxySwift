@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRealtimeBetaServerEventError: Codable, Sendable {
   public var error: OpenAIRealtimeBetaServerEventError.ErrorValue
   public var eventId: String
-  public var kind: OpenAIRealtimeBetaServerEventError.Kind
+  public var kind: OpenAIErrorKind
 
   public init(
     error: OpenAIRealtimeBetaServerEventError.ErrorValue,
     eventId: String,
-    kind: OpenAIRealtimeBetaServerEventError.Kind
+    kind: OpenAIErrorKind = .error
   ) {
     self.error = error
     self.eventId = eventId
@@ -59,9 +59,5 @@ public struct OpenAIRealtimeBetaServerEventError: Codable, Sendable {
       case param
       case kind = "type"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case error = "error"
   }
 }

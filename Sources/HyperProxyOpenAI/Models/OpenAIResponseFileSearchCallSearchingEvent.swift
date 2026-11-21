@@ -14,13 +14,13 @@ public struct OpenAIResponseFileSearchCallSearchingEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseFileSearchCallSearchingEventKind
+  public var kind: OpenAIResponseFileSearchCallSearchingKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseFileSearchCallSearchingEventKind
+    kind: OpenAIResponseFileSearchCallSearchingKind = .responseFileSearchCallSearching
   ) {
     self.itemId = itemId
     self.outputIndex = outputIndex

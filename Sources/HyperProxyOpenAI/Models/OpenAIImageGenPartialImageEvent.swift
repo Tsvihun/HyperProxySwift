@@ -28,7 +28,7 @@ public struct OpenAIImageGenPartialImageEvent: Codable, Sendable {
     partialImageIndex: Int,
     quality: OpenAIImageGenPartialImageEvent.Quality,
     size: OpenAIImageGenPartialImageEvent.Size,
-    kind: OpenAIImageGenPartialImageEvent.Kind
+    kind: OpenAIImageGenPartialImageEvent.Kind = .imageGenerationPartialImage
   ) {
     self.b64Json = b64Json
     self.background = background
@@ -55,10 +55,6 @@ public struct OpenAIImageGenPartialImageEvent: Codable, Sendable {
     case transparent = "transparent"
     case opaque = "opaque"
     case auto = "auto"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageGenerationPartialImage = "image_generation.partial_image"
   }
 
   public enum OutputFormat: String, Codable, Hashable, Sendable {
@@ -129,5 +125,9 @@ public struct OpenAIImageGenPartialImageEvent: Codable, Sendable {
       case value1536x1024 = "1536x1024"
       case auto = "auto"
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case imageGenerationPartialImage = "image_generation.partial_image"
   }
 }

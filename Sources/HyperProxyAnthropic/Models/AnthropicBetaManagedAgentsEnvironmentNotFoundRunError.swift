@@ -10,26 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsEnvironmentNotFoundRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsEnvironmentNotFoundRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsEnvironmentNotFoundRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case environmentNotFoundError = "environment_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsEnvironmentNotFoundRunError =
+  AnthropicBetaManagedAgentsEnvironmentNotFoundRunErrorObject

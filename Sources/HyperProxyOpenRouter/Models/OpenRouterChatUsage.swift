@@ -15,6 +15,7 @@ public struct OpenRouterChatUsage: Codable, Sendable {
   public var completionTokensDetails: OpenRouterChatUsage.CompletionTokensDetails?
   public var cost: Double?
   public var costDetails: OpenRouterCostDetails?
+  public var deferredToolsDetails: OpenRouterDeferredToolsDetails?
   public var isByok: Bool?
   public var promptTokens: Int
   public var promptTokensDetails: OpenRouterChatUsage.PromptTokensDetails?
@@ -28,6 +29,7 @@ public struct OpenRouterChatUsage: Codable, Sendable {
     completionTokensDetails: OpenRouterChatUsage.CompletionTokensDetails? = nil,
     cost: Double? = nil,
     costDetails: OpenRouterCostDetails? = nil,
+    deferredToolsDetails: OpenRouterDeferredToolsDetails? = nil,
     isByok: Bool? = nil,
     promptTokensDetails: OpenRouterChatUsage.PromptTokensDetails? = nil,
     serverToolUseDetails: OpenRouterServerToolUseDetails? = nil
@@ -36,6 +38,7 @@ public struct OpenRouterChatUsage: Codable, Sendable {
     self.completionTokensDetails = completionTokensDetails
     self.cost = cost
     self.costDetails = costDetails
+    self.deferredToolsDetails = deferredToolsDetails
     self.isByok = isByok
     self.promptTokens = promptTokens
     self.promptTokensDetails = promptTokensDetails
@@ -48,6 +51,7 @@ public struct OpenRouterChatUsage: Codable, Sendable {
     case completionTokensDetails = "completion_tokens_details"
     case cost
     case costDetails = "cost_details"
+    case deferredToolsDetails = "deferred_tools_details"
     case isByok = "is_byok"
     case promptTokens = "prompt_tokens"
     case promptTokensDetails = "prompt_tokens_details"

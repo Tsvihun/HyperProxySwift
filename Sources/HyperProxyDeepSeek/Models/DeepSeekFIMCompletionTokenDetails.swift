@@ -12,14 +12,18 @@ import HyperProxyCore
 
 public struct DeepSeekFIMCompletionTokenDetails: Codable, Sendable {
   public var reasoningTokens: Int?
+  public var safetyTokens: Int?
 
   public init(
-    reasoningTokens: Int? = nil
+    reasoningTokens: Int? = nil,
+    safetyTokens: Int? = nil
   ) {
     self.reasoningTokens = reasoningTokens
+    self.safetyTokens = safetyTokens
   }
 
   enum CodingKeys: String, CodingKey {
     case reasoningTokens = "reasoning_tokens"
+    case safetyTokens = "safety_tokens"
   }
 }

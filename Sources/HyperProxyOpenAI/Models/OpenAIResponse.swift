@@ -20,6 +20,7 @@ public struct OpenAIResponse: Codable, Sendable {
   public var id: String
   public var image: OpenAIResolvedImageOptions?
   public var incompleteDetails: OpenAIResponseIncompleteDetailsWithReason?
+  public var inputTransformations: [OpenAIReasoningInputTransformation]?
   public var instructions: OpenAIResponseInstructionsVariant?
   public var maxOutputTokens: Int?
   public var maxToolCalls: Int?
@@ -60,17 +61,18 @@ public struct OpenAIResponse: Codable, Sendable {
     instructions: OpenAIResponseInstructionsVariant?,
     metadata: OpenAIMetadata?,
     model: OpenAIModelIdsResponses,
-    object: OpenAIResponseObject,
     output: [OpenAIOutputItem],
     parallelToolCalls: Bool,
     temperature: Double?,
     toolChoice: OpenAIToolChoiceParam,
     tools: OpenAIToolsArray,
     topP: Double?,
+    object: OpenAIResponseObject = .response,
     background: Bool? = nil,
     completedAt: Double? = nil,
     conversation: OpenAIResponseConversation? = nil,
     image: OpenAIResolvedImageOptions? = nil,
+    inputTransformations: [OpenAIReasoningInputTransformation]? = nil,
     maxOutputTokens: Int? = nil,
     maxToolCalls: Int? = nil,
     moderation: OpenAIModeration? = nil,
@@ -101,6 +103,7 @@ public struct OpenAIResponse: Codable, Sendable {
     self.id = id
     self.image = image
     self.incompleteDetails = incompleteDetails
+    self.inputTransformations = inputTransformations
     self.instructions = instructions
     self.maxOutputTokens = maxOutputTokens
     self.maxToolCalls = maxToolCalls
@@ -143,6 +146,7 @@ public struct OpenAIResponse: Codable, Sendable {
     case id
     case image
     case incompleteDetails = "incomplete_details"
+    case inputTransformations = "input_transformations"
     case instructions
     case maxOutputTokens = "max_output_tokens"
     case maxToolCalls = "max_tool_calls"
@@ -184,6 +188,7 @@ public struct OpenAIResponse: Codable, Sendable {
     public var id: String
     public var image: OpenAIResolvedImageOptions?
     public var incompleteDetails: OpenAIResponseIncompleteDetailsWithReason?
+    public var inputTransformations: [OpenAIReasoningInputTransformation]?
     public var instructions: OpenAIResponseInstructionsVariant?
     public var maxOutputTokens: Int?
     public var moderation: OpenAIModeration?
@@ -207,12 +212,13 @@ public struct OpenAIResponse: Codable, Sendable {
       id: String,
       incompleteDetails: OpenAIResponseIncompleteDetailsWithReason?,
       instructions: OpenAIResponseInstructionsVariant?,
-      object: OpenAIResponseObject,
       output: [OpenAIOutputItem],
       parallelToolCalls: Bool,
+      object: OpenAIResponseObject = .response,
       completedAt: Double? = nil,
       conversation: OpenAIResponseConversation? = nil,
       image: OpenAIResolvedImageOptions? = nil,
+      inputTransformations: [OpenAIReasoningInputTransformation]? = nil,
       maxOutputTokens: Int? = nil,
       moderation: OpenAIModeration? = nil,
       outputText: String? = nil,
@@ -233,6 +239,7 @@ public struct OpenAIResponse: Codable, Sendable {
       self.id = id
       self.image = image
       self.incompleteDetails = incompleteDetails
+      self.inputTransformations = inputTransformations
       self.instructions = instructions
       self.maxOutputTokens = maxOutputTokens
       self.moderation = moderation
@@ -259,6 +266,7 @@ public struct OpenAIResponse: Codable, Sendable {
       case id
       case image
       case incompleteDetails = "incomplete_details"
+      case inputTransformations = "input_transformations"
       case instructions
       case maxOutputTokens = "max_output_tokens"
       case moderation

@@ -15,11 +15,11 @@ public struct OpenAIBetaResponseConfigurationUpdate: Codable, Sendable {
   public var id: String
   public var reasoning: OpenAIBetaResponseConfigurationUpdate.Reasoning?
   public var text: OpenAIBetaResponseConfigurationUpdate.Text?
-  public var kind: OpenAIBetaResponseConfigurationUpdate.Kind
+  public var kind: OpenAIConfigurationUpdateKind
 
   public init(
     id: String,
-    kind: OpenAIBetaResponseConfigurationUpdate.Kind,
+    kind: OpenAIConfigurationUpdateKind = .configurationUpdate,
     agent: OpenAIBetaAgentTag? = nil,
     reasoning: OpenAIBetaResponseConfigurationUpdate.Reasoning? = nil,
     text: OpenAIBetaResponseConfigurationUpdate.Text? = nil
@@ -37,10 +37,6 @@ public struct OpenAIBetaResponseConfigurationUpdate: Codable, Sendable {
     case reasoning
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case configurationUpdate = "configuration_update"
   }
 
   public struct Reasoning: Codable, Sendable {

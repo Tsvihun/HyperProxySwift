@@ -68,6 +68,7 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
     case deepSeek
     case dekaLlm
     case digitalOcean
+    case doubleword
     case elevenLabs
     case featherless
     case fireworks
@@ -125,6 +126,7 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
     case reka
     case relace
     case respan
+    case river
     case sailResearch
     case sakanaAI
     case sambaNova
@@ -132,6 +134,7 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
     case seed
     case siliconFlow
     case sourceful
+    case speechify
     case stepFun
     case stealth
     case streamLake
@@ -232,6 +235,8 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
         self = .dekaLlm
       case "DigitalOcean":
         self = .digitalOcean
+      case "Doubleword":
+        self = .doubleword
       case "ElevenLabs":
         self = .elevenLabs
       case "Featherless":
@@ -346,6 +351,8 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
         self = .relace
       case "Respan":
         self = .respan
+      case "River":
+        self = .river
       case "Sail Research":
         self = .sailResearch
       case "Sakana AI":
@@ -360,6 +367,8 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
         self = .siliconFlow
       case "Sourceful":
         self = .sourceful
+      case "Speechify":
+        self = .speechify
       case "StepFun":
         self = .stepFun
       case "Stealth":
@@ -483,6 +492,8 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
         return "DekaLLM"
       case .digitalOcean:
         return "DigitalOcean"
+      case .doubleword:
+        return "Doubleword"
       case .elevenLabs:
         return "ElevenLabs"
       case .featherless:
@@ -597,6 +608,8 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
         return "Relace"
       case .respan:
         return "Respan"
+      case .river:
+        return "River"
       case .sailResearch:
         return "Sail Research"
       case .sakanaAI:
@@ -611,6 +624,8 @@ public struct OpenRouterBatchProviderPreferences: Codable, Sendable {
         return "SiliconFlow"
       case .sourceful:
         return "Sourceful"
+      case .speechify:
+        return "Speechify"
       case .stepFun:
         return "StepFun"
       case .stealth:

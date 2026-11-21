@@ -14,12 +14,12 @@ public struct OpenAIBetaResponseAudioTranscriptDeltaEvent: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
   public var delta: String
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseAudioTranscriptDeltaEventKind
+  public var kind: OpenAIResponseAudioTranscriptDeltaKind
 
   public init(
     delta: String,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseAudioTranscriptDeltaEventKind,
+    kind: OpenAIResponseAudioTranscriptDeltaKind = .responseAudioTranscriptDelta,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

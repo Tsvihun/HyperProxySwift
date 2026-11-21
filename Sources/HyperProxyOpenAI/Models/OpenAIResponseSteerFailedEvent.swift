@@ -15,13 +15,13 @@ public struct OpenAIResponseSteerFailedEvent: Codable, Sendable {
   public var sequenceNumber: Int
   public var steer: OpenAIResponseSteerFailedEvent.Steer
   public var streamId: String?
-  public var kind: OpenAIResponseSteerFailedEvent.Kind
+  public var kind: OpenAIResponseSteerFailedKind
 
   public init(
     error: OpenAIResponseSteerFailedEvent.ErrorValue,
     sequenceNumber: Int,
     steer: OpenAIResponseSteerFailedEvent.Steer,
-    kind: OpenAIResponseSteerFailedEvent.Kind,
+    kind: OpenAIResponseSteerFailedKind = .responseSteerFailed,
     streamId: String? = nil
   ) {
     self.error = error
@@ -42,12 +42,12 @@ public struct OpenAIResponseSteerFailedEvent: Codable, Sendable {
   public struct ErrorValue: Codable, Sendable {
     public var code: OpenAIResponseSteerErrorCode
     public var message: String
-    public var kind: OpenAIResponseSteerFailedEvent.ErrorValue.Kind
+    public var kind: OpenAIInvalidRequestErrorKind
 
     public init(
       code: OpenAIResponseSteerErrorCode,
       message: String,
-      kind: OpenAIResponseSteerFailedEvent.ErrorValue.Kind
+      kind: OpenAIInvalidRequestErrorKind = .invalidRequestError
     ) {
       self.code = code
       self.message = message
@@ -59,14 +59,6 @@ public struct OpenAIResponseSteerFailedEvent: Codable, Sendable {
       case message
       case kind = "type"
     }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case invalidRequestError = "invalid_request_error"
-    }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseSteerFailed = "response.steer.failed"
   }
 
   public struct Steer: Codable, Sendable {

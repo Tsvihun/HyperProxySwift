@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
+  public var billingPolicy: AnthropicBetaBillingPolicyParam?
   public var cacheControl: AnthropicBetaCacheControlEphemeralParam?
   public var compaction: AnthropicBetaCompactionConfigParam?
   public var contextManagement: AnthropicBetaContextManagementConfigParam?
@@ -27,6 +28,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
   public init(
     messages: [AnthropicBetaMessageParam],
     model: AnthropicModelParam,
+    billingPolicy: AnthropicBetaBillingPolicyParam? = nil,
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,
     compaction: AnthropicBetaCompactionConfigParam? = nil,
     contextManagement: AnthropicBetaContextManagementConfigParam? = nil,
@@ -38,6 +40,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
     toolChoice: AnthropicBetaToolChoiceParam? = nil,
     tools: [AnthropicBetaToolUnionParam]? = nil
   ) {
+    self.billingPolicy = billingPolicy
     self.cacheControl = cacheControl
     self.compaction = compaction
     self.contextManagement = contextManagement
@@ -53,6 +56,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case billingPolicy = "billing_policy"
     case cacheControl = "cache_control"
     case compaction
     case contextManagement = "context_management"

@@ -18,7 +18,7 @@ public struct OpenAIChatCompletionModerationResults: Codable, Sendable {
   public init(
     model: String,
     results: [OpenAIModerationResultBody],
-    kind: OpenAIChatCompletionModerationResults.Kind
+    kind: OpenAIChatCompletionModerationResults.Kind = .moderationResults
   ) {
     self.model = model
     self.results = results

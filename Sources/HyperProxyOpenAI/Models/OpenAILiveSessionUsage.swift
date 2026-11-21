@@ -11,15 +11,23 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveSessionUsage: Codable, Sendable {
-  public var seconds: Double
+  public var activeSeconds: Int?
+  public var pausedSeconds: Int?
+  public var seconds: Int
 
   public init(
-    seconds: Double
+    seconds: Int,
+    activeSeconds: Int? = nil,
+    pausedSeconds: Int? = nil
   ) {
+    self.activeSeconds = activeSeconds
+    self.pausedSeconds = pausedSeconds
     self.seconds = seconds
   }
 
   enum CodingKeys: String, CodingKey {
+    case activeSeconds = "active_seconds"
+    case pausedSeconds = "paused_seconds"
     case seconds
   }
 }

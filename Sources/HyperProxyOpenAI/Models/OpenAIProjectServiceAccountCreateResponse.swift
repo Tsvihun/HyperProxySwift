@@ -15,7 +15,7 @@ public struct OpenAIProjectServiceAccountCreateResponse: Codable, Sendable {
   public var createdAt: Int
   public var id: String
   public var name: String
-  public var object: OpenAIProjectServiceAccountCreateResponse.Object
+  public var object: OpenAIOrganizationProjectServiceAccountObject
   public var role: OpenAIProjectServiceAccountCreateResponse.Role
 
   public init(
@@ -23,8 +23,8 @@ public struct OpenAIProjectServiceAccountCreateResponse: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIProjectServiceAccountCreateResponse.Object,
-    role: OpenAIProjectServiceAccountCreateResponse.Role
+    role: OpenAIProjectServiceAccountCreateResponse.Role,
+    object: OpenAIOrganizationProjectServiceAccountObject = .organizationProjectServiceAccount
   ) {
     self.apiKey = apiKey
     self.createdAt = createdAt
@@ -41,10 +41,6 @@ public struct OpenAIProjectServiceAccountCreateResponse: Codable, Sendable {
     case name
     case object
     case role
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationProjectServiceAccount = "organization.project.service_account"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

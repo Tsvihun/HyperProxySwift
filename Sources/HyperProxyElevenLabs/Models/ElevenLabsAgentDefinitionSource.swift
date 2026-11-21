@@ -16,5 +16,6 @@ public enum ElevenLabsAgentDefinitionSource: String, Codable, Hashable, Sendable
   case api = "api"
   case template = "template"
   case architect = "architect"
+  case mcp = "mcp"
   case unknown = "unknown"
 }

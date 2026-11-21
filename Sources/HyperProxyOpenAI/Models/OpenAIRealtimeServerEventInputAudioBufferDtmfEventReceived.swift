@@ -18,7 +18,8 @@ public struct OpenAIRealtimeServerEventInputAudioBufferDtmfEventReceived: Codabl
   public init(
     event: String,
     receivedAt: Int,
-    kind: OpenAIRealtimeServerEventInputAudioBufferDtmfEventReceived.Kind
+    kind: OpenAIRealtimeServerEventInputAudioBufferDtmfEventReceived.Kind =
+      .inputAudioBufferDtmfEventReceived
   ) {
     self.event = event
     self.receivedAt = receivedAt
@@ -31,9 +32,7 @@ public struct OpenAIRealtimeServerEventInputAudioBufferDtmfEventReceived: Codabl
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case inputAudioBufferDtmfEventReceived = "input_audio_buffer.dtmf_event_received"
   }
 }

@@ -14,13 +14,13 @@ public struct OpenAIResponseWebSearchCallInProgressEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseWebSearchCallInProgressEventKind
+  public var kind: OpenAIResponseWebSearchCallInProgressKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseWebSearchCallInProgressEventKind
+    kind: OpenAIResponseWebSearchCallInProgressKind = .responseWebSearchCallInProgress
   ) {
     self.itemId = itemId
     self.outputIndex = outputIndex

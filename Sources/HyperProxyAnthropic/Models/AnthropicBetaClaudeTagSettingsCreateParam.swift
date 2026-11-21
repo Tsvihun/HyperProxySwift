@@ -16,19 +16,22 @@ public struct AnthropicBetaClaudeTagSettingsCreateParam: Codable, Sendable {
   public var guestPolicy: AnthropicBetaClaudeTagGuestPolicyParam?
   public var instructions: String?
   public var model: String?
+  public var replyMode: AnthropicBetaClaudeTagReplyModeParam?
 
   public init(
     enabled: Bool? = nil,
     environmentId: String? = nil,
     guestPolicy: AnthropicBetaClaudeTagGuestPolicyParam? = nil,
     instructions: String? = nil,
-    model: String? = nil
+    model: String? = nil,
+    replyMode: AnthropicBetaClaudeTagReplyModeParam? = nil
   ) {
     self.enabled = enabled
     self.environmentId = environmentId
     self.guestPolicy = guestPolicy
     self.instructions = instructions
     self.model = model
+    self.replyMode = replyMode
   }
 
   enum CodingKeys: String, CodingKey {
@@ -37,5 +40,6 @@ public struct AnthropicBetaClaudeTagSettingsCreateParam: Codable, Sendable {
     case guestPolicy = "guest_policy"
     case instructions
     case model
+    case replyMode = "reply_mode"
   }
 }

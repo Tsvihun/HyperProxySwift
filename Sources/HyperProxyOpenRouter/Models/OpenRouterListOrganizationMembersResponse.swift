@@ -61,6 +61,7 @@ public struct OpenRouterListOrganizationMembersResponse: Codable, Sendable {
     {
       case orgAdmin = "org:admin"
       case orgMember = "org:member"
+      case orgViewer = "org:viewer"
     }
   }
 }

@@ -14,7 +14,7 @@ public struct AnthropicBetaPluginMarketplaceValidationReport: Codable, Sendable 
   public var commitSha: String?
   public var manifestError: String?
   public var manifestErrorCode: String?
-  public var pluginErrors: [AnthropicBetaPluginMarketplaceValidationPluginError]
+  public var pluginErrors: [AnthropicBetaPluginMarketplaceValidationPluginErrorObject]
   public var pluginWarnings: [AnthropicBetaPluginMarketplaceValidationPluginWarnings]
   public var ref: String?
   public var totalPluginCount: Int
@@ -22,7 +22,7 @@ public struct AnthropicBetaPluginMarketplaceValidationReport: Codable, Sendable 
   public var valid: Bool
 
   public init(
-    pluginErrors: [AnthropicBetaPluginMarketplaceValidationPluginError],
+    pluginErrors: [AnthropicBetaPluginMarketplaceValidationPluginErrorObject],
     pluginWarnings: [AnthropicBetaPluginMarketplaceValidationPluginWarnings],
     totalPluginCount: Int,
     kind: AnthropicBetaPluginMarketplaceValidationReport.Kind,

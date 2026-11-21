@@ -10,28 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsBillingError: Codable, Sendable {
-  public var message: String
-  public var retryStatus: AnthropicBetaSessionsManagedAgentsBillingErrorRetryStatus
-  public var kind: AnthropicBetaManagedAgentsBillingError.Kind
-
-  public init(
-    message: String,
-    retryStatus: AnthropicBetaSessionsManagedAgentsBillingErrorRetryStatus,
-    kind: AnthropicBetaManagedAgentsBillingError.Kind
-  ) {
-    self.message = message
-    self.retryStatus = retryStatus
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case retryStatus = "retry_status"
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case billingError = "billing_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsBillingError =
+  AnthropicBetaManagedAgentsBillingErrorObject

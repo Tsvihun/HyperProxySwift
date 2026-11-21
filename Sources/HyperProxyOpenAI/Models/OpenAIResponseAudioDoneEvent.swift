@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIResponseAudioDoneEvent: Codable, Sendable {
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseAudioDoneEventKind
+  public var kind: OpenAIResponseAudioDoneKind
 
   public init(
     sequenceNumber: Int,
-    kind: OpenAIResponseAudioDoneEventKind
+    kind: OpenAIResponseAudioDoneKind = .responseAudioDone
   ) {
     self.sequenceNumber = sequenceNumber
     self.kind = kind

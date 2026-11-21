@@ -16,12 +16,12 @@ public struct OpenAIComputerToolCallOutput: Codable, Sendable {
   public var id: String?
   public var output: OpenAIComputerScreenshotImage
   public var status: OpenAIComputerToolCallOutputStatus?
-  public var kind: OpenAIComputerToolCallOutputKind
+  public var kind: OpenAIComputerCallOutputKind
 
   public init(
     callId: String,
     output: OpenAIComputerScreenshotImage,
-    kind: OpenAIComputerToolCallOutputKind,
+    kind: OpenAIComputerCallOutputKind = .computerCallOutput,
     acknowledgedSafetyChecks: [OpenAIComputerCallSafetyCheckParam]? = nil,
     id: String? = nil,
     status: OpenAIComputerToolCallOutputStatus? = nil

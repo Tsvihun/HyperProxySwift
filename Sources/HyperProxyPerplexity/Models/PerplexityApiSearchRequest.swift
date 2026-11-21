@@ -12,11 +12,10 @@ import HyperProxyCore
 
 public struct PerplexityApiSearchRequest: Codable, Sendable {
   public var country: String?
+  public var displayServerTime: Bool?
   public var lastUpdatedAfterFilter: String?
   public var lastUpdatedBeforeFilter: String?
   public var maxResults: Int?
-  public var maxTokens: Int?
-  public var maxTokensPerPage: Int?
   public var query: PerplexityApiSearchRequestQuery
   public var searchAfterDateFilter: String?
   public var searchBeforeDateFilter: String?
@@ -28,11 +27,10 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
   public init(
     query: PerplexityApiSearchRequestQuery,
     country: String? = nil,
+    displayServerTime: Bool? = nil,
     lastUpdatedAfterFilter: String? = nil,
     lastUpdatedBeforeFilter: String? = nil,
     maxResults: Int? = nil,
-    maxTokens: Int? = nil,
-    maxTokensPerPage: Int? = nil,
     searchAfterDateFilter: String? = nil,
     searchBeforeDateFilter: String? = nil,
     searchDomainFilter: [String]? = nil,
@@ -41,11 +39,10 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     searchType: PerplexityApiSearchRequestSearchType? = nil
   ) {
     self.country = country
+    self.displayServerTime = displayServerTime
     self.lastUpdatedAfterFilter = lastUpdatedAfterFilter
     self.lastUpdatedBeforeFilter = lastUpdatedBeforeFilter
     self.maxResults = maxResults
-    self.maxTokens = maxTokens
-    self.maxTokensPerPage = maxTokensPerPage
     self.query = query
     self.searchAfterDateFilter = searchAfterDateFilter
     self.searchBeforeDateFilter = searchBeforeDateFilter
@@ -57,11 +54,10 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case country
+    case displayServerTime = "display_server_time"
     case lastUpdatedAfterFilter = "last_updated_after_filter"
     case lastUpdatedBeforeFilter = "last_updated_before_filter"
     case maxResults = "max_results"
-    case maxTokens = "max_tokens"
-    case maxTokensPerPage = "max_tokens_per_page"
     case query
     case searchAfterDateFilter = "search_after_date_filter"
     case searchBeforeDateFilter = "search_before_date_filter"
@@ -71,11 +67,10 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     case searchType = "search_type"
   }
 
-  public struct WithCountryAndMaxResultsAndMaxTokens: Codable, Sendable {
+  public struct WithCountryAndDisplayServerTimeAndMaxResults: Codable, Sendable {
     public var country: String?
+    public var displayServerTime: Bool?
     public var maxResults: Int?
-    public var maxTokens: Int?
-    public var maxTokensPerPage: Int?
     public var query: PerplexityApiSearchRequestQuery
     public var searchLanguageFilter: [String]?
     public var searchType: PerplexityApiSearchRequestSearchType?
@@ -83,16 +78,14 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     public init(
       query: PerplexityApiSearchRequestQuery,
       country: String? = nil,
+      displayServerTime: Bool? = nil,
       maxResults: Int? = nil,
-      maxTokens: Int? = nil,
-      maxTokensPerPage: Int? = nil,
       searchLanguageFilter: [String]? = nil,
       searchType: PerplexityApiSearchRequestSearchType? = nil
     ) {
       self.country = country
+      self.displayServerTime = displayServerTime
       self.maxResults = maxResults
-      self.maxTokens = maxTokens
-      self.maxTokensPerPage = maxTokensPerPage
       self.query = query
       self.searchLanguageFilter = searchLanguageFilter
       self.searchType = searchType
@@ -100,9 +93,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
       case country
+      case displayServerTime = "display_server_time"
       case maxResults = "max_results"
-      case maxTokens = "max_tokens"
-      case maxTokensPerPage = "max_tokens_per_page"
       case query
       case searchLanguageFilter = "search_language_filter"
       case searchType = "search_type"

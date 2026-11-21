@@ -17,6 +17,7 @@ public struct DeepLQualityEvaluationSegment: Codable, Sendable {
   public var segmentScore: Double
   public var source: String?
   public var target: String?
+  public var translationMemoryMatches: [DeepLQualityEvaluationTranslationMemoryMatch]?
 
   public init(
     errors: [DeepLQualityEvaluationIssue],
@@ -24,7 +25,8 @@ public struct DeepLQualityEvaluationSegment: Codable, Sendable {
     segmentScore: Double,
     appliedGlossaryTermPairs: [DeepLQualityEvaluationAppliedGlossaryTermPair]? = nil,
     source: String? = nil,
-    target: String? = nil
+    target: String? = nil,
+    translationMemoryMatches: [DeepLQualityEvaluationTranslationMemoryMatch]? = nil
   ) {
     self.appliedGlossaryTermPairs = appliedGlossaryTermPairs
     self.errors = errors
@@ -32,6 +34,7 @@ public struct DeepLQualityEvaluationSegment: Codable, Sendable {
     self.segmentScore = segmentScore
     self.source = source
     self.target = target
+    self.translationMemoryMatches = translationMemoryMatches
   }
 
   enum CodingKeys: String, CodingKey {
@@ -41,5 +44,6 @@ public struct DeepLQualityEvaluationSegment: Codable, Sendable {
     case segmentScore = "segment_score"
     case source
     case target
+    case translationMemoryMatches = "translation_memory_matches"
   }
 }

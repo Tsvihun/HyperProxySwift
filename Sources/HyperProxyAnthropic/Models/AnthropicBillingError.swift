@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBillingError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBillingError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBillingError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case billingError = "billing_error"
-  }
-}
+public typealias AnthropicBillingError = AnthropicBillingErrorObject

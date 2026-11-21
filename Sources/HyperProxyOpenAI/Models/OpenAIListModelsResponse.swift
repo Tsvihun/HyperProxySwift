@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIListModelsResponse: Codable, Sendable {
   public var data: [OpenAIModel]
-  public var object: OpenAIListModelsResponse.Object
+  public var object: OpenAIListObject
 
   public init(
     data: [OpenAIModel],
-    object: OpenAIListModelsResponse.Object
+    object: OpenAIListObject = .list
   ) {
     self.data = data
     self.object = object
@@ -25,9 +25,5 @@ public struct OpenAIListModelsResponse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case data
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 }

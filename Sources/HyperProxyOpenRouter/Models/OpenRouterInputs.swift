@@ -61,7 +61,6 @@ public enum OpenRouterInputs: Codable, Sendable {
     case outputToolSearchServerToolItem(OpenRouterOutputToolSearchServerToolItem)
     case outputMemoryServerToolItem(OpenRouterOutputMemoryServerToolItem)
     case outputArmorBlockedItem(OpenRouterOutputArmorBlockedItem)
-    case outputMcpServerToolItem(OpenRouterOutputMcpServerToolItem)
     case outputSearchModelsServerToolItem(OpenRouterOutputSearchModelsServerToolItem)
     case outputFusionServerToolItem(OpenRouterOutputFusionServerToolItem)
     case outputAdvisorServerToolItem(OpenRouterOutputAdvisorServerToolItem)
@@ -78,6 +77,7 @@ public enum OpenRouterInputs: Codable, Sendable {
     case mcpCallItem(OpenRouterMcpCallItem)
     case customToolCallItem(OpenRouterCustomToolCallItem)
     case customToolCallOutputItem(OpenRouterCustomToolCallOutputItem)
+    case compactionTriggerItem(OpenRouterCompactionTriggerItem)
     case compactionItem(OpenRouterCompactionItem)
     case contextCompactionItem(OpenRouterContextCompactionItem)
     case itemReferenceItem(OpenRouterItemReferenceItem)
@@ -197,10 +197,6 @@ public enum OpenRouterInputs: Codable, Sendable {
         self = .outputArmorBlockedItem(value)
         return
       }
-      if let value = try? container.decode(OpenRouterOutputMcpServerToolItem.self) {
-        self = .outputMcpServerToolItem(value)
-        return
-      }
       if let value = try? container.decode(OpenRouterOutputSearchModelsServerToolItem.self) {
         self = .outputSearchModelsServerToolItem(value)
         return
@@ -263,6 +259,10 @@ public enum OpenRouterInputs: Codable, Sendable {
       }
       if let value = try? container.decode(OpenRouterCustomToolCallOutputItem.self) {
         self = .customToolCallOutputItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterCompactionTriggerItem.self) {
+        self = .compactionTriggerItem(value)
         return
       }
       if let value = try? container.decode(OpenRouterCompactionItem.self) {
@@ -353,8 +353,6 @@ public enum OpenRouterInputs: Codable, Sendable {
         try container.encode(value)
       case .outputArmorBlockedItem(let value):
         try container.encode(value)
-      case .outputMcpServerToolItem(let value):
-        try container.encode(value)
       case .outputSearchModelsServerToolItem(let value):
         try container.encode(value)
       case .outputFusionServerToolItem(let value):
@@ -386,6 +384,8 @@ public enum OpenRouterInputs: Codable, Sendable {
       case .customToolCallItem(let value):
         try container.encode(value)
       case .customToolCallOutputItem(let value):
+        try container.encode(value)
+      case .compactionTriggerItem(let value):
         try container.encode(value)
       case .compactionItem(let value):
         try container.encode(value)

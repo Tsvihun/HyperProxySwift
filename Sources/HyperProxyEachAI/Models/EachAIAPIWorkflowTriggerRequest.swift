@@ -12,21 +12,25 @@ import HyperProxyCore
 
 public struct EachAIAPIWorkflowTriggerRequest: Codable, Sendable {
   public var inputs: [String: HyperProxyJSONValue]?
+  public var safetyIdentifier: String
   public var webhookSecret: String?
   public var webhookUrl: String?
 
   public init(
+    safetyIdentifier: String,
     inputs: [String: HyperProxyJSONValue]? = nil,
     webhookSecret: String? = nil,
     webhookUrl: String? = nil
   ) {
     self.inputs = inputs
+    self.safetyIdentifier = safetyIdentifier
     self.webhookSecret = webhookSecret
     self.webhookUrl = webhookUrl
   }
 
   enum CodingKeys: String, CodingKey {
     case inputs
+    case safetyIdentifier = "safety_identifier"
     case webhookSecret = "webhook_secret"
     case webhookUrl = "webhook_url"
   }

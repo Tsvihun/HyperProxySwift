@@ -11,6 +11,8 @@ import Foundation
 import HyperProxyCore
 
 public struct DeepSeekResponseStreamEvent: Codable, Sendable {
+  public var annotation: [String: HyperProxyJSONValue]?
+  public var annotationIndex: Int?
   public var contentIndex: Int?
   public var delta: String?
   public var item: DeepSeekOutputItem?
@@ -23,6 +25,8 @@ public struct DeepSeekResponseStreamEvent: Codable, Sendable {
   public init(
     sequenceNumber: Int,
     kind: String,
+    annotation: [String: HyperProxyJSONValue]? = nil,
+    annotationIndex: Int? = nil,
     contentIndex: Int? = nil,
     delta: String? = nil,
     item: DeepSeekOutputItem? = nil,
@@ -30,6 +34,8 @@ public struct DeepSeekResponseStreamEvent: Codable, Sendable {
     outputIndex: Int? = nil,
     response: DeepSeekResponse? = nil
   ) {
+    self.annotation = annotation
+    self.annotationIndex = annotationIndex
     self.contentIndex = contentIndex
     self.delta = delta
     self.item = item
@@ -41,6 +47,8 @@ public struct DeepSeekResponseStreamEvent: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case annotation
+    case annotationIndex = "annotation_index"
     case contentIndex = "content_index"
     case delta
     case item

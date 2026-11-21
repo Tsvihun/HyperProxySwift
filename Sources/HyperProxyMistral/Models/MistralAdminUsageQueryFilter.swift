@@ -43,6 +43,9 @@ public struct MistralAdminUsageQueryFilter: Codable, Sendable {
     case apiKeyId = "api_key_id"
     case apiZone = "api_zone"
     case serviceTier = "service_tier"
+    case callSource = "call_source"
+    case callType = "call_type"
+    case userAgent = "user_agent"
   }
 
   public enum OperatorValue: String, Codable, Hashable, Sendable {

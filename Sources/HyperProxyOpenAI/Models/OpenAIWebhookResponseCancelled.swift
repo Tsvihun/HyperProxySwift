@@ -14,15 +14,15 @@ public struct OpenAIWebhookResponseCancelled: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookResponseCancelled.DataValue
   public var id: String
-  public var object: OpenAIWebhookResponseCancelled.Object?
+  public var object: OpenAIEventObject?
   public var kind: OpenAIWebhookResponseCancelled.Kind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookResponseCancelled.DataValue,
     id: String,
-    kind: OpenAIWebhookResponseCancelled.Kind,
-    object: OpenAIWebhookResponseCancelled.Object? = nil
+    kind: OpenAIWebhookResponseCancelled.Kind = .responseCancelled,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -39,6 +39,10 @@ public struct OpenAIWebhookResponseCancelled: Codable, Sendable {
     case kind = "type"
   }
 
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case responseCancelled = "response.cancelled"
+  }
+
   public struct DataValue: Codable, Sendable {
     public var id: String
 
@@ -51,13 +55,5 @@ public struct OpenAIWebhookResponseCancelled: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case id
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseCancelled = "response.cancelled"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

@@ -16,7 +16,7 @@ public struct OpenAIRealtimeBetaServerEventResponseMCPCallArgumentsDone: Codable
   public var itemId: String
   public var outputIndex: Int
   public var responseId: String
-  public var kind: OpenAIRealtimeBetaServerEventResponseMCPCallArgumentsDone.Kind
+  public var kind: OpenAIResponseMcpCallArgumentsDoneKind
 
   public init(
     arguments: String,
@@ -24,7 +24,7 @@ public struct OpenAIRealtimeBetaServerEventResponseMCPCallArgumentsDone: Codable
     itemId: String,
     outputIndex: Int,
     responseId: String,
-    kind: OpenAIRealtimeBetaServerEventResponseMCPCallArgumentsDone.Kind
+    kind: OpenAIResponseMcpCallArgumentsDoneKind = .responseMcpCallArgumentsDone
   ) {
     self.arguments = arguments
     self.eventId = eventId
@@ -41,11 +41,5 @@ public struct OpenAIRealtimeBetaServerEventResponseMCPCallArgumentsDone: Codable
     case outputIndex = "output_index"
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case responseMcpCallArgumentsDone = "response.mcp_call_arguments.done"
   }
 }

@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsGetKnowledgeBaseSummaryURLResponseModel: Codable, Sendable {
   public var accessInfo: ElevenLabsResourceAccessInfo
   public var autoSyncInfo: ElevenLabsAutoSyncInfo?
+  public var chunkingOverride: ElevenLabsChunkingOverride?
   public var dependentAgents:
     [ElevenLabsGetKnowledgeBaseSummaryURLResponseModel.DependentAgentsElement]
   public var folderParentId: String?
@@ -34,11 +35,13 @@ public struct ElevenLabsGetKnowledgeBaseSummaryURLResponseModel: Codable, Sendab
     url: String,
     kind: ElevenLabsUrlKind = .url,
     autoSyncInfo: ElevenLabsAutoSyncInfo? = nil,
+    chunkingOverride: ElevenLabsChunkingOverride? = nil,
     folderParentId: String? = nil,
     folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil
   ) {
     self.accessInfo = accessInfo
     self.autoSyncInfo = autoSyncInfo
+    self.chunkingOverride = chunkingOverride
     self.dependentAgents = dependentAgents
     self.folderParentId = folderParentId
     self.folderPath = folderPath
@@ -53,6 +56,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryURLResponseModel: Codable, Sendab
   enum CodingKeys: String, CodingKey {
     case accessInfo = "access_info"
     case autoSyncInfo = "auto_sync_info"
+    case chunkingOverride = "chunking_override"
     case dependentAgents = "dependent_agents"
     case folderParentId = "folder_parent_id"
     case folderPath = "folder_path"

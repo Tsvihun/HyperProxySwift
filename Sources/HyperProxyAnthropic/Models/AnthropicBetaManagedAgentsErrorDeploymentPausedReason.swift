@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaManagedAgentsErrorDeploymentPausedReason: Codable, Sendable {
-  public var error: AnthropicBetaManagedAgentsDeploymentPausedReasonError
+  public var error: AnthropicBetaManagedAgentsDeploymentPausedReasonErrorObject
   public var kind: AnthropicBetaManagedAgentsErrorDeploymentPausedReason.Kind
 
   public init(
-    error: AnthropicBetaManagedAgentsDeploymentPausedReasonError,
+    error: AnthropicBetaManagedAgentsDeploymentPausedReasonErrorObject,
     kind: AnthropicBetaManagedAgentsErrorDeploymentPausedReason.Kind
   ) {
     self.error = error

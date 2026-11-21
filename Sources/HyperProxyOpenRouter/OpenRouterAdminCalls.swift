@@ -92,6 +92,14 @@ public struct OpenRouterAdminCalls: Sendable {
   public var listMemberAssignments: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.listMemberAssignments)
   }
+  /// `GET api/v1/guardrails/policies/assignments/api-keys/{hash}`
+  public var getApiKeyPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getApiKeyPolicyAssignment)
+  }
+  /// `PUT api/v1/guardrails/policies/assignments/api-keys/{hash}`
+  public var changeApiKeyPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.changeApiKeyPolicyAssignment)
+  }
   /// `DELETE api/v1/guardrails/{id}`
   public var deleteGuardrail: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.deleteGuardrail)

@@ -10,26 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsWorkspaceArchivedRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsWorkspaceArchivedRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsWorkspaceArchivedRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case workspaceArchivedError = "workspace_archived_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsWorkspaceArchivedRunError =
+  AnthropicBetaManagedAgentsWorkspaceArchivedRunErrorObject

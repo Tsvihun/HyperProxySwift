@@ -17,8 +17,10 @@ public struct ElevenLabsAsyncConversationMetadata: Codable, Sendable {
   public var externalId: String
   public var externalLink: String?
   public var externalSystem: String
+  public var integrationTriggerId: String?
   public var lastProcessedExternalMessageId: String?
   public var lastRetryTimestamp: Int?
+  public var platformMetadata: ElevenLabsAsyncConversationMetadataPlatformMetadataVariant?
   public var retryCount: Int?
 
   public init(
@@ -28,8 +30,10 @@ public struct ElevenLabsAsyncConversationMetadata: Codable, Sendable {
     externalSystem: String,
     deliveryError: String? = nil,
     externalLink: String? = nil,
+    integrationTriggerId: String? = nil,
     lastProcessedExternalMessageId: String? = nil,
     lastRetryTimestamp: Int? = nil,
+    platformMetadata: ElevenLabsAsyncConversationMetadataPlatformMetadataVariant? = nil,
     retryCount: Int? = nil
   ) {
     self.deliveryError = deliveryError
@@ -38,8 +42,10 @@ public struct ElevenLabsAsyncConversationMetadata: Codable, Sendable {
     self.externalId = externalId
     self.externalLink = externalLink
     self.externalSystem = externalSystem
+    self.integrationTriggerId = integrationTriggerId
     self.lastProcessedExternalMessageId = lastProcessedExternalMessageId
     self.lastRetryTimestamp = lastRetryTimestamp
+    self.platformMetadata = platformMetadata
     self.retryCount = retryCount
   }
 
@@ -50,8 +56,10 @@ public struct ElevenLabsAsyncConversationMetadata: Codable, Sendable {
     case externalId = "external_id"
     case externalLink = "external_link"
     case externalSystem = "external_system"
+    case integrationTriggerId = "integration_trigger_id"
     case lastProcessedExternalMessageId = "last_processed_external_message_id"
     case lastRetryTimestamp = "last_retry_timestamp"
+    case platformMetadata = "platform_metadata"
     case retryCount = "retry_count"
   }
 

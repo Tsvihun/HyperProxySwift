@@ -21,8 +21,8 @@ public struct OpenAIVectorStoreSearchResultsPage: Codable, Sendable {
     data: [OpenAIVectorStoreSearchResultItem],
     hasMore: Bool,
     nextPage: String?,
-    object: OpenAIVectorStoreSearchResultsPage.Object,
-    searchQuery: [String]
+    searchQuery: [String],
+    object: OpenAIVectorStoreSearchResultsPage.Object = .vectorStoreSearchResultsPage
   ) {
     self.data = data
     self.hasMore = hasMore

@@ -12,12 +12,15 @@ import HyperProxyCore
 
 public enum OpenAIModelIdsLive: RawRepresentable, Codable, Hashable, Sendable {
   case gptLive1
+  case gptLive1_1
   case custom(String)
 
   public init(rawValue: String) {
     switch rawValue {
     case "gpt-live-1":
       self = .gptLive1
+    case "gpt-live-1.1":
+      self = .gptLive1_1
     default:
       self = .custom(rawValue)
     }
@@ -27,6 +30,8 @@ public enum OpenAIModelIdsLive: RawRepresentable, Codable, Hashable, Sendable {
     switch self {
     case .gptLive1:
       return "gpt-live-1"
+    case .gptLive1_1:
+      return "gpt-live-1.1"
     case .custom(let value):
       return value
     }
@@ -42,7 +47,8 @@ public enum OpenAIModelIdsLive: RawRepresentable, Codable, Hashable, Sendable {
     try container.encode(rawValue)
   }
 
-  public enum GptLive1: String, Codable, Hashable, Sendable {
+  public enum Preset: String, Codable, Hashable, Sendable {
     case gptLive1 = "gpt-live-1"
+    case gptLive1_1 = "gpt-live-1.1"
   }
 }

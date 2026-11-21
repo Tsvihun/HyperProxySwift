@@ -60,16 +60,11 @@ public struct MistralWorkspaceEnrichedOUT: Codable, Sendable {
   }
 
   public enum RawRole: Codable, Sendable {
-    case workspaceRole(MistralWorkspaceRole)
     case staticWorkspaceRoles(MistralStaticWorkspaceRoles)
     case staticOrganizationRoles(MistralStaticOrganizationRoles)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
-      if let value = try? container.decode(MistralWorkspaceRole.self) {
-        self = .workspaceRole(value)
-        return
-      }
       if let value = try? container.decode(MistralStaticWorkspaceRoles.self) {
         self = .staticWorkspaceRoles(value)
         return
@@ -80,20 +75,12 @@ public struct MistralWorkspaceEnrichedOUT: Codable, Sendable {
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .workspaceRole(let value):
-        try container.encode(value)
       case .staticWorkspaceRoles(let value):
         try container.encode(value)
       case .staticOrganizationRoles(let value):
         try container.encode(value)
       }
     }
-
-    /// Provider-native value without the schema union wrapper.
-    public static var a: Self { .workspaceRole(.a) }
-
-    /// Provider-native value without the schema union wrapper.
-    public static var m: Self { .workspaceRole(.m) }
 
     /// Provider-native value without the schema union wrapper.
     public static var d7ea77c5_9260_41d0Ab26_52b5add3ee56: Self {
@@ -163,6 +150,11 @@ public struct MistralWorkspaceEnrichedOUT: Codable, Sendable {
     /// Provider-native value without the schema union wrapper.
     public static var value94ef59cf56bf4383_9dd6_1fee77d370af: Self {
       .staticWorkspaceRoles(.value94ef59cf56bf4383_9dd6_1fee77d370af)
+    }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var value24b51cb8_72fe411c8652C719c7270ca2: Self {
+      .staticWorkspaceRoles(.value24b51cb8_72fe411c8652C719c7270ca2)
     }
 
     /// Provider-native value without the schema union wrapper.
@@ -187,16 +179,11 @@ public struct MistralWorkspaceEnrichedOUT: Codable, Sendable {
   }
 
   public enum RawRolesElement: Codable, Sendable {
-    case workspaceRole(MistralWorkspaceRole)
     case staticWorkspaceRoles(MistralStaticWorkspaceRoles)
     case staticOrganizationRoles(MistralStaticOrganizationRoles)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
-      if let value = try? container.decode(MistralWorkspaceRole.self) {
-        self = .workspaceRole(value)
-        return
-      }
       if let value = try? container.decode(MistralStaticWorkspaceRoles.self) {
         self = .staticWorkspaceRoles(value)
         return
@@ -207,20 +194,12 @@ public struct MistralWorkspaceEnrichedOUT: Codable, Sendable {
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .workspaceRole(let value):
-        try container.encode(value)
       case .staticWorkspaceRoles(let value):
         try container.encode(value)
       case .staticOrganizationRoles(let value):
         try container.encode(value)
       }
     }
-
-    /// Provider-native value without the schema union wrapper.
-    public static var a: Self { .workspaceRole(.a) }
-
-    /// Provider-native value without the schema union wrapper.
-    public static var m: Self { .workspaceRole(.m) }
 
     /// Provider-native value without the schema union wrapper.
     public static var d7ea77c5_9260_41d0Ab26_52b5add3ee56: Self {
@@ -290,6 +269,11 @@ public struct MistralWorkspaceEnrichedOUT: Codable, Sendable {
     /// Provider-native value without the schema union wrapper.
     public static var value94ef59cf56bf4383_9dd6_1fee77d370af: Self {
       .staticWorkspaceRoles(.value94ef59cf56bf4383_9dd6_1fee77d370af)
+    }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var value24b51cb8_72fe411c8652C719c7270ca2: Self {
+      .staticWorkspaceRoles(.value24b51cb8_72fe411c8652C719c7270ca2)
     }
 
     /// Provider-native value without the schema union wrapper.

@@ -10,24 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsFileNotFoundRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsFileNotFoundRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsFileNotFoundRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileNotFoundError = "file_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsFileNotFoundRunError =
+  AnthropicBetaManagedAgentsFileNotFoundRunErrorObject

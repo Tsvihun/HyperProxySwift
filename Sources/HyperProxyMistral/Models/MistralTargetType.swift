@@ -40,6 +40,7 @@ public enum MistralTargetType: String, Codable, Hashable, Sendable {
   case wallet = "WALLET"
   case monthlyLimit = "MONTHLY_LIMIT"
   case workspaceMonthlyLimit = "WORKSPACE_MONTHLY_LIMIT"
+  case spendingLimit = "SPENDING_LIMIT"
   case sharedBudget = "SHARED_BUDGET"
   case autoRecharge = "AUTO_RECHARGE"
   case paymentMethod = "PAYMENT_METHOD"

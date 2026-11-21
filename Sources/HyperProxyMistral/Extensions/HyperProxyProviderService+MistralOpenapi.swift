@@ -278,6 +278,22 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     return try await call.decoded(MistralAudioSessionResponse.self)
   }
 
+  public func updateSessionV1AudioSessionsSessionIdPatch(
+    _ body: MistralAudioSessionUpdateRequest,
+    sessionId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAudioSessionUpdateResponse {
+    let call = self.call(.updateSessionV1AudioSessionsSessionIdPatch)
+      .path("session_id", sessionId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(MistralAudioSessionUpdateResponse.self)
+  }
+
   public func audioSpeech(
     _ body: MistralSpeechRequest,
     query: [URLQueryItem] = [],
@@ -1643,24 +1659,6 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     return try await call.decoded(MistralDatasetRecord.self)
   }
 
-  public func judgeDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdLiveJudgingPost(
-    _ body: MistralJudgeDatasetRecordRequest,
-    datasetRecordId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> MistralJudgeOutput {
-    let call = self.call(
-      .judgeDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdLiveJudgingPost
-    )
-    .path("dataset_record_id", datasetRecordId)
-    .query(query)
-    .headers(headers)
-    .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(MistralJudgeOutput.self)
-  }
-
   public func getDatasetsV1ObservabilityDatasetsGet(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2000,62 +1998,6 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     return try await prepared.decoded(MistralListEvaluationRunsResponse.self)
   }
 
-  public func getJudgesV1ObservabilityJudgesGet(
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> MistralListJudgesResponse {
-    let call = self.call(.getJudgesV1ObservabilityJudgesGet)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(MistralListJudgesResponse.self)
-  }
-
-  public func createJudgeV1ObservabilityJudgesPost(
-    _ body: MistralCreateJudgeRequest,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> MistralJudge {
-    let call = self.call(.createJudgeV1ObservabilityJudgesPost)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(MistralJudge.self)
-  }
-
-  public func getJudgeByIdV1ObservabilityJudgesJudgeIdGet(
-    judgeId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> MistralJudge {
-    let call = self.call(.getJudgeByIdV1ObservabilityJudgesJudgeIdGet)
-      .path("judge_id", judgeId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(MistralJudge.self)
-  }
-
-  public func judgeConversationV1ObservabilityJudgesJudgeIdLiveJudgingPost(
-    _ body: MistralJudgeConversationRequest,
-    judgeId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> MistralJudgeOutput {
-    let call = self.call(.judgeConversationV1ObservabilityJudgesJudgeIdLiveJudgingPost)
-      .path("judge_id", judgeId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(MistralJudgeOutput.self)
-  }
-
   public func getLogFieldsV1ObservabilityLogsFieldsGet(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2258,6 +2200,62 @@ extension HyperProxyProviderService where Operation == MistralOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(MistralEvaluationsV2.self)
+  }
+
+  public func listScorersV1ObservabilityScorersGet(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralListScorersResponse {
+    let call = self.call(.listScorersV1ObservabilityScorersGet)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralListScorersResponse.self)
+  }
+
+  public func createScorerV1ObservabilityScorersPost(
+    _ body: MistralCreateScorerRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralScorer {
+    let call = self.call(.createScorerV1ObservabilityScorersPost)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(MistralScorer.self)
+  }
+
+  public func getScorerV1ObservabilityScorersScorerSlugGet(
+    scorerSlug: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralScorer {
+    let call = self.call(.getScorerV1ObservabilityScorersScorerSlugGet)
+      .path("scorer_slug", scorerSlug)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralScorer.self)
+  }
+
+  public func editScorerV1ObservabilityScorersScorerSlugPatch(
+    _ body: MistralEditScorerRequest,
+    scorerSlug: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralScorer {
+    let call = self.call(.editScorerV1ObservabilityScorersScorerSlugPatch)
+      .path("scorer_slug", scorerSlug)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(MistralScorer.self)
   }
 
   public func aggregateSpansV1ObservabilitySpansAggregatePost(

@@ -16,14 +16,14 @@ public struct OpenAIBetaResponseErrorEvent: Codable, Sendable {
   public var message: String
   public var param: String?
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseErrorEvent.Kind
+  public var kind: OpenAIErrorKind
 
   public init(
     code: String?,
     message: String,
     param: String?,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseErrorEvent.Kind,
+    kind: OpenAIErrorKind = .error,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent
@@ -41,9 +41,5 @@ public struct OpenAIBetaResponseErrorEvent: Codable, Sendable {
     case param
     case sequenceNumber = "sequence_number"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case error = "error"
   }
 }

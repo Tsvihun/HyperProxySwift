@@ -18,6 +18,8 @@ public struct TogetherDERollout: Codable, Sendable {
   public var endpointId: String
   public var etag: String?
   public var id: String
+  public var maxSurge: Int?
+  public var maxUnavailable: Int?
   public var pauseInfo: TogetherDEPauseInfo?
   public var sourceDeploymentId: String
   public var startedAt: String?
@@ -39,6 +41,8 @@ public struct TogetherDERollout: Codable, Sendable {
     currentStep: Int? = nil,
     currentTrafficPercent: Int? = nil,
     etag: String? = nil,
+    maxSurge: Int? = nil,
+    maxUnavailable: Int? = nil,
     pauseInfo: TogetherDEPauseInfo? = nil,
     startedAt: String? = nil
   ) {
@@ -49,6 +53,8 @@ public struct TogetherDERollout: Codable, Sendable {
     self.endpointId = endpointId
     self.etag = etag
     self.id = id
+    self.maxSurge = maxSurge
+    self.maxUnavailable = maxUnavailable
     self.pauseInfo = pauseInfo
     self.sourceDeploymentId = sourceDeploymentId
     self.startedAt = startedAt
@@ -66,6 +72,8 @@ public struct TogetherDERollout: Codable, Sendable {
     case endpointId
     case etag
     case id
+    case maxSurge
+    case maxUnavailable
     case pauseInfo
     case sourceDeploymentId
     case startedAt

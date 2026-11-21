@@ -13,17 +13,17 @@ import HyperProxyCore
 public struct OpenAIRealtimeConversationItemFunctionCallOutput: Codable, Sendable {
   public var callId: String
   public var id: String?
-  public var object: OpenAIRealtimeConversationItemFunctionCallOutput.Object?
+  public var object: OpenAIRealtimeItemObject?
   public var output: String
   public var status: OpenAIRealtimeConversationItemFunctionCallOutput.Status?
-  public var kind: OpenAIRealtimeConversationItemFunctionCallOutput.Kind
+  public var kind: OpenAIFunctionCallOutputKind
 
   public init(
     callId: String,
     output: String,
-    kind: OpenAIRealtimeConversationItemFunctionCallOutput.Kind,
+    kind: OpenAIFunctionCallOutputKind = .functionCallOutput,
     id: String? = nil,
-    object: OpenAIRealtimeConversationItemFunctionCallOutput.Object? = nil,
+    object: OpenAIRealtimeItemObject? = nil,
     status: OpenAIRealtimeConversationItemFunctionCallOutput.Status? = nil
   ) {
     self.callId = callId
@@ -41,18 +41,6 @@ public struct OpenAIRealtimeConversationItemFunctionCallOutput: Codable, Sendabl
     case output
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case functionCallOutput = "function_call_output"
-  }
-
-  public enum Object: String, Codable, Hashable,
-    Sendable
-  {
-    case realtimeItem = "realtime.item"
   }
 
   public enum Status: String, Codable, Hashable,

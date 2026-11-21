@@ -23,6 +23,7 @@ public enum AnthropicBetaAnalyticsCostGroupBy: String, Codable, Hashable, Sendab
   case environmentId = "environment_id"
   case inferenceGeo = "inference_geo"
   case model = "model"
+  case organizationId = "organization_id"
   case product = "product"
   case rbacGroupId = "rbac_group_id"
   case serviceTier = "service_tier"

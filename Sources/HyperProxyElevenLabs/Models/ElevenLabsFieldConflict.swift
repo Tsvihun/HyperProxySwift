@@ -11,20 +11,26 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsFieldConflict: Codable, Sendable {
+  public var acceptsCustomValue: Bool
   public var baseValue: HyperProxyJSONValue?
+  public var id: String
   public var path: String
   public var section: ElevenLabsConflictSection
   public var sourceValue: HyperProxyJSONValue?
   public var targetValue: HyperProxyJSONValue?
 
   public init(
+    acceptsCustomValue: Bool,
+    id: String,
     path: String,
     section: ElevenLabsConflictSection,
     baseValue: HyperProxyJSONValue? = nil,
     sourceValue: HyperProxyJSONValue? = nil,
     targetValue: HyperProxyJSONValue? = nil
   ) {
+    self.acceptsCustomValue = acceptsCustomValue
     self.baseValue = baseValue
+    self.id = id
     self.path = path
     self.section = section
     self.sourceValue = sourceValue
@@ -32,7 +38,9 @@ public struct ElevenLabsFieldConflict: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case acceptsCustomValue = "accepts_custom_value"
     case baseValue = "base_value"
+    case id
     case path
     case section
     case sourceValue = "source_value"

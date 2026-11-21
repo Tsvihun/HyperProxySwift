@@ -13,21 +13,25 @@ import HyperProxyCore
 public struct TogetherVolumeServiceListOrganizationModelsParameters: Codable, Sendable {
   public var after: String?
   public var limit: Int?
+  public var orderBy: String?
   public var organizationId: String
 
   public init(
     organizationId: String,
     after: String? = nil,
-    limit: Int? = nil
+    limit: Int? = nil,
+    orderBy: String? = nil
   ) {
     self.after = after
     self.limit = limit
+    self.orderBy = orderBy
     self.organizationId = organizationId
   }
 
   enum CodingKeys: String, CodingKey {
     case after
     case limit
+    case orderBy
     case organizationId
   }
 }

@@ -14,6 +14,8 @@ public struct MistralResponsesFunctionCallOutput: Codable, Sendable {
   public var callId: String
   public var caller: MistralResponsesFunctionCallOutput.Caller?
   public var id: String?
+  public var name: String?
+  public var namespace: String?
   public var output: MistralResponsesFunctionCallOutput.Output
   public var status: MistralResponsesFunctionCallOutput.Status?
   public var kind: MistralResponsesFunctionCallOutput.Kind
@@ -24,11 +26,15 @@ public struct MistralResponsesFunctionCallOutput: Codable, Sendable {
     kind: MistralResponsesFunctionCallOutput.Kind = .functionCallOutput,
     caller: MistralResponsesFunctionCallOutput.Caller? = nil,
     id: String? = nil,
+    name: String? = nil,
+    namespace: String? = nil,
     status: MistralResponsesFunctionCallOutput.Status? = nil
   ) {
     self.callId = callId
     self.caller = caller
     self.id = id
+    self.name = name
+    self.namespace = namespace
     self.output = output
     self.status = status
     self.kind = kind
@@ -38,6 +44,8 @@ public struct MistralResponsesFunctionCallOutput: Codable, Sendable {
     case callId = "call_id"
     case caller
     case id
+    case name
+    case namespace
     case output
     case status
     case kind = "type"

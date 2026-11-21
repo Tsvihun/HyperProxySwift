@@ -19,7 +19,7 @@ public struct OpenAIBetaResponseInjectCreatedEvent: Codable, Sendable {
   public init(
     responseId: String,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseInjectCreatedEvent.Kind,
+    kind: OpenAIBetaResponseInjectCreatedEvent.Kind = .responseInjectCreated,
     streamId: String? = nil
   ) {
     self.responseId = responseId

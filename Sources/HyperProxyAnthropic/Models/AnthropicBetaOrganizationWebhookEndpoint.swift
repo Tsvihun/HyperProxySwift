@@ -58,7 +58,10 @@ public struct AnthropicBetaOrganizationWebhookEndpoint: Codable, Sendable {
   public enum EnabledEventsElement: String, Codable, Hashable,
     Sendable
   {
+    case externalKeyFailed = "external_key.failed"
+    case externalKeyRecovered = "external_key.recovered"
     case userProfileEnforcementActionOpened = "user_profile.enforcement_action_opened"
     case userProfileEnforcementActionResolved = "user_profile.enforcement_action_resolved"
+    case userProfileProgramStatusUpdated = "user_profile.program_status_updated"
   }
 }

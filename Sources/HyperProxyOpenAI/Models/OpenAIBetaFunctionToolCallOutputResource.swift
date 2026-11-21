@@ -20,13 +20,13 @@ public struct OpenAIBetaFunctionToolCallOutputResource: Codable, Sendable {
   public var namespace: String?
   public var output: OpenAIBetaFunctionToolCallOutputOutput
   public var status: OpenAIBetaFunctionToolCallOutputStatus
-  public var kind: OpenAIBetaFunctionToolCallOutputKind
+  public var kind: OpenAIFunctionCallOutputKind
 
   public init(
     id: String,
     output: OpenAIBetaFunctionToolCallOutputOutput,
     status: OpenAIBetaFunctionToolCallOutputStatus,
-    kind: OpenAIBetaFunctionToolCallOutputKind,
+    kind: OpenAIFunctionCallOutputKind = .functionCallOutput,
     agent: OpenAIBetaAgentTag? = nil,
     callId: String? = nil,
     caller: OpenAIBetaToolCallCallerParam? = nil,

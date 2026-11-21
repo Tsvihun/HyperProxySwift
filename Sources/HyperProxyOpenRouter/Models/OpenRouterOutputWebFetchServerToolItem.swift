@@ -15,6 +15,7 @@ public struct OpenRouterOutputWebFetchServerToolItem: Codable, Sendable {
   public var error: String?
   public var httpStatus: Int?
   public var id: String?
+  public var retrievedAt: String?
   public var status: OpenRouterToolCallStatus
   public var title: String?
   public var kind: OpenRouterOutputWebFetchServerToolItem.Kind
@@ -27,6 +28,7 @@ public struct OpenRouterOutputWebFetchServerToolItem: Codable, Sendable {
     error: String? = nil,
     httpStatus: Int? = nil,
     id: String? = nil,
+    retrievedAt: String? = nil,
     title: String? = nil,
     url: String? = nil
   ) {
@@ -34,6 +36,7 @@ public struct OpenRouterOutputWebFetchServerToolItem: Codable, Sendable {
     self.error = error
     self.httpStatus = httpStatus
     self.id = id
+    self.retrievedAt = retrievedAt
     self.status = status
     self.title = title
     self.kind = kind
@@ -45,6 +48,7 @@ public struct OpenRouterOutputWebFetchServerToolItem: Codable, Sendable {
     case error
     case httpStatus
     case id
+    case retrievedAt = "retrieved_at"
     case status
     case title
     case kind = "type"

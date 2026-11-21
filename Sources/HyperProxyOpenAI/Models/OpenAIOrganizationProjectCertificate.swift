@@ -24,7 +24,7 @@ public struct OpenAIOrganizationProjectCertificate: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String?,
-    object: OpenAIOrganizationProjectCertificate.Object
+    object: OpenAIOrganizationProjectCertificate.Object = .organizationProjectCertificate
   ) {
     self.active = active
     self.certificateDetails = certificateDetails

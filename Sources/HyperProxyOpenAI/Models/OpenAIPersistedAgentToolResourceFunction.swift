@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIPersistedAgentToolResourceFunction: Codable, Sendable {
+  public var async: Bool?
   public var deferLoading: Bool
   public var description: String
   public var name: String
@@ -22,8 +23,10 @@ public struct OpenAIPersistedAgentToolResourceFunction: Codable, Sendable {
     description: String,
     name: String,
     parameters: [String: HyperProxyJSONValue],
-    kind: OpenAIPersistedAgentToolResourceFunction.Kind
+    kind: OpenAIPersistedAgentToolResourceFunction.Kind,
+    async: Bool? = nil
   ) {
+    self.async = async
     self.deferLoading = deferLoading
     self.description = description
     self.name = name
@@ -32,6 +35,7 @@ public struct OpenAIPersistedAgentToolResourceFunction: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case async
     case deferLoading = "defer_loading"
     case description
     case name

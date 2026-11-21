@@ -14,18 +14,18 @@ public struct OpenRouterWorkspace: Codable, Sendable {
   public var createdAt: String
   public var createdBy: String
   public var defaultGuardrailId: String
-  public var defaultImageModel: String
-  public var defaultProviderSort: String
-  public var defaultTextModel: String
+  public var defaultImageModel: String?
+  public var defaultProviderSort: String?
+  public var defaultTextModel: String?
   public var description: String
   public var disabledServerTools: [String]?
   public var id: String
   public var includeByokInBudgets: Bool?
-  public var ioLoggingApiKeyIds: [Int]
-  public var ioLoggingSamplingRate: Double
-  public var isDataDiscountLoggingEnabled: Bool
-  public var isObservabilityBroadcastEnabled: Bool
-  public var isObservabilityIoLoggingEnabled: Bool
+  public var ioLoggingApiKeyIds: [Int]?
+  public var ioLoggingSamplingRate: Double?
+  public var isDataDiscountLoggingEnabled: Bool?
+  public var isObservabilityBroadcastEnabled: Bool?
+  public var isObservabilityIoLoggingEnabled: Bool?
   public var name: String
   public var slug: String
   public var updatedAt: String
@@ -34,21 +34,21 @@ public struct OpenRouterWorkspace: Codable, Sendable {
     createdAt: String,
     createdBy: String,
     defaultGuardrailId: String,
-    defaultImageModel: String,
-    defaultProviderSort: String,
-    defaultTextModel: String,
     description: String,
     id: String,
-    ioLoggingApiKeyIds: [Int],
-    ioLoggingSamplingRate: Double,
-    isDataDiscountLoggingEnabled: Bool,
-    isObservabilityBroadcastEnabled: Bool,
-    isObservabilityIoLoggingEnabled: Bool,
     name: String,
     slug: String,
     updatedAt: String,
+    defaultImageModel: String? = nil,
+    defaultProviderSort: String? = nil,
+    defaultTextModel: String? = nil,
     disabledServerTools: [String]? = nil,
-    includeByokInBudgets: Bool? = nil
+    includeByokInBudgets: Bool? = nil,
+    ioLoggingApiKeyIds: [Int]? = nil,
+    ioLoggingSamplingRate: Double? = nil,
+    isDataDiscountLoggingEnabled: Bool? = nil,
+    isObservabilityBroadcastEnabled: Bool? = nil,
+    isObservabilityIoLoggingEnabled: Bool? = nil
   ) {
     self.createdAt = createdAt
     self.createdBy = createdBy

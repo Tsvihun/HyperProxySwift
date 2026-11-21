@@ -28,6 +28,8 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
     ElevenLabsBodySpeechToTextV1SpeechToTextPost.MultichannelOutputStyle?
   public var noVerbatim: Bool?
   public var numSpeakers: Int?
+  public var numbersFormat: ElevenLabsBodySpeechToTextV1SpeechToTextPost.NumbersFormat?
+  public var secondaryLanguageCodes: [String]?
   public var seed: Int?
   public var sourceUrl: String?
   public var tagAudioEvents: Bool?
@@ -59,6 +61,8 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
       nil,
     noVerbatim: Bool? = nil,
     numSpeakers: Int? = nil,
+    numbersFormat: ElevenLabsBodySpeechToTextV1SpeechToTextPost.NumbersFormat? = nil,
+    secondaryLanguageCodes: [String]? = nil,
     seed: Int? = nil,
     sourceUrl: String? = nil,
     tagAudioEvents: Bool? = nil,
@@ -88,6 +92,8 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
     self.multichannelOutputStyle = multichannelOutputStyle
     self.noVerbatim = noVerbatim
     self.numSpeakers = numSpeakers
+    self.numbersFormat = numbersFormat
+    self.secondaryLanguageCodes = secondaryLanguageCodes
     self.seed = seed
     self.sourceUrl = sourceUrl
     self.tagAudioEvents = tagAudioEvents
@@ -118,6 +124,8 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
     case multichannelOutputStyle = "multichannel_output_style"
     case noVerbatim = "no_verbatim"
     case numSpeakers = "num_speakers"
+    case numbersFormat = "numbers_format"
+    case secondaryLanguageCodes = "secondary_language_codes"
     case seed
     case sourceUrl = "source_url"
     case tagAudioEvents = "tag_audio_events"
@@ -191,6 +199,13 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
   {
     case separate = "separate"
     case combined = "combined"
+  }
+
+  public enum NumbersFormat: String, Codable, Hashable,
+    Sendable
+  {
+    case digits = "digits"
+    case words = "words"
   }
 
   public enum TimestampsGranularity: String, Codable,

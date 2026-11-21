@@ -19,10 +19,10 @@ public struct OpenAIWebhookEndpointTestResultResource: Codable, Sendable {
 
   public init(
     eventType: String,
-    object: OpenAIWebhookEndpointTestResultResource.Object,
     statusCode: Int,
-    success: OpenAIWebhookEndpointTestResultResource.Success,
-    webhookEndpointId: String
+    webhookEndpointId: String,
+    object: OpenAIWebhookEndpointTestResultResource.Object = .webhookEndpointTest,
+    success: OpenAIWebhookEndpointTestResultResource.Success = .booleanTrue
   ) {
     self.eventType = eventType
     self.object = object

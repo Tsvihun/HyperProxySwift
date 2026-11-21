@@ -15,6 +15,8 @@ public struct TogetherDECreateRolloutRequest: Codable, Sendable {
   public var canary: TogetherDECanaryConfig?
   public var finalSourceReplicas: Int?
   public var finalTargetReplicas: Int?
+  public var maxSurge: Int?
+  public var maxUnavailable: Int?
   public var metrics: [TogetherDEMetricRule]?
   public var rolling: TogetherDERollingConfig?
   public var sourceDeploymentId: String
@@ -27,6 +29,8 @@ public struct TogetherDECreateRolloutRequest: Codable, Sendable {
     canary: TogetherDECanaryConfig? = nil,
     finalSourceReplicas: Int? = nil,
     finalTargetReplicas: Int? = nil,
+    maxSurge: Int? = nil,
+    maxUnavailable: Int? = nil,
     metrics: [TogetherDEMetricRule]? = nil,
     rolling: TogetherDERollingConfig? = nil
   ) {
@@ -34,6 +38,8 @@ public struct TogetherDECreateRolloutRequest: Codable, Sendable {
     self.canary = canary
     self.finalSourceReplicas = finalSourceReplicas
     self.finalTargetReplicas = finalTargetReplicas
+    self.maxSurge = maxSurge
+    self.maxUnavailable = maxUnavailable
     self.metrics = metrics
     self.rolling = rolling
     self.sourceDeploymentId = sourceDeploymentId
@@ -45,6 +51,8 @@ public struct TogetherDECreateRolloutRequest: Codable, Sendable {
     case canary
     case finalSourceReplicas
     case finalTargetReplicas
+    case maxSurge
+    case maxUnavailable
     case metrics
     case rolling
     case sourceDeploymentId

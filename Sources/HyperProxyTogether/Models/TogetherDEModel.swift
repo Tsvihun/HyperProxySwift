@@ -13,11 +13,13 @@ import HyperProxyCore
 public struct TogetherDEModel: Codable, Sendable {
   public var baseModel: String?
   public var baseModelId: String?
+  public var createdAt: String?
   public var description: String?
   public var id: String
   public var name: String
   public var organizationId: String
   public var projectId: String
+  public var updatedAt: String?
   public var visibility: TogetherDEModel.Visibility
   public var weights: TogetherDEModelWeights
 
@@ -30,15 +32,19 @@ public struct TogetherDEModel: Codable, Sendable {
     weights: TogetherDEModelWeights,
     baseModel: String? = nil,
     baseModelId: String? = nil,
-    description: String? = nil
+    createdAt: String? = nil,
+    description: String? = nil,
+    updatedAt: String? = nil
   ) {
     self.baseModel = baseModel
     self.baseModelId = baseModelId
+    self.createdAt = createdAt
     self.description = description
     self.id = id
     self.name = name
     self.organizationId = organizationId
     self.projectId = projectId
+    self.updatedAt = updatedAt
     self.visibility = visibility
     self.weights = weights
   }
@@ -46,11 +52,13 @@ public struct TogetherDEModel: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case baseModel
     case baseModelId
+    case createdAt
     case description
     case id
     case name
     case organizationId
     case projectId
+    case updatedAt
     case visibility
     case weights
   }

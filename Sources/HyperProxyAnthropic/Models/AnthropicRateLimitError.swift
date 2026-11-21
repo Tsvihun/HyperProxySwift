@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicRateLimitError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicRateLimitError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicRateLimitError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case rateLimitError = "rate_limit_error"
-  }
-}
+public typealias AnthropicRateLimitError = AnthropicRateLimitErrorObject

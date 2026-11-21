@@ -11,8 +11,8 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaTextEditorCodeExecutionToolResultBlockContent: Codable, Sendable {
-  case betaTextEditorCodeExecutionToolResultError(
-    AnthropicBetaTextEditorCodeExecutionToolResultError)
+  case betaTextEditorCodeExecutionToolResultErrorObject(
+    AnthropicBetaTextEditorCodeExecutionToolResultErrorObject)
   case betaTextEditorCodeExecutionViewResultBlock(
     AnthropicBetaTextEditorCodeExecutionViewResultBlock)
   case betaTextEditorCodeExecutionCreateResultBlock(
@@ -22,8 +22,10 @@ public enum AnthropicBetaTextEditorCodeExecutionToolResultBlockContent: Codable,
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaTextEditorCodeExecutionToolResultError.self) {
-      self = .betaTextEditorCodeExecutionToolResultError(value)
+    if let value = try? container.decode(
+      AnthropicBetaTextEditorCodeExecutionToolResultErrorObject.self)
+    {
+      self = .betaTextEditorCodeExecutionToolResultErrorObject(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaTextEditorCodeExecutionViewResultBlock.self) {
@@ -42,7 +44,7 @@ public enum AnthropicBetaTextEditorCodeExecutionToolResultBlockContent: Codable,
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaTextEditorCodeExecutionToolResultError(let value):
+    case .betaTextEditorCodeExecutionToolResultErrorObject(let value):
       try container.encode(value)
     case .betaTextEditorCodeExecutionViewResultBlock(let value):
       try container.encode(value)

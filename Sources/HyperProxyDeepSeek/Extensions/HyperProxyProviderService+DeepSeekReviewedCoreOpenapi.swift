@@ -175,4 +175,18 @@ extension HyperProxyProviderService where Operation == DeepSeekOperation {
     let prepared = try call.json(body)
     return try await prepared.decoded(DeepSeekSearchResponse.self)
   }
+
+  public func toolsTts(
+    _ body: DeepSeekTTSRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) throws -> AsyncThrowingStream<Data, Error> {
+    let call = self.call(.toolsTts)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try prepared.bytes()
+  }
 }

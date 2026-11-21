@@ -16,7 +16,7 @@ public struct OpenAIAdminApiKeyCreateResponse: Codable, Sendable {
   public var id: String
   public var lastUsedAt: Int?
   public var name: String?
-  public var object: OpenAIAdminApiKeyObject
+  public var object: OpenAIOrganizationAdminApiKeyObject
   public var owner: OpenAIAdminApiKeyOwner
   public var redactedValue: String
   public var value: String
@@ -25,10 +25,10 @@ public struct OpenAIAdminApiKeyCreateResponse: Codable, Sendable {
     createdAt: Int,
     expiresAt: Int?,
     id: String,
-    object: OpenAIAdminApiKeyObject,
     owner: OpenAIAdminApiKeyOwner,
     redactedValue: String,
     value: String,
+    object: OpenAIOrganizationAdminApiKeyObject = .organizationAdminApiKey,
     lastUsedAt: Int? = nil,
     name: String? = nil
   ) {

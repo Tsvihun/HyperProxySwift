@@ -18,7 +18,8 @@ public struct OpenAIRealtimeBetaServerEventTranscriptionSessionCreated: Codable,
   public init(
     eventId: String,
     session: OpenAIRealtimeTranscriptionSessionCreateResponse,
-    kind: OpenAIRealtimeBetaServerEventTranscriptionSessionCreated.Kind
+    kind: OpenAIRealtimeBetaServerEventTranscriptionSessionCreated.Kind =
+      .transcriptionSessionCreated
   ) {
     self.eventId = eventId
     self.session = session
@@ -31,9 +32,7 @@ public struct OpenAIRealtimeBetaServerEventTranscriptionSessionCreated: Codable,
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case transcriptionSessionCreated = "transcription_session.created"
   }
 }

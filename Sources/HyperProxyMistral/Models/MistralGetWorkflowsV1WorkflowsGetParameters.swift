@@ -17,6 +17,7 @@ public struct MistralGetWorkflowsV1WorkflowsGetParameters: Codable, Sendable {
   public var cursor: String?
   public var deploymentName: [String]?
   public var deploymentStatus: MistralGetWorkflowsV1WorkflowsGetParameters.DeploymentStatus?
+  public var excludeTags: [String]?
   public var includeShared: Bool?
   public var limit: Int?
   public var order: MistralGetWorkflowsV1WorkflowsGetParameters.Order?
@@ -32,6 +33,7 @@ public struct MistralGetWorkflowsV1WorkflowsGetParameters: Codable, Sendable {
     cursor: String? = nil,
     deploymentName: [String]? = nil,
     deploymentStatus: MistralGetWorkflowsV1WorkflowsGetParameters.DeploymentStatus? = nil,
+    excludeTags: [String]? = nil,
     includeShared: Bool? = nil,
     limit: Int? = nil,
     order: MistralGetWorkflowsV1WorkflowsGetParameters.Order? = nil,
@@ -46,6 +48,7 @@ public struct MistralGetWorkflowsV1WorkflowsGetParameters: Codable, Sendable {
     self.cursor = cursor
     self.deploymentName = deploymentName
     self.deploymentStatus = deploymentStatus
+    self.excludeTags = excludeTags
     self.includeShared = includeShared
     self.limit = limit
     self.order = order
@@ -62,6 +65,7 @@ public struct MistralGetWorkflowsV1WorkflowsGetParameters: Codable, Sendable {
     case cursor
     case deploymentName = "deployment_name"
     case deploymentStatus = "deployment_status"
+    case excludeTags = "exclude_tags"
     case includeShared = "include_shared"
     case limit
     case order

@@ -236,6 +236,16 @@ extension HyperProxyProviderService where Operation == GeminiOperation {
   public var interactionsCreate: HyperProxyProviderCall<GeminiOperation> {
     self.call(.interactionsCreate)
   }
+  /// `POST v1beta/interactions/{interactionsId}/auth_tokens`
+  public var generativelanguageInteractionsAuthTokensCreate: HyperProxyProviderCall<GeminiOperation>
+  {
+    self.call(.generativelanguageInteractionsAuthTokensCreate)
+  }
+  /// `DELETE v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}`
+  public var generativelanguageInteractionsAuthTokensDelete: HyperProxyProviderCall<GeminiOperation>
+  {
+    self.call(.generativelanguageInteractionsAuthTokensDelete)
+  }
   /// `GET v1beta/models`
   public var modelsList: HyperProxyProviderCall<GeminiOperation> {
     self.call(.modelsList)

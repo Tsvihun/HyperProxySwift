@@ -14,13 +14,13 @@ public struct OpenAIResponseImageGenCallCompletedEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseImageGenCallCompletedEventKind
+  public var kind: OpenAIResponseImageGenerationCallCompletedKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseImageGenCallCompletedEventKind
+    kind: OpenAIResponseImageGenerationCallCompletedKind = .responseImageGenerationCallCompleted
   ) {
     self.itemId = itemId
     self.outputIndex = outputIndex

@@ -18,16 +18,19 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
   public var id: String?
   public var input: [String: HyperProxyJSONValue]?
   public var isError: Bool?
+  public var kind: String?
   public var name: String?
   public var signature: String?
   public var source: DeepSeekAnthropicImageSource?
   public var text: String?
   public var thinking: String?
+  public var title: String?
   public var toolUseId: String?
-  public var kind: DeepSeekAnthropicContentBlockType
+  public var type: DeepSeekAnthropicContentBlockType
+  public var url: String?
 
   public init(
-    kind: DeepSeekAnthropicContentBlockType,
+    type: DeepSeekAnthropicContentBlockType,
     cacheControl: [String: HyperProxyJSONValue]? = nil,
     citations: [[String: HyperProxyJSONValue]]? = nil,
     content: DeepSeekAnthropicContentBlock.Content? = nil,
@@ -35,12 +38,15 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
     id: String? = nil,
     input: [String: HyperProxyJSONValue]? = nil,
     isError: Bool? = nil,
+    kind: String? = nil,
     name: String? = nil,
     signature: String? = nil,
     source: DeepSeekAnthropicImageSource? = nil,
     text: String? = nil,
     thinking: String? = nil,
-    toolUseId: String? = nil
+    title: String? = nil,
+    toolUseId: String? = nil,
+    url: String? = nil
   ) {
     self.cacheControl = cacheControl
     self.citations = citations
@@ -49,13 +55,16 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
     self.id = id
     self.input = input
     self.isError = isError
+    self.kind = kind
     self.name = name
     self.signature = signature
     self.source = source
     self.text = text
     self.thinking = thinking
+    self.title = title
     self.toolUseId = toolUseId
-    self.kind = kind
+    self.type = type
+    self.url = url
   }
 
   enum CodingKeys: String, CodingKey {
@@ -66,18 +75,22 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
     case id
     case input
     case isError = "is_error"
+    case kind
     case name
     case signature
     case source
     case text
     case thinking
+    case title
     case toolUseId = "tool_use_id"
-    case kind = "type"
+    case type
+    case url
   }
 
   public enum Content: Codable, Sendable {
     case string(String)
     case anthropicContentBlockArray([DeepSeekAnthropicContentBlock])
+    case objectDictionary([String: HyperProxyJSONValue])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -85,7 +98,11 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
         self = .string(value)
         return
       }
-      self = .anthropicContentBlockArray(try container.decode([DeepSeekAnthropicContentBlock].self))
+      if let value = try? container.decode([DeepSeekAnthropicContentBlock].self) {
+        self = .anthropicContentBlockArray(value)
+        return
+      }
+      self = .objectDictionary(try container.decode([String: HyperProxyJSONValue].self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -95,6 +112,8 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
         try container.encode(value)
       case .anthropicContentBlockArray(let value):
         try container.encode(value)
+      case .objectDictionary(let value):
+        try container.encode(value)
       }
     }
   }
@@ -103,11 +122,5 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
 extension DeepSeekAnthropicContentBlock.Content: ExpressibleByStringLiteral {
   public init(stringLiteral value: String) {
     self = .string(value)
-  }
-}
-
-extension DeepSeekAnthropicContentBlock.Content: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: DeepSeekAnthropicContentBlock...) {
-    self = .anthropicContentBlockArray(elements)
   }
 }

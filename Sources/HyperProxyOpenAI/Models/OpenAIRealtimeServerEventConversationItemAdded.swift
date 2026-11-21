@@ -19,7 +19,7 @@ public struct OpenAIRealtimeServerEventConversationItemAdded: Codable, Sendable 
   public init(
     eventId: String,
     item: OpenAIRealtimeConversationItem,
-    kind: OpenAIRealtimeServerEventConversationItemAdded.Kind,
+    kind: OpenAIRealtimeServerEventConversationItemAdded.Kind = .conversationItemAdded,
     previousItemId: String? = nil
   ) {
     self.eventId = eventId

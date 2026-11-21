@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaManagedAgentsWorkflowRunErrorEvent: Codable, Sendable {
-  public var error: AnthropicBetaManagedAgentsWorkflowRunError
+  public var error: AnthropicBetaManagedAgentsWorkflowRunErrorObject
   public var id: String
   public var processedAt: String
   public var kind: AnthropicBetaManagedAgentsWorkflowRunErrorEvent.Kind
   public var workflowRunId: String?
 
   public init(
-    error: AnthropicBetaManagedAgentsWorkflowRunError,
+    error: AnthropicBetaManagedAgentsWorkflowRunErrorObject,
     id: String,
     processedAt: String,
     kind: AnthropicBetaManagedAgentsWorkflowRunErrorEvent.Kind,

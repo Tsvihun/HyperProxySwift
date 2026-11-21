@@ -15,6 +15,7 @@ public struct ElevenLabsGetKnowledgeBaseFolderResponseModel: Codable, Sendable {
   public var activeSyncJob: ElevenLabsKbExternalSyncJob?
   public var autoSyncInfo: ElevenLabsAutoSyncInfo?
   public var childrenCount: Int
+  public var chunkingOverride: ElevenLabsChunkingOverride?
   public var documentCount: Int
   public var externalSyncInfo: ElevenLabsExternalFolderSyncInfo?
   public var folderParentId: String?
@@ -37,6 +38,7 @@ public struct ElevenLabsGetKnowledgeBaseFolderResponseModel: Codable, Sendable {
     kind: ElevenLabsFolderKind = .folder,
     activeSyncJob: ElevenLabsKbExternalSyncJob? = nil,
     autoSyncInfo: ElevenLabsAutoSyncInfo? = nil,
+    chunkingOverride: ElevenLabsChunkingOverride? = nil,
     externalSyncInfo: ElevenLabsExternalFolderSyncInfo? = nil,
     folderParentId: String? = nil,
     folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentResponseModel]? = nil,
@@ -46,6 +48,7 @@ public struct ElevenLabsGetKnowledgeBaseFolderResponseModel: Codable, Sendable {
     self.activeSyncJob = activeSyncJob
     self.autoSyncInfo = autoSyncInfo
     self.childrenCount = childrenCount
+    self.chunkingOverride = chunkingOverride
     self.documentCount = documentCount
     self.externalSyncInfo = externalSyncInfo
     self.folderParentId = folderParentId
@@ -63,6 +66,7 @@ public struct ElevenLabsGetKnowledgeBaseFolderResponseModel: Codable, Sendable {
     case activeSyncJob = "active_sync_job"
     case autoSyncInfo = "auto_sync_info"
     case childrenCount = "children_count"
+    case chunkingOverride = "chunking_override"
     case documentCount = "document_count"
     case externalSyncInfo = "external_sync_info"
     case folderParentId = "folder_parent_id"

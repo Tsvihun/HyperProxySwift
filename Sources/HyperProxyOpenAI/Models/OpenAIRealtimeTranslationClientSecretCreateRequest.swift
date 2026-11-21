@@ -28,11 +28,11 @@ public struct OpenAIRealtimeTranslationClientSecretCreateRequest: Codable, Senda
   }
 
   public struct ExpiresAfter: Codable, Sendable {
-    public var anchor: OpenAIRealtimeTranslationClientSecretCreateRequest.ExpiresAfter.Anchor?
+    public var anchor: OpenAICreatedAtAnchor?
     public var seconds: Int64?
 
     public init(
-      anchor: OpenAIRealtimeTranslationClientSecretCreateRequest.ExpiresAfter.Anchor? = nil,
+      anchor: OpenAICreatedAtAnchor? = nil,
       seconds: Int64? = nil
     ) {
       self.anchor = anchor
@@ -42,12 +42,6 @@ public struct OpenAIRealtimeTranslationClientSecretCreateRequest: Codable, Senda
     enum CodingKeys: String, CodingKey {
       case anchor
       case seconds
-    }
-
-    public enum Anchor: String, Codable,
-      Hashable, Sendable
-    {
-      case createdAt = "created_at"
     }
   }
 }

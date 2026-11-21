@@ -10,23 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsSkillNotFoundDeploymentPausedReasonError: Codable, Sendable
-{
-  public var kind: AnthropicBetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.Kind
-
-  public init(
-    kind: AnthropicBetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.Kind
-  ) {
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case skillNotFoundError = "skill_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsSkillNotFoundDeploymentPausedReasonError =
+  AnthropicBetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorObject

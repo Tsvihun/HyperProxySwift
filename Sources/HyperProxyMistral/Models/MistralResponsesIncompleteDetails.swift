@@ -25,6 +25,8 @@ public struct MistralResponsesIncompleteDetails: Codable, Sendable {
 
   public enum Reason: String, Codable, Hashable, Sendable {
     case maxOutputTokens = "max_output_tokens"
+    case maxMessages = "max_messages"
     case contentFilter = "content_filter"
+    case steered = "steered"
   }
 }

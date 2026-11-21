@@ -13,6 +13,26 @@ import Foundation
 
 /// Discoverable calls for every operation in the official provider snapshot.
 extension HyperProxyProviderService where Operation == PerplexityOperation {
+  /// `POST orchestrator/v1/chat/completions`
+  public var gatewayCreateChatCompletion: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.gatewayCreateChatCompletion)
+  }
+  /// `POST orchestrator/v1/messages`
+  public var gatewayCreateMessage: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.gatewayCreateMessage)
+  }
+  /// `GET orchestrator/v1/models`
+  public var gatewayListModels: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.gatewayListModels)
+  }
+  /// `GET orchestrator/v1/models/{model}`
+  public var gatewayRetrieveModel: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.gatewayRetrieveModel)
+  }
+  /// `POST orchestrator/v1/responses`
+  public var gatewayCreateResponse: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.gatewayCreateResponse)
+  }
   /// `POST search`
   public var searchSearchPost: HyperProxyProviderCall<PerplexityOperation> {
     self.call(.searchSearchPost)
@@ -71,6 +91,10 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
   public var cancelBatch: HyperProxyProviderCall<PerplexityOperation> {
     self.call(.cancelBatch)
   }
+  /// `POST v1/context`
+  public var context: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.context)
+  }
   /// `POST v1/contextualizedembeddings`
   public var contextualizedEmbeddingsV1ContextualizedembeddingsPost:
     HyperProxyProviderCall<PerplexityOperation>
@@ -108,6 +132,50 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
   /// `GET v1/models`
   public var modelsList: HyperProxyProviderCall<PerplexityOperation> {
     self.call(.modelsList)
+  }
+  /// `GET v1/monitors`
+  public var listMonitors: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.listMonitors)
+  }
+  /// `POST v1/monitors`
+  public var createMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.createMonitor)
+  }
+  /// `DELETE v1/monitors/{monitor_id}`
+  public var deleteMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.deleteMonitor)
+  }
+  /// `GET v1/monitors/{monitor_id}`
+  public var getMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.getMonitor)
+  }
+  /// `PATCH v1/monitors/{monitor_id}`
+  public var updateMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.updateMonitor)
+  }
+  /// `POST v1/monitors/{monitor_id}/pause`
+  public var pauseMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.pauseMonitor)
+  }
+  /// `POST v1/monitors/{monitor_id}/resume`
+  public var resumeMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.resumeMonitor)
+  }
+  /// `POST v1/monitors/{monitor_id}/run`
+  public var runMonitor: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.runMonitor)
+  }
+  /// `GET v1/monitors/{monitor_id}/runs`
+  public var listMonitorRuns: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.listMonitorRuns)
+  }
+  /// `GET v1/monitors/{monitor_id}/runs/{run_id}`
+  public var getMonitorRun: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.getMonitorRun)
+  }
+  /// `POST v1/monitors/{monitor_id}/webhook/test`
+  public var testMonitorWebhook: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.testMonitorWebhook)
   }
   /// `POST v1/search`
   public var searchCreate: HyperProxyProviderCall<PerplexityOperation> {

@@ -22,6 +22,8 @@ public struct PerplexityResponsesRequest: Codable, Sendable {
   public var models: [String]?
   public var previousResponseId: String?
   public var profile: PerplexityProfileReference?
+  public var promptCacheKey: String?
+  public var promptCacheOptions: PerplexityPromptCacheOptions?
   public var reasoning: PerplexityReasoningConfig?
   public var responseFormat: PerplexityResponseFormat?
   public var skills: [PerplexitySkill]?
@@ -44,6 +46,8 @@ public struct PerplexityResponsesRequest: Codable, Sendable {
     models: [String]? = nil,
     previousResponseId: String? = nil,
     profile: PerplexityProfileReference? = nil,
+    promptCacheKey: String? = nil,
+    promptCacheOptions: PerplexityPromptCacheOptions? = nil,
     reasoning: PerplexityReasoningConfig? = nil,
     responseFormat: PerplexityResponseFormat? = nil,
     skills: [PerplexitySkill]? = nil,
@@ -65,6 +69,8 @@ public struct PerplexityResponsesRequest: Codable, Sendable {
     self.models = models
     self.previousResponseId = previousResponseId
     self.profile = profile
+    self.promptCacheKey = promptCacheKey
+    self.promptCacheOptions = promptCacheOptions
     self.reasoning = reasoning
     self.responseFormat = responseFormat
     self.skills = skills
@@ -88,6 +94,8 @@ public struct PerplexityResponsesRequest: Codable, Sendable {
     case models
     case previousResponseId = "previous_response_id"
     case profile
+    case promptCacheKey = "prompt_cache_key"
+    case promptCacheOptions = "prompt_cache_options"
     case reasoning
     case responseFormat = "response_format"
     case skills

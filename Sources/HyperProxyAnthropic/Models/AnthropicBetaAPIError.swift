@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaAPIError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaAPIError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaAPIError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case apiError = "api_error"
-  }
-}
+public typealias AnthropicBetaAPIError = AnthropicBetaAPIErrorObject

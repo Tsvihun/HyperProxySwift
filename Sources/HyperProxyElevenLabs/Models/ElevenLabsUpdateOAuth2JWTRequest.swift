@@ -15,8 +15,10 @@ public struct ElevenLabsUpdateOAuth2JWTRequest: Codable, Sendable {
   public var audience: String?
   public var authType: ElevenLabsOauth2JwtAuthType?
   public var expirationSeconds: Int?
+  public var extraHeaders: [String: String]?
   public var extraParams: [String: String]?
   public var issuer: String?
+  public var jwtUsage: ElevenLabsUpdateOAuth2JWTRequest.JwtUsage?
   public var keyId: String?
   public var provider: String?
   public var scopes: [String]?
@@ -29,8 +31,10 @@ public struct ElevenLabsUpdateOAuth2JWTRequest: Codable, Sendable {
     audience: String? = nil,
     authType: ElevenLabsOauth2JwtAuthType? = nil,
     expirationSeconds: Int? = nil,
+    extraHeaders: [String: String]? = nil,
     extraParams: [String: String]? = nil,
     issuer: String? = nil,
+    jwtUsage: ElevenLabsUpdateOAuth2JWTRequest.JwtUsage? = nil,
     keyId: String? = nil,
     provider: String? = nil,
     scopes: [String]? = nil,
@@ -42,8 +46,10 @@ public struct ElevenLabsUpdateOAuth2JWTRequest: Codable, Sendable {
     self.audience = audience
     self.authType = authType
     self.expirationSeconds = expirationSeconds
+    self.extraHeaders = extraHeaders
     self.extraParams = extraParams
     self.issuer = issuer
+    self.jwtUsage = jwtUsage
     self.keyId = keyId
     self.provider = provider
     self.scopes = scopes
@@ -57,8 +63,10 @@ public struct ElevenLabsUpdateOAuth2JWTRequest: Codable, Sendable {
     case audience
     case authType = "auth_type"
     case expirationSeconds = "expiration_seconds"
+    case extraHeaders = "extra_headers"
     case extraParams = "extra_params"
     case issuer
+    case jwtUsage = "jwt_usage"
     case keyId = "key_id"
     case provider
     case scopes
@@ -74,6 +82,14 @@ public struct ElevenLabsUpdateOAuth2JWTRequest: Codable, Sendable {
     case rs256 = "RS256"
     case rs384 = "RS384"
     case rs512 = "RS512"
+    case ps256 = "PS256"
+    case ps384 = "PS384"
+    case ps512 = "PS512"
+  }
+
+  public enum JwtUsage: String, Codable, Hashable, Sendable {
+    case authorizationGrant = "authorization_grant"
+    case clientAuthentication = "client_authentication"
   }
 
   public enum TokenResponseField: String, Codable, Hashable, Sendable {

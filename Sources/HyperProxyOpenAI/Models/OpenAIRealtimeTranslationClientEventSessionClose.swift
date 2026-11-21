@@ -15,7 +15,7 @@ public struct OpenAIRealtimeTranslationClientEventSessionClose: Codable, Sendabl
   public var kind: OpenAIRealtimeTranslationClientEventSessionClose.Kind
 
   public init(
-    kind: OpenAIRealtimeTranslationClientEventSessionClose.Kind,
+    kind: OpenAIRealtimeTranslationClientEventSessionClose.Kind = .sessionClose,
     eventId: String? = nil
   ) {
     self.eventId = eventId
@@ -27,9 +27,7 @@ public struct OpenAIRealtimeTranslationClientEventSessionClose: Codable, Sendabl
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case sessionClose = "session.close"
   }
 }

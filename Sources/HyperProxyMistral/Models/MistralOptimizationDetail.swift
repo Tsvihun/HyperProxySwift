@@ -14,6 +14,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
   public var algorithm: String
   public var createdAt: String
   public var creatorId: String
+  public var creatorType: MistralPrincipalType?
   public var deletedAt: String?
   public var description: String?
   public var evaluation: MistralOptimizationReference?
@@ -43,6 +44,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
     source: String,
     status: String,
     updatedAt: String,
+    creatorType: MistralPrincipalType? = nil,
     description: String? = nil,
     evaluation: MistralOptimizationReference? = nil,
     evaluationId: String? = nil,
@@ -57,6 +59,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
     self.algorithm = algorithm
     self.createdAt = createdAt
     self.creatorId = creatorId
+    self.creatorType = creatorType
     self.deletedAt = deletedAt
     self.description = description
     self.evaluation = evaluation
@@ -80,6 +83,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
     case algorithm
     case createdAt = "created_at"
     case creatorId = "creator_id"
+    case creatorType = "creator_type"
     case deletedAt = "deleted_at"
     case description
     case evaluation

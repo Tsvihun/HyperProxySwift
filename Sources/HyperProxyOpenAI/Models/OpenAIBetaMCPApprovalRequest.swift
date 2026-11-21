@@ -16,14 +16,14 @@ public struct OpenAIBetaMCPApprovalRequest: Codable, Sendable {
   public var id: String
   public var name: String
   public var serverLabel: String
-  public var kind: OpenAIBetaMCPApprovalRequest.Kind
+  public var kind: OpenAIMcpApprovalRequestKind
 
   public init(
     arguments: String,
     id: String,
     name: String,
     serverLabel: String,
-    kind: OpenAIBetaMCPApprovalRequest.Kind,
+    kind: OpenAIMcpApprovalRequestKind = .mcpApprovalRequest,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent
@@ -41,9 +41,5 @@ public struct OpenAIBetaMCPApprovalRequest: Codable, Sendable {
     case name
     case serverLabel = "server_label"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpApprovalRequest = "mcp_approval_request"
   }
 }

@@ -14,20 +14,22 @@ public struct OpenAIImagesResponse: Codable, Sendable {
   public var background: OpenAIImagesResponse.Background?
   public var created: Int
   public var data: [OpenAIImage]?
-  public var outputFormat: OpenAIImagesResponse.OutputFormat?
+  public var outputFormat: OpenAIImagesApiOutputFormat?
   public var quality: OpenAIImagesResponse.Quality?
   public var safetyIdentifier: String?
   public var size: OpenAIImagesResponse.Size?
+  public var svgUsage: OpenAISvgUsage?
   public var usage: OpenAIImageGenUsage?
 
   public init(
     created: Int,
     background: OpenAIImagesResponse.Background? = nil,
     data: [OpenAIImage]? = nil,
-    outputFormat: OpenAIImagesResponse.OutputFormat? = nil,
+    outputFormat: OpenAIImagesApiOutputFormat? = nil,
     quality: OpenAIImagesResponse.Quality? = nil,
     safetyIdentifier: String? = nil,
     size: OpenAIImagesResponse.Size? = nil,
+    svgUsage: OpenAISvgUsage? = nil,
     usage: OpenAIImageGenUsage? = nil
   ) {
     self.background = background
@@ -37,6 +39,7 @@ public struct OpenAIImagesResponse: Codable, Sendable {
     self.quality = quality
     self.safetyIdentifier = safetyIdentifier
     self.size = size
+    self.svgUsage = svgUsage
     self.usage = usage
   }
 
@@ -48,18 +51,13 @@ public struct OpenAIImagesResponse: Codable, Sendable {
     case quality
     case safetyIdentifier = "safety_identifier"
     case size
+    case svgUsage = "svg_usage"
     case usage
   }
 
   public enum Background: String, Codable, Hashable, Sendable {
     case transparent = "transparent"
     case opaque = "opaque"
-  }
-
-  public enum OutputFormat: String, Codable, Hashable, Sendable {
-    case png = "png"
-    case webp = "webp"
-    case jpeg = "jpeg"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {

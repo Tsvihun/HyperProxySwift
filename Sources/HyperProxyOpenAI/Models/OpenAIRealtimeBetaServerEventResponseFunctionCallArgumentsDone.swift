@@ -18,7 +18,7 @@ public struct OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDone: Co
   public var name: String
   public var outputIndex: Int
   public var responseId: String
-  public var kind: OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDone.Kind
+  public var kind: OpenAIResponseFunctionCallArgumentsDoneKind
 
   public init(
     arguments: String,
@@ -28,7 +28,7 @@ public struct OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDone: Co
     name: String,
     outputIndex: Int,
     responseId: String,
-    kind: OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDone.Kind
+    kind: OpenAIResponseFunctionCallArgumentsDoneKind = .responseFunctionCallArgumentsDone
   ) {
     self.arguments = arguments
     self.callId = callId
@@ -49,11 +49,5 @@ public struct OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDone: Co
     case outputIndex = "output_index"
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case responseFunctionCallArgumentsDone = "response.function_call_arguments.done"
   }
 }

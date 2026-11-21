@@ -10,26 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsSessionResourceNotFoundRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsSessionResourceNotFoundRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsSessionResourceNotFoundRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case sessionResourceNotFoundError = "session_resource_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsSessionResourceNotFoundRunError =
+  AnthropicBetaManagedAgentsSessionResourceNotFoundRunErrorObject

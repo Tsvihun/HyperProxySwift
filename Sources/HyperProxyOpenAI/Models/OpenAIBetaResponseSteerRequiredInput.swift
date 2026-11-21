@@ -88,12 +88,12 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
   public struct RequiredFunctionToolCallOutput: Codable, Sendable {
     public var callId: String
     public var name: String
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredFunctionToolCallOutput.Kind
+    public var kind: OpenAIFunctionCallOutputKind
 
     public init(
       callId: String,
       name: String,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredFunctionToolCallOutput.Kind
+      kind: OpenAIFunctionCallOutputKind = .functionCallOutput
     ) {
       self.callId = callId
       self.name = name
@@ -105,19 +105,15 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
       case name
       case kind = "type"
     }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case functionCallOutput = "function_call_output"
-    }
   }
 
   public struct RequiredCustomToolCallOutput: Codable, Sendable {
     public var callId: String
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredCustomToolCallOutput.Kind
+    public var kind: OpenAICustomToolCallOutputKind
 
     public init(
       callId: String,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredCustomToolCallOutput.Kind
+      kind: OpenAICustomToolCallOutputKind = .customToolCallOutput
     ) {
       self.callId = callId
       self.kind = kind
@@ -126,20 +122,16 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case callId = "call_id"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case customToolCallOutput = "custom_tool_call_output"
     }
   }
 
   public struct RequiredComputerToolCallOutput: Codable, Sendable {
     public var callId: String
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredComputerToolCallOutput.Kind
+    public var kind: OpenAIComputerCallOutputKind
 
     public init(
       callId: String,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredComputerToolCallOutput.Kind
+      kind: OpenAIComputerCallOutputKind = .computerCallOutput
     ) {
       self.callId = callId
       self.kind = kind
@@ -148,20 +140,16 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case callId = "call_id"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case computerCallOutput = "computer_call_output"
     }
   }
 
   public struct RequiredShellToolCallOutput: Codable, Sendable {
     public var callId: String
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredShellToolCallOutput.Kind
+    public var kind: OpenAIShellCallOutputKind
 
     public init(
       callId: String,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredShellToolCallOutput.Kind
+      kind: OpenAIShellCallOutputKind = .shellCallOutput
     ) {
       self.callId = callId
       self.kind = kind
@@ -170,20 +158,16 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case callId = "call_id"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case shellCallOutput = "shell_call_output"
     }
   }
 
   public struct RequiredApplyPatchToolCallOutput: Codable, Sendable {
     public var callId: String
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredApplyPatchToolCallOutput.Kind
+    public var kind: OpenAIApplyPatchCallOutputKind
 
     public init(
       callId: String,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredApplyPatchToolCallOutput.Kind
+      kind: OpenAIApplyPatchCallOutputKind = .applyPatchCallOutput
     ) {
       self.callId = callId
       self.kind = kind
@@ -193,21 +177,17 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
       case callId = "call_id"
       case kind = "type"
     }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case applyPatchCallOutput = "apply_patch_call_output"
-    }
   }
 
   public struct RequiredToolSearchOutput: Codable, Sendable {
     public var callId: String
-    public var execution: OpenAIBetaResponseSteerRequiredInput.RequiredToolSearchOutput.Execution
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredToolSearchOutput.Kind
+    public var execution: OpenAIClientExecution
+    public var kind: OpenAIToolSearchOutputKind
 
     public init(
       callId: String,
-      execution: OpenAIBetaResponseSteerRequiredInput.RequiredToolSearchOutput.Execution,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredToolSearchOutput.Kind
+      execution: OpenAIClientExecution = .client,
+      kind: OpenAIToolSearchOutputKind = .toolSearchOutput
     ) {
       self.callId = callId
       self.execution = execution
@@ -219,23 +199,15 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
       case execution
       case kind = "type"
     }
-
-    public enum Execution: String, Codable, Hashable, Sendable {
-      case client = "client"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case toolSearchOutput = "tool_search_output"
-    }
   }
 
   public struct RequiredMCPApprovalResponse: Codable, Sendable {
     public var approvalRequestId: String
-    public var kind: OpenAIBetaResponseSteerRequiredInput.RequiredMCPApprovalResponse.Kind
+    public var kind: OpenAIMcpApprovalResponseKind
 
     public init(
       approvalRequestId: String,
-      kind: OpenAIBetaResponseSteerRequiredInput.RequiredMCPApprovalResponse.Kind
+      kind: OpenAIMcpApprovalResponseKind = .mcpApprovalResponse
     ) {
       self.approvalRequestId = approvalRequestId
       self.kind = kind
@@ -244,10 +216,6 @@ public enum OpenAIBetaResponseSteerRequiredInput: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case approvalRequestId = "approval_request_id"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case mcpApprovalResponse = "mcp_approval_response"
     }
   }
 }

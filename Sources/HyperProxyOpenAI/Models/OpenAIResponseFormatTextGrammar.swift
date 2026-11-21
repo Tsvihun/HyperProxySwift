@@ -16,7 +16,7 @@ public struct OpenAIResponseFormatTextGrammar: Codable, Sendable {
 
   public init(
     grammar: String,
-    kind: OpenAIResponseFormatTextGrammar.Kind
+    kind: OpenAIResponseFormatTextGrammar.Kind = .grammar
   ) {
     self.grammar = grammar
     self.kind = kind

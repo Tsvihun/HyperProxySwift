@@ -14,6 +14,7 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
   public var agentMetadata: ElevenLabsAgentMetadata?
   public var contextualUpdateInfo: ElevenLabsContextualUpdateInfo?
   public var conversationTurnMetrics: ElevenLabsConversationTurnMetrics?
+  public var createdAtUnixMs: Int?
   public var feedback: ElevenLabsUserFeedback?
   public var fileInput: ElevenLabsConversationHistoryTranscriptFileInputResponseModel?
   public var fileInputs: [ElevenLabsConversationHistoryTranscriptFileInputResponseModel]?
@@ -46,6 +47,7 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
     agentMetadata: ElevenLabsAgentMetadata? = nil,
     contextualUpdateInfo: ElevenLabsContextualUpdateInfo? = nil,
     conversationTurnMetrics: ElevenLabsConversationTurnMetrics? = nil,
+    createdAtUnixMs: Int? = nil,
     feedback: ElevenLabsUserFeedback? = nil,
     fileInput: ElevenLabsConversationHistoryTranscriptFileInputResponseModel? = nil,
     fileInputs: [ElevenLabsConversationHistoryTranscriptFileInputResponseModel]? = nil,
@@ -73,6 +75,7 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
     self.agentMetadata = agentMetadata
     self.contextualUpdateInfo = contextualUpdateInfo
     self.conversationTurnMetrics = conversationTurnMetrics
+    self.createdAtUnixMs = createdAtUnixMs
     self.feedback = feedback
     self.fileInput = fileInput
     self.fileInputs = fileInputs
@@ -104,6 +107,7 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
     case agentMetadata = "agent_metadata"
     case contextualUpdateInfo = "contextual_update_info"
     case conversationTurnMetrics = "conversation_turn_metrics"
+    case createdAtUnixMs = "created_at_unix_ms"
     case feedback
     case fileInput = "file_input"
     case fileInputs = "file_inputs"

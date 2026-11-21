@@ -88,11 +88,11 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
 
       public struct ImageUrl: Codable, Sendable {
         public var imageUrl: OpenAICreateModerationRequest.Input.Variant.ImageUrl.ImageUrlValue
-        public var kind: OpenAICreateModerationRequest.Input.Variant.ImageUrl.Kind
+        public var kind: OpenAIImageUrlKind
 
         public init(
           imageUrl: OpenAICreateModerationRequest.Input.Variant.ImageUrl.ImageUrlValue,
-          kind: OpenAICreateModerationRequest.Input.Variant.ImageUrl.Kind
+          kind: OpenAIImageUrlKind = .imageUrl
         ) {
           self.imageUrl = imageUrl
           self.kind = kind
@@ -116,21 +116,15 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
             case url
           }
         }
-
-        public enum Kind: String, Codable, Hashable,
-          Sendable
-        {
-          case imageUrl = "image_url"
-        }
       }
 
       public struct Text: Codable, Sendable {
         public var text: String
-        public var kind: OpenAICreateModerationRequest.Input.Variant.Text.Kind
+        public var kind: OpenAITextKind
 
         public init(
           text: String,
-          kind: OpenAICreateModerationRequest.Input.Variant.Text.Kind
+          kind: OpenAITextKind = .text
         ) {
           self.text = text
           self.kind = kind
@@ -140,12 +134,6 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
           case text
           case kind = "type"
         }
-
-        public enum Kind: String, Codable, Hashable,
-          Sendable
-        {
-          case text = "text"
-        }
       }
     }
   }
@@ -153,6 +141,7 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
   public enum Model: RawRepresentable, Codable, Hashable, Sendable {
     case omniModerationLatest
     case omniModeration2024_09_26
+    case omniModerationCsamLatest
     case textModerationLatest
     case textModerationStable
     case custom(String)
@@ -163,6 +152,8 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
         self = .omniModerationLatest
       case "omni-moderation-2024-09-26":
         self = .omniModeration2024_09_26
+      case "omni-moderation-csam-latest":
+        self = .omniModerationCsamLatest
       case "text-moderation-latest":
         self = .textModerationLatest
       case "text-moderation-stable":
@@ -178,6 +169,8 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
         return "omni-moderation-latest"
       case .omniModeration2024_09_26:
         return "omni-moderation-2024-09-26"
+      case .omniModerationCsamLatest:
+        return "omni-moderation-csam-latest"
       case .textModerationLatest:
         return "text-moderation-latest"
       case .textModerationStable:
@@ -200,6 +193,7 @@ public struct OpenAICreateModerationRequest: Codable, Sendable {
     public enum Preset: String, Codable, Hashable, Sendable {
       case omniModerationLatest = "omni-moderation-latest"
       case omniModeration2024_09_26 = "omni-moderation-2024-09-26"
+      case omniModerationCsamLatest = "omni-moderation-csam-latest"
       case textModerationLatest = "text-moderation-latest"
       case textModerationStable = "text-moderation-stable"
     }

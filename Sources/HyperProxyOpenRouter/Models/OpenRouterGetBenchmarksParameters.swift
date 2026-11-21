@@ -82,9 +82,18 @@ public struct OpenRouterGetBenchmarksParameters: Codable, Sendable {
   }
 
   public enum TaskType: String, Codable, Hashable, Sendable {
-    case coding = "coding"
     case intelligence = "intelligence"
+    case coding = "coding"
     case agentic = "agentic"
+    case financeAndAccounting = "finance-and-accounting"
+    case strategyAndOps = "strategy-and-ops"
+    case legal = "legal"
+    case healthcareAndMedical = "healthcare-and-medical"
+    case engineering = "engineering"
+    case economics = "economics"
+    case cyber = "cyber"
+    case multilingual = "multilingual"
+    case decision = "decision"
     case search = "search"
   }
 }

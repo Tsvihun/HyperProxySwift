@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAICreateResponse: Codable, Sendable {
   public var accessPrograms: OpenAIAccessProgramsParam?
   public var background: Bool?
+  public var backgroundOptions: OpenAIBackgroundOptionsParam?
   public var contextManagement: [OpenAIContextManagementParam]?
   public var conversation: OpenAIConversationParam?
   public var image: OpenAIImageOptionsParam?
@@ -48,6 +49,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
   public init(
     accessPrograms: OpenAIAccessProgramsParam? = nil,
     background: Bool? = nil,
+    backgroundOptions: OpenAIBackgroundOptionsParam? = nil,
     contextManagement: [OpenAIContextManagementParam]? = nil,
     conversation: OpenAIConversationParam? = nil,
     image: OpenAIImageOptionsParam? = nil,
@@ -82,6 +84,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
   ) {
     self.accessPrograms = accessPrograms
     self.background = background
+    self.backgroundOptions = backgroundOptions
     self.contextManagement = contextManagement
     self.conversation = conversation
     self.image = image
@@ -118,6 +121,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case accessPrograms = "access_programs"
     case background
+    case backgroundOptions = "background_options"
     case contextManagement = "context_management"
     case conversation
     case image
@@ -151,8 +155,9 @@ public struct OpenAICreateResponse: Codable, Sendable {
     case user
   }
 
-  public struct WithAccessProgramsAndContextManagementAndConversation: Codable, Sendable {
+  public struct WithAccessProgramsAndBackgroundOptionsAndContextManagement: Codable, Sendable {
     public var accessPrograms: OpenAIAccessProgramsParam?
+    public var backgroundOptions: OpenAIBackgroundOptionsParam?
     public var contextManagement: [OpenAIContextManagementParam]?
     public var conversation: OpenAIConversationParam?
     public var image: OpenAIImageOptionsParam?
@@ -172,6 +177,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
 
     public init(
       accessPrograms: OpenAIAccessProgramsParam? = nil,
+      backgroundOptions: OpenAIBackgroundOptionsParam? = nil,
       contextManagement: [OpenAIContextManagementParam]? = nil,
       conversation: OpenAIConversationParam? = nil,
       image: OpenAIImageOptionsParam? = nil,
@@ -190,6 +196,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
       truncation: OpenAICreateResponseTruncation? = nil
     ) {
       self.accessPrograms = accessPrograms
+      self.backgroundOptions = backgroundOptions
       self.contextManagement = contextManagement
       self.conversation = conversation
       self.image = image
@@ -210,6 +217,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
       case accessPrograms = "access_programs"
+      case backgroundOptions = "background_options"
       case contextManagement = "context_management"
       case conversation
       case image

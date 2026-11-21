@@ -14,15 +14,15 @@ public struct OpenAIWebhookBatchExpired: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookBatchExpired.DataValue
   public var id: String
-  public var object: OpenAIWebhookBatchExpired.Object?
+  public var object: OpenAIEventObject?
   public var kind: OpenAIWebhookBatchExpired.Kind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookBatchExpired.DataValue,
     id: String,
-    kind: OpenAIWebhookBatchExpired.Kind,
-    object: OpenAIWebhookBatchExpired.Object? = nil
+    kind: OpenAIWebhookBatchExpired.Kind = .batchExpired,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -39,6 +39,10 @@ public struct OpenAIWebhookBatchExpired: Codable, Sendable {
     case kind = "type"
   }
 
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case batchExpired = "batch.expired"
+  }
+
   public struct DataValue: Codable, Sendable {
     public var id: String
 
@@ -51,13 +55,5 @@ public struct OpenAIWebhookBatchExpired: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case id
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case batchExpired = "batch.expired"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

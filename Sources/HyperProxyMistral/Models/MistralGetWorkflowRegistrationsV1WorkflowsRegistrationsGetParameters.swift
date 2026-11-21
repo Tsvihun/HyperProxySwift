@@ -17,6 +17,7 @@ public struct MistralGetWorkflowRegistrationsV1WorkflowsRegistrationsGetParamete
   public var archived: Bool?
   public var availableInChatAssistant: Bool?
   public var cursor: String?
+  public var excludeTags: [String]?
   public var includeShared: Bool?
   public var limit: Int?
   public var taskQueue: String?
@@ -30,6 +31,7 @@ public struct MistralGetWorkflowRegistrationsV1WorkflowsRegistrationsGetParamete
     archived: Bool? = nil,
     availableInChatAssistant: Bool? = nil,
     cursor: String? = nil,
+    excludeTags: [String]? = nil,
     includeShared: Bool? = nil,
     limit: Int? = nil,
     taskQueue: String? = nil,
@@ -42,6 +44,7 @@ public struct MistralGetWorkflowRegistrationsV1WorkflowsRegistrationsGetParamete
     self.archived = archived
     self.availableInChatAssistant = availableInChatAssistant
     self.cursor = cursor
+    self.excludeTags = excludeTags
     self.includeShared = includeShared
     self.limit = limit
     self.taskQueue = taskQueue
@@ -56,6 +59,7 @@ public struct MistralGetWorkflowRegistrationsV1WorkflowsRegistrationsGetParamete
     case archived
     case availableInChatAssistant = "available_in_chat_assistant"
     case cursor
+    case excludeTags = "exclude_tags"
     case includeShared = "include_shared"
     case limit
     case taskQueue = "task_queue"

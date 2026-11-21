@@ -15,8 +15,8 @@ public struct OpenAIVectorStoreExpirationAfter: Codable, Sendable {
   public var days: Int
 
   public init(
-    anchor: OpenAIVectorStoreExpirationAfter.Anchor,
-    days: Int
+    days: Int,
+    anchor: OpenAIVectorStoreExpirationAfter.Anchor = .lastActiveAt
   ) {
     self.anchor = anchor
     self.days = days

@@ -52,7 +52,7 @@ public enum OpenAIRealtimeTruncation: Codable, Sendable {
 
     public init(
       retentionRatio: Double,
-      kind: OpenAIRealtimeTruncation.RetentionRatioTruncation.Kind,
+      kind: OpenAIRealtimeTruncation.RetentionRatioTruncation.Kind = .retentionRatio,
       tokenLimits: OpenAIRealtimeTruncation.RetentionRatioTruncation.TokenLimits? = nil
     ) {
       self.retentionRatio = retentionRatio
@@ -64,10 +64,6 @@ public enum OpenAIRealtimeTruncation: Codable, Sendable {
       case retentionRatio = "retention_ratio"
       case tokenLimits = "token_limits"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case retentionRatio = "retention_ratio"
     }
 
     public struct TokenLimits: Codable, Sendable {
@@ -82,6 +78,10 @@ public enum OpenAIRealtimeTruncation: Codable, Sendable {
       enum CodingKeys: String, CodingKey {
         case postInstructions = "post_instructions"
       }
+    }
+
+    public enum Kind: String, Codable, Hashable, Sendable {
+      case retentionRatio = "retention_ratio"
     }
   }
 }

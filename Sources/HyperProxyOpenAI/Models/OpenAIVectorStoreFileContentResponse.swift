@@ -20,7 +20,7 @@ public struct OpenAIVectorStoreFileContentResponse: Codable, Sendable {
     data: [OpenAIVectorStoreFileContentResponse.DataElement],
     hasMore: Bool,
     nextPage: String?,
-    object: OpenAIVectorStoreFileContentResponse.Object
+    object: OpenAIVectorStoreFileContentResponse.Object = .vectorStoreFileContentPage
   ) {
     self.data = data
     self.hasMore = hasMore
@@ -33,6 +33,10 @@ public struct OpenAIVectorStoreFileContentResponse: Codable, Sendable {
     case hasMore = "has_more"
     case nextPage = "next_page"
     case object
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case vectorStoreFileContentPage = "vector_store.file_content.page"
   }
 
   public struct DataElement: Codable, Sendable {
@@ -51,9 +55,5 @@ public struct OpenAIVectorStoreFileContentResponse: Codable, Sendable {
       case text
       case kind = "type"
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case vectorStoreFileContentPage = "vector_store.file_content.page"
   }
 }

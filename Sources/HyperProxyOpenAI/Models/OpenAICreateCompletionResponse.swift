@@ -24,7 +24,7 @@ public struct OpenAICreateCompletionResponse: Codable, Sendable {
     created: Int,
     id: String,
     model: String,
-    object: OpenAICreateCompletionResponse.Object,
+    object: OpenAICreateCompletionResponse.Object = .textCompletion,
     systemFingerprint: String? = nil,
     usage: OpenAICompletionUsage? = nil
   ) {

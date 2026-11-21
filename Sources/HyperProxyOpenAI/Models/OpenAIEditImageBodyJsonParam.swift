@@ -12,6 +12,9 @@ import HyperProxyCore
 
 public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
   public var background: OpenAIEditImageBodyJsonParam.Background?
+  public var complexity: OpenAIComplexity?
+  public var frameCount: Int?
+  public var frameDurationMs: Int?
   public var images: [OpenAIImageRefParam]
   public var inputFidelity: OpenAIEditImageBodyJsonParam.InputFidelity?
   public var markup: OpenAIImageRefParam?
@@ -20,19 +23,23 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
   public var moderation: OpenAIEditImageBodyJsonParam.Moderation?
   public var n: Int?
   public var outputCompression: Int?
-  public var outputFormat: OpenAIEditImageBodyJsonParam.OutputFormat?
+  public var outputFormat: OpenAIImagesApiOutputFormat?
   public var partialImages: Int?
   public var prompt: String
   public var quality: OpenAIEditImageBodyJsonParam.Quality?
   public var safetyIdentifier: String?
   public var size: OpenAIEditImageBodyJsonParam.Size?
   public var stream: Bool?
+  public var svg: OpenAISvgParam?
   public var user: String?
 
   public init(
     images: [OpenAIImageRefParam],
     prompt: String,
     background: OpenAIEditImageBodyJsonParam.Background? = nil,
+    complexity: OpenAIComplexity? = nil,
+    frameCount: Int? = nil,
+    frameDurationMs: Int? = nil,
     inputFidelity: OpenAIEditImageBodyJsonParam.InputFidelity? = nil,
     markup: OpenAIImageRefParam? = nil,
     mask: OpenAIImageRefParam? = nil,
@@ -40,15 +47,19 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     moderation: OpenAIEditImageBodyJsonParam.Moderation? = nil,
     n: Int? = nil,
     outputCompression: Int? = nil,
-    outputFormat: OpenAIEditImageBodyJsonParam.OutputFormat? = nil,
+    outputFormat: OpenAIImagesApiOutputFormat? = nil,
     partialImages: Int? = nil,
     quality: OpenAIEditImageBodyJsonParam.Quality? = nil,
     safetyIdentifier: String? = nil,
     size: OpenAIEditImageBodyJsonParam.Size? = nil,
     stream: Bool? = nil,
+    svg: OpenAISvgParam? = nil,
     user: String? = nil
   ) {
     self.background = background
+    self.complexity = complexity
+    self.frameCount = frameCount
+    self.frameDurationMs = frameDurationMs
     self.images = images
     self.inputFidelity = inputFidelity
     self.markup = markup
@@ -64,11 +75,15 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     self.safetyIdentifier = safetyIdentifier
     self.size = size
     self.stream = stream
+    self.svg = svg
     self.user = user
   }
 
   enum CodingKeys: String, CodingKey {
     case background
+    case complexity
+    case frameCount = "frame_count"
+    case frameDurationMs = "frame_duration_ms"
     case images
     case inputFidelity = "input_fidelity"
     case markup
@@ -84,6 +99,7 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     case safetyIdentifier = "safety_identifier"
     case size
     case stream
+    case svg
     case user
   }
 
@@ -106,6 +122,8 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     case gptImage2_5Sunburst2026_09_08
     case gptImage2_5Flare
     case gptImage2_5Flare2026_09_08
+    case gptImage2_6Sunburst
+    case gptImage2_6Flare
     case gptImage1
     case gptImage1Mini
     case chatgptImageLatest
@@ -127,6 +145,10 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
         self = .gptImage2_5Flare
       case "gpt-image-2.5-flare-2026-09-08":
         self = .gptImage2_5Flare2026_09_08
+      case "gpt-image-2.6-sunburst":
+        self = .gptImage2_6Sunburst
+      case "gpt-image-2.6-flare":
+        self = .gptImage2_6Flare
       case "gpt-image-1":
         self = .gptImage1
       case "gpt-image-1-mini":
@@ -154,6 +176,10 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
         return "gpt-image-2.5-flare"
       case .gptImage2_5Flare2026_09_08:
         return "gpt-image-2.5-flare-2026-09-08"
+      case .gptImage2_6Sunburst:
+        return "gpt-image-2.6-sunburst"
+      case .gptImage2_6Flare:
+        return "gpt-image-2.6-flare"
       case .gptImage1:
         return "gpt-image-1"
       case .gptImage1Mini:
@@ -183,6 +209,8 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
       case gptImage2_5Sunburst2026_09_08 = "gpt-image-2.5-sunburst-2026-09-08"
       case gptImage2_5Flare = "gpt-image-2.5-flare"
       case gptImage2_5Flare2026_09_08 = "gpt-image-2.5-flare-2026-09-08"
+      case gptImage2_6Sunburst = "gpt-image-2.6-sunburst"
+      case gptImage2_6Flare = "gpt-image-2.6-flare"
       case gptImage1 = "gpt-image-1"
       case gptImage1Mini = "gpt-image-1-mini"
       case chatgptImageLatest = "chatgpt-image-latest"
@@ -192,12 +220,6 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
   public enum Moderation: String, Codable, Hashable, Sendable {
     case low = "low"
     case auto = "auto"
-  }
-
-  public enum OutputFormat: String, Codable, Hashable, Sendable {
-    case png = "png"
-    case jpeg = "jpeg"
-    case webp = "webp"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {

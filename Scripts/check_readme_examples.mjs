@@ -94,7 +94,9 @@ reader = CodeReader(); reader.feed(open(sys.argv[1]).read()); print(json.dumps(r
   addDocument(website, blocks);
 }
 
-const bin = spawnSync('swift', ['build', '--show-bin-path'], { cwd: root, encoding: 'utf8' });
+const buildArgs = ['build', '--show-bin-path'];
+if (process.env.SWIFT_BUILD_SYSTEM) buildArgs.push('--build-system', process.env.SWIFT_BUILD_SYSTEM);
+const bin = spawnSync('swift', buildArgs, { cwd: root, encoding: 'utf8' });
 if (bin.status !== 0) throw new Error(bin.stderr || 'Cannot locate Swift build outputs');
 // SwiftPM's native builder uses Modules/, while the Swift 6.4 Xcode builder
 // places target-qualified .swiftmodule bundles directly beside the products.

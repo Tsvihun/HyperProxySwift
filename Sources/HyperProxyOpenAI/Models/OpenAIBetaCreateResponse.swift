@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIBetaCreateResponse: Codable, Sendable {
   public var accessPrograms: OpenAIBetaAccessProgramsParam?
   public var background: Bool?
+  public var backgroundOptions: OpenAIBetaBackgroundOptionsParam?
   public var contextManagement: [OpenAIBetaContextManagementParam]?
   public var conversation: OpenAIBetaConversationParam?
   public var image: OpenAIBetaImageOptionsParam?
@@ -49,6 +50,7 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
   public init(
     accessPrograms: OpenAIBetaAccessProgramsParam? = nil,
     background: Bool? = nil,
+    backgroundOptions: OpenAIBetaBackgroundOptionsParam? = nil,
     contextManagement: [OpenAIBetaContextManagementParam]? = nil,
     conversation: OpenAIBetaConversationParam? = nil,
     image: OpenAIBetaImageOptionsParam? = nil,
@@ -84,6 +86,7 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
   ) {
     self.accessPrograms = accessPrograms
     self.background = background
+    self.backgroundOptions = backgroundOptions
     self.contextManagement = contextManagement
     self.conversation = conversation
     self.image = image
@@ -121,6 +124,7 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case accessPrograms = "access_programs"
     case background
+    case backgroundOptions = "background_options"
     case contextManagement = "context_management"
     case conversation
     case image
@@ -155,8 +159,9 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
     case user
   }
 
-  public struct WithAccessProgramsAndContextManagementAndConversation: Codable, Sendable {
+  public struct WithAccessProgramsAndBackgroundOptionsAndContextManagement: Codable, Sendable {
     public var accessPrograms: OpenAIBetaAccessProgramsParam?
+    public var backgroundOptions: OpenAIBetaBackgroundOptionsParam?
     public var contextManagement: [OpenAIBetaContextManagementParam]?
     public var conversation: OpenAIBetaConversationParam?
     public var image: OpenAIBetaImageOptionsParam?
@@ -177,6 +182,7 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
 
     public init(
       accessPrograms: OpenAIBetaAccessProgramsParam? = nil,
+      backgroundOptions: OpenAIBetaBackgroundOptionsParam? = nil,
       contextManagement: [OpenAIBetaContextManagementParam]? = nil,
       conversation: OpenAIBetaConversationParam? = nil,
       image: OpenAIBetaImageOptionsParam? = nil,
@@ -196,6 +202,7 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
       truncation: OpenAIBetaCreateResponseTruncation? = nil
     ) {
       self.accessPrograms = accessPrograms
+      self.backgroundOptions = backgroundOptions
       self.contextManagement = contextManagement
       self.conversation = conversation
       self.image = image
@@ -217,6 +224,7 @@ public struct OpenAIBetaCreateResponse: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
       case accessPrograms = "access_programs"
+      case backgroundOptions = "background_options"
       case contextManagement = "context_management"
       case conversation
       case image

@@ -14,6 +14,7 @@ public struct OpenAIOrganizationSpendLimitResource: Codable, Sendable {
   public var currency: OpenAISpendLimitCurrency
   public var enforcement: OpenAISpendLimitEnforcement
   public var interval: OpenAISpendLimitInterval
+  public var notificationChannel: OpenAIEmailNotificationChannel
   public var object: OpenAIOrganizationSpendLimitResource.Object
   public var thresholdAmount: Int
 
@@ -21,12 +22,14 @@ public struct OpenAIOrganizationSpendLimitResource: Codable, Sendable {
     currency: OpenAISpendLimitCurrency,
     enforcement: OpenAISpendLimitEnforcement,
     interval: OpenAISpendLimitInterval,
+    notificationChannel: OpenAIEmailNotificationChannel,
     object: OpenAIOrganizationSpendLimitResource.Object,
     thresholdAmount: Int
   ) {
     self.currency = currency
     self.enforcement = enforcement
     self.interval = interval
+    self.notificationChannel = notificationChannel
     self.object = object
     self.thresholdAmount = thresholdAmount
   }
@@ -35,6 +38,7 @@ public struct OpenAIOrganizationSpendLimitResource: Codable, Sendable {
     case currency
     case enforcement
     case interval
+    case notificationChannel = "notification_channel"
     case object
     case thresholdAmount = "threshold_amount"
   }

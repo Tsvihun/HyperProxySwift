@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct AnthropicBetaMessageCreateParamsNonStreaming: Codable, Sendable {
   public var betas: [AnthropicBetaParam]?
+  public var billingPolicy: AnthropicBetaBillingPolicyParam?
   public var cacheControl: AnthropicBetaCacheControlEphemeralParam?
   public var compaction: AnthropicBetaCompactionConfigParam?
   public var container: AnthropicBetaMessageCreateParamsContainer?
@@ -43,6 +44,7 @@ public struct AnthropicBetaMessageCreateParamsNonStreaming: Codable, Sendable {
     messages: [AnthropicBetaMessageParam],
     model: AnthropicModelParam,
     betas: [AnthropicBetaParam]? = nil,
+    billingPolicy: AnthropicBetaBillingPolicyParam? = nil,
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,
     compaction: AnthropicBetaCompactionConfigParam? = nil,
     container: AnthropicBetaMessageCreateParamsContainer? = nil,
@@ -67,6 +69,7 @@ public struct AnthropicBetaMessageCreateParamsNonStreaming: Codable, Sendable {
     workspaceId: String? = nil
   ) {
     self.betas = betas
+    self.billingPolicy = billingPolicy
     self.cacheControl = cacheControl
     self.compaction = compaction
     self.container = container
@@ -96,6 +99,7 @@ public struct AnthropicBetaMessageCreateParamsNonStreaming: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case betas
+    case billingPolicy = "billing_policy"
     case cacheControl = "cache_control"
     case compaction
     case container

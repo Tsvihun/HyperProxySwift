@@ -21,6 +21,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
   public var frequencyPenalty: Double
   public var id: String
   public var incompleteDetails: OpenRouterIncompleteDetails?
+  public var inputTransformations: [OpenRouterResponsesInputTransformation]?
   public var instructions: OpenRouterBaseInputs?
   public var maxOutputTokens: Int?
   public var maxToolCalls: Int?
@@ -75,6 +76,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     alignment: OpenRouterAlignment? = nil,
     background: Bool? = nil,
     errorType: OpenRouterApiErrorType? = nil,
+    inputTransformations: [OpenRouterResponsesInputTransformation]? = nil,
     maxOutputTokens: Int? = nil,
     maxToolCalls: Int? = nil,
     openrouterMetadata: OpenRouterMetadata? = nil,
@@ -104,6 +106,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     self.frequencyPenalty = frequencyPenalty
     self.id = id
     self.incompleteDetails = incompleteDetails
+    self.inputTransformations = inputTransformations
     self.instructions = instructions
     self.maxOutputTokens = maxOutputTokens
     self.maxToolCalls = maxToolCalls
@@ -147,6 +150,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     case frequencyPenalty = "frequency_penalty"
     case id
     case incompleteDetails = "incomplete_details"
+    case inputTransformations = "input_transformations"
     case instructions
     case maxOutputTokens = "max_output_tokens"
     case maxToolCalls = "max_tool_calls"
@@ -184,6 +188,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     public var alignment: OpenRouterAlignment?
     public var error: OpenRouterOpenResponsesErrorField?
     public var errorType: OpenRouterApiErrorType?
+    public var inputTransformations: [OpenRouterResponsesInputTransformation]?
     public var openrouterMetadata: OpenRouterMetadata?
     public var output: [OpenRouterOutputItems]?
     public var safeguardResults: [OpenRouterArmorSafeguardResult]?
@@ -196,6 +201,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       alignment: OpenRouterAlignment? = nil,
       error: OpenRouterOpenResponsesErrorField? = nil,
       errorType: OpenRouterApiErrorType? = nil,
+      inputTransformations: [OpenRouterResponsesInputTransformation]? = nil,
       openrouterMetadata: OpenRouterMetadata? = nil,
       output: [OpenRouterOutputItems]? = nil,
       safeguardResults: [OpenRouterArmorSafeguardResult]? = nil,
@@ -207,6 +213,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       self.alignment = alignment
       self.error = error
       self.errorType = errorType
+      self.inputTransformations = inputTransformations
       self.openrouterMetadata = openrouterMetadata
       self.output = output
       self.safeguardResults = safeguardResults
@@ -220,6 +227,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       case alignment
       case error
       case errorType = "error_type"
+      case inputTransformations = "input_transformations"
       case openrouterMetadata = "openrouter_metadata"
       case output
       case safeguardResults = "safeguard_results"

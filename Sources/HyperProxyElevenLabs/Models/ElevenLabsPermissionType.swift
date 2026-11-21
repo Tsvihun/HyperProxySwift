@@ -41,6 +41,7 @@ public enum ElevenLabsPermissionType: String, Codable, Hashable, Sendable {
   case convaiRead = "convai_read"
   case convaiWrite = "convai_write"
   case agentsArchitect = "agents_architect"
+  case agentsEnvironmentVariablesWrite = "agents_environment_variables_write"
   case musicGeneration = "music_generation"
   case imageVideoGeneration = "image_video_generation"
   case flows = "flows"
@@ -63,4 +64,5 @@ public enum ElevenLabsPermissionType: String, Codable, Hashable, Sendable {
   case conversationPrivacyManage = "conversation_privacy_manage"
   case copyResourcesCrossWorkspace = "copy_resources_cross_workspace"
   case synthidDetector = "synthid_detector"
+  case watermark = "watermark"
 }

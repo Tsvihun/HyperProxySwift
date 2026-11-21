@@ -25,5 +25,6 @@ public enum MistralStaticWorkspaceRoles: String, Codable, Hashable, Sendable {
   case ff86d432_7f27_47f8B02fB5c102ef6a55 = "ff86d432-7f27-47f8-b02f-b5c102ef6a55"
   case value0f9acbf6_93b5_42c7A227Fc7652755f65 = "0f9acbf6-93b5-42c7-a227-fc7652755f65"
   case value94ef59cf56bf4383_9dd6_1fee77d370af = "94ef59cf-56bf-4383-9dd6-1fee77d370af"
+  case value24b51cb8_72fe411c8652C719c7270ca2 = "24b51cb8-72fe-411c-8652-c719c7270ca2"
   case value7e69e493Caf6_4671Af60_84951754d9fc = "7e69e493-caf6-4671-af60-84951754d9fc"
 }

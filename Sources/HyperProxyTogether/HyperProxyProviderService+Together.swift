@@ -425,6 +425,10 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
   public var stopModelResources: HyperProxyProviderCall<TogetherOperation> {
     self.call(.stopModelResources)
   }
+  /// `POST v1/rl/rollouts/estimate`
+  public var estimateRollout: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.estimateRollout)
+  }
   /// `GET v1/rl/supported-models`
   public var listSupportedModels: HyperProxyProviderCall<TogetherOperation> {
     self.call(.listSupportedModels)

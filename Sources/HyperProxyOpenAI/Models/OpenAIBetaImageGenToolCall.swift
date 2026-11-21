@@ -22,6 +22,7 @@ public struct OpenAIBetaImageGenToolCall: Codable, Sendable {
   public var revisedPrompt: String?
   public var size: OpenAIBetaImageGenToolCallSizeVariant?
   public var status: OpenAIBetaImageGenToolCall.Status
+  public var svgUsage: OpenAIBetaSvgUsage?
   public var kind: OpenAIBetaImageGenToolCall.Kind
 
   public init(
@@ -36,7 +37,8 @@ public struct OpenAIBetaImageGenToolCall: Codable, Sendable {
     outputFormat: OpenAIBetaImageOutputFormat? = nil,
     quality: OpenAIBetaImageGenToolCall.Quality? = nil,
     revisedPrompt: String? = nil,
-    size: OpenAIBetaImageGenToolCallSizeVariant? = nil
+    size: OpenAIBetaImageGenToolCallSizeVariant? = nil,
+    svgUsage: OpenAIBetaSvgUsage? = nil
   ) {
     self.action = action
     self.agent = agent
@@ -49,6 +51,7 @@ public struct OpenAIBetaImageGenToolCall: Codable, Sendable {
     self.revisedPrompt = revisedPrompt
     self.size = size
     self.status = status
+    self.svgUsage = svgUsage
     self.kind = kind
   }
 
@@ -64,6 +67,7 @@ public struct OpenAIBetaImageGenToolCall: Codable, Sendable {
     case revisedPrompt = "revised_prompt"
     case size
     case status
+    case svgUsage = "svg_usage"
     case kind = "type"
   }
 

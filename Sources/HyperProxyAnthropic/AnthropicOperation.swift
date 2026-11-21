@@ -49,10 +49,36 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case organizationApiKeysRetrieve = "organization.api.keys.retrieve"
   /// `POST v1/organizations/api_keys/{api_key_id}`
   case organizationApiKeysUpdate = "organization.api.keys.update"
+  /// `GET v1/organizations/claude_code/managed_settings/configuration`
+  case betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve =
+    "beta.organization.claude.code.managed.settings.configuration.retrieve"
+  /// `POST v1/organizations/claude_code/managed_settings/configuration`
+  case betaOrganizationClaudeCodeManagedSettingsConfigurationUpdate =
+    "beta.organization.claude.code.managed.settings.configuration.update"
+  /// `GET v1/organizations/claude_code/managed_settings/rbac_group_default`
+  case betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultRetrieve =
+    "beta.organization.claude.code.managed.settings.rbac.group.default.retrieve"
+  /// `POST v1/organizations/claude_code/managed_settings/rbac_group_default`
+  case betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdate =
+    "beta.organization.claude.code.managed.settings.rbac.group.default.update"
+  /// `GET v1/organizations/claude_code/managed_settings/rbac_groups`
+  case betaOrganizationClaudeCodeManagedSettingsRbacGroupsList =
+    "beta.organization.claude.code.managed.settings.rbac.groups.list"
+  /// `DELETE v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}`
+  case betaOrganizationClaudeCodeManagedSettingsRbacGroupsDelete =
+    "beta.organization.claude.code.managed.settings.rbac.groups.delete"
+  /// `GET v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}`
+  case betaOrganizationClaudeCodeManagedSettingsRbacGroupsRetrieve =
+    "beta.organization.claude.code.managed.settings.rbac.groups.retrieve"
+  /// `POST v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}`
+  case betaOrganizationClaudeCodeManagedSettingsRbacGroupsSet =
+    "beta.organization.claude.code.managed.settings.rbac.groups.set"
   /// `GET v1/organizations/claude_tag/bundles`
   case betaOrganizationClaudeTagBundlesList = "beta.organization.claude.tag.bundles.list"
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}`
   case betaOrganizationClaudeTagBundlesRetrieve = "beta.organization.claude.tag.bundles.retrieve"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}`
+  case betaOrganizationClaudeTagBundlesUpdate = "beta.organization.claude.tag.bundles.update"
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/targets`
   case betaOrganizationClaudeTagBundlesTargetsList =
     "beta.organization.claude.tag.bundles.targets.list"
@@ -312,6 +338,8 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case organizationUsersRetrieve = "organization.users.retrieve"
   /// `POST v1/organizations/users/{user_id}`
   case organizationUsersUpdate = "organization.users.update"
+  /// `POST v1/organizations/users/{user_id}/sign_out`
+  case betaOrganizationUsersSignOut = "beta.organization.users.sign.out"
   /// `GET v1/organizations/webhooks`
   case betaOrganizationWebhooksList = "beta.organization.webhooks.list"
   /// `POST v1/organizations/webhooks`

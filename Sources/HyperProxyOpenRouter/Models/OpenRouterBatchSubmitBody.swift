@@ -14,21 +14,24 @@ public struct OpenRouterBatchSubmitBody: Codable, Sendable {
   public var callbackUrl: String?
   public var completionWindow: OpenRouterBatchSubmitBody.CompletionWindow?
   public var endpoint: OpenRouterBatchSubmitBody.Endpoint
+  public var input: OpenRouterBatchInputReference?
   public var model: String
   public var provider: OpenRouterBatchProviderPreferences?
-  public var requests: [OpenRouterBatchSubmitBody.RequestsElement]
+  public var requests: [OpenRouterBatchSubmitBody.RequestsElement]?
 
   public init(
     endpoint: OpenRouterBatchSubmitBody.Endpoint,
     model: String,
-    requests: [OpenRouterBatchSubmitBody.RequestsElement],
     callbackUrl: String? = nil,
     completionWindow: OpenRouterBatchSubmitBody.CompletionWindow? = nil,
-    provider: OpenRouterBatchProviderPreferences? = nil
+    input: OpenRouterBatchInputReference? = nil,
+    provider: OpenRouterBatchProviderPreferences? = nil,
+    requests: [OpenRouterBatchSubmitBody.RequestsElement]? = nil
   ) {
     self.callbackUrl = callbackUrl
     self.completionWindow = completionWindow
     self.endpoint = endpoint
+    self.input = input
     self.model = model
     self.provider = provider
     self.requests = requests
@@ -38,6 +41,7 @@ public struct OpenRouterBatchSubmitBody: Codable, Sendable {
     case callbackUrl = "callback_url"
     case completionWindow = "completion_window"
     case endpoint
+    case input
     case model
     case provider
     case requests
@@ -52,6 +56,7 @@ public struct OpenRouterBatchSubmitBody: Codable, Sendable {
     case v1Responses = "/v1/responses"
     case v1Messages = "/v1/messages"
     case v1Embeddings = "/v1/embeddings"
+    case v1AudioSpeech = "/v1/audio/speech"
   }
 
   public struct RequestsElement: Codable, Sendable {

@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct MistralResponsesFunctionToolCall: Codable, Sendable {
   public var arguments: String
+  public var async: Bool?
   public var callId: String
   public var caller: MistralResponsesFunctionToolCall.Caller?
   public var id: String?
@@ -25,12 +26,14 @@ public struct MistralResponsesFunctionToolCall: Codable, Sendable {
     callId: String,
     name: String,
     kind: MistralResponsesFunctionToolCall.Kind = .functionCall,
+    async: Bool? = nil,
     caller: MistralResponsesFunctionToolCall.Caller? = nil,
     id: String? = nil,
     namespace: String? = nil,
     status: MistralResponsesFunctionToolCall.Status? = nil
   ) {
     self.arguments = arguments
+    self.async = async
     self.callId = callId
     self.caller = caller
     self.id = id
@@ -42,6 +45,7 @@ public struct MistralResponsesFunctionToolCall: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case arguments
+    case async
     case callId = "call_id"
     case caller
     case id

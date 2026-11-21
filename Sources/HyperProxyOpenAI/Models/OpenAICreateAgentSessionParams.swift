@@ -16,7 +16,9 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
   public var environment: OpenAIEnvironmentParam
   public var input: OpenAICreateSessionInputParam?
   public var metadata: [String: String]?
+  public var promptCacheOptions: OpenAIPromptCacheOptionsParam2?
   public var review: OpenAISessionReviewParam?
+  public var spendControl: OpenAISessionBudgetControlParams?
   public var stream: Bool?
   public var streamOptions: OpenAISessionStreamOptionsParam?
   public var vaultIds: [String]?
@@ -27,7 +29,9 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
     agentId: String? = nil,
     input: OpenAICreateSessionInputParam? = nil,
     metadata: [String: String]? = nil,
+    promptCacheOptions: OpenAIPromptCacheOptionsParam2? = nil,
     review: OpenAISessionReviewParam? = nil,
+    spendControl: OpenAISessionBudgetControlParams? = nil,
     stream: Bool? = nil,
     streamOptions: OpenAISessionStreamOptionsParam? = nil,
     vaultIds: [String]? = nil
@@ -37,7 +41,9 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
     self.environment = environment
     self.input = input
     self.metadata = metadata
+    self.promptCacheOptions = promptCacheOptions
     self.review = review
+    self.spendControl = spendControl
     self.stream = stream
     self.streamOptions = streamOptions
     self.vaultIds = vaultIds
@@ -49,7 +55,9 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
     case environment
     case input
     case metadata
+    case promptCacheOptions = "prompt_cache_options"
     case review
+    case spendControl = "spend_control"
     case stream
     case streamOptions = "stream_options"
     case vaultIds = "vault_ids"

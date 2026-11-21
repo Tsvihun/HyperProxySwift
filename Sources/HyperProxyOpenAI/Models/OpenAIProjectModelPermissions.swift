@@ -18,7 +18,7 @@ public struct OpenAIProjectModelPermissions: Codable, Sendable {
   public init(
     mode: OpenAIProjectModelPermissions.Mode,
     modelIds: [String],
-    object: OpenAIProjectModelPermissions.Object
+    object: OpenAIProjectModelPermissions.Object = .projectModelPermissions
   ) {
     self.mode = mode
     self.modelIds = modelIds

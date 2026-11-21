@@ -15,12 +15,12 @@ public struct OpenAIListBatchesResponse: Codable, Sendable {
   public var firstId: String?
   public var hasMore: Bool
   public var lastId: String?
-  public var object: OpenAIListBatchesResponse.Object
+  public var object: OpenAIListObject
 
   public init(
     data: [OpenAIBatch],
     hasMore: Bool,
-    object: OpenAIListBatchesResponse.Object,
+    object: OpenAIListObject = .list,
     firstId: String? = nil,
     lastId: String? = nil
   ) {
@@ -37,9 +37,5 @@ public struct OpenAIListBatchesResponse: Codable, Sendable {
     case hasMore = "has_more"
     case lastId = "last_id"
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 }

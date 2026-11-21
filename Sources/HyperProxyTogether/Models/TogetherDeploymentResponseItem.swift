@@ -31,8 +31,10 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
   public var modelMounts: [TogetherModelMount]?
   public var name: String?
   public var object: TogetherDeploymentResponseItem.Object?
+  public var placementGroup: String?
   public var port: Int?
   public var readyReplicas: Int?
+  public var regions: [String]?
   public var replicaEvents: [String: TogetherReplicaEvent]?
   public var status: TogetherDeploymentResponseItem.Status?
   public var storage: Int?
@@ -61,8 +63,10 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     modelMounts: [TogetherModelMount]? = nil,
     name: String? = nil,
     object: TogetherDeploymentResponseItem.Object? = nil,
+    placementGroup: String? = nil,
     port: Int? = nil,
     readyReplicas: Int? = nil,
+    regions: [String]? = nil,
     replicaEvents: [String: TogetherReplicaEvent]? = nil,
     status: TogetherDeploymentResponseItem.Status? = nil,
     storage: Int? = nil,
@@ -90,8 +94,10 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     self.modelMounts = modelMounts
     self.name = name
     self.object = object
+    self.placementGroup = placementGroup
     self.port = port
     self.readyReplicas = readyReplicas
+    self.regions = regions
     self.replicaEvents = replicaEvents
     self.status = status
     self.storage = storage
@@ -121,8 +127,10 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     case modelMounts = "model_mounts"
     case name
     case object
+    case placementGroup = "placement_group"
     case port
     case readyReplicas = "ready_replicas"
+    case regions
     case replicaEvents = "replica_events"
     case status
     case storage

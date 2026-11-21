@@ -13,17 +13,17 @@ import HyperProxyCore
 public struct OpenAIRealtimeConversationItemMessageUser: Codable, Sendable {
   public var content: [OpenAIRealtimeConversationItemMessageUser.ContentElement]
   public var id: String?
-  public var object: OpenAIRealtimeConversationItemMessageUser.Object?
-  public var role: OpenAIRealtimeConversationItemMessageUser.Role
+  public var object: OpenAIRealtimeItemObject?
+  public var role: OpenAIUserRole
   public var status: OpenAIRealtimeConversationItemMessageUser.Status?
-  public var kind: OpenAIRealtimeConversationItemMessageUser.Kind
+  public var kind: OpenAIMessageKind
 
   public init(
     content: [OpenAIRealtimeConversationItemMessageUser.ContentElement],
-    role: OpenAIRealtimeConversationItemMessageUser.Role,
-    kind: OpenAIRealtimeConversationItemMessageUser.Kind,
+    role: OpenAIUserRole = .user,
+    kind: OpenAIMessageKind = .message,
     id: String? = nil,
-    object: OpenAIRealtimeConversationItemMessageUser.Object? = nil,
+    object: OpenAIRealtimeItemObject? = nil,
     status: OpenAIRealtimeConversationItemMessageUser.Status? = nil
   ) {
     self.content = content
@@ -91,18 +91,6 @@ public struct OpenAIRealtimeConversationItemMessageUser: Codable, Sendable {
       case inputAudio = "input_audio"
       case inputImage = "input_image"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case realtimeItem = "realtime.item"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case user = "user"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

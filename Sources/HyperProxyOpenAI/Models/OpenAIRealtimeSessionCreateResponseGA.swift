@@ -26,12 +26,12 @@ public struct OpenAIRealtimeSessionCreateResponseGA: Codable, Sendable {
   public var tools: [OpenAIRealtimeSessionCreateResponseGA.ToolsElement]?
   public var tracing: OpenAIRealtimeSessionCreateResponseGATracingTracingConfiguration?
   public var truncation: OpenAIRealtimeTruncation?
-  public var kind: OpenAIRealtimeSessionCreateResponseGA.Kind
+  public var kind: OpenAIRealtimeKind
 
   public init(
     id: String,
-    object: OpenAIRealtimeSessionCreateResponseGA.Object,
-    kind: OpenAIRealtimeSessionCreateResponseGA.Kind,
+    object: OpenAIRealtimeSessionCreateResponseGA.Object = .realtimeSession,
+    kind: OpenAIRealtimeKind = .realtime,
     audio: OpenAIRealtimeSessionCreateResponseGA.Audio? = nil,
     expiresAt: Int? = nil,
     include: [OpenAIRealtimeSessionCreateResponseGA.IncludeElement]? = nil,
@@ -169,10 +169,6 @@ public struct OpenAIRealtimeSessionCreateResponseGA: Codable, Sendable {
 
   public enum IncludeElement: String, Codable, Hashable, Sendable {
     case itemInputAudioTranscriptionLogprobs = "item.input_audio_transcription.logprobs"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case realtime = "realtime"
   }
 
   public enum MaxOutputTokens: Codable, Sendable {
@@ -357,10 +353,6 @@ public struct OpenAIRealtimeSessionCreateResponseGA: Codable, Sendable {
     }
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
-    case realtimeSession = "realtime.session"
-  }
-
   public enum OutputModalitiesElement: String, Codable, Hashable,
     Sendable
   {
@@ -430,6 +422,10 @@ public struct OpenAIRealtimeSessionCreateResponseGA: Codable, Sendable {
         try container.encode(value)
       }
     }
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case realtimeSession = "realtime.session"
   }
 }
 

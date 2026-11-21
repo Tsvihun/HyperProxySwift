@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralAudioSessionResponse: Codable, Sendable {
+  public var bridgeMetadata: MistralAmazonConnectContact?
   public var createdAt: String
   public var id: String
   public var numParticipants: Int
@@ -23,9 +24,11 @@ public struct MistralAudioSessionResponse: Codable, Sendable {
     id: String,
     numParticipants: Int,
     status: MistralAudioSessionResponse.Status,
+    bridgeMetadata: MistralAmazonConnectContact? = nil,
     phoneCall: MistralAudioSessionPhoneCall? = nil,
     transcripts: [MistralAudioSessionResponseTranscriptsItem]? = nil
   ) {
+    self.bridgeMetadata = bridgeMetadata
     self.createdAt = createdAt
     self.id = id
     self.numParticipants = numParticipants
@@ -35,6 +38,7 @@ public struct MistralAudioSessionResponse: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case bridgeMetadata = "bridge_metadata"
     case createdAt = "created_at"
     case id
     case numParticipants = "num_participants"

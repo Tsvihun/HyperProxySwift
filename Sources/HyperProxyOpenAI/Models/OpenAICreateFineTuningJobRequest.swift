@@ -234,6 +234,7 @@ public struct OpenAICreateFineTuningJobRequest: Codable, Sendable {
   }
 
   public enum Model: RawRepresentable, Codable, Hashable, Sendable {
+    case gpt4_1Mini2025_04_14
     case babbage002
     case davinci002
     case gpt3_5Turbo
@@ -242,6 +243,8 @@ public struct OpenAICreateFineTuningJobRequest: Codable, Sendable {
 
     public init(rawValue: String) {
       switch rawValue {
+      case "gpt-4.1-mini-2025-04-14":
+        self = .gpt4_1Mini2025_04_14
       case "babbage-002":
         self = .babbage002
       case "davinci-002":
@@ -257,6 +260,8 @@ public struct OpenAICreateFineTuningJobRequest: Codable, Sendable {
 
     public var rawValue: String {
       switch self {
+      case .gpt4_1Mini2025_04_14:
+        return "gpt-4.1-mini-2025-04-14"
       case .babbage002:
         return "babbage-002"
       case .davinci002:
@@ -281,6 +286,7 @@ public struct OpenAICreateFineTuningJobRequest: Codable, Sendable {
     }
 
     public enum Preset: String, Codable, Hashable, Sendable {
+      case gpt4_1Mini2025_04_14 = "gpt-4.1-mini-2025-04-14"
       case babbage002 = "babbage-002"
       case davinci002 = "davinci-002"
       case gpt3_5Turbo = "gpt-3.5-turbo"

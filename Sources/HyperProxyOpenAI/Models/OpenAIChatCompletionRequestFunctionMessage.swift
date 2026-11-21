@@ -18,7 +18,7 @@ public struct OpenAIChatCompletionRequestFunctionMessage: Codable, Sendable {
   public init(
     content: String?,
     name: String,
-    role: OpenAIChatCompletionRequestFunctionMessage.Role
+    role: OpenAIChatCompletionRequestFunctionMessage.Role = .function
   ) {
     self.content = content
     self.name = name

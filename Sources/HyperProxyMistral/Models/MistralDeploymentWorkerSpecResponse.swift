@@ -15,6 +15,7 @@ public struct MistralDeploymentWorkerSpecResponse: Codable, Sendable {
   public var backendSpec: MistralDeploymentWorkerSpecResponse.BackendSpec
   public var commit: MistralGitCommitMetadata?
   public var githubUrl: String
+  public var repositoryUrl: String?
   public var requestedRoles: [String]?
   public var restartedAt: String?
   public var revision: String?
@@ -25,6 +26,7 @@ public struct MistralDeploymentWorkerSpecResponse: Codable, Sendable {
     githubUrl: String,
     archiveId: String? = nil,
     commit: MistralGitCommitMetadata? = nil,
+    repositoryUrl: String? = nil,
     requestedRoles: [String]? = nil,
     restartedAt: String? = nil,
     revision: String? = nil,
@@ -34,6 +36,7 @@ public struct MistralDeploymentWorkerSpecResponse: Codable, Sendable {
     self.backendSpec = backendSpec
     self.commit = commit
     self.githubUrl = githubUrl
+    self.repositoryUrl = repositoryUrl
     self.requestedRoles = requestedRoles
     self.restartedAt = restartedAt
     self.revision = revision
@@ -45,6 +48,7 @@ public struct MistralDeploymentWorkerSpecResponse: Codable, Sendable {
     case backendSpec = "backend_spec"
     case commit
     case githubUrl = "github_url"
+    case repositoryUrl = "repository_url"
     case requestedRoles = "requested_roles"
     case restartedAt = "restarted_at"
     case revision

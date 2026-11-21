@@ -40,6 +40,7 @@ public struct OpenRouterCreateEmbeddingsResponse200JSON: Codable, Sendable {
   }
 
   public struct DataElement: Codable, Sendable {
+    public var documentIndex: Int?
     public var embedding: OpenRouterCreateEmbeddingsResponse200JSON.DataElement.Embedding
     public var index: Int?
     public var object: OpenRouterCreateEmbeddingsResponse200JSON.DataElement.Object
@@ -47,14 +48,17 @@ public struct OpenRouterCreateEmbeddingsResponse200JSON: Codable, Sendable {
     public init(
       embedding: OpenRouterCreateEmbeddingsResponse200JSON.DataElement.Embedding,
       object: OpenRouterCreateEmbeddingsResponse200JSON.DataElement.Object,
+      documentIndex: Int? = nil,
       index: Int? = nil
     ) {
+      self.documentIndex = documentIndex
       self.embedding = embedding
       self.index = index
       self.object = object
     }
 
     enum CodingKeys: String, CodingKey {
+      case documentIndex = "document_index"
       case embedding
       case index
       case object

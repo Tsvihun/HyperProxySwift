@@ -17,5 +17,4 @@ public enum AnthropicThreadUnsupportedFeatureName: String, Codable, Hashable, Se
   case hipaa = "hipaa"
   case inferenceHooks = "inference_hooks"
   case thinking = "thinking"
-  case zdr = "zdr"
 }

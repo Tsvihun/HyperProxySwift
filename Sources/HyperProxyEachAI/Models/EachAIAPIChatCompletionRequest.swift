@@ -13,17 +13,20 @@ import HyperProxyCore
 public struct EachAIAPIChatCompletionRequest: Codable, Sendable {
   public var messages: [[String: HyperProxyJSONValue]]
   public var model: String
+  public var safetyIdentifier: String
   public var stream: Bool?
   public var streamOptions: EachAIAPIChatCompletionRequest.StreamOptions?
 
   public init(
     messages: [[String: HyperProxyJSONValue]],
     model: String,
+    safetyIdentifier: String,
     stream: Bool? = nil,
     streamOptions: EachAIAPIChatCompletionRequest.StreamOptions? = nil
   ) {
     self.messages = messages
     self.model = model
+    self.safetyIdentifier = safetyIdentifier
     self.stream = stream
     self.streamOptions = streamOptions
   }
@@ -31,6 +34,7 @@ public struct EachAIAPIChatCompletionRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case messages
     case model
+    case safetyIdentifier = "safety_identifier"
     case stream
     case streamOptions = "stream_options"
   }

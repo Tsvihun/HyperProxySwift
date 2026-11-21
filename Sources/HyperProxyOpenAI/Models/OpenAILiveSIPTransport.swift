@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAILiveSIPTransport: Codable, Sendable {
   public var destination: String
   public var trunk: OpenAILiveSIPTrunk
-  public var kind: OpenAILiveSIPTransport.Kind
+  public var kind: OpenAISipKind
 
   public init(
     destination: String,
     trunk: OpenAILiveSIPTrunk,
-    kind: OpenAILiveSIPTransport.Kind
+    kind: OpenAISipKind = .sip
   ) {
     self.destination = destination
     self.trunk = trunk
@@ -29,9 +29,5 @@ public struct OpenAILiveSIPTransport: Codable, Sendable {
     case destination
     case trunk
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sip = "sip"
   }
 }

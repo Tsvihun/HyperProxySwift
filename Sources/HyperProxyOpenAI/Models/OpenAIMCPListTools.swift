@@ -15,13 +15,13 @@ public struct OpenAIMCPListTools: Codable, Sendable {
   public var id: String
   public var serverLabel: String
   public var tools: [OpenAIMCPListToolsTool]
-  public var kind: OpenAIMCPListTools.Kind
+  public var kind: OpenAIMcpListToolsKind
 
   public init(
     id: String,
     serverLabel: String,
     tools: [OpenAIMCPListToolsTool],
-    kind: OpenAIMCPListTools.Kind,
+    kind: OpenAIMcpListToolsKind = .mcpListTools,
     error: String? = nil
   ) {
     self.error = error
@@ -37,9 +37,5 @@ public struct OpenAIMCPListTools: Codable, Sendable {
     case serverLabel = "server_label"
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpListTools = "mcp_list_tools"
   }
 }

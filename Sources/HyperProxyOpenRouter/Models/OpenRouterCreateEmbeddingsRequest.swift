@@ -63,6 +63,7 @@ public struct OpenRouterCreateEmbeddingsRequest: Codable, Sendable {
   public enum Input: Codable, Sendable {
     case string(String)
     case stringArray([String])
+    case stringArrayArray([[String]])
     case numberArray([Double])
     case arrayArray([[Double]])
     case withContentArray(
@@ -76,6 +77,10 @@ public struct OpenRouterCreateEmbeddingsRequest: Codable, Sendable {
       }
       if let value = try? container.decode([String].self) {
         self = .stringArray(value)
+        return
+      }
+      if let value = try? container.decode([[String]].self) {
+        self = .stringArrayArray(value)
         return
       }
       if let value = try? container.decode([Double].self) {
@@ -96,6 +101,8 @@ public struct OpenRouterCreateEmbeddingsRequest: Codable, Sendable {
       case .string(let value):
         try container.encode(value)
       case .stringArray(let value):
+        try container.encode(value)
+      case .stringArrayArray(let value):
         try container.encode(value)
       case .numberArray(let value):
         try container.encode(value)

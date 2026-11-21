@@ -22,9 +22,9 @@ public struct OpenAIVectorStoreFileBatchObject: Codable, Sendable {
     createdAt: Int,
     fileCounts: OpenAIVectorStoreFileBatchObject.FileCounts,
     id: String,
-    object: OpenAIVectorStoreFileBatchObject.Object,
     status: OpenAIVectorStoreFileBatchObject.Status,
-    vectorStoreId: String
+    vectorStoreId: String,
+    object: OpenAIVectorStoreFileBatchObject.Object = .vectorStoreFileBatch
   ) {
     self.createdAt = createdAt
     self.fileCounts = fileCounts
@@ -41,6 +41,10 @@ public struct OpenAIVectorStoreFileBatchObject: Codable, Sendable {
     case object
     case status
     case vectorStoreId = "vector_store_id"
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case vectorStoreFileBatch = "vector_store.file_batch"
   }
 
   public struct FileCounts: Codable, Sendable {
@@ -71,10 +75,6 @@ public struct OpenAIVectorStoreFileBatchObject: Codable, Sendable {
       case inProgress = "in_progress"
       case total
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case vectorStoreFileBatch = "vector_store.file_batch"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

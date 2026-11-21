@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIRealtimeClientEventConversationItemRetrieve: Codable, Sendable {
   public var eventId: String?
   public var itemId: String
-  public var kind: OpenAIRealtimeClientEventConversationItemRetrieve.Kind
+  public var kind: OpenAIConversationItemRetrieveKind
 
   public init(
     itemId: String,
-    kind: OpenAIRealtimeClientEventConversationItemRetrieve.Kind,
+    kind: OpenAIConversationItemRetrieveKind = .conversationItemRetrieve,
     eventId: String? = nil
   ) {
     self.eventId = eventId
@@ -29,11 +29,5 @@ public struct OpenAIRealtimeClientEventConversationItemRetrieve: Codable, Sendab
     case eventId = "event_id"
     case itemId = "item_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case conversationItemRetrieve = "conversation.item.retrieve"
   }
 }

@@ -15,17 +15,20 @@ public struct DeepSeekChatChunkChoice: Codable, Sendable {
   public var finishReason: DeepSeekChatFinishReason?
   public var index: Int
   public var logprobs: DeepSeekChatLogprobs?
+  public var serverToolEvent: [String: HyperProxyJSONValue]?
 
   public init(
     delta: DeepSeekChatDelta,
     finishReason: DeepSeekChatFinishReason?,
     index: Int,
-    logprobs: DeepSeekChatLogprobs? = nil
+    logprobs: DeepSeekChatLogprobs? = nil,
+    serverToolEvent: [String: HyperProxyJSONValue]? = nil
   ) {
     self.delta = delta
     self.finishReason = finishReason
     self.index = index
     self.logprobs = logprobs
+    self.serverToolEvent = serverToolEvent
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,5 +36,6 @@ public struct DeepSeekChatChunkChoice: Codable, Sendable {
     case finishReason = "finish_reason"
     case index
     case logprobs
+    case serverToolEvent = "server_tool_event"
   }
 }

@@ -14,7 +14,7 @@ public struct OpenAIAutoChunkingStrategyRequestParam: Codable, Sendable {
   public var kind: OpenAIAutoChunkingStrategyRequestParam.Kind
 
   public init(
-    kind: OpenAIAutoChunkingStrategyRequestParam.Kind
+    kind: OpenAIAutoChunkingStrategyRequestParam.Kind = .auto
   ) {
     self.kind = kind
   }

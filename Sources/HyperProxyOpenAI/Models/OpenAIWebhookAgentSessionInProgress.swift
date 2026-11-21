@@ -14,15 +14,15 @@ public struct OpenAIWebhookAgentSessionInProgress: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIAgentSessionEnvironmentPayloadResource
   public var id: String
-  public var object: OpenAIWebhookAgentSessionEnvelopeObject
-  public var kind: OpenAIWebhookAgentSessionInProgressKind
+  public var object: OpenAIEventObject
+  public var kind: OpenAIAgentSessionInProgressKind
 
   public init(
     createdAt: Int,
     data: OpenAIAgentSessionEnvironmentPayloadResource,
     id: String,
-    object: OpenAIWebhookAgentSessionEnvelopeObject,
-    kind: OpenAIWebhookAgentSessionInProgressKind
+    object: OpenAIEventObject = .event,
+    kind: OpenAIAgentSessionInProgressKind = .agentSessionInProgress
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -41,11 +41,11 @@ public struct OpenAIWebhookAgentSessionInProgress: Codable, Sendable {
 
   public struct AgentSessionInProgress: Codable, Sendable {
     public var data: OpenAIAgentSessionEnvironmentPayloadResource
-    public var kind: OpenAIWebhookAgentSessionInProgressKind
+    public var kind: OpenAIAgentSessionInProgressKind
 
     public init(
       data: OpenAIAgentSessionEnvironmentPayloadResource,
-      kind: OpenAIWebhookAgentSessionInProgressKind
+      kind: OpenAIAgentSessionInProgressKind = .agentSessionInProgress
     ) {
       self.data = data
       self.kind = kind

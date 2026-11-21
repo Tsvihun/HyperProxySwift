@@ -38,6 +38,7 @@ public struct ElevenLabsAgentWorkflowRequestModel: Codable, Sendable {
     case workflowOverrideAgentNodeModelInput(ElevenLabsWorkflowOverrideAgentNodeModelInput)
     case workflowStandaloneAgentNodeModelInput(ElevenLabsWorkflowStandaloneAgentNodeModelInput)
     case workflowToolNodeModelInput(ElevenLabsWorkflowToolNodeModelInput)
+    case workflowStartProcedureNodeModelInput(ElevenLabsWorkflowStartProcedureNodeModelInput)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -61,8 +62,12 @@ public struct ElevenLabsAgentWorkflowRequestModel: Codable, Sendable {
         self = .workflowStandaloneAgentNodeModelInput(value)
         return
       }
-      self = .workflowToolNodeModelInput(
-        try container.decode(ElevenLabsWorkflowToolNodeModelInput.self))
+      if let value = try? container.decode(ElevenLabsWorkflowToolNodeModelInput.self) {
+        self = .workflowToolNodeModelInput(value)
+        return
+      }
+      self = .workflowStartProcedureNodeModelInput(
+        try container.decode(ElevenLabsWorkflowStartProcedureNodeModelInput.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -79,6 +84,8 @@ public struct ElevenLabsAgentWorkflowRequestModel: Codable, Sendable {
       case .workflowStandaloneAgentNodeModelInput(let value):
         try container.encode(value)
       case .workflowToolNodeModelInput(let value):
+        try container.encode(value)
+      case .workflowStartProcedureNodeModelInput(let value):
         try container.encode(value)
       }
     }

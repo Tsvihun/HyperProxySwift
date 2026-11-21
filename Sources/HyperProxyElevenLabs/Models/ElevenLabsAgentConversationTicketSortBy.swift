@@ -13,4 +13,5 @@ import HyperProxyCore
 public enum ElevenLabsAgentConversationTicketSortBy: String, Codable, Hashable, Sendable {
   case createdAt = "created_at"
   case priority = "priority"
+  case lastReported = "last_reported"
 }

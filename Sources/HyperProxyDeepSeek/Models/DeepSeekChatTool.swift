@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct DeepSeekChatTool: Codable, Sendable {
-  public var function: DeepSeekChatFunctionDefinition
-  public var kind: DeepSeekChatToolType
+  public var function: DeepSeekChatFunctionDefinition?
+  public var kind: DeepSeekChatTool.Kind
 
   public init(
-    function: DeepSeekChatFunctionDefinition,
-    kind: DeepSeekChatToolType
+    kind: DeepSeekChatTool.Kind,
+    function: DeepSeekChatFunctionDefinition? = nil
   ) {
     self.function = function
     self.kind = kind
@@ -25,5 +25,11 @@ public struct DeepSeekChatTool: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case function
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case function = "function"
+    case deepseekWebSearch = "deepseek_web_search"
+    case deepseekReadUrl = "deepseek_read_url"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "providerCatalogSHA256": "2584899f82608077899ebb8bb8d42acb1243073d5711db6edbd0409bea6b189c",
+  "providerCatalogSHA256": "8619836b140c007f51c9bfa4e5e0b2dc42a7070677d1d01521bd7080704a6d13",
   "providers": [
     {
       "id": "openai",
@@ -40,7 +40,7 @@
       "defaultAllowedPaths": [
         "v1/messages"
       ],
-      "routeCount": 274
+      "routeCount": 284
     },
     {
       "id": "gemini",
@@ -58,7 +58,7 @@
         "v1beta/models/",
         "v1/models/"
       ],
-      "routeCount": 91
+      "routeCount": 93
     },
     {
       "id": "deepseek",
@@ -75,7 +75,7 @@
         "chat/completions",
         "v1/chat/completions"
       ],
-      "routeCount": 16
+      "routeCount": 19
     },
     {
       "id": "mistral",
@@ -93,7 +93,7 @@
         "v1/embeddings",
         "v1/fim/completions"
       ],
-      "routeCount": 353
+      "routeCount": 351
     },
     {
       "id": "openrouter",
@@ -109,7 +109,7 @@
       "defaultAllowedPaths": [
         "api/v1/"
       ],
-      "routeCount": 147
+      "routeCount": 178
     },
     {
       "id": "perplexity",
@@ -126,7 +126,7 @@
         "chat/completions",
         "v1/agent"
       ],
-      "routeCount": 34
+      "routeCount": 51
     },
     {
       "id": "groq",
@@ -159,7 +159,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 199
+      "routeCount": 201
     },
     {
       "id": "fireworks",
@@ -176,7 +176,7 @@
         "inference/v1/",
         "v1/"
       ],
-      "routeCount": 230
+      "routeCount": 233
     },
     {
       "id": "stability",
@@ -269,7 +269,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 440
+      "routeCount": 549
     },
     {
       "id": "eachai",
@@ -324,7 +324,7 @@
         "v1/",
         "v2/"
       ],
-      "routeCount": 67
+      "routeCount": 68
     }
   ]
 }

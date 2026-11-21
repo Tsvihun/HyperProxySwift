@@ -14,4 +14,5 @@ public enum DeepSeekOutputItemStatus: String, Codable, Hashable, Sendable {
   case inProgress = "in_progress"
   case completed = "completed"
   case incomplete = "incomplete"
+  case failed = "failed"
 }

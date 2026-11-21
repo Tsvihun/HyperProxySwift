@@ -17,6 +17,7 @@ public struct OpenRouterPrivateEndpointSettings: Codable, Sendable {
   public var inputs: OpenRouterPrivateEndpointSettings.Inputs
   public var maxCompletionTokens: Int
   public var maxPromptTokens: Int
+  public var promptCaching: OpenRouterPrivateEndpointPromptCaching?
   public var quantization: OpenRouterPrivateEndpointQuantization
   public var reasoning: OpenRouterPrivateEndpointSettings.Reasoning
   public var toolChoice: OpenRouterPrivateEndpointSettings.ToolChoice
@@ -30,7 +31,8 @@ public struct OpenRouterPrivateEndpointSettings: Codable, Sendable {
     maxPromptTokens: Int,
     quantization: OpenRouterPrivateEndpointQuantization,
     reasoning: OpenRouterPrivateEndpointSettings.Reasoning,
-    toolChoice: OpenRouterPrivateEndpointSettings.ToolChoice
+    toolChoice: OpenRouterPrivateEndpointSettings.ToolChoice,
+    promptCaching: OpenRouterPrivateEndpointPromptCaching? = nil
   ) {
     self.completions = completions
     self.contextLength = contextLength
@@ -38,6 +40,7 @@ public struct OpenRouterPrivateEndpointSettings: Codable, Sendable {
     self.inputs = inputs
     self.maxCompletionTokens = maxCompletionTokens
     self.maxPromptTokens = maxPromptTokens
+    self.promptCaching = promptCaching
     self.quantization = quantization
     self.reasoning = reasoning
     self.toolChoice = toolChoice
@@ -50,6 +53,7 @@ public struct OpenRouterPrivateEndpointSettings: Codable, Sendable {
     case inputs
     case maxCompletionTokens = "max_completion_tokens"
     case maxPromptTokens = "max_prompt_tokens"
+    case promptCaching = "prompt_caching"
     case quantization
     case reasoning
     case toolChoice = "tool_choice"
@@ -93,6 +97,7 @@ public struct OpenRouterPrivateEndpointSettings: Codable, Sendable {
     case seed = "seed"
     case responseFormat = "response_format"
     case structuredOutputs = "structured_outputs"
+    case strictToolSchemas = "strict_tool_schemas"
     case stop = "stop"
     case tools = "tools"
     case toolChoice = "tool_choice"

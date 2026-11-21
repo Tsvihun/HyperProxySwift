@@ -18,7 +18,7 @@ public struct OpenAIInviteDeleteResponse: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIInviteDeleteResponse.Object
+    object: OpenAIInviteDeleteResponse.Object = .organizationInviteDeleted
   ) {
     self.deleted = deleted
     self.id = id

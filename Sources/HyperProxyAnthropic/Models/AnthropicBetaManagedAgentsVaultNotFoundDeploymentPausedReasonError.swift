@@ -10,23 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsVaultNotFoundDeploymentPausedReasonError: Codable, Sendable
-{
-  public var kind: AnthropicBetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.Kind
-
-  public init(
-    kind: AnthropicBetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.Kind
-  ) {
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case vaultNotFoundError = "vault_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsVaultNotFoundDeploymentPausedReasonError =
+  AnthropicBetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorObject

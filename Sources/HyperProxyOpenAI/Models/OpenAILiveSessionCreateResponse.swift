@@ -52,20 +52,16 @@ public struct OpenAILiveSessionCreateResponse: Codable, Sendable {
     }
 
     public struct Sip: Codable, Sendable {
-      public var kind: OpenAILiveSessionCreateResponse.Transport.Sip.Kind
+      public var kind: OpenAISipKind
 
       public init(
-        kind: OpenAILiveSessionCreateResponse.Transport.Sip.Kind
+        kind: OpenAISipKind = .sip
       ) {
         self.kind = kind
       }
 
       enum CodingKeys: String, CodingKey {
         case kind = "type"
-      }
-
-      public enum Kind: String, Codable, Hashable, Sendable {
-        case sip = "sip"
       }
     }
   }

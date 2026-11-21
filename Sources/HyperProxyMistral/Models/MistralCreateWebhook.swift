@@ -12,7 +12,8 @@ import HyperProxyCore
 
 public struct MistralCreateWebhook: Codable, Sendable {
   public var encryptionKey: String?
-  public var eventTypePath: String?
+  public var eventIdPattern: String?
+  public var eventTypePattern: String?
   public var expiresAt: String?
   public var name: String
   public var ownerType: MistralTriggersOwnerType?
@@ -25,13 +26,15 @@ public struct MistralCreateWebhook: Codable, Sendable {
   public var signaturePayloadPattern: String?
   public var successStatusCode: Int?
   public var timestampExtractorRegex: String?
+  public var urlVerificationToken: String?
   public var validityPeriodSecond: Int?
 
   public init(
     name: String,
     provider: MistralWebhookProvider,
     encryptionKey: String? = nil,
-    eventTypePath: String? = nil,
+    eventIdPattern: String? = nil,
+    eventTypePattern: String? = nil,
     expiresAt: String? = nil,
     ownerType: MistralTriggersOwnerType? = nil,
     secret: String? = nil,
@@ -42,10 +45,12 @@ public struct MistralCreateWebhook: Codable, Sendable {
     signaturePayloadPattern: String? = nil,
     successStatusCode: Int? = nil,
     timestampExtractorRegex: String? = nil,
+    urlVerificationToken: String? = nil,
     validityPeriodSecond: Int? = nil
   ) {
     self.encryptionKey = encryptionKey
-    self.eventTypePath = eventTypePath
+    self.eventIdPattern = eventIdPattern
+    self.eventTypePattern = eventTypePattern
     self.expiresAt = expiresAt
     self.name = name
     self.ownerType = ownerType
@@ -58,12 +63,14 @@ public struct MistralCreateWebhook: Codable, Sendable {
     self.signaturePayloadPattern = signaturePayloadPattern
     self.successStatusCode = successStatusCode
     self.timestampExtractorRegex = timestampExtractorRegex
+    self.urlVerificationToken = urlVerificationToken
     self.validityPeriodSecond = validityPeriodSecond
   }
 
   enum CodingKeys: String, CodingKey {
     case encryptionKey = "encryption_key"
-    case eventTypePath = "event_type_path"
+    case eventIdPattern = "event_id_pattern"
+    case eventTypePattern = "event_type_pattern"
     case expiresAt = "expires_at"
     case name
     case ownerType = "owner_type"
@@ -76,6 +83,7 @@ public struct MistralCreateWebhook: Codable, Sendable {
     case signaturePayloadPattern = "signature_payload_pattern"
     case successStatusCode = "success_status_code"
     case timestampExtractorRegex = "timestamp_extractor_regex"
+    case urlVerificationToken = "url_verification_token"
     case validityPeriodSecond = "validity_period_second"
   }
 }

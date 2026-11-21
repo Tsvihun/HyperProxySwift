@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct OpenRouterDecisionsNoulQuestion: Codable, Sendable {
   public var criteria: OpenRouterDecisionsNoulQuestion.Criteria?
-  public var instructions: OpenRouterDecisionsNoulQuestion.Instructions
+  public var instructions: OpenRouterDecisionsNoulQuestion.Instructions?
   public var kind: OpenRouterDecisionsNoulQuestion.Kind
 
   public init(
-    instructions: OpenRouterDecisionsNoulQuestion.Instructions,
     kind: OpenRouterDecisionsNoulQuestion.Kind,
-    criteria: OpenRouterDecisionsNoulQuestion.Criteria? = nil
+    criteria: OpenRouterDecisionsNoulQuestion.Criteria? = nil,
+    instructions: OpenRouterDecisionsNoulQuestion.Instructions? = nil
   ) {
     self.criteria = criteria
     self.instructions = instructions
@@ -32,12 +32,12 @@ public struct OpenRouterDecisionsNoulQuestion: Codable, Sendable {
   }
 
   public struct Criteria: Codable, Sendable {
-    public var falseValue: OpenRouterDecisionsNoulQuestion.Criteria.FalseValue
-    public var trueValue: OpenRouterDecisionsNoulQuestion.Criteria.TrueValue
+    public var falseValue: OpenRouterDecisionsNoulQuestion.Criteria.FalseValue?
+    public var trueValue: OpenRouterDecisionsNoulQuestion.Criteria.TrueValue?
 
     public init(
-      falseValue: OpenRouterDecisionsNoulQuestion.Criteria.FalseValue,
-      trueValue: OpenRouterDecisionsNoulQuestion.Criteria.TrueValue
+      falseValue: OpenRouterDecisionsNoulQuestion.Criteria.FalseValue? = nil,
+      trueValue: OpenRouterDecisionsNoulQuestion.Criteria.TrueValue? = nil
     ) {
       self.falseValue = falseValue
       self.trueValue = trueValue

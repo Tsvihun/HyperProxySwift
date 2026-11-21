@@ -55,6 +55,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var deepseek: [String: HyperProxyJSONValue]?
   public var dekallm: [String: HyperProxyJSONValue]?
   public var digitalocean: [String: HyperProxyJSONValue]?
+  public var doubleword: [String: HyperProxyJSONValue]?
   public var elevenlabs: [String: HyperProxyJSONValue]?
   public var enfer: [String: HyperProxyJSONValue]?
   public var fakeProvider: [String: HyperProxyJSONValue]?
@@ -132,6 +133,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var relace: [String: HyperProxyJSONValue]?
   public var replicate: [String: HyperProxyJSONValue]?
   public var respan: [String: HyperProxyJSONValue]?
+  public var river: [String: HyperProxyJSONValue]?
   public var runway: [String: HyperProxyJSONValue]?
   public var sailResearch: [String: HyperProxyJSONValue]?
   public var sakana: [String: HyperProxyJSONValue]?
@@ -143,6 +145,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var sfCompute: [String: HyperProxyJSONValue]?
   public var siliconflow: [String: HyperProxyJSONValue]?
   public var sourceful: [String: HyperProxyJSONValue]?
+  public var speechify: [String: HyperProxyJSONValue]?
   public var stealth: [String: HyperProxyJSONValue]?
   public var stepfun: [String: HyperProxyJSONValue]?
   public var streamlake: [String: HyperProxyJSONValue]?
@@ -211,6 +214,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     deepseek: [String: HyperProxyJSONValue]? = nil,
     dekallm: [String: HyperProxyJSONValue]? = nil,
     digitalocean: [String: HyperProxyJSONValue]? = nil,
+    doubleword: [String: HyperProxyJSONValue]? = nil,
     elevenlabs: [String: HyperProxyJSONValue]? = nil,
     enfer: [String: HyperProxyJSONValue]? = nil,
     fakeProvider: [String: HyperProxyJSONValue]? = nil,
@@ -288,6 +292,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     relace: [String: HyperProxyJSONValue]? = nil,
     replicate: [String: HyperProxyJSONValue]? = nil,
     respan: [String: HyperProxyJSONValue]? = nil,
+    river: [String: HyperProxyJSONValue]? = nil,
     runway: [String: HyperProxyJSONValue]? = nil,
     sailResearch: [String: HyperProxyJSONValue]? = nil,
     sakana: [String: HyperProxyJSONValue]? = nil,
@@ -299,6 +304,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     sfCompute: [String: HyperProxyJSONValue]? = nil,
     siliconflow: [String: HyperProxyJSONValue]? = nil,
     sourceful: [String: HyperProxyJSONValue]? = nil,
+    speechify: [String: HyperProxyJSONValue]? = nil,
     stealth: [String: HyperProxyJSONValue]? = nil,
     stepfun: [String: HyperProxyJSONValue]? = nil,
     streamlake: [String: HyperProxyJSONValue]? = nil,
@@ -366,6 +372,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.deepseek = deepseek
     self.dekallm = dekallm
     self.digitalocean = digitalocean
+    self.doubleword = doubleword
     self.elevenlabs = elevenlabs
     self.enfer = enfer
     self.fakeProvider = fakeProvider
@@ -443,6 +450,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.relace = relace
     self.replicate = replicate
     self.respan = respan
+    self.river = river
     self.runway = runway
     self.sailResearch = sailResearch
     self.sakana = sakana
@@ -454,6 +462,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.sfCompute = sfCompute
     self.siliconflow = siliconflow
     self.sourceful = sourceful
+    self.speechify = speechify
     self.stealth = stealth
     self.stepfun = stepfun
     self.streamlake = streamlake
@@ -523,6 +532,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case deepseek
     case dekallm
     case digitalocean
+    case doubleword
     case elevenlabs
     case enfer
     case fakeProvider = "fake-provider"
@@ -600,6 +610,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case relace
     case replicate
     case respan
+    case river
     case runway
     case sailResearch = "sail-research"
     case sakana
@@ -611,6 +622,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case sfCompute = "sf-compute"
     case siliconflow
     case sourceful
+    case speechify
     case stealth
     case stepfun
     case streamlake

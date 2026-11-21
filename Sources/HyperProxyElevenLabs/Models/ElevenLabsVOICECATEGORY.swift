@@ -15,5 +15,4 @@ public enum ElevenLabsVOICECATEGORY: String, Codable, Hashable, Sendable {
   case cloned = "cloned"
   case generated = "generated"
   case professional = "professional"
-  case famous = "famous"
 }

@@ -11,8 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct GeminiPart: Codable, Sendable {
+  public var audioMetadata: GeminiAudioMetadata?
   public var audioTranscription: GeminiAudioTranscription?
   public var codeExecutionResult: GeminiCodeExecutionResult?
+  public var documentMetadata: GeminiDocumentMetadata?
   public var executableCode: GeminiExecutableCode?
   public var fileData: GeminiFileData?
   public var functionCall: GeminiFunctionCall?
@@ -22,6 +24,7 @@ public struct GeminiPart: Codable, Sendable {
   public var mediaResolution: GeminiV1mainMediaResolution?
   public var partMetadata: [String: HyperProxyJSONValue]?
   public var speechMetadata: GeminiSpeechMetadata?
+  public var spreadsheetMetadata: GeminiSpreadsheetMetadata?
   public var text: String?
   public var thought: Bool?
   public var thoughtSignature: String?
@@ -30,8 +33,10 @@ public struct GeminiPart: Codable, Sendable {
   public var videoMetadata: GeminiVideoMetadata?
 
   public init(
+    audioMetadata: GeminiAudioMetadata? = nil,
     audioTranscription: GeminiAudioTranscription? = nil,
     codeExecutionResult: GeminiCodeExecutionResult? = nil,
+    documentMetadata: GeminiDocumentMetadata? = nil,
     executableCode: GeminiExecutableCode? = nil,
     fileData: GeminiFileData? = nil,
     functionCall: GeminiFunctionCall? = nil,
@@ -41,6 +46,7 @@ public struct GeminiPart: Codable, Sendable {
     mediaResolution: GeminiV1mainMediaResolution? = nil,
     partMetadata: [String: HyperProxyJSONValue]? = nil,
     speechMetadata: GeminiSpeechMetadata? = nil,
+    spreadsheetMetadata: GeminiSpreadsheetMetadata? = nil,
     text: String? = nil,
     thought: Bool? = nil,
     thoughtSignature: String? = nil,
@@ -48,8 +54,10 @@ public struct GeminiPart: Codable, Sendable {
     toolResponse: GeminiToolResponse? = nil,
     videoMetadata: GeminiVideoMetadata? = nil
   ) {
+    self.audioMetadata = audioMetadata
     self.audioTranscription = audioTranscription
     self.codeExecutionResult = codeExecutionResult
+    self.documentMetadata = documentMetadata
     self.executableCode = executableCode
     self.fileData = fileData
     self.functionCall = functionCall
@@ -59,6 +67,7 @@ public struct GeminiPart: Codable, Sendable {
     self.mediaResolution = mediaResolution
     self.partMetadata = partMetadata
     self.speechMetadata = speechMetadata
+    self.spreadsheetMetadata = spreadsheetMetadata
     self.text = text
     self.thought = thought
     self.thoughtSignature = thoughtSignature
@@ -68,8 +77,10 @@ public struct GeminiPart: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case audioMetadata
     case audioTranscription
     case codeExecutionResult
+    case documentMetadata
     case executableCode
     case fileData
     case functionCall
@@ -79,6 +90,7 @@ public struct GeminiPart: Codable, Sendable {
     case mediaResolution
     case partMetadata
     case speechMetadata
+    case spreadsheetMetadata
     case text
     case thought
     case thoughtSignature

@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsGetKnowledgeBaseSummaryFileResponseModel: Codable, Sendable {
   public var accessInfo: ElevenLabsResourceAccessInfo
   public var autoSyncInfo: ElevenLabsAutoSyncInfo?
+  public var chunkingOverride: ElevenLabsChunkingOverride?
   public var dependentAgents:
     [ElevenLabsGetKnowledgeBaseSummaryFileResponseModel.DependentAgentsElement]
   public var externalSyncInfo: ElevenLabsExternalFileSyncInfo?
@@ -35,6 +36,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFileResponseModel: Codable, Senda
     supportedUsages: [ElevenLabsDocumentUsageModeEnum],
     kind: ElevenLabsFileKind = .file,
     autoSyncInfo: ElevenLabsAutoSyncInfo? = nil,
+    chunkingOverride: ElevenLabsChunkingOverride? = nil,
     externalSyncInfo: ElevenLabsExternalFileSyncInfo? = nil,
     folderParentId: String? = nil,
     folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil,
@@ -43,6 +45,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFileResponseModel: Codable, Senda
   ) {
     self.accessInfo = accessInfo
     self.autoSyncInfo = autoSyncInfo
+    self.chunkingOverride = chunkingOverride
     self.dependentAgents = dependentAgents
     self.externalSyncInfo = externalSyncInfo
     self.folderParentId = folderParentId
@@ -59,6 +62,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFileResponseModel: Codable, Senda
   enum CodingKeys: String, CodingKey {
     case accessInfo = "access_info"
     case autoSyncInfo = "auto_sync_info"
+    case chunkingOverride = "chunking_override"
     case dependentAgents = "dependent_agents"
     case externalSyncInfo = "external_sync_info"
     case folderParentId = "folder_parent_id"

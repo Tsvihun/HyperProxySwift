@@ -10,26 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsMemoryStoreArchivedRunError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaManagedAgentsMemoryStoreArchivedRunError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaManagedAgentsMemoryStoreArchivedRunError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case memoryStoreArchivedError = "memory_store_archived_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsMemoryStoreArchivedRunError =
+  AnthropicBetaManagedAgentsMemoryStoreArchivedRunErrorObject

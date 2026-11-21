@@ -16,7 +16,7 @@ public struct OpenAIResponseRefusalDoneEvent: Codable, Sendable {
   public var outputIndex: Int
   public var refusal: String
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseRefusalDoneEventKind
+  public var kind: OpenAIResponseRefusalDoneKind
 
   public init(
     contentIndex: Int,
@@ -24,7 +24,7 @@ public struct OpenAIResponseRefusalDoneEvent: Codable, Sendable {
     outputIndex: Int,
     refusal: String,
     sequenceNumber: Int,
-    kind: OpenAIResponseRefusalDoneEventKind
+    kind: OpenAIResponseRefusalDoneKind = .responseRefusalDone
   ) {
     self.contentIndex = contentIndex
     self.itemId = itemId

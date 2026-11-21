@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIChatCompletionMessageToolCall: Codable, Sendable {
   public var function: OpenAIChatCompletionMessageToolCall.Function
   public var id: String
-  public var kind: OpenAIChatCompletionMessageToolCall.Kind
+  public var kind: OpenAIFunctionKind
 
   public init(
     function: OpenAIChatCompletionMessageToolCall.Function,
     id: String,
-    kind: OpenAIChatCompletionMessageToolCall.Kind
+    kind: OpenAIFunctionKind = .function
   ) {
     self.function = function
     self.id = id
@@ -47,9 +47,5 @@ public struct OpenAIChatCompletionMessageToolCall: Codable, Sendable {
       case arguments
       case name
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case function = "function"
   }
 }

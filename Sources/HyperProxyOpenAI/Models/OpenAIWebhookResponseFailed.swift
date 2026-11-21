@@ -14,15 +14,15 @@ public struct OpenAIWebhookResponseFailed: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookResponseFailed.DataValue
   public var id: String
-  public var object: OpenAIWebhookResponseFailed.Object?
-  public var kind: OpenAIWebhookResponseFailed.Kind
+  public var object: OpenAIEventObject?
+  public var kind: OpenAIResponseFailedKind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookResponseFailed.DataValue,
     id: String,
-    kind: OpenAIWebhookResponseFailed.Kind,
-    object: OpenAIWebhookResponseFailed.Object? = nil
+    kind: OpenAIResponseFailedKind = .responseFailed,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -51,13 +51,5 @@ public struct OpenAIWebhookResponseFailed: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case id
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseFailed = "response.failed"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

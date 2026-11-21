@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRealtimeBetaServerEventRateLimitsUpdated: Codable, Sendable {
   public var eventId: String
   public var rateLimits: [OpenAIRealtimeBetaServerEventRateLimitsUpdated.RateLimitsElement]
-  public var kind: OpenAIRealtimeBetaServerEventRateLimitsUpdated.Kind
+  public var kind: OpenAIRateLimitsUpdatedKind
 
   public init(
     eventId: String,
     rateLimits: [OpenAIRealtimeBetaServerEventRateLimitsUpdated.RateLimitsElement],
-    kind: OpenAIRealtimeBetaServerEventRateLimitsUpdated.Kind
+    kind: OpenAIRateLimitsUpdatedKind = .rateLimitsUpdated
   ) {
     self.eventId = eventId
     self.rateLimits = rateLimits
@@ -29,10 +29,6 @@ public struct OpenAIRealtimeBetaServerEventRateLimitsUpdated: Codable, Sendable 
     case eventId = "event_id"
     case rateLimits = "rate_limits"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case rateLimitsUpdated = "rate_limits.updated"
   }
 
   public struct RateLimitsElement: Codable, Sendable {

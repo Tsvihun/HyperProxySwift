@@ -14,15 +14,15 @@ public struct OpenAIWebhookLiveTransportIncoming: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookLiveTransportIncoming.DataValue
   public var id: String
-  public var object: OpenAIWebhookLiveTransportIncoming.Object?
+  public var object: OpenAIEventObject?
   public var kind: OpenAIWebhookLiveTransportIncoming.Kind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookLiveTransportIncoming.DataValue,
     id: String,
-    kind: OpenAIWebhookLiveTransportIncoming.Kind,
-    object: OpenAIWebhookLiveTransportIncoming.Object? = nil
+    kind: OpenAIWebhookLiveTransportIncoming.Kind = .liveTransportIncoming,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -39,16 +39,20 @@ public struct OpenAIWebhookLiveTransportIncoming: Codable, Sendable {
     case kind = "type"
   }
 
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case liveTransportIncoming = "live.transport.incoming"
+  }
+
   public struct DataValue: Codable, Sendable {
     public var sessionId: String
     public var sipHeaders: [OpenAIWebhookLiveTransportIncoming.DataValue.SipHeadersElement]
     public var sipMediaSecurity: OpenAIWebhookLiveTransportIncoming.DataValue.SipMediaSecurity?
-    public var kind: OpenAIWebhookLiveTransportIncoming.DataValue.Kind
+    public var kind: OpenAISipKind
 
     public init(
       sessionId: String,
       sipHeaders: [OpenAIWebhookLiveTransportIncoming.DataValue.SipHeadersElement],
-      kind: OpenAIWebhookLiveTransportIncoming.DataValue.Kind,
+      kind: OpenAISipKind = .sip,
       sipMediaSecurity: OpenAIWebhookLiveTransportIncoming.DataValue.SipMediaSecurity? = nil
     ) {
       self.sessionId = sessionId
@@ -62,10 +66,6 @@ public struct OpenAIWebhookLiveTransportIncoming: Codable, Sendable {
       case sipHeaders = "sip_headers"
       case sipMediaSecurity = "sip_media_security"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case sip = "sip"
     }
 
     public struct SipHeadersElement: Codable, Sendable {
@@ -132,13 +132,5 @@ public struct OpenAIWebhookLiveTransportIncoming: Codable, Sendable {
         case srtp = "srtp"
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case liveTransportIncoming = "live.transport.incoming"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

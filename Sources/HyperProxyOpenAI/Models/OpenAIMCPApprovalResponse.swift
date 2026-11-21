@@ -15,12 +15,12 @@ public struct OpenAIMCPApprovalResponse: Codable, Sendable {
   public var approve: Bool
   public var id: String?
   public var reason: String?
-  public var kind: OpenAIMCPApprovalResponse.Kind
+  public var kind: OpenAIMcpApprovalResponseKind
 
   public init(
     approvalRequestId: String,
     approve: Bool,
-    kind: OpenAIMCPApprovalResponse.Kind,
+    kind: OpenAIMcpApprovalResponseKind = .mcpApprovalResponse,
     id: String? = nil,
     reason: String? = nil
   ) {
@@ -37,9 +37,5 @@ public struct OpenAIMCPApprovalResponse: Codable, Sendable {
     case id
     case reason
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpApprovalResponse = "mcp_approval_response"
   }
 }

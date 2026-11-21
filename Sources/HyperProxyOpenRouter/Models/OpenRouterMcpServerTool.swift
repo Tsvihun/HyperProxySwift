@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct OpenRouterMcpServerTool: Codable, Sendable {
   public var allowedTools: OpenRouterMcpServerTool.AllowedTools?
   public var authorization: String?
-  public var connectorId: OpenRouterMcpServerTool.ConnectorId?
+  public var connectorId: String?
   public var headers: [String: String]?
   public var requireApproval: OpenRouterMcpServerTool.RequireApproval?
   public var serverDescription: String?
@@ -26,7 +26,7 @@ public struct OpenRouterMcpServerTool: Codable, Sendable {
     kind: OpenRouterMcpServerTool.Kind,
     allowedTools: OpenRouterMcpServerTool.AllowedTools? = nil,
     authorization: String? = nil,
-    connectorId: OpenRouterMcpServerTool.ConnectorId? = nil,
+    connectorId: String? = nil,
     headers: [String: String]? = nil,
     requireApproval: OpenRouterMcpServerTool.RequireApproval? = nil,
     serverDescription: String? = nil,
@@ -98,17 +98,6 @@ public struct OpenRouterMcpServerTool: Codable, Sendable {
     }
   }
 
-  public enum ConnectorId: String, Codable, Hashable, Sendable {
-    case connectorDropbox = "connector_dropbox"
-    case connectorGmail = "connector_gmail"
-    case connectorGooglecalendar = "connector_googlecalendar"
-    case connectorGoogledrive = "connector_googledrive"
-    case connectorMicrosoftteams = "connector_microsoftteams"
-    case connectorOutlookcalendar = "connector_outlookcalendar"
-    case connectorOutlookemail = "connector_outlookemail"
-    case connectorSharepoint = "connector_sharepoint"
-  }
-
   public enum Kind: String, Codable, Hashable, Sendable {
     case mcp = "mcp"
   }
@@ -170,29 +159,37 @@ public struct OpenRouterMcpServerTool: Codable, Sendable {
       }
 
       public struct Always: Codable, Sendable {
+        public var readOnly: Bool?
         public var toolNames: [String]?
 
         public init(
+          readOnly: Bool? = nil,
           toolNames: [String]? = nil
         ) {
+          self.readOnly = readOnly
           self.toolNames = toolNames
         }
 
         enum CodingKeys: String, CodingKey {
+          case readOnly = "read_only"
           case toolNames = "tool_names"
         }
       }
 
       public struct NeverValue: Codable, Sendable {
+        public var readOnly: Bool?
         public var toolNames: [String]?
 
         public init(
+          readOnly: Bool? = nil,
           toolNames: [String]? = nil
         ) {
+          self.readOnly = readOnly
           self.toolNames = toolNames
         }
 
         enum CodingKeys: String, CodingKey {
+          case readOnly = "read_only"
           case toolNames = "tool_names"
         }
       }

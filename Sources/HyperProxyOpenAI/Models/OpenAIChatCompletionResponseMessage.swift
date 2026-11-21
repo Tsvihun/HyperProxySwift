@@ -16,12 +16,12 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
   public var content: String?
   public var functionCall: OpenAIChatCompletionResponseMessage.FunctionCall?
   public var refusal: String?
-  public var role: OpenAIChatCompletionResponseMessage.Role
+  public var role: OpenAIAssistantRole
   public var toolCalls: OpenAIChatCompletionMessageToolCalls?
 
   public init(
     content: String?,
-    role: OpenAIChatCompletionResponseMessage.Role,
+    role: OpenAIAssistantRole = .assistant,
     annotations: [OpenAIChatCompletionResponseMessage.AnnotationsElement]? = nil,
     audio: OpenAIChatCompletionResponseMessageAudioWithDataAndExpiresAtAndId? = nil,
     functionCall: OpenAIChatCompletionResponseMessage.FunctionCall? = nil,
@@ -52,8 +52,8 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
     public var urlCitation: OpenAIChatCompletionResponseMessage.AnnotationsElement.UrlCitation
 
     public init(
-      kind: OpenAIChatCompletionResponseMessage.AnnotationsElement.Kind,
-      urlCitation: OpenAIChatCompletionResponseMessage.AnnotationsElement.UrlCitation
+      urlCitation: OpenAIChatCompletionResponseMessage.AnnotationsElement.UrlCitation,
+      kind: OpenAIChatCompletionResponseMessage.AnnotationsElement.Kind = .urlCitation
     ) {
       self.kind = kind
       self.urlCitation = urlCitation
@@ -61,12 +61,6 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
       case kind = "type"
-      case urlCitation = "url_citation"
-    }
-
-    public enum Kind: String, Codable, Hashable,
-      Sendable
-    {
       case urlCitation = "url_citation"
     }
 
@@ -95,6 +89,10 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
         case url
       }
     }
+
+    public enum Kind: String, Codable, Hashable, Sendable {
+      case urlCitation = "url_citation"
+    }
   }
 
   public struct FunctionCall: Codable, Sendable {
@@ -113,9 +111,5 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
       case arguments
       case name
     }
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case assistant = "assistant"
   }
 }

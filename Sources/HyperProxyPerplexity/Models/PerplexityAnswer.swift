@@ -14,6 +14,7 @@ public enum PerplexityAnswer: Codable, Sendable {
   case noulAnswer(PerplexityNoulAnswer)
   case scoreAnswer(PerplexityScoreAnswer)
   case choiceAnswer(PerplexityChoiceAnswer)
+  case locateAnswer(PerplexityLocateAnswer)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,7 +26,11 @@ public enum PerplexityAnswer: Codable, Sendable {
       self = .scoreAnswer(value)
       return
     }
-    self = .choiceAnswer(try container.decode(PerplexityChoiceAnswer.self))
+    if let value = try? container.decode(PerplexityChoiceAnswer.self) {
+      self = .choiceAnswer(value)
+      return
+    }
+    self = .locateAnswer(try container.decode(PerplexityLocateAnswer.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -36,6 +41,8 @@ public enum PerplexityAnswer: Codable, Sendable {
     case .scoreAnswer(let value):
       try container.encode(value)
     case .choiceAnswer(let value):
+      try container.encode(value)
+    case .locateAnswer(let value):
       try container.encode(value)
     }
   }

@@ -15,14 +15,14 @@ public struct OpenAIWebSearchApproximateLocationWebSearchApproximateLocation: Co
   public var country: String?
   public var region: String?
   public var timezone: String?
-  public var kind: OpenAIWebSearchApproximateLocationWebSearchApproximateLocation.Kind?
+  public var kind: OpenAIApproximateKind?
 
   public init(
     city: String? = nil,
     country: String? = nil,
     region: String? = nil,
     timezone: String? = nil,
-    kind: OpenAIWebSearchApproximateLocationWebSearchApproximateLocation.Kind? = nil
+    kind: OpenAIApproximateKind? = nil
   ) {
     self.city = city
     self.country = country
@@ -37,9 +37,5 @@ public struct OpenAIWebSearchApproximateLocationWebSearchApproximateLocation: Co
     case region
     case timezone
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case approximate = "approximate"
   }
 }

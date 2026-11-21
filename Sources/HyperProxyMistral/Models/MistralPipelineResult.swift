@@ -16,8 +16,10 @@ public struct MistralPipelineResult: Codable, Sendable {
   public var judgeExplanations: [String: String]
   public var judgeLabels: [String: String]
   public var judgeScores: [String: Double]
+  public var operationName: String
   public var spanId: String
   public var spanName: String
+  public var toolName: String
   public var traceId: String
 
   public init(
@@ -26,8 +28,10 @@ public struct MistralPipelineResult: Codable, Sendable {
     judgeExplanations: [String: String],
     judgeLabels: [String: String],
     judgeScores: [String: Double],
+    operationName: String,
     spanId: String,
     spanName: String,
+    toolName: String,
     traceId: String
   ) {
     self.durationNs = durationNs
@@ -35,8 +39,10 @@ public struct MistralPipelineResult: Codable, Sendable {
     self.judgeExplanations = judgeExplanations
     self.judgeLabels = judgeLabels
     self.judgeScores = judgeScores
+    self.operationName = operationName
     self.spanId = spanId
     self.spanName = spanName
+    self.toolName = toolName
     self.traceId = traceId
   }
 
@@ -46,8 +52,10 @@ public struct MistralPipelineResult: Codable, Sendable {
     case judgeExplanations = "judge_explanations"
     case judgeLabels = "judge_labels"
     case judgeScores = "judge_scores"
+    case operationName = "operation_name"
     case spanId = "span_id"
     case spanName = "span_name"
+    case toolName = "tool_name"
     case traceId = "trace_id"
   }
 }

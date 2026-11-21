@@ -37,6 +37,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
   public var mainLanguages: [String]?
   public var pageSize: Int?
   public var parentConversationId: String?
+  public var phoneNumberIds: [String]?
   public var ratingMax: Int?
   public var ratingMin: Int?
   public var search: String?
@@ -45,6 +46,9 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
   public var tagIds: [String]?
   public var terminationReasons: [String]?
   public var textOnly: Bool?
+  public var toolIds: [String]?
+  public var toolIdsErrored: [String]?
+  public var toolIdsSuccessful: [String]?
   public var toolNames: [String]?
   public var toolNamesErrored: [String]?
   public var toolNamesSuccessful: [String]?
@@ -54,6 +58,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
   public var versionId: String?
   public var visitedAgentBranchIds: [String]?
   public var visitedAgentIds: [String]?
+  public var whatsappPhoneNumberIds: [String]?
   public var workflowNodeEnteredId: String?
   public var xiApiKey: String?
 
@@ -84,6 +89,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     mainLanguages: [String]? = nil,
     pageSize: Int? = nil,
     parentConversationId: String? = nil,
+    phoneNumberIds: [String]? = nil,
     ratingMax: Int? = nil,
     ratingMin: Int? = nil,
     search: String? = nil,
@@ -92,6 +98,9 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     tagIds: [String]? = nil,
     terminationReasons: [String]? = nil,
     textOnly: Bool? = nil,
+    toolIds: [String]? = nil,
+    toolIdsErrored: [String]? = nil,
+    toolIdsSuccessful: [String]? = nil,
     toolNames: [String]? = nil,
     toolNamesErrored: [String]? = nil,
     toolNamesSuccessful: [String]? = nil,
@@ -101,6 +110,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     versionId: String? = nil,
     visitedAgentBranchIds: [String]? = nil,
     visitedAgentIds: [String]? = nil,
+    whatsappPhoneNumberIds: [String]? = nil,
     workflowNodeEnteredId: String? = nil,
     xiApiKey: String? = nil
   ) {
@@ -129,6 +139,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     self.mainLanguages = mainLanguages
     self.pageSize = pageSize
     self.parentConversationId = parentConversationId
+    self.phoneNumberIds = phoneNumberIds
     self.ratingMax = ratingMax
     self.ratingMin = ratingMin
     self.search = search
@@ -137,6 +148,9 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     self.tagIds = tagIds
     self.terminationReasons = terminationReasons
     self.textOnly = textOnly
+    self.toolIds = toolIds
+    self.toolIdsErrored = toolIdsErrored
+    self.toolIdsSuccessful = toolIdsSuccessful
     self.toolNames = toolNames
     self.toolNamesErrored = toolNamesErrored
     self.toolNamesSuccessful = toolNamesSuccessful
@@ -146,6 +160,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     self.versionId = versionId
     self.visitedAgentBranchIds = visitedAgentBranchIds
     self.visitedAgentIds = visitedAgentIds
+    self.whatsappPhoneNumberIds = whatsappPhoneNumberIds
     self.workflowNodeEnteredId = workflowNodeEnteredId
     self.xiApiKey = xiApiKey
   }
@@ -176,6 +191,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     case mainLanguages = "main_languages"
     case pageSize = "page_size"
     case parentConversationId = "parent_conversation_id"
+    case phoneNumberIds = "phone_number_ids"
     case ratingMax = "rating_max"
     case ratingMin = "rating_min"
     case search
@@ -184,6 +200,9 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     case tagIds = "tag_ids"
     case terminationReasons = "termination_reasons"
     case textOnly = "text_only"
+    case toolIds = "tool_ids"
+    case toolIdsErrored = "tool_ids_errored"
+    case toolIdsSuccessful = "tool_ids_successful"
     case toolNames = "tool_names"
     case toolNamesErrored = "tool_names_errored"
     case toolNamesSuccessful = "tool_names_successful"
@@ -193,6 +212,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     case versionId = "version_id"
     case visitedAgentBranchIds = "visited_agent_branch_ids"
     case visitedAgentIds = "visited_agent_ids"
+    case whatsappPhoneNumberIds = "whatsapp_phone_number_ids"
     case workflowNodeEnteredId = "workflow_node_entered_id"
     case xiApiKey = "xi-api-key"
   }

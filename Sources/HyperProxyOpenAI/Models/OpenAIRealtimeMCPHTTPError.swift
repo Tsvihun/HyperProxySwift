@@ -18,7 +18,7 @@ public struct OpenAIRealtimeMCPHTTPError: Codable, Sendable {
   public init(
     code: Int,
     message: String,
-    kind: OpenAIRealtimeMCPHTTPError.Kind
+    kind: OpenAIRealtimeMCPHTTPError.Kind = .httpError
   ) {
     self.code = code
     self.message = message

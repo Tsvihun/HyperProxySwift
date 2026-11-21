@@ -10,25 +10,6 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError:
-  Codable, Sendable
-{
-  public var kind:
-    AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError.Kind
-
-  public init(
-    kind: AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError.Kind
-  ) {
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case kind = "type"
-  }
-
-  public enum Kind:
-    String, Codable, Hashable, Sendable
-  {
-    case selfHostedResourcesUnsupportedError = "self_hosted_resources_unsupported_error"
-  }
-}
+public typealias
+  AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError =
+  AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorObject

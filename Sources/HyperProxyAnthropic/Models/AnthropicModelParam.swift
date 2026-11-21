@@ -11,6 +11,8 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicModelParam: RawRepresentable, Codable, Hashable, Sendable {
+  case claudeFable5_2
+  case claudeMythos5_2
   case claudeHaiku5_5
   case claudeSonnet5_5
   case claudeFable5_1
@@ -35,6 +37,10 @@ public enum AnthropicModelParam: RawRepresentable, Codable, Hashable, Sendable {
 
   public init(rawValue: String) {
     switch rawValue {
+    case "claude-fable-5-2":
+      self = .claudeFable5_2
+    case "claude-mythos-5-2":
+      self = .claudeMythos5_2
     case "claude-haiku-5-5":
       self = .claudeHaiku5_5
     case "claude-sonnet-5-5":
@@ -82,6 +88,10 @@ public enum AnthropicModelParam: RawRepresentable, Codable, Hashable, Sendable {
 
   public var rawValue: String {
     switch self {
+    case .claudeFable5_2:
+      return "claude-fable-5-2"
+    case .claudeMythos5_2:
+      return "claude-mythos-5-2"
     case .claudeHaiku5_5:
       return "claude-haiku-5-5"
     case .claudeSonnet5_5:
@@ -138,6 +148,8 @@ public enum AnthropicModelParam: RawRepresentable, Codable, Hashable, Sendable {
   }
 
   public enum Preset: String, Codable, Hashable, Sendable {
+    case claudeFable5_2 = "claude-fable-5-2"
+    case claudeMythos5_2 = "claude-mythos-5-2"
     case claudeHaiku5_5 = "claude-haiku-5-5"
     case claudeSonnet5_5 = "claude-sonnet-5-5"
     case claudeFable5_1 = "claude-fable-5-1"

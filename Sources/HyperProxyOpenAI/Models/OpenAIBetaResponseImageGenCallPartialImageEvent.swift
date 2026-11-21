@@ -21,7 +21,7 @@ public struct OpenAIBetaResponseImageGenCallPartialImageEvent: Codable, Sendable
   public var quality: String?
   public var sequenceNumber: Int
   public var size: String?
-  public var kind: OpenAIBetaResponseImageGenCallPartialImageEventKind
+  public var kind: OpenAIResponseImageGenerationCallPartialImageKind
 
   public init(
     itemId: String,
@@ -29,7 +29,8 @@ public struct OpenAIBetaResponseImageGenCallPartialImageEvent: Codable, Sendable
     partialImageB64: String,
     partialImageIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseImageGenCallPartialImageEventKind,
+    kind: OpenAIResponseImageGenerationCallPartialImageKind =
+      .responseImageGenerationCallPartialImage,
     agent: OpenAIBetaAgentTag? = nil,
     background: String? = nil,
     outputFormat: String? = nil,

@@ -22,8 +22,9 @@ public struct OpenAIProjectServiceAccountApiKey: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIProjectServiceAccountApiKey.Object,
     value: String,
+    object: OpenAIProjectServiceAccountApiKey.Object =
+      .organizationProjectServiceAccountApiKey,
     expiresAt: Int? = nil
   ) {
     self.createdAt = createdAt

@@ -15,7 +15,6 @@ public struct MistralAdminUserGroupOut: Codable, Sendable {
   public var externallyManaged: Bool?
   public var name: String
   public var organizationRole: String?
-  public var parentGroupIds: [String]?
   public var uuid: String
 
   public init(
@@ -23,14 +22,12 @@ public struct MistralAdminUserGroupOut: Codable, Sendable {
     name: String,
     uuid: String,
     externallyManaged: Bool? = nil,
-    organizationRole: String? = nil,
-    parentGroupIds: [String]? = nil
+    organizationRole: String? = nil
   ) {
     self.description = description
     self.externallyManaged = externallyManaged
     self.name = name
     self.organizationRole = organizationRole
-    self.parentGroupIds = parentGroupIds
     self.uuid = uuid
   }
 
@@ -39,7 +36,6 @@ public struct MistralAdminUserGroupOut: Codable, Sendable {
     case externallyManaged = "externally_managed"
     case name
     case organizationRole = "organization_role"
-    case parentGroupIds = "parent_group_ids"
     case uuid
   }
 }

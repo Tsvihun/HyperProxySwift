@@ -14,4 +14,6 @@ public enum OpenAIImageOutputFormat: String, Codable, Hashable, Sendable {
   case png = "png"
   case webp = "webp"
   case jpeg = "jpeg"
+  case gif = "gif"
+  case svg = "svg"
 }

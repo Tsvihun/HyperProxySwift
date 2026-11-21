@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct OpenAIBetaWebSearchActionFind: Codable, Sendable {
   public var pattern: String
-  public var kind: OpenAIBetaWebSearchActionFind.Kind
+  public var kind: OpenAIFindInPageKind
   public var url: String?
 
   public init(
     pattern: String,
-    kind: OpenAIBetaWebSearchActionFind.Kind,
+    kind: OpenAIFindInPageKind = .findInPage,
     url: String? = nil
   ) {
     self.pattern = pattern
@@ -29,9 +29,5 @@ public struct OpenAIBetaWebSearchActionFind: Codable, Sendable {
     case pattern
     case kind = "type"
     case url
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case findInPage = "find_in_page"
   }
 }

@@ -12,7 +12,9 @@ import HyperProxyCore
 
 public enum OpenAIBetaModelIdsShared: RawRepresentable, Codable, Hashable, Sendable {
   case gpt6Astra
+  case gpt6_2Astra
   case gpt6_1Sol
+  case gpt6_2Sol
   case gpt6_1Terra
   case gpt6Sol
   case gpt6Luna
@@ -107,8 +109,12 @@ public enum OpenAIBetaModelIdsShared: RawRepresentable, Codable, Hashable, Senda
     switch rawValue {
     case "gpt-6-astra":
       self = .gpt6Astra
+    case "gpt-6.2-astra":
+      self = .gpt6_2Astra
     case "gpt-6.1-sol":
       self = .gpt6_1Sol
+    case "gpt-6.2-sol":
+      self = .gpt6_2Sol
     case "gpt-6.1-terra":
       self = .gpt6_1Terra
     case "gpt-6-sol":
@@ -294,8 +300,12 @@ public enum OpenAIBetaModelIdsShared: RawRepresentable, Codable, Hashable, Senda
     switch self {
     case .gpt6Astra:
       return "gpt-6-astra"
+    case .gpt6_2Astra:
+      return "gpt-6.2-astra"
     case .gpt6_1Sol:
       return "gpt-6.1-sol"
+    case .gpt6_2Sol:
+      return "gpt-6.2-sol"
     case .gpt6_1Terra:
       return "gpt-6.1-terra"
     case .gpt6Sol:
@@ -489,7 +499,9 @@ public enum OpenAIBetaModelIdsShared: RawRepresentable, Codable, Hashable, Senda
 
   public enum Preset: String, Codable, Hashable, Sendable {
     case gpt6Astra = "gpt-6-astra"
+    case gpt6_2Astra = "gpt-6.2-astra"
     case gpt6_1Sol = "gpt-6.1-sol"
+    case gpt6_2Sol = "gpt-6.2-sol"
     case gpt6_1Terra = "gpt-6.1-terra"
     case gpt6Sol = "gpt-6-sol"
     case gpt6Luna = "gpt-6-luna"

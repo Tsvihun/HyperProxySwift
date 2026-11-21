@@ -15,14 +15,14 @@ public struct OpenAIResponseCustomToolCallInputDoneEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseCustomToolCallInputDoneEventKind
+  public var kind: OpenAIResponseCustomToolCallInputDoneKind
 
   public init(
     input: String,
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseCustomToolCallInputDoneEventKind
+    kind: OpenAIResponseCustomToolCallInputDoneKind = .responseCustomToolCallInputDone
   ) {
     self.input = input
     self.itemId = itemId

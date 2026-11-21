@@ -17,7 +17,8 @@ public struct OpenAIRealtimeTranslationClientEventInputAudioBufferAppend: Codabl
 
   public init(
     audio: String,
-    kind: OpenAIRealtimeTranslationClientEventInputAudioBufferAppend.Kind,
+    kind: OpenAIRealtimeTranslationClientEventInputAudioBufferAppend.Kind =
+      .sessionInputAudioBufferAppend,
     eventId: String? = nil
   ) {
     self.audio = audio
@@ -31,9 +32,7 @@ public struct OpenAIRealtimeTranslationClientEventInputAudioBufferAppend: Codabl
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case sessionInputAudioBufferAppend = "session.input_audio_buffer.append"
   }
 }

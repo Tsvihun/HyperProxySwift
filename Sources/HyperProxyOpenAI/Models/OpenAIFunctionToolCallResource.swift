@@ -20,7 +20,7 @@ public struct OpenAIFunctionToolCallResource: Codable, Sendable {
   public var name: String
   public var namespace: String?
   public var status: OpenAIFunctionToolCallStatus
-  public var kind: OpenAIFunctionToolCallKind
+  public var kind: OpenAIFunctionCallKind
 
   public init(
     arguments: String,
@@ -28,7 +28,7 @@ public struct OpenAIFunctionToolCallResource: Codable, Sendable {
     id: String,
     name: String,
     status: OpenAIFunctionToolCallStatus,
-    kind: OpenAIFunctionToolCallKind,
+    kind: OpenAIFunctionCallKind = .functionCall,
     async: Bool? = nil,
     caller: OpenAIToolCallCaller? = nil,
     createdBy: String? = nil,

@@ -15,8 +15,8 @@ public struct OpenAISpeechAudioDoneEvent: Codable, Sendable {
   public var usage: OpenAISpeechAudioDoneEvent.Usage
 
   public init(
-    kind: OpenAISpeechAudioDoneEvent.Kind,
-    usage: OpenAISpeechAudioDoneEvent.Usage
+    usage: OpenAISpeechAudioDoneEvent.Usage,
+    kind: OpenAISpeechAudioDoneEvent.Kind = .speechAudioDone
   ) {
     self.kind = kind
     self.usage = usage
@@ -25,10 +25,6 @@ public struct OpenAISpeechAudioDoneEvent: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case kind = "type"
     case usage
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case speechAudioDone = "speech.audio.done"
   }
 
   public struct Usage: Codable, Sendable {
@@ -51,5 +47,9 @@ public struct OpenAISpeechAudioDoneEvent: Codable, Sendable {
       case outputTokens = "output_tokens"
       case totalTokens = "total_tokens"
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case speechAudioDone = "speech.audio.done"
   }
 }

@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralHangUpTool: Codable, Sendable {
-  public var filler: MistralStaticToolFiller?
+  public var filler: MistralHangUpToolFillerVariant?
   public var kind: MistralHangUpTool.Kind?
 
   public init(
-    filler: MistralStaticToolFiller? = nil,
+    filler: MistralHangUpToolFillerVariant? = nil,
     kind: MistralHangUpTool.Kind? = nil
   ) {
     self.filler = filler

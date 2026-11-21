@@ -40,9 +40,13 @@ public struct FalGetModelsResponse: Codable, Sendable {
     public var enterpriseStatus: FalGetModelsResponse.ModelsElement.EnterpriseStatus?
     public var metadata: FalGetModelsResponse.ModelsElement.Metadata?
     public var openapi: FalGetModelsResponse.ModelsElement.Openapi?
+    public var replacement: String
+    public var retiresAt: String
 
     public init(
       endpointId: String,
+      replacement: String,
+      retiresAt: String,
       enterpriseStatus: FalGetModelsResponse.ModelsElement.EnterpriseStatus? = nil,
       metadata: FalGetModelsResponse.ModelsElement.Metadata? = nil,
       openapi: FalGetModelsResponse.ModelsElement.Openapi? = nil
@@ -51,6 +55,8 @@ public struct FalGetModelsResponse: Codable, Sendable {
       self.enterpriseStatus = enterpriseStatus
       self.metadata = metadata
       self.openapi = openapi
+      self.replacement = replacement
+      self.retiresAt = retiresAt
     }
 
     enum CodingKeys: String, CodingKey {
@@ -58,6 +64,8 @@ public struct FalGetModelsResponse: Codable, Sendable {
       case enterpriseStatus = "enterprise_status"
       case metadata
       case openapi
+      case replacement
+      case retiresAt = "retires_at"
     }
 
     public enum EnterpriseStatus: Codable, Sendable {

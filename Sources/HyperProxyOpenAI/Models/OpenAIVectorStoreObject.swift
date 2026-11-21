@@ -30,9 +30,9 @@ public struct OpenAIVectorStoreObject: Codable, Sendable {
     lastActiveAt: Int?,
     metadata: OpenAIMetadata?,
     name: String,
-    object: OpenAIVectorStoreObject.Object,
     status: OpenAIVectorStoreObject.Status,
     usageBytes: Int,
+    object: OpenAIVectorStoreObject.Object = .vectorStore,
     expiresAfter: OpenAIVectorStoreExpirationAfter? = nil,
     expiresAt: Int? = nil
   ) {
@@ -63,6 +63,10 @@ public struct OpenAIVectorStoreObject: Codable, Sendable {
     case usageBytes = "usage_bytes"
   }
 
+  public enum Object: String, Codable, Hashable, Sendable {
+    case vectorStore = "vector_store"
+  }
+
   public struct FileCounts: Codable, Sendable {
     public var cancelled: Int
     public var completed: Int
@@ -91,10 +95,6 @@ public struct OpenAIVectorStoreObject: Codable, Sendable {
       case inProgress = "in_progress"
       case total
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case vectorStore = "vector_store"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

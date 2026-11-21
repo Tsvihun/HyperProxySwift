@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicAuthenticationError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicAuthenticationError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicAuthenticationError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case authenticationError = "authentication_error"
-  }
-}
+public typealias AnthropicAuthenticationError = AnthropicAuthenticationErrorObject

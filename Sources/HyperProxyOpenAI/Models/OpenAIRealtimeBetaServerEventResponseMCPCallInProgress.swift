@@ -14,13 +14,13 @@ public struct OpenAIRealtimeBetaServerEventResponseMCPCallInProgress: Codable, S
   public var eventId: String
   public var itemId: String
   public var outputIndex: Int
-  public var kind: OpenAIRealtimeBetaServerEventResponseMCPCallInProgress.Kind
+  public var kind: OpenAIResponseMcpCallInProgressKind
 
   public init(
     eventId: String,
     itemId: String,
     outputIndex: Int,
-    kind: OpenAIRealtimeBetaServerEventResponseMCPCallInProgress.Kind
+    kind: OpenAIResponseMcpCallInProgressKind = .responseMcpCallInProgress
   ) {
     self.eventId = eventId
     self.itemId = itemId
@@ -33,11 +33,5 @@ public struct OpenAIRealtimeBetaServerEventResponseMCPCallInProgress: Codable, S
     case itemId = "item_id"
     case outputIndex = "output_index"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case responseMcpCallInProgress = "response.mcp_call.in_progress"
   }
 }

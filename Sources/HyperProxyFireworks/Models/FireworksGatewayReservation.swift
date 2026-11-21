@@ -23,6 +23,7 @@ public struct FireworksGatewayReservation: Codable, Sendable {
   public var reservedCount: Int
   public var startTime: String?
   public var state: FireworksGatewayReservationState?
+  public var targetedConsumption: Bool?
   public var updateTime: String?
 
   public init(
@@ -38,6 +39,7 @@ public struct FireworksGatewayReservation: Codable, Sendable {
     region: FireworksGatewayRegion? = nil,
     startTime: String? = nil,
     state: FireworksGatewayReservationState? = nil,
+    targetedConsumption: Bool? = nil,
     updateTime: String? = nil
   ) {
     self.acceleratorType = acceleratorType
@@ -52,6 +54,7 @@ public struct FireworksGatewayReservation: Codable, Sendable {
     self.reservedCount = reservedCount
     self.startTime = startTime
     self.state = state
+    self.targetedConsumption = targetedConsumption
     self.updateTime = updateTime
   }
 
@@ -68,6 +71,7 @@ public struct FireworksGatewayReservation: Codable, Sendable {
     case reservedCount
     case startTime
     case state
+    case targetedConsumption
     case updateTime
   }
 }

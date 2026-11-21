@@ -13,7 +13,10 @@ import HyperProxyCore
 public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   public var aspectRatio: OpenRouterImageGenerationRequest.AspectRatio?
   public var background: OpenRouterImageGenerationRequest.Background?
+  public var frameCount: Int?
+  public var frameDurationMs: Int?
   public var inputReferences: [OpenRouterContentPartImage]?
+  public var markup: OpenRouterImageGenerationRequest.Markup?
   public var model: String
   public var n: Int?
   public var outputCompression: Int?
@@ -22,6 +25,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   public var provider: OpenRouterImageGenerationProviderPreferences?
   public var quality: OpenRouterImageGenerationRequest.Quality?
   public var resolution: OpenRouterImageGenerationRequest.Resolution?
+  public var responseFormat: OpenRouterImageGenerationRequest.ResponseFormat?
   public var seed: Int?
   public var sessionId: String?
   public var size: String?
@@ -34,13 +38,17 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     prompt: String,
     aspectRatio: OpenRouterImageGenerationRequest.AspectRatio? = nil,
     background: OpenRouterImageGenerationRequest.Background? = nil,
+    frameCount: Int? = nil,
+    frameDurationMs: Int? = nil,
     inputReferences: [OpenRouterContentPartImage]? = nil,
+    markup: OpenRouterImageGenerationRequest.Markup? = nil,
     n: Int? = nil,
     outputCompression: Int? = nil,
     outputFormat: OpenRouterImageGenerationRequest.OutputFormat? = nil,
     provider: OpenRouterImageGenerationProviderPreferences? = nil,
     quality: OpenRouterImageGenerationRequest.Quality? = nil,
     resolution: OpenRouterImageGenerationRequest.Resolution? = nil,
+    responseFormat: OpenRouterImageGenerationRequest.ResponseFormat? = nil,
     seed: Int? = nil,
     sessionId: String? = nil,
     size: String? = nil,
@@ -50,7 +58,10 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   ) {
     self.aspectRatio = aspectRatio
     self.background = background
+    self.frameCount = frameCount
+    self.frameDurationMs = frameDurationMs
     self.inputReferences = inputReferences
+    self.markup = markup
     self.model = model
     self.n = n
     self.outputCompression = outputCompression
@@ -59,6 +70,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     self.provider = provider
     self.quality = quality
     self.resolution = resolution
+    self.responseFormat = responseFormat
     self.seed = seed
     self.sessionId = sessionId
     self.size = size
@@ -70,7 +82,10 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case aspectRatio = "aspect_ratio"
     case background
+    case frameCount = "frame_count"
+    case frameDurationMs = "frame_duration_ms"
     case inputReferences = "input_references"
+    case markup
     case model
     case n
     case outputCompression = "output_compression"
@@ -79,6 +94,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     case provider
     case quality
     case resolution
+    case responseFormat = "response_format"
     case seed
     case sessionId = "session_id"
     case size
@@ -90,10 +106,12 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   public enum AspectRatio: String, Codable, Hashable, Sendable {
     case ratio1x1 = "1:1"
     case ratio1x2 = "1:2"
+    case ratio1x3 = "1:3"
     case ratio1x4 = "1:4"
     case ratio1x8 = "1:8"
     case ratio2x1 = "2:1"
     case ratio2x3 = "2:3"
+    case ratio3x1 = "3:1"
     case value2_35_1 = "2.35:1"
     case ratio3x2 = "3:2"
     case ratio3x4 = "3:4"
@@ -122,11 +140,30 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     case opaque = "opaque"
   }
 
+  public struct Markup: Codable, Sendable {
+    public var imageUrl: OpenRouterContentPartImageImageUrl
+    public var kind: OpenRouterContentPartImageKind
+
+    public init(
+      imageUrl: OpenRouterContentPartImageImageUrl,
+      kind: OpenRouterContentPartImageKind
+    ) {
+      self.imageUrl = imageUrl
+      self.kind = kind
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case imageUrl = "image_url"
+      case kind = "type"
+    }
+  }
+
   public enum OutputFormat: String, Codable, Hashable, Sendable {
     case png = "png"
     case jpeg = "jpeg"
     case webp = "webp"
     case svg = "svg"
+    case gif = "gif"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {
@@ -145,5 +182,10 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     case value1_5k = "1.5K"
     case value2k = "2K"
     case value4k = "4K"
+  }
+
+  public enum ResponseFormat: String, Codable, Hashable, Sendable {
+    case b64Json = "b64_json"
+    case url = "url"
   }
 }

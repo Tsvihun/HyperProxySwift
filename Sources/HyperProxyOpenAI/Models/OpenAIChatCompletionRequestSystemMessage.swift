@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIChatCompletionRequestSystemMessage: Codable, Sendable {
   public var content: OpenAIChatCompletionRequestSystemMessage.Content
   public var name: String?
-  public var role: OpenAIChatCompletionRequestSystemMessage.Role
+  public var role: OpenAISystemRole
 
   public init(
     content: OpenAIChatCompletionRequestSystemMessage.Content,
-    role: OpenAIChatCompletionRequestSystemMessage.Role,
+    role: OpenAISystemRole = .system,
     name: String? = nil
   ) {
     self.content = content
@@ -55,10 +55,6 @@ public struct OpenAIChatCompletionRequestSystemMessage: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case system = "system"
   }
 }
 

@@ -15,6 +15,7 @@ public struct ElevenLabsCreatePrivateKeyJWTRequest: Codable, Sendable {
   public var audience: String
   public var authType: ElevenLabsPrivateKeyJwtAuthType?
   public var expirationSeconds: Int?
+  public var extraHeaders: [String: String]?
   public var extraParams: [String: String]?
   public var issuer: String
   public var keyId: String?
@@ -33,6 +34,7 @@ public struct ElevenLabsCreatePrivateKeyJWTRequest: Codable, Sendable {
     algorithm: ElevenLabsCreatePrivateKeyJWTRequest.Algorithm? = nil,
     authType: ElevenLabsPrivateKeyJwtAuthType? = nil,
     expirationSeconds: Int? = nil,
+    extraHeaders: [String: String]? = nil,
     extraParams: [String: String]? = nil,
     keyId: String? = nil
   ) {
@@ -40,6 +42,7 @@ public struct ElevenLabsCreatePrivateKeyJWTRequest: Codable, Sendable {
     self.audience = audience
     self.authType = authType
     self.expirationSeconds = expirationSeconds
+    self.extraHeaders = extraHeaders
     self.extraParams = extraParams
     self.issuer = issuer
     self.keyId = keyId
@@ -54,6 +57,7 @@ public struct ElevenLabsCreatePrivateKeyJWTRequest: Codable, Sendable {
     case audience
     case authType = "auth_type"
     case expirationSeconds = "expiration_seconds"
+    case extraHeaders = "extra_headers"
     case extraParams = "extra_params"
     case issuer
     case keyId = "key_id"
@@ -70,5 +74,8 @@ public struct ElevenLabsCreatePrivateKeyJWTRequest: Codable, Sendable {
     case rs256 = "RS256"
     case rs384 = "RS384"
     case rs512 = "RS512"
+    case ps256 = "PS256"
+    case ps384 = "PS384"
+    case ps512 = "PS512"
   }
 }

@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   public var accessPrograms: OpenAIBetaAccessProgramsParam?
   public var background: Bool?
+  public var backgroundOptions: OpenAIBetaBackgroundOptionsParam?
   public var contextManagement: [OpenAIBetaContextManagementParam]?
   public var conversation: OpenAIBetaConversationParam?
   public var generate: Bool?
@@ -46,13 +47,14 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   public var topLogprobs: Int?
   public var topP: Double?
   public var truncation: OpenAIBetaCreateResponseTruncation?
-  public var kind: OpenAIBetaResponsesClientEventResponseCreateKind
+  public var kind: OpenAIResponseCreateKind
   public var user: String?
 
   public init(
-    kind: OpenAIBetaResponsesClientEventResponseCreateKind,
+    kind: OpenAIResponseCreateKind = .responseCreate,
     accessPrograms: OpenAIBetaAccessProgramsParam? = nil,
     background: Bool? = nil,
+    backgroundOptions: OpenAIBetaBackgroundOptionsParam? = nil,
     contextManagement: [OpenAIBetaContextManagementParam]? = nil,
     conversation: OpenAIBetaConversationParam? = nil,
     generate: Bool? = nil,
@@ -90,6 +92,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   ) {
     self.accessPrograms = accessPrograms
     self.background = background
+    self.backgroundOptions = backgroundOptions
     self.contextManagement = contextManagement
     self.conversation = conversation
     self.generate = generate
@@ -130,6 +133,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case accessPrograms = "access_programs"
     case background
+    case backgroundOptions = "background_options"
     case contextManagement = "context_management"
     case conversation
     case generate
@@ -170,10 +174,10 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   public struct ResponseCreate: Codable, Sendable {
     public var generate: Bool?
     public var streamId: String?
-    public var kind: OpenAIBetaResponsesClientEventResponseCreateKind
+    public var kind: OpenAIResponseCreateKind
 
     public init(
-      kind: OpenAIBetaResponsesClientEventResponseCreateKind,
+      kind: OpenAIResponseCreateKind = .responseCreate,
       generate: Bool? = nil,
       streamId: String? = nil
     ) {

@@ -25,6 +25,7 @@ public struct
   public var requestId: String
   public var resultValue: String
   public var toolHasBeenCalled: Bool
+  public var toolId: String?
   public var toolLatencySecs: Double
   public var toolName: String
   public var kind: ElevenLabsApiIntegrationWebhookKind
@@ -41,6 +42,7 @@ public struct
     requestId: String,
     resultValue: String,
     toolHasBeenCalled: Bool,
+    toolId: String?,
     toolLatencySecs: Double,
     toolName: String,
     kind: ElevenLabsApiIntegrationWebhookKind = .apiIntegrationWebhook
@@ -56,6 +58,7 @@ public struct
     self.requestId = requestId
     self.resultValue = resultValue
     self.toolHasBeenCalled = toolHasBeenCalled
+    self.toolId = toolId
     self.toolLatencySecs = toolLatencySecs
     self.toolName = toolName
     self.kind = kind
@@ -73,6 +76,7 @@ public struct
     case requestId = "request_id"
     case resultValue = "result_value"
     case toolHasBeenCalled = "tool_has_been_called"
+    case toolId = "tool_id"
     case toolLatencySecs = "tool_latency_secs"
     case toolName = "tool_name"
     case kind = "type"

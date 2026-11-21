@@ -15,6 +15,7 @@ public struct ElevenLabsPromptAgentAPIModelOverrideInput: Codable, Sendable {
   public var llm: ElevenLabsLLM?
   public var nativeMcpServerIds: [String]?
   public var prompt: String?
+  public var reasoningEffort: ElevenLabsLLMReasoningEffort?
   public var toolIds: [String]?
   public var toolIdsStrict: Bool?
 
@@ -23,6 +24,7 @@ public struct ElevenLabsPromptAgentAPIModelOverrideInput: Codable, Sendable {
     llm: ElevenLabsLLM? = nil,
     nativeMcpServerIds: [String]? = nil,
     prompt: String? = nil,
+    reasoningEffort: ElevenLabsLLMReasoningEffort? = nil,
     toolIds: [String]? = nil,
     toolIdsStrict: Bool? = nil
   ) {
@@ -30,6 +32,7 @@ public struct ElevenLabsPromptAgentAPIModelOverrideInput: Codable, Sendable {
     self.llm = llm
     self.nativeMcpServerIds = nativeMcpServerIds
     self.prompt = prompt
+    self.reasoningEffort = reasoningEffort
     self.toolIds = toolIds
     self.toolIdsStrict = toolIdsStrict
   }
@@ -39,6 +42,7 @@ public struct ElevenLabsPromptAgentAPIModelOverrideInput: Codable, Sendable {
     case llm
     case nativeMcpServerIds = "native_mcp_server_ids"
     case prompt
+    case reasoningEffort = "reasoning_effort"
     case toolIds = "tool_ids"
     case toolIdsStrict = "tool_ids_strict"
   }

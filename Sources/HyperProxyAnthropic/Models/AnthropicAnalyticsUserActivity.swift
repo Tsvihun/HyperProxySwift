@@ -14,6 +14,7 @@ public struct AnthropicAnalyticsUserActivity: Codable, Sendable {
   public var chatCoworkUnifiedMetrics: AnthropicAnalyticsChatCoworkUnifiedMetrics?
   public var chatMetrics: AnthropicAnalyticsChatMetrics
   public var claudeCodeMetrics: AnthropicAnalyticsClaudeCodeMetrics
+  public var claudeTagMetrics: AnthropicAnalyticsClaudeTagMetrics?
   public var coworkMetrics: AnthropicAnalyticsCoworkMetrics
   public var designMetrics: AnthropicAnalyticsDesignMetrics
   public var distinctUserCount: Int?
@@ -34,6 +35,7 @@ public struct AnthropicAnalyticsUserActivity: Codable, Sendable {
     scienceMetrics: AnthropicAnalyticsScienceMetrics,
     webSearchCount: Int,
     chatCoworkUnifiedMetrics: AnthropicAnalyticsChatCoworkUnifiedMetrics? = nil,
+    claudeTagMetrics: AnthropicAnalyticsClaudeTagMetrics? = nil,
     distinctUserCount: Int? = nil,
     lastActivityDate: String? = nil,
     rbacGroupId: String? = nil,
@@ -43,6 +45,7 @@ public struct AnthropicAnalyticsUserActivity: Codable, Sendable {
     self.chatCoworkUnifiedMetrics = chatCoworkUnifiedMetrics
     self.chatMetrics = chatMetrics
     self.claudeCodeMetrics = claudeCodeMetrics
+    self.claudeTagMetrics = claudeTagMetrics
     self.coworkMetrics = coworkMetrics
     self.designMetrics = designMetrics
     self.distinctUserCount = distinctUserCount
@@ -59,6 +62,7 @@ public struct AnthropicAnalyticsUserActivity: Codable, Sendable {
     case chatCoworkUnifiedMetrics = "chat_cowork_unified_metrics"
     case chatMetrics = "chat_metrics"
     case claudeCodeMetrics = "claude_code_metrics"
+    case claudeTagMetrics = "claude_tag_metrics"
     case coworkMetrics = "cowork_metrics"
     case designMetrics = "design_metrics"
     case distinctUserCount = "distinct_user_count"

@@ -36,6 +36,18 @@ extension DeepLAdminCalls {
     return try await call.decoded(DeepLCustomTagUsageReport.self)
   }
 
+  public func adminGetLanguagePairAnalytics(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> DeepLLanguagePairUsageReport {
+    let call = self.service.call(.adminGetLanguagePairAnalytics)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(DeepLLanguagePairUsageReport.self)
+  }
+
   public func adminGetDeveloperKeys(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

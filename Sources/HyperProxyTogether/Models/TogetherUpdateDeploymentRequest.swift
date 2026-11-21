@@ -27,7 +27,9 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
   public var minReplicas: Int?
   public var modelMounts: [TogetherModelMount]?
   public var name: String?
+  public var placementGroup: String?
   public var port: Int?
+  public var regions: [String]?
   public var storage: Int?
   public var terminationGracePeriodSeconds: Int?
   public var volumes: [TogetherVolumeMount]?
@@ -49,7 +51,9 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
     minReplicas: Int? = nil,
     modelMounts: [TogetherModelMount]? = nil,
     name: String? = nil,
+    placementGroup: String? = nil,
     port: Int? = nil,
+    regions: [String]? = nil,
     storage: Int? = nil,
     terminationGracePeriodSeconds: Int? = nil,
     volumes: [TogetherVolumeMount]? = nil
@@ -70,7 +74,9 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
     self.minReplicas = minReplicas
     self.modelMounts = modelMounts
     self.name = name
+    self.placementGroup = placementGroup
     self.port = port
+    self.regions = regions
     self.storage = storage
     self.terminationGracePeriodSeconds = terminationGracePeriodSeconds
     self.volumes = volumes
@@ -93,7 +99,9 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
     case minReplicas = "min_replicas"
     case modelMounts = "model_mounts"
     case name
+    case placementGroup = "placement_group"
     case port
+    case regions
     case storage
     case terminationGracePeriodSeconds = "termination_grace_period_seconds"
     case volumes

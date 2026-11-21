@@ -57,6 +57,7 @@ public struct TogetherDERolloutCondition: Codable, Sendable {
     case rolloutFailureCategoryPolicyInfeasible = "ROLLOUT_FAILURE_CATEGORY_POLICY_INFEASIBLE"
     case rolloutFailureCategoryUnderServed = "ROLLOUT_FAILURE_CATEGORY_UNDER_SERVED"
     case rolloutFailureCategoryEntitlementLapsed = "ROLLOUT_FAILURE_CATEGORY_ENTITLEMENT_LAPSED"
+    case rolloutFailureCategorySurgeBudget = "ROLLOUT_FAILURE_CATEGORY_SURGE_BUDGET"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

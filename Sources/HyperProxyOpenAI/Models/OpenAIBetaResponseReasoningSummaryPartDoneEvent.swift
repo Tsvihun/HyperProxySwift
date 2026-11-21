@@ -18,7 +18,7 @@ public struct OpenAIBetaResponseReasoningSummaryPartDoneEvent: Codable, Sendable
   public var sequenceNumber: Int
   public var status: OpenAIBetaResponseReasoningSummaryPartDoneEventStatus?
   public var summaryIndex: Int
-  public var kind: OpenAIBetaResponseReasoningSummaryPartDoneEventKind
+  public var kind: OpenAIResponseReasoningSummaryPartDoneKind
 
   public init(
     itemId: String,
@@ -26,7 +26,7 @@ public struct OpenAIBetaResponseReasoningSummaryPartDoneEvent: Codable, Sendable
     part: OpenAIBetaResponseReasoningSummaryPartDoneEventPart,
     sequenceNumber: Int,
     summaryIndex: Int,
-    kind: OpenAIBetaResponseReasoningSummaryPartDoneEventKind,
+    kind: OpenAIResponseReasoningSummaryPartDoneKind = .responseReasoningSummaryPartDone,
     agent: OpenAIBetaAgentTag? = nil,
     status: OpenAIBetaResponseReasoningSummaryPartDoneEventStatus? = nil
   ) {

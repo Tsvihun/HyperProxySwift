@@ -20,14 +20,14 @@ public struct OpenAIBetaMCPToolCall: Codable, Sendable {
   public var output: String?
   public var serverLabel: String
   public var status: OpenAIBetaMCPToolCallStatus?
-  public var kind: OpenAIBetaMCPToolCall.Kind
+  public var kind: OpenAIMcpCallKind
 
   public init(
     arguments: String,
     id: String,
     name: String,
     serverLabel: String,
-    kind: OpenAIBetaMCPToolCall.Kind,
+    kind: OpenAIMcpCallKind = .mcpCall,
     agent: OpenAIBetaAgentTag? = nil,
     approvalRequestId: String? = nil,
     error: OpenAIBetaMCPToolCallError? = nil,
@@ -57,9 +57,5 @@ public struct OpenAIBetaMCPToolCall: Codable, Sendable {
     case serverLabel = "server_label"
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpCall = "mcp_call"
   }
 }

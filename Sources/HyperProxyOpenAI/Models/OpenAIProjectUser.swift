@@ -21,8 +21,8 @@ public struct OpenAIProjectUser: Codable, Sendable {
   public init(
     addedAt: Int,
     id: String,
-    object: OpenAIProjectUser.Object,
     role: String,
+    object: OpenAIProjectUser.Object = .organizationProjectUser,
     email: String? = nil,
     name: String? = nil
   ) {

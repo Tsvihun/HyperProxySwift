@@ -20,8 +20,8 @@ public struct OpenAIModel: Codable, Sendable {
   public init(
     created: Int,
     id: String,
-    object: OpenAIModel.Object,
     ownedBy: String,
+    object: OpenAIModel.Object = .model,
     shutdownDate: String? = nil
   ) {
     self.created = created

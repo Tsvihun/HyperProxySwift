@@ -26,8 +26,10 @@ public struct TogetherRevisionDetailResponse: Codable, Sendable {
   public var memory: Double
   public var minReplicas: Int
   public var object: TogetherRevisionDetailResponse.Object
+  public var placementGroup: String?
   public var port: Int
   public var protocolValue: String
+  public var regions: [String]?
   public var revisionId: String
   public var storage: Int
   public var terminationGracePeriodSeconds: Int?
@@ -54,6 +56,8 @@ public struct TogetherRevisionDetailResponse: Codable, Sendable {
     volumes: [TogetherVolumeMount],
     object: TogetherRevisionDetailResponse.Object = .revision,
     autoscaling: TogetherRevisionDetailResponse.Autoscaling? = nil,
+    placementGroup: String? = nil,
+    regions: [String]? = nil,
     terminationGracePeriodSeconds: Int? = nil
   ) {
     self.args = args
@@ -71,8 +75,10 @@ public struct TogetherRevisionDetailResponse: Codable, Sendable {
     self.memory = memory
     self.minReplicas = minReplicas
     self.object = object
+    self.placementGroup = placementGroup
     self.port = port
     self.protocolValue = protocolValue
+    self.regions = regions
     self.revisionId = revisionId
     self.storage = storage
     self.terminationGracePeriodSeconds = terminationGracePeriodSeconds
@@ -95,8 +101,10 @@ public struct TogetherRevisionDetailResponse: Codable, Sendable {
     case memory
     case minReplicas = "min_replicas"
     case object
+    case placementGroup = "placement_group"
     case port
     case protocolValue = "protocol"
+    case regions
     case revisionId = "revision_id"
     case storage
     case terminationGracePeriodSeconds = "termination_grace_period_seconds"

@@ -13,14 +13,14 @@ import HyperProxyCore
 public struct OpenAIFineTuningCheckpointPermission: Codable, Sendable {
   public var createdAt: Int
   public var id: String
-  public var object: OpenAIFineTuningCheckpointPermission.Object
+  public var object: OpenAICheckpointPermissionObject
   public var projectId: String
 
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAIFineTuningCheckpointPermission.Object,
-    projectId: String
+    projectId: String,
+    object: OpenAICheckpointPermissionObject = .checkpointPermission
   ) {
     self.createdAt = createdAt
     self.id = id
@@ -33,9 +33,5 @@ public struct OpenAIFineTuningCheckpointPermission: Codable, Sendable {
     case id
     case object
     case projectId = "project_id"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case checkpointPermission = "checkpoint.permission"
   }
 }

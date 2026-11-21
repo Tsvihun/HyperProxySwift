@@ -16,7 +16,7 @@ public struct OpenAIDeleteCertificateResponse: Codable, Sendable {
 
   public init(
     id: String,
-    object: OpenAIDeleteCertificateResponse.Object
+    object: OpenAIDeleteCertificateResponse.Object = .certificateDeleted
   ) {
     self.id = id
     self.object = object

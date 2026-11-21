@@ -20,6 +20,7 @@ public struct OpenRouterBatchPaymentRequiredResponse: Codable, Sendable {
   public var id: String
   public var model: String
   public var object: OpenRouterBatchPaymentRequiredResponse.Object
+  public var output: OpenRouterBatchOutputReference?
   public var provider: String
   public var requestCounts: OpenRouterBatchPaymentRequiredResponse.RequestCounts
   public var results: HyperProxyJSONNull
@@ -40,7 +41,8 @@ public struct OpenRouterBatchPaymentRequiredResponse: Codable, Sendable {
     requestCounts: OpenRouterBatchPaymentRequiredResponse.RequestCounts,
     results: HyperProxyJSONNull,
     status: OpenRouterBatchPaymentRequiredResponse.Status,
-    usage: OpenRouterBatchPaymentRequiredResponse.Usage?
+    usage: OpenRouterBatchPaymentRequiredResponse.Usage?,
+    output: OpenRouterBatchOutputReference? = nil
   ) {
     self.completionWindow = completionWindow
     self.createdAt = createdAt
@@ -51,6 +53,7 @@ public struct OpenRouterBatchPaymentRequiredResponse: Codable, Sendable {
     self.id = id
     self.model = model
     self.object = object
+    self.output = output
     self.provider = provider
     self.requestCounts = requestCounts
     self.results = results
@@ -68,6 +71,7 @@ public struct OpenRouterBatchPaymentRequiredResponse: Codable, Sendable {
     case id
     case model
     case object
+    case output
     case provider
     case requestCounts = "request_counts"
     case results

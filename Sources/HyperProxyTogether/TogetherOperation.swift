@@ -21,6 +21,8 @@ public enum TogetherOperation: String, HyperProxyCatalogOperation {
   case endpointServiceListOrganizationEndpoints = "EndpointService.ListOrganizationEndpoints"
   /// `GET v2/organizations/{organizationId}/models`
   case volumeServiceListOrganizationModels = "VolumeService.ListOrganizationModels"
+  /// `GET v2/organizations/{organizationId}/models/{modelId}`
+  case volumeServiceGetOrganizationModel = "VolumeService.GetOrganizationModel"
   /// `POST v1/fine-tunes/preview`
   case v1FineTunesPreviewPost = "v1.fine-tunes.preview.post"
   /// `POST v2/projects/{projectId}/endpoints/{endpointId}/rollouts/preview-defaults`
@@ -228,6 +230,8 @@ public enum TogetherOperation: String, HyperProxyCatalogOperation {
   case extendModelResourcesExpiry = "extendModelResourcesExpiry"
   /// `POST v1/rl/model-resources/{model_resources_id}/stop`
   case stopModelResources = "stopModelResources"
+  /// `POST v1/rl/rollouts/estimate`
+  case estimateRollout = "estimateRollout"
   /// `GET v1/rl/supported-models`
   case listSupportedModels = "listSupportedModels"
   /// `GET v1/rl/training-sessions`

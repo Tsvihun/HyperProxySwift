@@ -14,7 +14,7 @@ public struct AnthropicBetaDream: Codable, Sendable {
   public var archivedAt: String?
   public var createdAt: String
   public var endedAt: String?
-  public var error: AnthropicBetaDreamError?
+  public var error: AnthropicBetaDreamErrorObject?
   public var id: String
   public var inputs: [AnthropicBetaDreamInput]
   public var instructions: String?
@@ -38,7 +38,7 @@ public struct AnthropicBetaDream: Codable, Sendable {
     usage: AnthropicBetaDreamUsage,
     archivedAt: String? = nil,
     endedAt: String? = nil,
-    error: AnthropicBetaDreamError? = nil,
+    error: AnthropicBetaDreamErrorObject? = nil,
     instructions: String? = nil,
     sessionId: String? = nil
   ) {

@@ -14,12 +14,12 @@ public struct OpenAIRealtimeBetaServerEventInputAudioBufferCommitted: Codable, S
   public var eventId: String
   public var itemId: String
   public var previousItemId: String?
-  public var kind: OpenAIRealtimeBetaServerEventInputAudioBufferCommitted.Kind
+  public var kind: OpenAIInputAudioBufferCommittedKind
 
   public init(
     eventId: String,
     itemId: String,
-    kind: OpenAIRealtimeBetaServerEventInputAudioBufferCommitted.Kind,
+    kind: OpenAIInputAudioBufferCommittedKind = .inputAudioBufferCommitted,
     previousItemId: String? = nil
   ) {
     self.eventId = eventId
@@ -33,11 +33,5 @@ public struct OpenAIRealtimeBetaServerEventInputAudioBufferCommitted: Codable, S
     case itemId = "item_id"
     case previousItemId = "previous_item_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case inputAudioBufferCommitted = "input_audio_buffer.committed"
   }
 }

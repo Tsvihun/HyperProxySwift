@@ -57,6 +57,16 @@ public struct OpenRouterListModelsUserParameters: Codable, Sendable {
     case intelligenceHighToLow = "intelligence-high-to-low"
     case codingHighToLow = "coding-high-to-low"
     case agenticHighToLow = "agentic-high-to-low"
+    case financeAndAccountingHighToLow = "finance-and-accounting-high-to-low"
+    case strategyAndOpsHighToLow = "strategy-and-ops-high-to-low"
+    case legalHighToLow = "legal-high-to-low"
+    case healthcareAndMedicalHighToLow = "healthcare-and-medical-high-to-low"
+    case engineeringHighToLow = "engineering-high-to-low"
+    case economicsHighToLow = "economics-high-to-low"
+    case cyberHighToLow = "cyber-high-to-low"
+    case opennessHighToLow = "openness-high-to-low"
+    case multilingualHighToLow = "multilingual-high-to-low"
+    case decisionHighToLow = "decision-high-to-low"
     case designArenaEloHighToLow = "design-arena-elo-high-to-low"
   }
 }

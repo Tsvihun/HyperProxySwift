@@ -14,6 +14,7 @@ public struct MistralListRunsV1WorkflowsRunsGetParameters: Codable, Sendable {
   public var deploymentName: String?
   public var endTimeAfter: String?
   public var endTimeBefore: String?
+  public var excludeWorkflowTags: [String]?
   public var includeInternal: Bool?
   public var nextPageToken: String?
   public var order: MistralListRunsV1WorkflowsRunsGetParameters.Order?
@@ -33,6 +34,7 @@ public struct MistralListRunsV1WorkflowsRunsGetParameters: Codable, Sendable {
     deploymentName: String? = nil,
     endTimeAfter: String? = nil,
     endTimeBefore: String? = nil,
+    excludeWorkflowTags: [String]? = nil,
     includeInternal: Bool? = nil,
     nextPageToken: String? = nil,
     order: MistralListRunsV1WorkflowsRunsGetParameters.Order? = nil,
@@ -51,6 +53,7 @@ public struct MistralListRunsV1WorkflowsRunsGetParameters: Codable, Sendable {
     self.deploymentName = deploymentName
     self.endTimeAfter = endTimeAfter
     self.endTimeBefore = endTimeBefore
+    self.excludeWorkflowTags = excludeWorkflowTags
     self.includeInternal = includeInternal
     self.nextPageToken = nextPageToken
     self.order = order
@@ -71,6 +74,7 @@ public struct MistralListRunsV1WorkflowsRunsGetParameters: Codable, Sendable {
     case deploymentName = "deployment_name"
     case endTimeAfter = "end_time_after"
     case endTimeBefore = "end_time_before"
+    case excludeWorkflowTags = "exclude_workflow_tags"
     case includeInternal = "include_internal"
     case nextPageToken = "next_page_token"
     case order

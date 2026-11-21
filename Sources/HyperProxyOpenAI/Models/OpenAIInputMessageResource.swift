@@ -15,13 +15,13 @@ public struct OpenAIInputMessageResource: Codable, Sendable {
   public var id: String
   public var role: OpenAIInputMessageRole
   public var status: OpenAIInputMessageStatus?
-  public var kind: OpenAIInputMessageKind
+  public var kind: OpenAIMessageKind
 
   public init(
     content: OpenAIInputMessageContentList,
     id: String,
     role: OpenAIInputMessageRole,
-    kind: OpenAIInputMessageKind,
+    kind: OpenAIMessageKind = .message,
     status: OpenAIInputMessageStatus? = nil
   ) {
     self.content = content

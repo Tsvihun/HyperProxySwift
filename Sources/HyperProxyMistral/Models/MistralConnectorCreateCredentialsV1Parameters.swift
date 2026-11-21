@@ -70,7 +70,6 @@ public struct MistralConnectorCreateCredentialsV1Parameters: Codable, Sendable {
   {
     case user = "user"
     case workspace = "workspace"
-    case organization = "organization"
   }
 }
 

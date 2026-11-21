@@ -15,13 +15,13 @@ public struct OpenAIRealtimeMCPApprovalResponse: Codable, Sendable {
   public var approve: Bool
   public var id: String
   public var reason: String?
-  public var kind: OpenAIRealtimeMCPApprovalResponse.Kind
+  public var kind: OpenAIMcpApprovalResponseKind
 
   public init(
     approvalRequestId: String,
     approve: Bool,
     id: String,
-    kind: OpenAIRealtimeMCPApprovalResponse.Kind,
+    kind: OpenAIMcpApprovalResponseKind = .mcpApprovalResponse,
     reason: String? = nil
   ) {
     self.approvalRequestId = approvalRequestId
@@ -37,9 +37,5 @@ public struct OpenAIRealtimeMCPApprovalResponse: Codable, Sendable {
     case id
     case reason
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpApprovalResponse = "mcp_approval_response"
   }
 }

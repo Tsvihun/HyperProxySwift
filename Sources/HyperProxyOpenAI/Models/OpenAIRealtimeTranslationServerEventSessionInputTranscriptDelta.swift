@@ -19,7 +19,8 @@ public struct OpenAIRealtimeTranslationServerEventSessionInputTranscriptDelta: C
   public init(
     delta: String,
     eventId: String,
-    kind: OpenAIRealtimeTranslationServerEventSessionInputTranscriptDelta.Kind,
+    kind: OpenAIRealtimeTranslationServerEventSessionInputTranscriptDelta.Kind =
+      .sessionInputTranscriptDelta,
     elapsedMs: Int? = nil
   ) {
     self.delta = delta
@@ -35,9 +36,7 @@ public struct OpenAIRealtimeTranslationServerEventSessionInputTranscriptDelta: C
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case sessionInputTranscriptDelta = "session.input_transcript.delta"
   }
 }

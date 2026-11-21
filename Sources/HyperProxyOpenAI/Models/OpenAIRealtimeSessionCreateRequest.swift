@@ -159,13 +159,13 @@ public struct OpenAIRealtimeSessionCreateRequest: Codable, Sendable {
     public var description: String?
     public var name: String?
     public var parameters: HyperProxyJSONValue?
-    public var kind: OpenAIRealtimeSessionCreateRequest.ToolsElement.Kind?
+    public var kind: OpenAIFunctionKind?
 
     public init(
       description: String? = nil,
       name: String? = nil,
       parameters: HyperProxyJSONValue? = nil,
-      kind: OpenAIRealtimeSessionCreateRequest.ToolsElement.Kind? = nil
+      kind: OpenAIFunctionKind? = nil
     ) {
       self.description = description
       self.name = name
@@ -178,10 +178,6 @@ public struct OpenAIRealtimeSessionCreateRequest: Codable, Sendable {
       case name
       case parameters
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case function = "function"
     }
   }
 

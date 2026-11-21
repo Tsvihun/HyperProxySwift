@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterDecisionsNoulAnswer: Codable, Sendable {
+  public var confidence: Double?
   public var noul: Double
   public var kind: OpenRouterDecisionsNoulAnswer.Kind
 
   public init(
     noul: Double,
-    kind: OpenRouterDecisionsNoulAnswer.Kind
+    kind: OpenRouterDecisionsNoulAnswer.Kind,
+    confidence: Double? = nil
   ) {
+    self.confidence = confidence
     self.noul = noul
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case confidence
     case noul
     case kind = "type"
   }

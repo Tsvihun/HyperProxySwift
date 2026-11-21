@@ -16,6 +16,7 @@ public struct ElevenLabsCustomLLM: Codable, Sendable {
   public var apiVersion: String?
   public var authConnection: ElevenLabsCustomLLM.AuthConnection?
   public var modelId: String?
+  public var mtlsAuthConnection: ElevenLabsCustomLLM.MtlsAuthConnection?
   public var requestHeaders: [String: ElevenLabsCustomLLM.RequestHeadersValue]?
   public var url: String
 
@@ -26,6 +27,7 @@ public struct ElevenLabsCustomLLM: Codable, Sendable {
     apiVersion: String? = nil,
     authConnection: ElevenLabsCustomLLM.AuthConnection? = nil,
     modelId: String? = nil,
+    mtlsAuthConnection: ElevenLabsCustomLLM.MtlsAuthConnection? = nil,
     requestHeaders: [String: ElevenLabsCustomLLM.RequestHeadersValue]? = nil
   ) {
     self.apiKey = apiKey
@@ -33,6 +35,7 @@ public struct ElevenLabsCustomLLM: Codable, Sendable {
     self.apiVersion = apiVersion
     self.authConnection = authConnection
     self.modelId = modelId
+    self.mtlsAuthConnection = mtlsAuthConnection
     self.requestHeaders = requestHeaders
     self.url = url
   }
@@ -43,6 +46,7 @@ public struct ElevenLabsCustomLLM: Codable, Sendable {
     case apiVersion = "api_version"
     case authConnection = "auth_connection"
     case modelId = "model_id"
+    case mtlsAuthConnection = "mtls_auth_connection"
     case requestHeaders = "request_headers"
     case url
   }
@@ -72,6 +76,31 @@ public struct ElevenLabsCustomLLM: Codable, Sendable {
   }
 
   public enum AuthConnection: Codable, Sendable {
+    case authConnectionLocator(ElevenLabsAuthConnectionLocator)
+    case environmentAuthConnectionLocator(ElevenLabsEnvironmentAuthConnectionLocator)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(ElevenLabsAuthConnectionLocator.self) {
+        self = .authConnectionLocator(value)
+        return
+      }
+      self = .environmentAuthConnectionLocator(
+        try container.decode(ElevenLabsEnvironmentAuthConnectionLocator.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .authConnectionLocator(let value):
+        try container.encode(value)
+      case .environmentAuthConnectionLocator(let value):
+        try container.encode(value)
+      }
+    }
+  }
+
+  public enum MtlsAuthConnection: Codable, Sendable {
     case authConnectionLocator(ElevenLabsAuthConnectionLocator)
     case environmentAuthConnectionLocator(ElevenLabsEnvironmentAuthConnectionLocator)
 

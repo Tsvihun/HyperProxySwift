@@ -13,6 +13,8 @@ import HyperProxyCore
 public enum OpenAILiveServerEvent2: Codable, Sendable {
   case liveSessionStarted(OpenAILiveSessionStarted)
   case liveSessionUpdated(OpenAILiveSessionUpdated)
+  case liveSessionResumed(OpenAILiveSessionResumed)
+  case liveSessionPaused(OpenAILiveSessionPaused)
   case liveInputAudioMuted(OpenAILiveInputAudioMuted)
   case liveInputAudioUnmuted(OpenAILiveInputAudioUnmuted)
   case liveOutputAudioFixturePlaying(OpenAILiveOutputAudioFixturePlaying)
@@ -47,6 +49,14 @@ public enum OpenAILiveServerEvent2: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAILiveSessionUpdated.self) {
       self = .liveSessionUpdated(value)
+      return
+    }
+    if let value = try? container.decode(OpenAILiveSessionResumed.self) {
+      self = .liveSessionResumed(value)
+      return
+    }
+    if let value = try? container.decode(OpenAILiveSessionPaused.self) {
+      self = .liveSessionPaused(value)
       return
     }
     if let value = try? container.decode(OpenAILiveInputAudioMuted.self) {
@@ -154,6 +164,10 @@ public enum OpenAILiveServerEvent2: Codable, Sendable {
     case .liveSessionStarted(let value):
       try container.encode(value)
     case .liveSessionUpdated(let value):
+      try container.encode(value)
+    case .liveSessionResumed(let value):
+      try container.encode(value)
+    case .liveSessionPaused(let value):
       try container.encode(value)
     case .liveInputAudioMuted(let value):
       try container.encode(value)

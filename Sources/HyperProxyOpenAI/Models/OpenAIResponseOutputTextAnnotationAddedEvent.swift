@@ -17,7 +17,7 @@ public struct OpenAIResponseOutputTextAnnotationAddedEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseOutputTextAnnotationAddedEventKind
+  public var kind: OpenAIResponseOutputTextAnnotationAddedKind
 
   public init(
     annotation: OpenAIAnnotation?,
@@ -26,7 +26,7 @@ public struct OpenAIResponseOutputTextAnnotationAddedEvent: Codable, Sendable {
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseOutputTextAnnotationAddedEventKind
+    kind: OpenAIResponseOutputTextAnnotationAddedKind = .responseOutputTextAnnotationAdded
   ) {
     self.annotation = annotation
     self.annotationIndex = annotationIndex

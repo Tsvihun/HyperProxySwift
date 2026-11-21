@@ -15,32 +15,50 @@ public struct DeepSeekInputItem: Codable, Sendable {
   public var arguments: String?
   public var callId: String?
   public var content: DeepSeekInputItem.Content?
+  public var error: [String: HyperProxyJSONValue]?
+  public var id: String?
   public var input: String?
+  public var kind: String?
   public var name: String?
   public var output: DeepSeekInputItem.Output?
+  public var page: [String: HyperProxyJSONValue]?
   public var role: DeepSeekInputRole?
-  public var kind: DeepSeekInputItemType?
+  public var signature: String?
+  public var status: String?
+  public var type: DeepSeekInputItemType?
 
   public init(
     action: [String: HyperProxyJSONValue]? = nil,
     arguments: String? = nil,
     callId: String? = nil,
     content: DeepSeekInputItem.Content? = nil,
+    error: [String: HyperProxyJSONValue]? = nil,
+    id: String? = nil,
     input: String? = nil,
+    kind: String? = nil,
     name: String? = nil,
     output: DeepSeekInputItem.Output? = nil,
+    page: [String: HyperProxyJSONValue]? = nil,
     role: DeepSeekInputRole? = nil,
-    kind: DeepSeekInputItemType? = nil
+    signature: String? = nil,
+    status: String? = nil,
+    type: DeepSeekInputItemType? = nil
   ) {
     self.action = action
     self.arguments = arguments
     self.callId = callId
     self.content = content
+    self.error = error
+    self.id = id
     self.input = input
+    self.kind = kind
     self.name = name
     self.output = output
+    self.page = page
     self.role = role
-    self.kind = kind
+    self.signature = signature
+    self.status = status
+    self.type = type
   }
 
   enum CodingKeys: String, CodingKey {
@@ -48,11 +66,17 @@ public struct DeepSeekInputItem: Codable, Sendable {
     case arguments
     case callId = "call_id"
     case content
+    case error
+    case id
     case input
+    case kind
     case name
     case output
+    case page
     case role
-    case kind = "type"
+    case signature
+    case status
+    case type
   }
 
   public enum Content: Codable, Sendable {

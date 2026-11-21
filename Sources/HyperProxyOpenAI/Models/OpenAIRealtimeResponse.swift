@@ -16,7 +16,7 @@ public struct OpenAIRealtimeResponse: Codable, Sendable {
   public var id: String?
   public var maxOutputTokens: OpenAIRealtimeResponse.MaxOutputTokens?
   public var metadata: OpenAIMetadata?
-  public var object: OpenAIRealtimeResponse.Object?
+  public var object: OpenAIRealtimeResponseObject?
   public var output: [OpenAIRealtimeConversationItem]?
   public var outputModalities: [OpenAIRealtimeResponse.OutputModalitiesElement]?
   public var status: OpenAIRealtimeResponse.Status?
@@ -29,7 +29,7 @@ public struct OpenAIRealtimeResponse: Codable, Sendable {
     id: String? = nil,
     maxOutputTokens: OpenAIRealtimeResponse.MaxOutputTokens? = nil,
     metadata: OpenAIMetadata? = nil,
-    object: OpenAIRealtimeResponse.Object? = nil,
+    object: OpenAIRealtimeResponseObject? = nil,
     output: [OpenAIRealtimeConversationItem]? = nil,
     outputModalities: [OpenAIRealtimeResponse.OutputModalitiesElement]? = nil,
     status: OpenAIRealtimeResponse.Status? = nil,
@@ -125,10 +125,6 @@ public struct OpenAIRealtimeResponse: Codable, Sendable {
     public enum Inf: String, Codable, Hashable, Sendable {
       case inf = "inf"
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case realtimeResponse = "realtime.response"
   }
 
   public enum OutputModalitiesElement: String, Codable, Hashable, Sendable {

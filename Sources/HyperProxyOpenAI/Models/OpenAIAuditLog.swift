@@ -337,15 +337,19 @@ public struct OpenAIAuditLog: Codable, Sendable {
     }
 
     public struct ChangesRequested: Codable, Sendable {
+      public var expiresInSeconds: Int?
       public var scopes: [String]?
 
       public init(
+        expiresInSeconds: Int? = nil,
         scopes: [String]? = nil
       ) {
+        self.expiresInSeconds = expiresInSeconds
         self.scopes = scopes
       }
 
       enum CodingKeys: String, CodingKey {
+        case expiresInSeconds = "expires_in_seconds"
         case scopes
       }
     }

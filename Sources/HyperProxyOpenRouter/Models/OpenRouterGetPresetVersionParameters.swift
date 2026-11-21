@@ -13,17 +13,21 @@ import HyperProxyCore
 public struct OpenRouterGetPresetVersionParameters: Codable, Sendable {
   public var slug: String
   public var version: String
+  public var workspaceId: String?
 
   public init(
     slug: String,
-    version: String
+    version: String,
+    workspaceId: String? = nil
   ) {
     self.slug = slug
     self.version = version
+    self.workspaceId = workspaceId
   }
 
   enum CodingKeys: String, CodingKey {
     case slug
     case version
+    case workspaceId = "workspace_id"
   }
 }

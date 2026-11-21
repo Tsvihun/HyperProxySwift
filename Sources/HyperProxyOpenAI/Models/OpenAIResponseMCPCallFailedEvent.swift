@@ -14,13 +14,13 @@ public struct OpenAIResponseMCPCallFailedEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseMCPCallFailedEventKind
+  public var kind: OpenAIResponseMcpCallFailedKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseMCPCallFailedEventKind
+    kind: OpenAIResponseMcpCallFailedKind = .responseMcpCallFailed
   ) {
     self.itemId = itemId
     self.outputIndex = outputIndex

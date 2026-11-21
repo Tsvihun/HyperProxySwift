@@ -55,6 +55,8 @@ public enum FireworksOperation: String, HyperProxyCatalogOperation {
   case gatewayListAccounts = "Gateway.ListAccounts"
   /// `GET v1/accounts/{account_id}`
   case gatewayGetAccount = "Gateway.GetAccount"
+  /// `GET v1/accounts/{account_id}/acceleratorUsage`
+  case gatewayGetAccountAcceleratorUsage = "Gateway.GetAccountAcceleratorUsage"
   /// `GET v1/accounts/{account_id}/accountUsageFilterOptions`
   case gatewayGetAccountUsageFilterOptions = "Gateway.GetAccountUsageFilterOptions"
   /// `GET v1/accounts/{account_id}/auditLogs`
@@ -322,6 +324,10 @@ public enum FireworksOperation: String, HyperProxyCatalogOperation {
     "Gateway.GetReinforcementFineTuningJobMetricsFileEndpoint"
   /// `POST v1/accounts/{account_id}/reinforcementFineTuningJobs/{reinforcement_fine_tuning_job_id}:resume`
   case gatewayResumeReinforcementFineTuningJob = "Gateway.ResumeReinforcementFineTuningJob"
+  /// `GET v1/accounts/{account_id}/reservations`
+  case gatewayListReservations = "Gateway.ListReservations"
+  /// `GET v1/accounts/{account_id}/reservations/{reservation_id}`
+  case gatewayGetReservation = "Gateway.GetReservation"
   /// `GET v1/accounts/{account_id}/rlorTrainerJobs`
   case gatewayListRlorTrainerJobs = "Gateway.ListRlorTrainerJobs"
   /// `POST v1/accounts/{account_id}/rlorTrainerJobs`

@@ -16,7 +16,7 @@ public struct OpenAIRealtimeMCPToolExecutionError: Codable, Sendable {
 
   public init(
     message: String,
-    kind: OpenAIRealtimeMCPToolExecutionError.Kind
+    kind: OpenAIRealtimeMCPToolExecutionError.Kind = .toolExecutionError
   ) {
     self.message = message
     self.kind = kind

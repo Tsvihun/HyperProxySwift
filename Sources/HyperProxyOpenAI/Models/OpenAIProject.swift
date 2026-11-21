@@ -23,7 +23,7 @@ public struct OpenAIProject: Codable, Sendable {
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAIProject.Object,
+    object: OpenAIProject.Object = .organizationProject,
     archivedAt: Int? = nil,
     externalKeyId: String? = nil,
     name: String? = nil,

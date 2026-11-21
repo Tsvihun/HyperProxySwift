@@ -81,6 +81,7 @@ public struct ElevenLabsBytedanceSeedance25Request: Codable, Sendable {
     case value480p = "480p"
     case value720p = "720p"
     case value1080p = "1080p"
+    case value4k = "4k"
   }
 
   public enum ModelId: String, Codable, Hashable, Sendable {

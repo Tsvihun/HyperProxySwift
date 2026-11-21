@@ -13,10 +13,10 @@ import HyperProxyCore
 public struct OpenAIRealtimeTranscriptionSessionCreateRequestGA: Codable, Sendable {
   public var audio: OpenAIRealtimeTranscriptionSessionCreateRequestGA.Audio?
   public var include: [OpenAIRealtimeTranscriptionSessionCreateRequestGA.IncludeElement]?
-  public var kind: OpenAIRealtimeTranscriptionSessionCreateRequestGA.Kind
+  public var kind: OpenAITranscriptionKind
 
   public init(
-    kind: OpenAIRealtimeTranscriptionSessionCreateRequestGA.Kind,
+    kind: OpenAITranscriptionKind = .transcription,
     audio: OpenAIRealtimeTranscriptionSessionCreateRequestGA.Audio? = nil,
     include: [OpenAIRealtimeTranscriptionSessionCreateRequestGA.IncludeElement]? = nil
   ) {
@@ -98,11 +98,5 @@ public struct OpenAIRealtimeTranscriptionSessionCreateRequestGA: Codable, Sendab
     Sendable
   {
     case itemInputAudioTranscriptionLogprobs = "item.input_audio_transcription.logprobs"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case transcription = "transcription"
   }
 }

@@ -16,7 +16,7 @@ public struct OpenAIChatCompletionAllowedToolsChoice: Codable, Sendable {
 
   public init(
     allowedTools: OpenAIChatCompletionAllowedTools,
-    kind: OpenAIChatCompletionAllowedToolsChoice.Kind
+    kind: OpenAIChatCompletionAllowedToolsChoice.Kind = .allowedTools
   ) {
     self.allowedTools = allowedTools
     self.kind = kind

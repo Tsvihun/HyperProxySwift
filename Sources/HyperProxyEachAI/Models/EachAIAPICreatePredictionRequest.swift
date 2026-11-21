@@ -14,6 +14,7 @@ public struct EachAIAPICreatePredictionRequest: Codable, Sendable {
   public var fallbackSelector: String?
   public var input: [String: HyperProxyJSONValue]
   public var model: String
+  public var safetyIdentifier: String
   public var version: String?
   public var webhookSecret: String?
   public var webhookUrl: String?
@@ -21,6 +22,7 @@ public struct EachAIAPICreatePredictionRequest: Codable, Sendable {
   public init(
     input: [String: HyperProxyJSONValue],
     model: String,
+    safetyIdentifier: String,
     fallbackSelector: String? = nil,
     version: String? = nil,
     webhookSecret: String? = nil,
@@ -29,6 +31,7 @@ public struct EachAIAPICreatePredictionRequest: Codable, Sendable {
     self.fallbackSelector = fallbackSelector
     self.input = input
     self.model = model
+    self.safetyIdentifier = safetyIdentifier
     self.version = version
     self.webhookSecret = webhookSecret
     self.webhookUrl = webhookUrl
@@ -38,6 +41,7 @@ public struct EachAIAPICreatePredictionRequest: Codable, Sendable {
     case fallbackSelector = "fallback_selector"
     case input
     case model
+    case safetyIdentifier = "safety_identifier"
     case version
     case webhookSecret = "webhook_secret"
     case webhookUrl = "webhook_url"

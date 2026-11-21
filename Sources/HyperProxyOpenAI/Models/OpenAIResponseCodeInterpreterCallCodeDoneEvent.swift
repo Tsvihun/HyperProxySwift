@@ -15,14 +15,14 @@ public struct OpenAIResponseCodeInterpreterCallCodeDoneEvent: Codable, Sendable 
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseCodeInterpreterCallCodeDoneEventKind
+  public var kind: OpenAIResponseCodeInterpreterCallCodeDoneKind
 
   public init(
     code: String,
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseCodeInterpreterCallCodeDoneEventKind
+    kind: OpenAIResponseCodeInterpreterCallCodeDoneKind = .responseCodeInterpreterCallCodeDone
   ) {
     self.code = code
     self.itemId = itemId

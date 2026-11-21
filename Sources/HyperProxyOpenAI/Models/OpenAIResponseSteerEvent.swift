@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIResponseSteerEvent: Codable, Sendable {
   public var input: OpenAIResponseSteerInput
   public var previousResponseId: String
-  public var kind: OpenAIResponseSteerEvent.Kind
+  public var kind: OpenAIResponseSteerKind
 
   public init(
     input: OpenAIResponseSteerInput,
     previousResponseId: String,
-    kind: OpenAIResponseSteerEvent.Kind
+    kind: OpenAIResponseSteerKind = .responseSteer
   ) {
     self.input = input
     self.previousResponseId = previousResponseId
@@ -29,9 +29,5 @@ public struct OpenAIResponseSteerEvent: Codable, Sendable {
     case input
     case previousResponseId = "previous_response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseSteer = "response.steer"
   }
 }

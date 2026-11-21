@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaInvalidRequestError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaInvalidRequestError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaInvalidRequestError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case invalidRequestError = "invalid_request_error"
-  }
-}
+public typealias AnthropicBetaInvalidRequestError = AnthropicBetaInvalidRequestErrorObject

@@ -18,14 +18,14 @@ public struct OpenAIRealtimeMCPToolCall: Codable, Sendable {
   public var name: String
   public var output: String?
   public var serverLabel: String
-  public var kind: OpenAIRealtimeMCPToolCall.Kind
+  public var kind: OpenAIMcpCallKind
 
   public init(
     arguments: String,
     id: String,
     name: String,
     serverLabel: String,
-    kind: OpenAIRealtimeMCPToolCall.Kind,
+    kind: OpenAIMcpCallKind = .mcpCall,
     approvalRequestId: String? = nil,
     error: OpenAIRealtimeMCPToolCallErrorVariant? = nil,
     output: String? = nil
@@ -49,9 +49,5 @@ public struct OpenAIRealtimeMCPToolCall: Codable, Sendable {
     case output
     case serverLabel = "server_label"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpCall = "mcp_call"
   }
 }

@@ -28,6 +28,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
   public var models: [String]?
   public var order: AnthropicBetaAnalyticsUsageCostSortOrder?
   public var orderBy: AnthropicBetaAnalyticsUsageOrderBy?
+  public var organizationIds: [String]?
   public var page: String?
   public var products: [AnthropicBetaAnalyticsUsageCostProductFilter]?
   public var rbacGroupIds: [String]?
@@ -59,6 +60,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     models: [String]? = nil,
     order: AnthropicBetaAnalyticsUsageCostSortOrder? = nil,
     orderBy: AnthropicBetaAnalyticsUsageOrderBy? = nil,
+    organizationIds: [String]? = nil,
     page: String? = nil,
     products: [AnthropicBetaAnalyticsUsageCostProductFilter]? = nil,
     rbacGroupIds: [String]? = nil,
@@ -87,6 +89,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     self.models = models
     self.order = order
     self.orderBy = orderBy
+    self.organizationIds = organizationIds
     self.page = page
     self.products = products
     self.rbacGroupIds = rbacGroupIds
@@ -118,6 +121,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     case models
     case order
     case orderBy = "order_by"
+    case organizationIds = "organization_ids"
     case page
     case products
     case rbacGroupIds = "rbac_group_ids"

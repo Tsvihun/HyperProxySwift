@@ -30,6 +30,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
   public var includeInvalidToolCalls: Bool?
   public var mainLanguages: [String]?
   public var pageSize: Int?
+  public var phoneNumberIds: [String]?
   public var ratingMax: Int?
   public var ratingMin: Int?
   public var sortBy: ElevenLabsMessageSearchSortBy?
@@ -37,6 +38,9 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
   public var terminationReasons: [String]?
   public var textOnly: Bool?
   public var textQuery: String
+  public var toolIds: [String]?
+  public var toolIdsErrored: [String]?
+  public var toolIdsSuccessful: [String]?
   public var toolNames: [String]?
   public var toolNamesErrored: [String]?
   public var toolNamesSuccessful: [String]?
@@ -46,6 +50,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
   public var versionId: String?
   public var visitedAgentBranchIds: [String]?
   public var visitedAgentIds: [String]?
+  public var whatsappPhoneNumberIds: [String]?
   public var xiApiKey: String?
 
   public init(
@@ -69,12 +74,16 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     includeInvalidToolCalls: Bool? = nil,
     mainLanguages: [String]? = nil,
     pageSize: Int? = nil,
+    phoneNumberIds: [String]? = nil,
     ratingMax: Int? = nil,
     ratingMin: Int? = nil,
     sortBy: ElevenLabsMessageSearchSortBy? = nil,
     summaryMode: ElevenLabsTextSearchConversationMessagesRouteParameters.SummaryMode? = nil,
     terminationReasons: [String]? = nil,
     textOnly: Bool? = nil,
+    toolIds: [String]? = nil,
+    toolIdsErrored: [String]? = nil,
+    toolIdsSuccessful: [String]? = nil,
     toolNames: [String]? = nil,
     toolNamesErrored: [String]? = nil,
     toolNamesSuccessful: [String]? = nil,
@@ -84,6 +93,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     versionId: String? = nil,
     visitedAgentBranchIds: [String]? = nil,
     visitedAgentIds: [String]? = nil,
+    whatsappPhoneNumberIds: [String]? = nil,
     xiApiKey: String? = nil
   ) {
     self.agentId = agentId
@@ -104,6 +114,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     self.includeInvalidToolCalls = includeInvalidToolCalls
     self.mainLanguages = mainLanguages
     self.pageSize = pageSize
+    self.phoneNumberIds = phoneNumberIds
     self.ratingMax = ratingMax
     self.ratingMin = ratingMin
     self.sortBy = sortBy
@@ -111,6 +122,9 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     self.terminationReasons = terminationReasons
     self.textOnly = textOnly
     self.textQuery = textQuery
+    self.toolIds = toolIds
+    self.toolIdsErrored = toolIdsErrored
+    self.toolIdsSuccessful = toolIdsSuccessful
     self.toolNames = toolNames
     self.toolNamesErrored = toolNamesErrored
     self.toolNamesSuccessful = toolNamesSuccessful
@@ -120,6 +134,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     self.versionId = versionId
     self.visitedAgentBranchIds = visitedAgentBranchIds
     self.visitedAgentIds = visitedAgentIds
+    self.whatsappPhoneNumberIds = whatsappPhoneNumberIds
     self.xiApiKey = xiApiKey
   }
 
@@ -142,6 +157,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     case includeInvalidToolCalls = "include_invalid_tool_calls"
     case mainLanguages = "main_languages"
     case pageSize = "page_size"
+    case phoneNumberIds = "phone_number_ids"
     case ratingMax = "rating_max"
     case ratingMin = "rating_min"
     case sortBy = "sort_by"
@@ -149,6 +165,9 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     case terminationReasons = "termination_reasons"
     case textOnly = "text_only"
     case textQuery = "text_query"
+    case toolIds = "tool_ids"
+    case toolIdsErrored = "tool_ids_errored"
+    case toolIdsSuccessful = "tool_ids_successful"
     case toolNames = "tool_names"
     case toolNamesErrored = "tool_names_errored"
     case toolNamesSuccessful = "tool_names_successful"
@@ -158,6 +177,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     case versionId = "version_id"
     case visitedAgentBranchIds = "visited_agent_branch_ids"
     case visitedAgentIds = "visited_agent_ids"
+    case whatsappPhoneNumberIds = "whatsapp_phone_number_ids"
     case xiApiKey = "xi-api-key"
   }
 

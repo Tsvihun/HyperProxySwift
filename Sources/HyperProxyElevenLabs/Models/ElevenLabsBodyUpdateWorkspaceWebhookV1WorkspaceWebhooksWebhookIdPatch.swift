@@ -15,6 +15,7 @@ public struct ElevenLabsBodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPa
 {
   public var events: [ElevenLabsWorkspaceWebhookEventType]?
   public var isDisabled: Bool
+  public var logRedactedFields: [String]?
   public var name: String
   public var requestHeaders: [String: String]?
   public var retryEnabled: Bool?
@@ -23,11 +24,13 @@ public struct ElevenLabsBodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPa
     isDisabled: Bool,
     name: String,
     events: [ElevenLabsWorkspaceWebhookEventType]? = nil,
+    logRedactedFields: [String]? = nil,
     requestHeaders: [String: String]? = nil,
     retryEnabled: Bool? = nil
   ) {
     self.events = events
     self.isDisabled = isDisabled
+    self.logRedactedFields = logRedactedFields
     self.name = name
     self.requestHeaders = requestHeaders
     self.retryEnabled = retryEnabled
@@ -36,6 +39,7 @@ public struct ElevenLabsBodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPa
   enum CodingKeys: String, CodingKey {
     case events
     case isDisabled = "is_disabled"
+    case logRedactedFields = "log_redacted_fields"
     case name
     case requestHeaders = "request_headers"
     case retryEnabled = "retry_enabled"

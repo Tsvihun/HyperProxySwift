@@ -14,13 +14,13 @@ public struct OpenAIRealtimeServerEventResponseMCPCallFailed: Codable, Sendable 
   public var eventId: String
   public var itemId: String
   public var outputIndex: Int
-  public var kind: OpenAIRealtimeServerEventResponseMCPCallFailed.Kind
+  public var kind: OpenAIResponseMcpCallFailedKind
 
   public init(
     eventId: String,
     itemId: String,
     outputIndex: Int,
-    kind: OpenAIRealtimeServerEventResponseMCPCallFailed.Kind
+    kind: OpenAIResponseMcpCallFailedKind = .responseMcpCallFailed
   ) {
     self.eventId = eventId
     self.itemId = itemId
@@ -33,9 +33,5 @@ public struct OpenAIRealtimeServerEventResponseMCPCallFailed: Codable, Sendable 
     case itemId = "item_id"
     case outputIndex = "output_index"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseMcpCallFailed = "response.mcp_call.failed"
   }
 }

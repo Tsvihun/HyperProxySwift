@@ -208,13 +208,13 @@ public struct OpenAIRealtimeBetaResponseCreateParams: Codable, Sendable {
     public var description: String?
     public var name: String?
     public var parameters: HyperProxyJSONValue?
-    public var kind: OpenAIRealtimeBetaResponseCreateParams.ToolsElement.Kind?
+    public var kind: OpenAIFunctionKind?
 
     public init(
       description: String? = nil,
       name: String? = nil,
       parameters: HyperProxyJSONValue? = nil,
-      kind: OpenAIRealtimeBetaResponseCreateParams.ToolsElement.Kind? = nil
+      kind: OpenAIFunctionKind? = nil
     ) {
       self.description = description
       self.name = name
@@ -227,10 +227,6 @@ public struct OpenAIRealtimeBetaResponseCreateParams: Codable, Sendable {
       case name
       case parameters
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case function = "function"
     }
   }
 }

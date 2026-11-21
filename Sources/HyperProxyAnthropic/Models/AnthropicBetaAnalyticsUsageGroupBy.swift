@@ -22,6 +22,7 @@ public enum AnthropicBetaAnalyticsUsageGroupBy: String, Codable, Hashable, Senda
   case environmentId = "environment_id"
   case inferenceGeo = "inference_geo"
   case model = "model"
+  case organizationId = "organization_id"
   case product = "product"
   case rbacGroupId = "rbac_group_id"
   case serviceTier = "service_tier"

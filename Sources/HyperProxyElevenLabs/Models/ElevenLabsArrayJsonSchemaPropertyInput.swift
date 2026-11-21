@@ -51,6 +51,7 @@ public final class ElevenLabsArrayJsonSchemaPropertyInput: Codable, @unchecked S
     case literalJsonSchemaProperty(ElevenLabsLiteralJsonSchemaProperty)
     case objectJsonSchemaPropertyInput(ElevenLabsObjectJsonSchemaPropertyInput)
     case arrayJsonSchemaPropertyInput(ElevenLabsArrayJsonSchemaPropertyInput)
+    case anyOfJsonSchemaPropertyInput(ElevenLabsAnyOfJsonSchemaPropertyInput)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -62,8 +63,12 @@ public final class ElevenLabsArrayJsonSchemaPropertyInput: Codable, @unchecked S
         self = .objectJsonSchemaPropertyInput(value)
         return
       }
-      self = .arrayJsonSchemaPropertyInput(
-        try container.decode(ElevenLabsArrayJsonSchemaPropertyInput.self))
+      if let value = try? container.decode(ElevenLabsArrayJsonSchemaPropertyInput.self) {
+        self = .arrayJsonSchemaPropertyInput(value)
+        return
+      }
+      self = .anyOfJsonSchemaPropertyInput(
+        try container.decode(ElevenLabsAnyOfJsonSchemaPropertyInput.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -74,6 +79,8 @@ public final class ElevenLabsArrayJsonSchemaPropertyInput: Codable, @unchecked S
       case .objectJsonSchemaPropertyInput(let value):
         try container.encode(value)
       case .arrayJsonSchemaPropertyInput(let value):
+        try container.encode(value)
+      case .anyOfJsonSchemaPropertyInput(let value):
         try container.encode(value)
       }
     }

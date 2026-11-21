@@ -16,7 +16,9 @@ public struct OpenRouterVideoGenerationResponse: Codable, Sendable {
   public var generationId: String?
   public var id: String
   public var pollingUrl: String
+  public var progress: Double?
   public var status: OpenRouterVideoGenerationResponse.Status
+  public var statusDetail: OpenRouterVideoGenerationResponse.StatusDetail?
   public var unsignedUrls: [String]?
   public var urls: [String]?
   public var usage: OpenRouterVideoGenerationUsage?
@@ -28,6 +30,8 @@ public struct OpenRouterVideoGenerationResponse: Codable, Sendable {
     error: String? = nil,
     expiresAt: Int? = nil,
     generationId: String? = nil,
+    progress: Double? = nil,
+    statusDetail: OpenRouterVideoGenerationResponse.StatusDetail? = nil,
     unsignedUrls: [String]? = nil,
     urls: [String]? = nil,
     usage: OpenRouterVideoGenerationUsage? = nil
@@ -37,7 +41,9 @@ public struct OpenRouterVideoGenerationResponse: Codable, Sendable {
     self.generationId = generationId
     self.id = id
     self.pollingUrl = pollingUrl
+    self.progress = progress
     self.status = status
+    self.statusDetail = statusDetail
     self.unsignedUrls = unsignedUrls
     self.urls = urls
     self.usage = usage
@@ -49,7 +55,9 @@ public struct OpenRouterVideoGenerationResponse: Codable, Sendable {
     case generationId = "generation_id"
     case id
     case pollingUrl = "polling_url"
+    case progress
     case status
+    case statusDetail = "status_detail"
     case unsignedUrls = "unsigned_urls"
     case urls
     case usage
@@ -62,5 +70,12 @@ public struct OpenRouterVideoGenerationResponse: Codable, Sendable {
     case failed = "failed"
     case cancelled = "cancelled"
     case expired = "expired"
+  }
+
+  public enum StatusDetail: String, Codable, Hashable, Sendable {
+    case submitting = "submitting"
+    case queuedAtProvider = "queued_at_provider"
+    case generating = "generating"
+    case finalizing = "finalizing"
   }
 }

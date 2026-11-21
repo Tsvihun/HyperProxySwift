@@ -23,8 +23,8 @@ public struct OpenAIProjectGroup: Codable, Sendable {
     groupId: String,
     groupName: String,
     groupType: OpenAIProjectGroup.GroupType,
-    object: OpenAIProjectGroup.Object,
-    projectId: String
+    projectId: String,
+    object: OpenAIProjectGroup.Object = .projectGroup
   ) {
     self.createdAt = createdAt
     self.groupId = groupId

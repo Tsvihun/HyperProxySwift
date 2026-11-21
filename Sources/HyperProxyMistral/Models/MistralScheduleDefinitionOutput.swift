@@ -28,6 +28,7 @@ public struct MistralScheduleDefinitionOutput: Codable, Sendable {
   public var skip: [MistralScheduleCalendar]?
   public var startAt: String?
   public var timeZoneName: String?
+  public var userId: String?
   public var workflowName: String
 
   public init(
@@ -48,7 +49,8 @@ public struct MistralScheduleDefinitionOutput: Codable, Sendable {
     remainingExecutions: Int? = nil,
     skip: [MistralScheduleCalendar]? = nil,
     startAt: String? = nil,
-    timeZoneName: String? = nil
+    timeZoneName: String? = nil,
+    userId: String? = nil
   ) {
     self.calendars = calendars
     self.cronExpressions = cronExpressions
@@ -67,6 +69,7 @@ public struct MistralScheduleDefinitionOutput: Codable, Sendable {
     self.skip = skip
     self.startAt = startAt
     self.timeZoneName = timeZoneName
+    self.userId = userId
     self.workflowName = workflowName
   }
 
@@ -88,6 +91,7 @@ public struct MistralScheduleDefinitionOutput: Codable, Sendable {
     case skip
     case startAt = "start_at"
     case timeZoneName = "time_zone_name"
+    case userId = "user_id"
     case workflowName = "workflow_name"
   }
 }

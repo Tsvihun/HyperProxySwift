@@ -16,7 +16,7 @@ public struct OpenAILiveWebRTCTransport: Codable, Sendable {
 
   public init(
     sdp: String,
-    kind: OpenAILiveWebRTCTransport.Kind
+    kind: OpenAILiveWebRTCTransport.Kind = .webrtc
   ) {
     self.sdp = sdp
     self.kind = kind

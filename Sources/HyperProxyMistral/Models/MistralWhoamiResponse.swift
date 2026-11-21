@@ -11,21 +11,25 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralWhoamiResponse: Codable, Sendable {
+  public var customerId: String?
   public var organization: MistralWhoamiOrganization?
   public var principal: MistralWhoamiResponse.Principal
   public var workspace: MistralUserIdentityWorkspace?
 
   public init(
     principal: MistralWhoamiResponse.Principal,
+    customerId: String? = nil,
     organization: MistralWhoamiOrganization? = nil,
     workspace: MistralUserIdentityWorkspace? = nil
   ) {
+    self.customerId = customerId
     self.organization = organization
     self.principal = principal
     self.workspace = workspace
   }
 
   enum CodingKeys: String, CodingKey {
+    case customerId = "customer_id"
     case organization
     case principal
     case workspace

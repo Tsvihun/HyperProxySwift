@@ -16,7 +16,7 @@ public struct OpenAIProjectModelPermissionsDeleteResponse: Codable, Sendable {
 
   public init(
     deleted: Bool,
-    object: OpenAIProjectModelPermissionsDeleteResponse.Object
+    object: OpenAIProjectModelPermissionsDeleteResponse.Object = .projectModelPermissionsDeleted
   ) {
     self.deleted = deleted
     self.object = object

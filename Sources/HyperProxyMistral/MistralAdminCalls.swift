@@ -132,14 +132,6 @@ public struct MistralAdminCalls: Sendable {
   public var usersApiAdminUserGroupsAssignUsersToGroup: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminUserGroupsAssignUsersToGroup)
   }
-  /// `GET v1/admin/user-groups/{group_uuid}/nested`
-  public var usersApiAdminUserGroupsGetNestedGroups: HyperProxyProviderCall<MistralOperation> {
-    self.service.call(.usersApiAdminUserGroupsGetNestedGroups)
-  }
-  /// `PATCH v1/admin/user-groups/{group_uuid}/nested`
-  public var usersApiAdminUserGroupsSetNestedGroups: HyperProxyProviderCall<MistralOperation> {
-    self.service.call(.usersApiAdminUserGroupsSetNestedGroups)
-  }
   /// `PATCH v1/admin/user-groups/{group_uuid}/organization-role`
   public var usersAdminUserGroupsUpdateUserGroupOrganizationRole:
     HyperProxyProviderCall<MistralOperation>
@@ -203,6 +195,14 @@ public struct MistralAdminCalls: Sendable {
   /// `POST v1/admin/users/{user_id}/deactivate`
   public var usersApiAdminUsersDeactivateUser: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminUsersDeactivateUser)
+  }
+  /// `POST v1/admin/users/{user_id}/reactivate`
+  public var usersApiAdminUsersReactivateUser: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.usersApiAdminUsersReactivateUser)
+  }
+  /// `GET v1/admin/users/{user_id}/workspaces`
+  public var usersApiAdminUsersGetUserWorkspaces: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.usersApiAdminUsersGetUserWorkspaces)
   }
   /// `GET v1/admin/workspaces`
   public var usersApiAdminWorkspacesGetWorkspaces: HyperProxyProviderCall<MistralOperation> {

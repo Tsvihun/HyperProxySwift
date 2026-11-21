@@ -13,7 +13,9 @@ import HyperProxyCore
 public struct MistralWebhook: Codable, Sendable {
   public var createdAt: String
   public var creatorId: String
+  public var eventIdPattern: String?
   public var eventTypePath: String?
+  public var eventTypePattern: String?
   public var expiresAt: String?
   public var httpMethod: String
   public var id: String
@@ -30,6 +32,7 @@ public struct MistralWebhook: Codable, Sendable {
   public var timestampExtractorRegex: String?
   public var updatedAt: String
   public var url: String
+  public var urlVerificationToken: String?
   public var urlVerified: Bool?
   public var validityPeriodSecond: Int?
   public var workspaceId: String
@@ -37,7 +40,6 @@ public struct MistralWebhook: Codable, Sendable {
   public init(
     createdAt: String,
     creatorId: String,
-    eventTypePath: String?,
     expiresAt: String?,
     httpMethod: String,
     id: String,
@@ -56,11 +58,17 @@ public struct MistralWebhook: Codable, Sendable {
     url: String,
     urlVerified: Bool?,
     validityPeriodSecond: Int?,
-    workspaceId: String
+    workspaceId: String,
+    eventIdPattern: String? = nil,
+    eventTypePath: String? = nil,
+    eventTypePattern: String? = nil,
+    urlVerificationToken: String? = nil
   ) {
     self.createdAt = createdAt
     self.creatorId = creatorId
+    self.eventIdPattern = eventIdPattern
     self.eventTypePath = eventTypePath
+    self.eventTypePattern = eventTypePattern
     self.expiresAt = expiresAt
     self.httpMethod = httpMethod
     self.id = id
@@ -77,6 +85,7 @@ public struct MistralWebhook: Codable, Sendable {
     self.timestampExtractorRegex = timestampExtractorRegex
     self.updatedAt = updatedAt
     self.url = url
+    self.urlVerificationToken = urlVerificationToken
     self.urlVerified = urlVerified
     self.validityPeriodSecond = validityPeriodSecond
     self.workspaceId = workspaceId
@@ -85,7 +94,9 @@ public struct MistralWebhook: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case createdAt = "created_at"
     case creatorId = "creator_id"
+    case eventIdPattern = "event_id_pattern"
     case eventTypePath = "event_type_path"
+    case eventTypePattern = "event_type_pattern"
     case expiresAt = "expires_at"
     case httpMethod = "http_method"
     case id
@@ -102,6 +113,7 @@ public struct MistralWebhook: Codable, Sendable {
     case timestampExtractorRegex = "timestamp_extractor_regex"
     case updatedAt = "updated_at"
     case url
+    case urlVerificationToken = "url_verification_token"
     case urlVerified = "url_verified"
     case validityPeriodSecond = "validity_period_second"
     case workspaceId = "workspace_id"

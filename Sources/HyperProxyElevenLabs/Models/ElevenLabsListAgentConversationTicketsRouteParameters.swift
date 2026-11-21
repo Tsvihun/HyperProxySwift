@@ -15,7 +15,6 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
   public var assigneeUserId: String?
   public var conversationId: String?
   public var cursor: String?
-  public var issueType: ElevenLabsAgentConversationTicketIssueType?
   public var label: String?
   public var mergedIntoTicketId: String?
   public var ownerUserId: String?
@@ -32,7 +31,6 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
     assigneeUserId: String? = nil,
     conversationId: String? = nil,
     cursor: String? = nil,
-    issueType: ElevenLabsAgentConversationTicketIssueType? = nil,
     label: String? = nil,
     mergedIntoTicketId: String? = nil,
     ownerUserId: String? = nil,
@@ -48,7 +46,6 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
     self.assigneeUserId = assigneeUserId
     self.conversationId = conversationId
     self.cursor = cursor
-    self.issueType = issueType
     self.label = label
     self.mergedIntoTicketId = mergedIntoTicketId
     self.ownerUserId = ownerUserId
@@ -66,7 +63,6 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
     case assigneeUserId = "assignee_user_id"
     case conversationId = "conversation_id"
     case cursor
-    case issueType = "issue_type"
     case label
     case mergedIntoTicketId = "merged_into_ticket_id"
     case ownerUserId = "owner_user_id"

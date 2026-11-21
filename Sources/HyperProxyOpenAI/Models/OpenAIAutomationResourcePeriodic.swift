@@ -18,6 +18,7 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
   public var metadata: [String: String]
   public var name: String
   public var object: OpenAIAutomationResourcePeriodic.Object
+  public var pauseReason: OpenAIAutomationResourcePeriodic.PauseReason?
   public var status: OpenAIPeriodicAutomationStatusResource
   public var target: OpenAIAutomationTargetResource
   public var timezone: String
@@ -34,7 +35,8 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
     status: OpenAIPeriodicAutomationStatusResource,
     target: OpenAIAutomationTargetResource,
     timezone: String,
-    kind: OpenAIAutomationResourcePeriodic.Kind
+    kind: OpenAIAutomationResourcePeriodic.Kind,
+    pauseReason: OpenAIAutomationResourcePeriodic.PauseReason? = nil
   ) {
     self.createdAt = createdAt
     self.createdBy = createdBy
@@ -43,6 +45,7 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
     self.metadata = metadata
     self.name = name
     self.object = object
+    self.pauseReason = pauseReason
     self.status = status
     self.target = target
     self.timezone = timezone
@@ -57,6 +60,7 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
     case metadata
     case name
     case object
+    case pauseReason = "pause_reason"
     case status
     case target
     case timezone
@@ -69,5 +73,9 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
 
   public enum Object: String, Codable, Hashable, Sendable {
     case agentAutomation = "agent.automation"
+  }
+
+  public enum PauseReason: String, Codable, Hashable, Sendable {
+    case targetSessionFailed = "target_session_failed"
   }
 }

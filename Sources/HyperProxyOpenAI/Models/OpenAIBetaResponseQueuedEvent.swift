@@ -14,12 +14,12 @@ public struct OpenAIBetaResponseQueuedEvent: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
   public var response: OpenAIBetaResponse
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseQueuedEventKind
+  public var kind: OpenAIResponseQueuedKind
 
   public init(
     response: OpenAIBetaResponse,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseQueuedEventKind,
+    kind: OpenAIResponseQueuedKind = .responseQueued,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

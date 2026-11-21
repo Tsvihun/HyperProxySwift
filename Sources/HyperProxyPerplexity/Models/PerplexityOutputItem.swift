@@ -19,6 +19,10 @@ public enum PerplexityOutputItem: Codable, Sendable {
   case peopleSearchResultsOutputItem(PerplexityPeopleSearchResultsOutputItem)
   case functionCallOutputItem(PerplexityFunctionCallOutputItem)
   case sandboxResultsOutputItem(PerplexitySandboxResultsOutputItem)
+  case sandboxWriteFileOutputItem(PerplexitySandboxWriteFileOutputItem)
+  case sandboxReadFileOutputItem(PerplexitySandboxReadFileOutputItem)
+  case shareFileOutputItem(PerplexityShareFileOutputItem)
+  case skillLoadedOutputItem(PerplexitySkillLoadedOutputItem)
   case mcpListToolsOutputItem(PerplexityMcpListToolsOutputItem)
   case mcpCallOutputItem(PerplexityMcpCallOutputItem)
   case mcpApprovalRequestOutputItem(PerplexityMcpApprovalRequestOutputItem)
@@ -58,6 +62,22 @@ public enum PerplexityOutputItem: Codable, Sendable {
       self = .sandboxResultsOutputItem(value)
       return
     }
+    if let value = try? container.decode(PerplexitySandboxWriteFileOutputItem.self) {
+      self = .sandboxWriteFileOutputItem(value)
+      return
+    }
+    if let value = try? container.decode(PerplexitySandboxReadFileOutputItem.self) {
+      self = .sandboxReadFileOutputItem(value)
+      return
+    }
+    if let value = try? container.decode(PerplexityShareFileOutputItem.self) {
+      self = .shareFileOutputItem(value)
+      return
+    }
+    if let value = try? container.decode(PerplexitySkillLoadedOutputItem.self) {
+      self = .skillLoadedOutputItem(value)
+      return
+    }
     if let value = try? container.decode(PerplexityMcpListToolsOutputItem.self) {
       self = .mcpListToolsOutputItem(value)
       return
@@ -91,6 +111,14 @@ public enum PerplexityOutputItem: Codable, Sendable {
     case .functionCallOutputItem(let value):
       try container.encode(value)
     case .sandboxResultsOutputItem(let value):
+      try container.encode(value)
+    case .sandboxWriteFileOutputItem(let value):
+      try container.encode(value)
+    case .sandboxReadFileOutputItem(let value):
+      try container.encode(value)
+    case .shareFileOutputItem(let value):
+      try container.encode(value)
+    case .skillLoadedOutputItem(let value):
       try container.encode(value)
     case .mcpListToolsOutputItem(let value):
       try container.encode(value)

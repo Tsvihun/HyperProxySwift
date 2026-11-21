@@ -16,6 +16,26 @@ import Foundation
 public struct ElevenLabsAdminCalls: Sendable {
   let service: ElevenLabsService
 
+  /// `GET v1/reception/reseller/billing/invoices`
+  public var smbListResellerInvoices: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.service.call(.smbListResellerInvoices)
+  }
+  /// `GET v1/reception/reseller/billing/invoices/{invoice_id}`
+  public var smbGetResellerInvoice: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.service.call(.smbGetResellerInvoice)
+  }
+  /// `GET v1/reception/reseller/billing/upcoming`
+  public var smbListResellerUpcomingPayments: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.service.call(.smbListResellerUpcomingPayments)
+  }
+  /// `DELETE v1/reception/team/invites`
+  public var smbCancelTeamInvite: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.service.call(.smbCancelTeamInvite)
+  }
+  /// `POST v1/reception/team/invites`
+  public var smbInviteTeamMember: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.service.call(.smbInviteTeamMember)
+  }
   /// `GET v1/service-accounts`
   public var getWorkspaceServiceAccounts: HyperProxyProviderCall<ElevenLabsOperation> {
     self.service.call(.getWorkspaceServiceAccounts)

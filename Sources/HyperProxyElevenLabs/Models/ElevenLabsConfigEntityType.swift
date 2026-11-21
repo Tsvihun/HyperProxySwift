@@ -27,6 +27,7 @@ public enum ElevenLabsConfigEntityType: String, Codable, Hashable, Sendable {
   case occupation = "occupation"
   case physicalAttribute = "physical_attribute"
   case language = "language"
+  case criminalRecord = "criminal_record"
   case username = "username"
   case password = "password"
   case url = "url"

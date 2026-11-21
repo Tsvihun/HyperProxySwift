@@ -14,15 +14,15 @@ public struct OpenAIWebhookFineTuningJobCancelled: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookFineTuningJobCancelled.DataValue
   public var id: String
-  public var object: OpenAIWebhookFineTuningJobCancelled.Object?
+  public var object: OpenAIEventObject?
   public var kind: OpenAIWebhookFineTuningJobCancelled.Kind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookFineTuningJobCancelled.DataValue,
     id: String,
-    kind: OpenAIWebhookFineTuningJobCancelled.Kind,
-    object: OpenAIWebhookFineTuningJobCancelled.Object? = nil
+    kind: OpenAIWebhookFineTuningJobCancelled.Kind = .fineTuningJobCancelled,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -39,6 +39,10 @@ public struct OpenAIWebhookFineTuningJobCancelled: Codable, Sendable {
     case kind = "type"
   }
 
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case fineTuningJobCancelled = "fine_tuning.job.cancelled"
+  }
+
   public struct DataValue: Codable, Sendable {
     public var id: String
 
@@ -51,13 +55,5 @@ public struct OpenAIWebhookFineTuningJobCancelled: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case id
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fineTuningJobCancelled = "fine_tuning.job.cancelled"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

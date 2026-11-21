@@ -59,6 +59,14 @@ public enum OpenRouterStreamEvents: Codable, Sendable {
   case fusionCallAnalysisInProgressEvent(OpenRouterFusionCallAnalysisInProgressEvent)
   case fusionCallAnalysisCompletedEvent(OpenRouterFusionCallAnalysisCompletedEvent)
   case fusionCallCompletedEvent(OpenRouterFusionCallCompletedEvent)
+  case mcpListToolsInProgressEvent(OpenRouterMcpListToolsInProgressEvent)
+  case mcpListToolsCompletedEvent(OpenRouterMcpListToolsCompletedEvent)
+  case mcpListToolsFailedEvent(OpenRouterMcpListToolsFailedEvent)
+  case mcpCallInProgressEvent(OpenRouterMcpCallInProgressEvent)
+  case mcpCallArgumentsDeltaEvent(OpenRouterMcpCallArgumentsDeltaEvent)
+  case mcpCallArgumentsDoneEvent(OpenRouterMcpCallArgumentsDoneEvent)
+  case mcpCallCompletedEvent(OpenRouterMcpCallCompletedEvent)
+  case mcpCallFailedEvent(OpenRouterMcpCallFailedEvent)
   case debugEvent(OpenRouterDebugEvent)
 
   public init(from decoder: any Decoder) throws {
@@ -255,6 +263,38 @@ public enum OpenRouterStreamEvents: Codable, Sendable {
       self = .fusionCallCompletedEvent(value)
       return
     }
+    if let value = try? container.decode(OpenRouterMcpListToolsInProgressEvent.self) {
+      self = .mcpListToolsInProgressEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpListToolsCompletedEvent.self) {
+      self = .mcpListToolsCompletedEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpListToolsFailedEvent.self) {
+      self = .mcpListToolsFailedEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpCallInProgressEvent.self) {
+      self = .mcpCallInProgressEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpCallArgumentsDeltaEvent.self) {
+      self = .mcpCallArgumentsDeltaEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpCallArgumentsDoneEvent.self) {
+      self = .mcpCallArgumentsDoneEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpCallCompletedEvent.self) {
+      self = .mcpCallCompletedEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpCallFailedEvent.self) {
+      self = .mcpCallFailedEvent(value)
+      return
+    }
     self = .debugEvent(try container.decode(OpenRouterDebugEvent.self))
   }
 
@@ -356,6 +396,22 @@ public enum OpenRouterStreamEvents: Codable, Sendable {
     case .fusionCallAnalysisCompletedEvent(let value):
       try container.encode(value)
     case .fusionCallCompletedEvent(let value):
+      try container.encode(value)
+    case .mcpListToolsInProgressEvent(let value):
+      try container.encode(value)
+    case .mcpListToolsCompletedEvent(let value):
+      try container.encode(value)
+    case .mcpListToolsFailedEvent(let value):
+      try container.encode(value)
+    case .mcpCallInProgressEvent(let value):
+      try container.encode(value)
+    case .mcpCallArgumentsDeltaEvent(let value):
+      try container.encode(value)
+    case .mcpCallArgumentsDoneEvent(let value):
+      try container.encode(value)
+    case .mcpCallCompletedEvent(let value):
+      try container.encode(value)
+    case .mcpCallFailedEvent(let value):
       try container.encode(value)
     case .debugEvent(let value):
       try container.encode(value)

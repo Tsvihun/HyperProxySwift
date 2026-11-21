@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterDecisionsResponse: Codable, Sendable {
+  public var annotations: [OpenRouterDecisionsUrlCitationAnnotation]?
   public var answers: [String: OpenRouterDecisionsResponse.AnswersValue]
   public var id: String?
   public var model: String
@@ -21,9 +22,11 @@ public struct OpenRouterDecisionsResponse: Codable, Sendable {
     answers: [String: OpenRouterDecisionsResponse.AnswersValue],
     model: String,
     usage: OpenRouterDecisionsResponse.Usage,
+    annotations: [OpenRouterDecisionsUrlCitationAnnotation]? = nil,
     id: String? = nil,
     provider: String? = nil
   ) {
+    self.annotations = annotations
     self.answers = answers
     self.id = id
     self.model = model
@@ -32,6 +35,7 @@ public struct OpenRouterDecisionsResponse: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case annotations
     case answers
     case id
     case model
@@ -44,6 +48,7 @@ public struct OpenRouterDecisionsResponse: Codable, Sendable {
     case decisionsChoiceAnswer(OpenRouterDecisionsChoiceAnswer)
     case decisionsScoreAnswer(OpenRouterDecisionsScoreAnswer)
     case decisionsBoxAnswer(OpenRouterDecisionsBoxAnswer)
+    case decisionsRefusalAnswer(OpenRouterDecisionsRefusalAnswer)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -59,7 +64,11 @@ public struct OpenRouterDecisionsResponse: Codable, Sendable {
         self = .decisionsScoreAnswer(value)
         return
       }
-      self = .decisionsBoxAnswer(try container.decode(OpenRouterDecisionsBoxAnswer.self))
+      if let value = try? container.decode(OpenRouterDecisionsBoxAnswer.self) {
+        self = .decisionsBoxAnswer(value)
+        return
+      }
+      self = .decisionsRefusalAnswer(try container.decode(OpenRouterDecisionsRefusalAnswer.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -73,32 +82,42 @@ public struct OpenRouterDecisionsResponse: Codable, Sendable {
         try container.encode(value)
       case .decisionsBoxAnswer(let value):
         try container.encode(value)
+      case .decisionsRefusalAnswer(let value):
+        try container.encode(value)
       }
     }
   }
 
   public struct Usage: Codable, Sendable {
     public var cost: Double?
+    public var costDetails: OpenRouterCostDetails?
     public var inputTokens: Int
     public var inputTokensDetails: OpenRouterDecisionsUsageInputTokensDetails?
+    public var isByok: Bool?
     public var outputTokens: Int
 
     public init(
       inputTokens: Int,
       outputTokens: Int,
       cost: Double? = nil,
-      inputTokensDetails: OpenRouterDecisionsUsageInputTokensDetails? = nil
+      costDetails: OpenRouterCostDetails? = nil,
+      inputTokensDetails: OpenRouterDecisionsUsageInputTokensDetails? = nil,
+      isByok: Bool? = nil
     ) {
       self.cost = cost
+      self.costDetails = costDetails
       self.inputTokens = inputTokens
       self.inputTokensDetails = inputTokensDetails
+      self.isByok = isByok
       self.outputTokens = outputTokens
     }
 
     enum CodingKeys: String, CodingKey {
       case cost
+      case costDetails = "cost_details"
       case inputTokens = "input_tokens"
       case inputTokensDetails = "input_tokens_details"
+      case isByok = "is_byok"
       case outputTokens = "output_tokens"
     }
   }

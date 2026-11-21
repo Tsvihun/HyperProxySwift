@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaErrorResponse: Codable, Sendable {
-  public var error: AnthropicBetaError
+  public var error: AnthropicBetaErrorObject
   public var requestId: String?
   public var kind: AnthropicBetaErrorResponse.Kind
 
   public init(
-    error: AnthropicBetaError,
+    error: AnthropicBetaErrorObject,
     kind: AnthropicBetaErrorResponse.Kind,
     requestId: String? = nil
   ) {

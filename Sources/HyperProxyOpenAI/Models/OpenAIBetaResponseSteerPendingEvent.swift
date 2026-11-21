@@ -16,14 +16,14 @@ public struct OpenAIBetaResponseSteerPendingEvent: Codable, Sendable {
   public var sequenceNumber: Int
   public var steer: OpenAIBetaResponseSteerPendingEvent.Steer
   public var streamId: String?
-  public var kind: OpenAIBetaResponseSteerPendingEvent.Kind
+  public var kind: OpenAIResponseSteerPendingKind
 
   public init(
     reason: OpenAIBetaResponseSteerPendingReason,
     requiredInput: [OpenAIBetaResponseSteerRequiredInput],
     sequenceNumber: Int,
     steer: OpenAIBetaResponseSteerPendingEvent.Steer,
-    kind: OpenAIBetaResponseSteerPendingEvent.Kind,
+    kind: OpenAIResponseSteerPendingKind = .responseSteerPending,
     streamId: String? = nil
   ) {
     self.reason = reason
@@ -41,10 +41,6 @@ public struct OpenAIBetaResponseSteerPendingEvent: Codable, Sendable {
     case steer
     case streamId = "stream_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseSteerPending = "response.steer.pending"
   }
 
   public struct Steer: Codable, Sendable {

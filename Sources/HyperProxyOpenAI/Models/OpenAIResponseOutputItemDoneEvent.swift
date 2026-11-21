@@ -14,13 +14,13 @@ public struct OpenAIResponseOutputItemDoneEvent: Codable, Sendable {
   public var item: OpenAIOutputItem
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseOutputItemDoneEventKind
+  public var kind: OpenAIResponseOutputItemDoneKind
 
   public init(
     item: OpenAIOutputItem,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseOutputItemDoneEventKind
+    kind: OpenAIResponseOutputItemDoneKind = .responseOutputItemDone
   ) {
     self.item = item
     self.outputIndex = outputIndex

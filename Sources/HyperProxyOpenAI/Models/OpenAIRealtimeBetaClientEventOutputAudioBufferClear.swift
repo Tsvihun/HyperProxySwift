@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIRealtimeBetaClientEventOutputAudioBufferClear: Codable, Sendable {
   public var eventId: String?
-  public var kind: OpenAIRealtimeBetaClientEventOutputAudioBufferClear.Kind
+  public var kind: OpenAIOutputAudioBufferClearKind
 
   public init(
-    kind: OpenAIRealtimeBetaClientEventOutputAudioBufferClear.Kind,
+    kind: OpenAIOutputAudioBufferClearKind = .outputAudioBufferClear,
     eventId: String? = nil
   ) {
     self.eventId = eventId
@@ -25,11 +25,5 @@ public struct OpenAIRealtimeBetaClientEventOutputAudioBufferClear: Codable, Send
   enum CodingKeys: String, CodingKey {
     case eventId = "event_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case outputAudioBufferClear = "output_audio_buffer.clear"
   }
 }

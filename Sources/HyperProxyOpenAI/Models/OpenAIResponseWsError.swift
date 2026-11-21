@@ -15,11 +15,11 @@ public struct OpenAIResponseWsError: Codable, Sendable {
   public var sequenceNumber: Int?
   public var status: Int?
   public var streamId: String?
-  public var kind: OpenAIResponseWsError.Kind
+  public var kind: OpenAIErrorKind
 
   public init(
     error: OpenAIErrorPayload,
-    kind: OpenAIResponseWsError.Kind,
+    kind: OpenAIErrorKind = .error,
     sequenceNumber: Int? = nil,
     status: Int? = nil,
     streamId: String? = nil
@@ -37,9 +37,5 @@ public struct OpenAIResponseWsError: Codable, Sendable {
     case status
     case streamId = "stream_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case error = "error"
   }
 }

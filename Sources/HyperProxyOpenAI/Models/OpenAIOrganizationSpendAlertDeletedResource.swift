@@ -18,7 +18,7 @@ public struct OpenAIOrganizationSpendAlertDeletedResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIOrganizationSpendAlertDeletedResource.Object
+    object: OpenAIOrganizationSpendAlertDeletedResource.Object = .organizationSpendAlertDeleted
   ) {
     self.deleted = deleted
     self.id = id

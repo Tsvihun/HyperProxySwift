@@ -15,14 +15,14 @@ public struct OpenAIChatCompletionMessageList: Codable, Sendable {
   public var firstId: String
   public var hasMore: Bool
   public var lastId: String
-  public var object: OpenAIChatCompletionMessageList.Object
+  public var object: OpenAIListObject
 
   public init(
     data: [OpenAIChatCompletionMessageList.DataElement],
     firstId: String,
     hasMore: Bool,
     lastId: String,
-    object: OpenAIChatCompletionMessageList.Object
+    object: OpenAIListObject = .list
   ) {
     self.data = data
     self.firstId = firstId
@@ -76,9 +76,5 @@ public struct OpenAIChatCompletionMessageList: Codable, Sendable {
       case function = "function"
       case developer = "developer"
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 }

@@ -54,6 +54,34 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
     return try prepared.bytes()
   }
 
+  public func listSpeechModels(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterSpeechModelsListResponse {
+    let call = self.call(.listSpeechModels)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterSpeechModelsListResponse.self)
+  }
+
+  public func getSpeechModel(
+    author: String,
+    slug: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterSpeechModelResponse {
+    let call = self.call(.getSpeechModel)
+      .path("author", author)
+      .path("slug", slug)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterSpeechModelResponse.self)
+  }
+
   public func createAudioTranscriptions(
     _ body: OpenRouterSTTRequest,
     query: [URLQueryItem] = [],
@@ -272,6 +300,70 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
     return try await call.decoded(OpenRouterFileResponse.self)
   }
 
+  public func getCreditPurchasesSetupGuide(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> String {
+    let call = self.call(.getCreditPurchasesSetupGuide)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.text()
+  }
+
+  public func createCreditsPurchases(
+    _ body: OpenRouterCreateCreditPurchaseRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterCreditPurchaseResponse {
+    let call = self.call(.createCreditsPurchases)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterCreditPurchaseResponse.self)
+  }
+
+  public func listCreditsPurchasesSkillMd(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> String {
+    let call = self.call(.listCreditsPurchasesSkillMd)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.text()
+  }
+
+  public func listCreditsPurchasesSetup(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> String {
+    let call = self.call(.listCreditsPurchasesSetup)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.text()
+  }
+
+  public func listCreditsPurchases(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterCreditPurchaseResponse {
+    let call = self.call(.listCreditsPurchases)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterCreditPurchaseResponse.self)
+  }
+
   public func getAppRankings(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -436,6 +528,302 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenRouterGenerationContentResponse.self)
+  }
+
+  public func listAccountPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListAccountGuardrailPoliciesResponse {
+    let call = self.call(.listAccountPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListAccountGuardrailPoliciesResponse.self)
+  }
+
+  public func createAccountPolicy(
+    _ body: OpenRouterAccountGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterAccountGuardrailPolicyResponse {
+    let call = self.call(.createAccountPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterAccountGuardrailPolicyResponse.self)
+  }
+
+  public func updateAccountPolicy(
+    _ body: OpenRouterAccountGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterAccountGuardrailPolicyResponse {
+    let call = self.call(.updateAccountPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterAccountGuardrailPolicyResponse.self)
+  }
+
+  public func deleteAccountPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.call(.deleteAccountPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
+  public func getMemberPolicyAssignment(
+    memberId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterGuardrailPolicyAssignmentResponse {
+    let call = self.call(.getMemberPolicyAssignment)
+      .path("member_id", memberId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterGuardrailPolicyAssignmentResponse.self)
+  }
+
+  public func changeMemberPolicyAssignment(
+    _ body: OpenRouterChangeGuardrailPolicyAssignmentRequest,
+    memberId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterChangeGuardrailPolicyAssignmentResponse {
+    let call = self.call(.changeMemberPolicyAssignment)
+      .path("member_id", memberId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterChangeGuardrailPolicyAssignmentResponse.self)
+  }
+
+  public func listBudgetPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListBudgetGuardrailPoliciesResponse {
+    let call = self.call(.listBudgetPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListBudgetGuardrailPoliciesResponse.self)
+  }
+
+  public func createBudgetPolicy(
+    _ body: OpenRouterCreateBudgetGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterBudgetGuardrailPolicyResponse {
+    let call = self.call(.createBudgetPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterBudgetGuardrailPolicyResponse.self)
+  }
+
+  public func getBudgetPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterBudgetGuardrailPolicyDetailResponse {
+    let call = self.call(.getBudgetPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterBudgetGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateBudgetPolicy(
+    _ body: OpenRouterUpdateBudgetGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterBudgetGuardrailPolicyResponse {
+    let call = self.call(.updateBudgetPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterBudgetGuardrailPolicyResponse.self)
+  }
+
+  public func deleteBudgetPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.call(.deleteBudgetPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
+  public func listModelAvailabilityPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListModelAvailabilityGuardrailPoliciesResponse {
+    let call = self.call(.listModelAvailabilityPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListModelAvailabilityGuardrailPoliciesResponse.self)
+  }
+
+  public func createModelAvailabilityPolicy(
+    _ body: OpenRouterCreateModelAvailabilityGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModelAvailabilityGuardrailPolicyResponse {
+    let call = self.call(.createModelAvailabilityPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModelAvailabilityGuardrailPolicyResponse.self)
+  }
+
+  public func getModelAvailabilityPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModelAvailabilityGuardrailPolicyDetailResponse {
+    let call = self.call(.getModelAvailabilityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterModelAvailabilityGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateModelAvailabilityPolicy(
+    _ body: OpenRouterUpdateModelAvailabilityGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModelAvailabilityGuardrailPolicyResponse {
+    let call = self.call(.updateModelAvailabilityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModelAvailabilityGuardrailPolicyResponse.self)
+  }
+
+  public func deleteModelAvailabilityPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.call(.deleteModelAvailabilityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
+  public func listModerationPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListModerationGuardrailPoliciesResponse {
+    let call = self.call(.listModerationPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListModerationGuardrailPoliciesResponse.self)
+  }
+
+  public func createModerationPolicy(
+    _ body: OpenRouterCreateModerationGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModerationGuardrailPolicyResponse {
+    let call = self.call(.createModerationPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModerationGuardrailPolicyResponse.self)
+  }
+
+  public func getModerationPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModerationGuardrailPolicyDetailResponse {
+    let call = self.call(.getModerationPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterModerationGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateModerationPolicy(
+    _ body: OpenRouterUpdateModerationGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModerationGuardrailPolicyResponse {
+    let call = self.call(.updateModerationPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModerationGuardrailPolicyResponse.self)
+  }
+
+  public func deleteModerationPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.call(.deleteModerationPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
   }
 
   public func createImages(
@@ -644,6 +1032,20 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
     return try await call.decoded(OpenRouterGetPresetResponse.self)
   }
 
+  public func deletePreset(
+    slug: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterGetPresetResponse {
+    let call = self.call(.deletePreset)
+      .path("slug", slug)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterGetPresetResponse.self)
+  }
+
   public func createPresetsChatCompletions(
     _ body: OpenRouterChatRequest,
     slug: String,
@@ -692,6 +1094,20 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
     return try await prepared.decoded(OpenRouterCreatePresetFromInferenceResponse.self)
   }
 
+  public func restorePreset(
+    slug: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterGetPresetResponse {
+    let call = self.call(.restorePreset)
+      .path("slug", slug)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterGetPresetResponse.self)
+  }
+
   public func listPresetVersions(
     slug: String,
     query: [URLQueryItem] = [],
@@ -732,20 +1148,6 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenRouterListProvidersResponse.self)
-  }
-
-  public func listProviderEndpoints(
-    providerSlug: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> OpenRouterProviderEndpointsResponse {
-    let call = self.call(.listProviderEndpoints)
-      .path("provider_slug", providerSlug)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(OpenRouterProviderEndpointsResponse.self)
   }
 
   public func createRerank(

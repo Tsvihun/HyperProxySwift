@@ -15,17 +15,17 @@ public struct OpenAIRealtimeConversationItemFunctionCall: Codable, Sendable {
   public var callId: String?
   public var id: String?
   public var name: String
-  public var object: OpenAIRealtimeConversationItemFunctionCall.Object?
+  public var object: OpenAIRealtimeItemObject?
   public var status: OpenAIRealtimeConversationItemFunctionCall.Status?
-  public var kind: OpenAIRealtimeConversationItemFunctionCall.Kind
+  public var kind: OpenAIFunctionCallKind
 
   public init(
     arguments: String,
     name: String,
-    kind: OpenAIRealtimeConversationItemFunctionCall.Kind,
+    kind: OpenAIFunctionCallKind = .functionCall,
     callId: String? = nil,
     id: String? = nil,
-    object: OpenAIRealtimeConversationItemFunctionCall.Object? = nil,
+    object: OpenAIRealtimeItemObject? = nil,
     status: OpenAIRealtimeConversationItemFunctionCall.Status? = nil
   ) {
     self.arguments = arguments
@@ -45,14 +45,6 @@ public struct OpenAIRealtimeConversationItemFunctionCall: Codable, Sendable {
     case object
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case functionCall = "function_call"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case realtimeItem = "realtime.item"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

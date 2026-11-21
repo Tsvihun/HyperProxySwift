@@ -154,6 +154,7 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
     case updateBookingPageSettingsParams(ElevenLabsUpdateBookingPageSettingsParams)
     case updateBookingPageAppearanceParams(ElevenLabsUpdateBookingPageAppearanceParams)
     case getBookingSlugStatusParams(ElevenLabsGetBookingSlugStatusParams)
+    case confirmChangeParams(ElevenLabsConfirmChangeParams)
     case setBookingSlugParams(ElevenLabsSetBookingSlugParams)
     case listClientInteractionsParams(ElevenLabsListClientInteractionsParams)
     case createClientInteractionParams(ElevenLabsCreateClientInteractionParams)
@@ -472,6 +473,10 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
         self = .getBookingSlugStatusParams(value)
         return
       }
+      if let value = try? container.decode(ElevenLabsConfirmChangeParams.self) {
+        self = .confirmChangeParams(value)
+        return
+      }
       if let value = try? container.decode(ElevenLabsSetBookingSlugParams.self) {
         self = .setBookingSlugParams(value)
         return
@@ -708,6 +713,8 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
       case .updateBookingPageAppearanceParams(let value):
         try container.encode(value)
       case .getBookingSlugStatusParams(let value):
+        try container.encode(value)
+      case .confirmChangeParams(let value):
         try container.encode(value)
       case .setBookingSlugParams(let value):
         try container.encode(value)

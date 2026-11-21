@@ -13,7 +13,8 @@ import HyperProxyCore
 public enum AnthropicBetaManagedAgentsWorkflowRunResult: Codable, Sendable {
   case betaManagedAgentsWorkflowRunResultCompleted(
     AnthropicBetaManagedAgentsWorkflowRunResultCompleted)
-  case betaManagedAgentsWorkflowRunResultError(AnthropicBetaManagedAgentsWorkflowRunResultError)
+  case betaManagedAgentsWorkflowRunResultErrorObject(
+    AnthropicBetaManagedAgentsWorkflowRunResultErrorObject)
   case betaManagedAgentsWorkflowRunResultStopped(AnthropicBetaManagedAgentsWorkflowRunResultStopped)
 
   public init(from decoder: any Decoder) throws {
@@ -23,8 +24,10 @@ public enum AnthropicBetaManagedAgentsWorkflowRunResult: Codable, Sendable {
       self = .betaManagedAgentsWorkflowRunResultCompleted(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsWorkflowRunResultError.self) {
-      self = .betaManagedAgentsWorkflowRunResultError(value)
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsWorkflowRunResultErrorObject.self)
+    {
+      self = .betaManagedAgentsWorkflowRunResultErrorObject(value)
       return
     }
     self = .betaManagedAgentsWorkflowRunResultStopped(
@@ -36,7 +39,7 @@ public enum AnthropicBetaManagedAgentsWorkflowRunResult: Codable, Sendable {
     switch self {
     case .betaManagedAgentsWorkflowRunResultCompleted(let value):
       try container.encode(value)
-    case .betaManagedAgentsWorkflowRunResultError(let value):
+    case .betaManagedAgentsWorkflowRunResultErrorObject(let value):
       try container.encode(value)
     case .betaManagedAgentsWorkflowRunResultStopped(let value):
       try container.encode(value)

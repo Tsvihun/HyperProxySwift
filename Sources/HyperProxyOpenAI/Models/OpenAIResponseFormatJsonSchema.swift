@@ -16,7 +16,7 @@ public struct OpenAIResponseFormatJsonSchema: Codable, Sendable {
 
   public init(
     jsonSchema: OpenAIResponseFormatJsonSchema.JsonSchema,
-    kind: OpenAIResponseFormatJsonSchema.Kind
+    kind: OpenAIResponseFormatJsonSchema.Kind = .jsonSchema
   ) {
     self.jsonSchema = jsonSchema
     self.kind = kind
@@ -25,6 +25,10 @@ public struct OpenAIResponseFormatJsonSchema: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case jsonSchema = "json_schema"
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case jsonSchema = "json_schema"
   }
 
   public struct JsonSchema: Codable, Sendable {
@@ -51,9 +55,5 @@ public struct OpenAIResponseFormatJsonSchema: Codable, Sendable {
       case schema
       case strict
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case jsonSchema = "json_schema"
   }
 }

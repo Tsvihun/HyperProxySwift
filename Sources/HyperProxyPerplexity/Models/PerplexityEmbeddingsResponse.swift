@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityEmbeddingsResponse: Codable, Sendable {
-  public var data: [PerplexityEmbeddingObject]?
+  public var data: [PerplexityEmbeddingsResponse.DataElement]?
   public var model: String?
   public var object: String?
   public var usage: PerplexityEmbeddingsUsage?
 
   public init(
-    data: [PerplexityEmbeddingObject]? = nil,
+    data: [PerplexityEmbeddingsResponse.DataElement]? = nil,
     model: String? = nil,
     object: String? = nil,
     usage: PerplexityEmbeddingsUsage? = nil
@@ -33,5 +33,30 @@ public struct PerplexityEmbeddingsResponse: Codable, Sendable {
     case model
     case object
     case usage
+  }
+
+  public enum DataElement: Codable, Sendable {
+    case embeddingObject(PerplexityEmbeddingObject)
+    case contextualizedEmbeddingObject(PerplexityContextualizedEmbeddingObject)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(PerplexityEmbeddingObject.self) {
+        self = .embeddingObject(value)
+        return
+      }
+      self = .contextualizedEmbeddingObject(
+        try container.decode(PerplexityContextualizedEmbeddingObject.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .embeddingObject(let value):
+        try container.encode(value)
+      case .contextualizedEmbeddingObject(let value):
+        try container.encode(value)
+      }
+    }
   }
 }

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct MistralConnectorToolResultMetadata: Codable, Sendable {
   public var _meta: [String: HyperProxyJSONValue]?
   public var isError: Bool?
-  public var structuredContent: [String: HyperProxyJSONValue]?
+  public var structuredContent: HyperProxyJSONValue?
 
   public init(
     _meta: [String: HyperProxyJSONValue]? = nil,
     isError: Bool? = nil,
-    structuredContent: [String: HyperProxyJSONValue]? = nil
+    structuredContent: HyperProxyJSONValue? = nil
   ) {
     self._meta = _meta
     self.isError = isError

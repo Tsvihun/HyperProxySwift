@@ -16,7 +16,7 @@ public struct OpenAIRealtimeResponseItemReference: Codable, Sendable {
 
   public init(
     id: String,
-    kind: OpenAIRealtimeResponseItemReference.Kind
+    kind: OpenAIRealtimeResponseItemReference.Kind = .itemReference
   ) {
     self.id = id
     self.kind = kind

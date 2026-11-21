@@ -17,6 +17,7 @@ public struct OpenAILiveSessionCreateParams: Codable, Sendable {
   public var input: [OpenAILiveInitialItem]?
   public var instructions: String?
   public var model: OpenAIModelIdsLive
+  public var safetyIdentifier: String?
   public var store: Bool?
   public var triggers: [OpenAILiveDecisionTriggerInputParam]?
 
@@ -27,6 +28,7 @@ public struct OpenAILiveSessionCreateParams: Codable, Sendable {
     delegation: OpenAILiveSessionCreateParamsDelegationVariant? = nil,
     input: [OpenAILiveInitialItem]? = nil,
     instructions: String? = nil,
+    safetyIdentifier: String? = nil,
     store: Bool? = nil,
     triggers: [OpenAILiveDecisionTriggerInputParam]? = nil
   ) {
@@ -36,6 +38,7 @@ public struct OpenAILiveSessionCreateParams: Codable, Sendable {
     self.input = input
     self.instructions = instructions
     self.model = model
+    self.safetyIdentifier = safetyIdentifier
     self.store = store
     self.triggers = triggers
   }
@@ -47,6 +50,7 @@ public struct OpenAILiveSessionCreateParams: Codable, Sendable {
     case input
     case instructions
     case model
+    case safetyIdentifier = "safety_identifier"
     case store
     case triggers
   }

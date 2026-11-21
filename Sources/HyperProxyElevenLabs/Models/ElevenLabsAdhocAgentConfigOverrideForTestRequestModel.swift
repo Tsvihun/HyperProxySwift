@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsAdhocAgentConfigOverrideForTestRequestModel: Codable, Sendable {
-  public var conversationConfig: ElevenLabsConversationalConfigAPIModelInput
-  public var platformSettings: ElevenLabsAgentPlatformSettingsRequestModel
+  public var conversationConfig: ElevenLabsConversationalConfigAPIModelInput?
+  public var platformSettings: ElevenLabsAgentPlatformSettingsRequestModel?
   public var workflow: ElevenLabsAgentWorkflowRequestModel?
 
   public init(
-    conversationConfig: ElevenLabsConversationalConfigAPIModelInput,
-    platformSettings: ElevenLabsAgentPlatformSettingsRequestModel,
+    conversationConfig: ElevenLabsConversationalConfigAPIModelInput? = nil,
+    platformSettings: ElevenLabsAgentPlatformSettingsRequestModel? = nil,
     workflow: ElevenLabsAgentWorkflowRequestModel? = nil
   ) {
     self.conversationConfig = conversationConfig

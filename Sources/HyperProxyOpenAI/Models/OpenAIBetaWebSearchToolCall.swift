@@ -15,12 +15,12 @@ public struct OpenAIBetaWebSearchToolCall: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
   public var id: String
   public var status: OpenAIBetaWebSearchCallStatus
-  public var kind: OpenAIBetaWebSearchToolCall.Kind
+  public var kind: OpenAIWebSearchCallKind
 
   public init(
     id: String,
     status: OpenAIBetaWebSearchCallStatus,
-    kind: OpenAIBetaWebSearchToolCall.Kind,
+    kind: OpenAIWebSearchCallKind = .webSearchCall,
     action: OpenAIBetaWebSearchToolCall.Action? = nil,
     agent: OpenAIBetaAgentTag? = nil
   ) {
@@ -68,9 +68,5 @@ public struct OpenAIBetaWebSearchToolCall: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case webSearchCall = "web_search_call"
   }
 }

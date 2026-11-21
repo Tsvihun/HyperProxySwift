@@ -15,4 +15,5 @@ public enum DeepSeekInputContentPartType: String, Codable, Hashable, Sendable {
   case outputText = "output_text"
   case reasoningText = "reasoning_text"
   case inputImage = "input_image"
+  case inputFile = "input_file"
 }

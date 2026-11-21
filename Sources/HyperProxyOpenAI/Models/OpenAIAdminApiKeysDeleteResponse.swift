@@ -18,7 +18,7 @@ public struct OpenAIAdminApiKeysDeleteResponse: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIAdminApiKeysDeleteResponse.Object
+    object: OpenAIAdminApiKeysDeleteResponse.Object = .organizationAdminApiKeyDeleted
   ) {
     self.deleted = deleted
     self.id = id

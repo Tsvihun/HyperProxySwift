@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaWebSearchToolResultError: Codable, Sendable {
-  public var errorCode: AnthropicBetaWebSearchToolResultErrorCode
-  public var kind: AnthropicBetaWebSearchToolResultError.Kind
-
-  public init(
-    errorCode: AnthropicBetaWebSearchToolResultErrorCode,
-    kind: AnthropicBetaWebSearchToolResultError.Kind
-  ) {
-    self.errorCode = errorCode
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case errorCode = "error_code"
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case webSearchToolResultError = "web_search_tool_result_error"
-  }
-}
+public typealias AnthropicBetaWebSearchToolResultError = AnthropicBetaWebSearchToolResultErrorObject

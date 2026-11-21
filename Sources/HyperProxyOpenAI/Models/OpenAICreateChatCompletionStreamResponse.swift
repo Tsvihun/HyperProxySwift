@@ -27,7 +27,7 @@ public struct OpenAICreateChatCompletionStreamResponse: Codable, Sendable {
     created: Int,
     id: String,
     model: String,
-    object: OpenAICreateChatCompletionStreamResponse.Object,
+    object: OpenAICreateChatCompletionStreamResponse.Object = .chatCompletionChunk,
     moderation: OpenAIChatCompletionModeration? = nil,
     obfuscation: String? = nil,
     serviceTier: OpenAIServiceTier? = nil,
@@ -57,6 +57,10 @@ public struct OpenAICreateChatCompletionStreamResponse: Codable, Sendable {
     case serviceTier = "service_tier"
     case systemFingerprint = "system_fingerprint"
     case usage
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case chatCompletionChunk = "chat.completion.chunk"
   }
 
   public struct ChoicesElement: Codable, Sendable {
@@ -111,9 +115,5 @@ public struct OpenAICreateChatCompletionStreamResponse: Codable, Sendable {
         case refusal
       }
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case chatCompletionChunk = "chat.completion.chunk"
   }
 }

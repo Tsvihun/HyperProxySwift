@@ -14,7 +14,7 @@ public struct OpenAIResponseFormatTextPython: Codable, Sendable {
   public var kind: OpenAIResponseFormatTextPython.Kind
 
   public init(
-    kind: OpenAIResponseFormatTextPython.Kind
+    kind: OpenAIResponseFormatTextPython.Kind = .python
   ) {
     self.kind = kind
   }

@@ -18,12 +18,13 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionDe
   public var eventId: String
   public var itemId: String
   public var logprobs: [OpenAILogProbProperties]?
-  public var kind: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionDelta.Kind
+  public var kind: OpenAIConversationItemInputAudioTranscriptionDeltaKind
 
   public init(
     eventId: String,
     itemId: String,
-    kind: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionDelta.Kind,
+    kind: OpenAIConversationItemInputAudioTranscriptionDeltaKind =
+      .conversationItemInputAudioTranscriptionDelta,
     contentIndex: Int? = nil,
     delta: String? = nil,
     logprobs: [OpenAILogProbProperties]? = nil
@@ -43,12 +44,5 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionDe
     case itemId = "item_id"
     case logprobs
     case kind = "type"
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case conversationItemInputAudioTranscriptionDelta =
-      "conversation.item.input_audio_transcription.delta"
   }
 }

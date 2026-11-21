@@ -364,12 +364,6 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.getDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGet)
   }
-  /// `POST v1/observability/dataset-records/{dataset_record_id}/live-judging`
-  public var judgeDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdLiveJudgingPost:
-    HyperProxyProviderCall<MistralOperation>
-  {
-    self.call(.judgeDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdLiveJudgingPost)
-  }
   /// `PUT v1/observability/dataset-records/{dataset_record_id}/payload`
   public var updateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPut:
     HyperProxyProviderCall<MistralOperation>
@@ -515,33 +509,6 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.searchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPost)
   }
-  /// `GET v1/observability/judges`
-  public var getJudgesV1ObservabilityJudgesGet: HyperProxyProviderCall<MistralOperation> {
-    self.call(.getJudgesV1ObservabilityJudgesGet)
-  }
-  /// `POST v1/observability/judges`
-  public var createJudgeV1ObservabilityJudgesPost: HyperProxyProviderCall<MistralOperation> {
-    self.call(.createJudgeV1ObservabilityJudgesPost)
-  }
-  /// `DELETE v1/observability/judges/{judge_id}`
-  public var deleteJudgeV1ObservabilityJudgesJudgeIdDelete: HyperProxyProviderCall<MistralOperation>
-  {
-    self.call(.deleteJudgeV1ObservabilityJudgesJudgeIdDelete)
-  }
-  /// `GET v1/observability/judges/{judge_id}`
-  public var getJudgeByIdV1ObservabilityJudgesJudgeIdGet: HyperProxyProviderCall<MistralOperation> {
-    self.call(.getJudgeByIdV1ObservabilityJudgesJudgeIdGet)
-  }
-  /// `PUT v1/observability/judges/{judge_id}`
-  public var updateJudgeV1ObservabilityJudgesJudgeIdPut: HyperProxyProviderCall<MistralOperation> {
-    self.call(.updateJudgeV1ObservabilityJudgesJudgeIdPut)
-  }
-  /// `POST v1/observability/judges/{judge_id}/live-judging`
-  public var judgeConversationV1ObservabilityJudgesJudgeIdLiveJudgingPost:
-    HyperProxyProviderCall<MistralOperation>
-  {
-    self.call(.judgeConversationV1ObservabilityJudgesJudgeIdLiveJudgingPost)
-  }
   /// `GET v1/observability/logs/fields`
   public var getLogFieldsV1ObservabilityLogsFieldsGet: HyperProxyProviderCall<MistralOperation> {
     self.call(.getLogFieldsV1ObservabilityLogsFieldsGet)
@@ -627,6 +594,25 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     HyperProxyProviderCall<MistralOperation>
   {
     self.call(.getProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get)
+  }
+  /// `GET v1/observability/scorers`
+  public var listScorersV1ObservabilityScorersGet: HyperProxyProviderCall<MistralOperation> {
+    self.call(.listScorersV1ObservabilityScorersGet)
+  }
+  /// `POST v1/observability/scorers`
+  public var createScorerV1ObservabilityScorersPost: HyperProxyProviderCall<MistralOperation> {
+    self.call(.createScorerV1ObservabilityScorersPost)
+  }
+  /// `GET v1/observability/scorers/{scorer_slug}`
+  public var getScorerV1ObservabilityScorersScorerSlugGet: HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.getScorerV1ObservabilityScorersScorerSlugGet)
+  }
+  /// `PATCH v1/observability/scorers/{scorer_slug}`
+  public var editScorerV1ObservabilityScorersScorerSlugPatch:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.editScorerV1ObservabilityScorersScorerSlugPatch)
   }
   /// `POST v1/observability/spans/aggregate`
   public var aggregateSpansV1ObservabilitySpansAggregatePost:
@@ -928,6 +914,10 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   /// `GET v1/audio/sessions/{session_id}`
   public var getSessionV1AudioSessionsSessionIdGet: HyperProxyProviderCall<MistralOperation> {
     self.call(.getSessionV1AudioSessionsSessionIdGet)
+  }
+  /// `PATCH v1/audio/sessions/{session_id}`
+  public var updateSessionV1AudioSessionsSessionIdPatch: HyperProxyProviderCall<MistralOperation> {
+    self.call(.updateSessionV1AudioSessionsSessionIdPatch)
   }
   /// `POST v1/audio/speech`
   public var audioSpeech: HyperProxyProviderCall<MistralOperation> {

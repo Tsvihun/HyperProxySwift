@@ -27,6 +27,7 @@ public enum OpenAISessionEvent: Codable, Sendable {
   case sessionEventAgentSessionTurnCancelled(OpenAISessionEventAgentSessionTurnCancelled)
   case sessionEventAgentSessionTurnItemAdded(OpenAISessionEventAgentSessionTurnItemAdded)
   case sessionEventAgentSessionIdle(OpenAISessionEventAgentSessionIdle)
+  case sessionEventAgentSessionBudgetReached(OpenAISessionEventAgentSessionBudgetReached)
   case sessionEventAgentSessionInProgress(OpenAISessionEventAgentSessionInProgress)
   case sessionEventAgentSessionRequiresAction(OpenAISessionEventAgentSessionRequiresAction)
   case sessionEventAgentSessionFailed(OpenAISessionEventAgentSessionFailed)
@@ -114,6 +115,10 @@ public enum OpenAISessionEvent: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAISessionEventAgentSessionIdle.self) {
       self = .sessionEventAgentSessionIdle(value)
+      return
+    }
+    if let value = try? container.decode(OpenAISessionEventAgentSessionBudgetReached.self) {
+      self = .sessionEventAgentSessionBudgetReached(value)
       return
     }
     if let value = try? container.decode(OpenAISessionEventAgentSessionInProgress.self) {
@@ -229,6 +234,8 @@ public enum OpenAISessionEvent: Codable, Sendable {
     case .sessionEventAgentSessionTurnItemAdded(let value):
       try container.encode(value)
     case .sessionEventAgentSessionIdle(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionBudgetReached(let value):
       try container.encode(value)
     case .sessionEventAgentSessionInProgress(let value):
       try container.encode(value)

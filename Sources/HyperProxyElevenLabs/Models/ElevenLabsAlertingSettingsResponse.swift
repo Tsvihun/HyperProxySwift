@@ -12,21 +12,25 @@ import HyperProxyCore
 
 public struct ElevenLabsAlertingSettingsResponse: Codable, Sendable {
   public var autoResolveAfterInactiveMinutes: Int?
+  public var environments: [String]?
   public var monitorConfigs: [String: ElevenLabsAlertingMonitorConfig]?
   public var notifiers: [ElevenLabsAlertingSettingsResponse.NotifiersElement]?
 
   public init(
     autoResolveAfterInactiveMinutes: Int? = nil,
+    environments: [String]? = nil,
     monitorConfigs: [String: ElevenLabsAlertingMonitorConfig]? = nil,
     notifiers: [ElevenLabsAlertingSettingsResponse.NotifiersElement]? = nil
   ) {
     self.autoResolveAfterInactiveMinutes = autoResolveAfterInactiveMinutes
+    self.environments = environments
     self.monitorConfigs = monitorConfigs
     self.notifiers = notifiers
   }
 
   enum CodingKeys: String, CodingKey {
     case autoResolveAfterInactiveMinutes = "auto_resolve_after_inactive_minutes"
+    case environments
     case monitorConfigs = "monitor_configs"
     case notifiers
   }

@@ -11,127 +11,151 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaSessionsManagedAgentsSessionErrorEventError: Codable, Sendable {
-  case betaManagedAgentsUnknownError(AnthropicBetaManagedAgentsUnknownError)
-  case betaManagedAgentsModelOverloadedError(AnthropicBetaManagedAgentsModelOverloadedError)
-  case betaManagedAgentsModelRateLimitedError(AnthropicBetaManagedAgentsModelRateLimitedError)
-  case betaManagedAgentsModelRequestFailedError(AnthropicBetaManagedAgentsModelRequestFailedError)
-  case betaManagedAgentsMCPConnectionFailedError(AnthropicBetaManagedAgentsMCPConnectionFailedError)
-  case betaManagedAgentsMCPAuthenticationFailedError(
-    AnthropicBetaManagedAgentsMCPAuthenticationFailedError)
-  case betaManagedAgentsBillingError(AnthropicBetaManagedAgentsBillingError)
-  case betaManagedAgentsCredentialHostUnreachableError(
-    AnthropicBetaManagedAgentsCredentialHostUnreachableError)
-  case betaManagedAgentsToolUseLimitReachedError(AnthropicBetaManagedAgentsToolUseLimitReachedError)
-  case betaManagedAgentsCompactionLimitReachedError(
-    AnthropicBetaManagedAgentsCompactionLimitReachedError)
-  case betaManagedAgentsRepositoryAuthenticationError(
-    AnthropicBetaManagedAgentsRepositoryAuthenticationError)
-  case betaManagedAgentsRepositoryForbiddenError(AnthropicBetaManagedAgentsRepositoryForbiddenError)
-  case betaManagedAgentsRepositoryNotFoundError(AnthropicBetaManagedAgentsRepositoryNotFoundError)
-  case betaManagedAgentsRepositoryCheckoutError(AnthropicBetaManagedAgentsRepositoryCheckoutError)
-  case betaManagedAgentsRepositoryCloneError(AnthropicBetaManagedAgentsRepositoryCloneError)
+  case betaManagedAgentsUnknownErrorObject(AnthropicBetaManagedAgentsUnknownErrorObject)
+  case betaManagedAgentsModelOverloadedErrorObject(
+    AnthropicBetaManagedAgentsModelOverloadedErrorObject)
+  case betaManagedAgentsModelRateLimitedErrorObject(
+    AnthropicBetaManagedAgentsModelRateLimitedErrorObject)
+  case betaManagedAgentsModelRequestFailedErrorObject(
+    AnthropicBetaManagedAgentsModelRequestFailedErrorObject)
+  case betaManagedAgentsMCPConnectionFailedErrorObject(
+    AnthropicBetaManagedAgentsMCPConnectionFailedErrorObject)
+  case betaManagedAgentsMCPAuthenticationFailedErrorObject(
+    AnthropicBetaManagedAgentsMCPAuthenticationFailedErrorObject)
+  case betaManagedAgentsBillingErrorObject(AnthropicBetaManagedAgentsBillingErrorObject)
+  case betaManagedAgentsCredentialHostUnreachableErrorObject(
+    AnthropicBetaManagedAgentsCredentialHostUnreachableErrorObject)
+  case betaManagedAgentsToolUseLimitReachedErrorObject(
+    AnthropicBetaManagedAgentsToolUseLimitReachedErrorObject)
+  case betaManagedAgentsCompactionLimitReachedErrorObject(
+    AnthropicBetaManagedAgentsCompactionLimitReachedErrorObject)
+  case betaManagedAgentsRepositoryAuthenticationErrorObject(
+    AnthropicBetaManagedAgentsRepositoryAuthenticationErrorObject)
+  case betaManagedAgentsRepositoryForbiddenErrorObject(
+    AnthropicBetaManagedAgentsRepositoryForbiddenErrorObject)
+  case betaManagedAgentsRepositoryNotFoundErrorObject(
+    AnthropicBetaManagedAgentsRepositoryNotFoundErrorObject)
+  case betaManagedAgentsRepositoryCheckoutErrorObject(
+    AnthropicBetaManagedAgentsRepositoryCheckoutErrorObject)
+  case betaManagedAgentsRepositoryCloneErrorObject(
+    AnthropicBetaManagedAgentsRepositoryCloneErrorObject)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUnknownError.self) {
-      self = .betaManagedAgentsUnknownError(value)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsUnknownErrorObject.self) {
+      self = .betaManagedAgentsUnknownErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsModelOverloadedError.self) {
-      self = .betaManagedAgentsModelOverloadedError(value)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsModelOverloadedErrorObject.self)
+    {
+      self = .betaManagedAgentsModelOverloadedErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsModelRateLimitedError.self) {
-      self = .betaManagedAgentsModelRateLimitedError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsModelRequestFailedError.self) {
-      self = .betaManagedAgentsModelRequestFailedError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsMCPConnectionFailedError.self) {
-      self = .betaManagedAgentsMCPConnectionFailedError(value)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsModelRateLimitedErrorObject.self)
+    {
+      self = .betaManagedAgentsModelRateLimitedErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsMCPAuthenticationFailedError.self)
+      AnthropicBetaManagedAgentsModelRequestFailedErrorObject.self)
     {
-      self = .betaManagedAgentsMCPAuthenticationFailedError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsBillingError.self) {
-      self = .betaManagedAgentsBillingError(value)
+      self = .betaManagedAgentsModelRequestFailedErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsCredentialHostUnreachableError.self)
+      AnthropicBetaManagedAgentsMCPConnectionFailedErrorObject.self)
     {
-      self = .betaManagedAgentsCredentialHostUnreachableError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsToolUseLimitReachedError.self) {
-      self = .betaManagedAgentsToolUseLimitReachedError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsCompactionLimitReachedError.self)
-    {
-      self = .betaManagedAgentsCompactionLimitReachedError(value)
+      self = .betaManagedAgentsMCPConnectionFailedErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsRepositoryAuthenticationError.self)
+      AnthropicBetaManagedAgentsMCPAuthenticationFailedErrorObject.self)
     {
-      self = .betaManagedAgentsRepositoryAuthenticationError(value)
+      self = .betaManagedAgentsMCPAuthenticationFailedErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsRepositoryForbiddenError.self) {
-      self = .betaManagedAgentsRepositoryForbiddenError(value)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsBillingErrorObject.self) {
+      self = .betaManagedAgentsBillingErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsRepositoryNotFoundError.self) {
-      self = .betaManagedAgentsRepositoryNotFoundError(value)
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsCredentialHostUnreachableErrorObject.self)
+    {
+      self = .betaManagedAgentsCredentialHostUnreachableErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsRepositoryCheckoutError.self) {
-      self = .betaManagedAgentsRepositoryCheckoutError(value)
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsToolUseLimitReachedErrorObject.self)
+    {
+      self = .betaManagedAgentsToolUseLimitReachedErrorObject(value)
       return
     }
-    self = .betaManagedAgentsRepositoryCloneError(
-      try container.decode(AnthropicBetaManagedAgentsRepositoryCloneError.self))
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsCompactionLimitReachedErrorObject.self)
+    {
+      self = .betaManagedAgentsCompactionLimitReachedErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsRepositoryAuthenticationErrorObject.self)
+    {
+      self = .betaManagedAgentsRepositoryAuthenticationErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsRepositoryForbiddenErrorObject.self)
+    {
+      self = .betaManagedAgentsRepositoryForbiddenErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsRepositoryNotFoundErrorObject.self)
+    {
+      self = .betaManagedAgentsRepositoryNotFoundErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsRepositoryCheckoutErrorObject.self)
+    {
+      self = .betaManagedAgentsRepositoryCheckoutErrorObject(value)
+      return
+    }
+    self = .betaManagedAgentsRepositoryCloneErrorObject(
+      try container.decode(AnthropicBetaManagedAgentsRepositoryCloneErrorObject.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsUnknownError(let value):
+    case .betaManagedAgentsUnknownErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsModelOverloadedError(let value):
+    case .betaManagedAgentsModelOverloadedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsModelRateLimitedError(let value):
+    case .betaManagedAgentsModelRateLimitedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsModelRequestFailedError(let value):
+    case .betaManagedAgentsModelRequestFailedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsMCPConnectionFailedError(let value):
+    case .betaManagedAgentsMCPConnectionFailedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsMCPAuthenticationFailedError(let value):
+    case .betaManagedAgentsMCPAuthenticationFailedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsBillingError(let value):
+    case .betaManagedAgentsBillingErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsCredentialHostUnreachableError(let value):
+    case .betaManagedAgentsCredentialHostUnreachableErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsToolUseLimitReachedError(let value):
+    case .betaManagedAgentsToolUseLimitReachedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsCompactionLimitReachedError(let value):
+    case .betaManagedAgentsCompactionLimitReachedErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsRepositoryAuthenticationError(let value):
+    case .betaManagedAgentsRepositoryAuthenticationErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsRepositoryForbiddenError(let value):
+    case .betaManagedAgentsRepositoryForbiddenErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsRepositoryNotFoundError(let value):
+    case .betaManagedAgentsRepositoryNotFoundErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsRepositoryCheckoutError(let value):
+    case .betaManagedAgentsRepositoryCheckoutErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsRepositoryCloneError(let value):
+    case .betaManagedAgentsRepositoryCloneErrorObject(let value):
       try container.encode(value)
     }
   }

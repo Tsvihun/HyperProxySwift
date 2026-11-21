@@ -76,6 +76,7 @@ public struct OpenRouterUpdateWorkspaceRequest: Codable, Sendable {
     case openrouterDatetime = "openrouter:datetime"
     case openrouterFusion = "openrouter:fusion"
     case openrouterImageGeneration = "openrouter:image_generation"
+    case openrouterMcp = "openrouter:mcp"
     case openrouterExperimentalSearchModels = "openrouter:experimental__search_models"
     case openrouterShell = "openrouter:shell"
     case openrouterSubagent = "openrouter:subagent"

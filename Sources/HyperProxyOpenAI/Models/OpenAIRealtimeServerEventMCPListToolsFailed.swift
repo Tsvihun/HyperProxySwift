@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRealtimeServerEventMCPListToolsFailed: Codable, Sendable {
   public var eventId: String
   public var itemId: String
-  public var kind: OpenAIRealtimeServerEventMCPListToolsFailed.Kind
+  public var kind: OpenAIMcpListToolsFailedKind
 
   public init(
     eventId: String,
     itemId: String,
-    kind: OpenAIRealtimeServerEventMCPListToolsFailed.Kind
+    kind: OpenAIMcpListToolsFailedKind = .mcpListToolsFailed
   ) {
     self.eventId = eventId
     self.itemId = itemId
@@ -29,9 +29,5 @@ public struct OpenAIRealtimeServerEventMCPListToolsFailed: Codable, Sendable {
     case eventId = "event_id"
     case itemId = "item_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpListToolsFailed = "mcp_list_tools.failed"
   }
 }

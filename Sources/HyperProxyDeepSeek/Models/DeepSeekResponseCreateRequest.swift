@@ -16,9 +16,11 @@ public struct DeepSeekResponseCreateRequest: Codable, Sendable {
   public var maxOutputTokens: Int?
   public var model: DeepSeekResponseModel
   public var reasoning: DeepSeekReasoningConfig?
+  public var safetyCheck: DeepSeekResponseCreateRequest.SafetyCheck?
   public var stream: Bool?
   public var temperature: Double?
   public var text: DeepSeekTextConfig?
+  public var title: DeepSeekResponseCreateRequest.Title?
   public var toolChoice: DeepSeekResponseCreateRequest.ToolChoice?
   public var tools: [DeepSeekTool]?
   public var topLogprobs: Int?
@@ -31,9 +33,11 @@ public struct DeepSeekResponseCreateRequest: Codable, Sendable {
     instructions: String? = nil,
     maxOutputTokens: Int? = nil,
     reasoning: DeepSeekReasoningConfig? = nil,
+    safetyCheck: DeepSeekResponseCreateRequest.SafetyCheck? = nil,
     stream: Bool? = nil,
     temperature: Double? = nil,
     text: DeepSeekTextConfig? = nil,
+    title: DeepSeekResponseCreateRequest.Title? = nil,
     toolChoice: DeepSeekResponseCreateRequest.ToolChoice? = nil,
     tools: [DeepSeekTool]? = nil,
     topLogprobs: Int? = nil,
@@ -45,9 +49,11 @@ public struct DeepSeekResponseCreateRequest: Codable, Sendable {
     self.maxOutputTokens = maxOutputTokens
     self.model = model
     self.reasoning = reasoning
+    self.safetyCheck = safetyCheck
     self.stream = stream
     self.temperature = temperature
     self.text = text
+    self.title = title
     self.toolChoice = toolChoice
     self.tools = tools
     self.topLogprobs = topLogprobs
@@ -61,9 +67,11 @@ public struct DeepSeekResponseCreateRequest: Codable, Sendable {
     case maxOutputTokens = "max_output_tokens"
     case model
     case reasoning
+    case safetyCheck = "safety_check"
     case stream
     case temperature
     case text
+    case title
     case toolChoice = "tool_choice"
     case tools
     case topLogprobs = "top_logprobs"
@@ -92,6 +100,39 @@ public struct DeepSeekResponseCreateRequest: Codable, Sendable {
       case .inputItemArray(let value):
         try container.encode(value)
       }
+    }
+  }
+
+  public struct SafetyCheck: Codable, Sendable {
+    public var level: DeepSeekResponseCreateRequest.SafetyCheck.Level
+
+    public init(
+      level: DeepSeekResponseCreateRequest.SafetyCheck.Level
+    ) {
+      self.level = level
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case level
+    }
+
+    public enum Level: String, Codable, Hashable, Sendable {
+      case low = "low"
+      case high = "high"
+    }
+  }
+
+  public struct Title: Codable, Sendable {
+    public var enabled: Bool
+
+    public init(
+      enabled: Bool
+    ) {
+      self.enabled = enabled
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case enabled
     }
   }
 

@@ -116,6 +116,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
       public var cacheReadInputTokens: Int
       public var cost: Double?
       public var costDetails: OpenRouterCostDetails?
+      public var deferredToolsDetails: OpenRouterMessagesResultUsageDeferredToolsDetails?
       public var inferenceGeo: String
       public var inputTokens: Int
       public var isByok: Bool?
@@ -138,6 +139,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         serviceTier: OpenRouterAnthropicServiceTier?,
         cost: Double? = nil,
         costDetails: OpenRouterCostDetails? = nil,
+        deferredToolsDetails: OpenRouterMessagesResultUsageDeferredToolsDetails? = nil,
         isByok: Bool? = nil,
         iterations: [OpenRouterAnthropicUsageIteration]? = nil,
         speed: OpenRouterAnthropicSpeed? = nil
@@ -147,6 +149,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         self.cacheReadInputTokens = cacheReadInputTokens
         self.cost = cost
         self.costDetails = costDetails
+        self.deferredToolsDetails = deferredToolsDetails
         self.inferenceGeo = inferenceGeo
         self.inputTokens = inputTokens
         self.isByok = isByok
@@ -164,6 +167,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         case cacheReadInputTokens = "cache_read_input_tokens"
         case cost
         case costDetails = "cost_details"
+        case deferredToolsDetails = "deferred_tools_details"
         case inferenceGeo = "inference_geo"
         case inputTokens = "input_tokens"
         case isByok = "is_byok"
@@ -175,9 +179,10 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         case speed
       }
 
-      public struct WithCostAndCostDetailsAndIsByok: Codable, Sendable {
+      public struct WithCostAndCostDetailsAndDeferredToolsDetails: Codable, Sendable {
         public var cost: Double?
         public var costDetails: OpenRouterCostDetails?
+        public var deferredToolsDetails: OpenRouterMessagesResultUsageDeferredToolsDetails?
         public var isByok: Bool?
         public var iterations: [OpenRouterAnthropicUsageIteration]?
         public var serverToolUse: OpenRouterORAnthropicServerToolUsage?
@@ -187,6 +192,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         public init(
           cost: Double? = nil,
           costDetails: OpenRouterCostDetails? = nil,
+          deferredToolsDetails: OpenRouterMessagesResultUsageDeferredToolsDetails? = nil,
           isByok: Bool? = nil,
           iterations: [OpenRouterAnthropicUsageIteration]? = nil,
           serverToolUse: OpenRouterORAnthropicServerToolUsage? = nil,
@@ -195,6 +201,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         ) {
           self.cost = cost
           self.costDetails = costDetails
+          self.deferredToolsDetails = deferredToolsDetails
           self.isByok = isByok
           self.iterations = iterations
           self.serverToolUse = serverToolUse
@@ -205,6 +212,7 @@ public struct OpenRouterMessagesResult: Codable, Sendable {
         enum CodingKeys: String, CodingKey {
           case cost
           case costDetails = "cost_details"
+          case deferredToolsDetails = "deferred_tools_details"
           case isByok = "is_byok"
           case iterations
           case serverToolUse = "server_tool_use"

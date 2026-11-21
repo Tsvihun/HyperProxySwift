@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIChatCompletionRequestMessageContentPartAudio: Codable, Sendable {
   public var inputAudio: OpenAIChatCompletionRequestMessageContentPartAudio.InputAudio
   public var promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam?
-  public var kind: OpenAIChatCompletionRequestMessageContentPartAudio.Kind
+  public var kind: OpenAIInputAudioKind
 
   public init(
     inputAudio: OpenAIChatCompletionRequestMessageContentPartAudio.InputAudio,
-    kind: OpenAIChatCompletionRequestMessageContentPartAudio.Kind,
+    kind: OpenAIInputAudioKind = .inputAudio,
     promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam? = nil
   ) {
     self.inputAudio = inputAudio
@@ -54,11 +54,5 @@ public struct OpenAIChatCompletionRequestMessageContentPartAudio: Codable, Senda
       case wav = "wav"
       case mp3 = "mp3"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case inputAudio = "input_audio"
   }
 }

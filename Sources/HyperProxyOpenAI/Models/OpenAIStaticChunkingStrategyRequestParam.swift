@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIStaticChunkingStrategyRequestParam: Codable, Sendable {
   public var staticValue: OpenAIStaticChunkingStrategy
-  public var kind: OpenAIStaticChunkingStrategyRequestParam.Kind
+  public var kind: OpenAIStaticKind
 
   public init(
     staticValue: OpenAIStaticChunkingStrategy,
-    kind: OpenAIStaticChunkingStrategyRequestParam.Kind
+    kind: OpenAIStaticKind = .staticValue
   ) {
     self.staticValue = staticValue
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIStaticChunkingStrategyRequestParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case staticValue = "static"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case staticValue = "static"
   }
 }

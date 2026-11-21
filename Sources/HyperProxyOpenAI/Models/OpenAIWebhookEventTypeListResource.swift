@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIWebhookEventTypeListResource: Codable, Sendable {
   public var data: [String]
-  public var object: OpenAIWebhookEventTypeListResource.Object
+  public var object: OpenAIListObject
 
   public init(
     data: [String],
-    object: OpenAIWebhookEventTypeListResource.Object
+    object: OpenAIListObject = .list
   ) {
     self.data = data
     self.object = object
@@ -25,9 +25,5 @@ public struct OpenAIWebhookEventTypeListResource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case data
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 }

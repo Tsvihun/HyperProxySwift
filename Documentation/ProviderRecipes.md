@@ -397,7 +397,8 @@ let service = HyperProxy.eachAI(gatewayURL: gatewayURL, appKey: appKey)
 let prediction = try await service.predictionsCreate(
   EachAIAPICreatePredictionRequest(
     input: ["prompt": "Hello"],
-    model: "<model-id>"
+    model: "<model-id>",
+    safetyIdentifier: "<stable-pseudonymous-end-user-id>"
   )
 )
 ```

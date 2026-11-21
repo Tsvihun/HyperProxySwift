@@ -17,12 +17,12 @@ public struct OpenAIFineTuneChatCompletionRequestAssistantMessage: Codable, Send
     OpenAIChatCompletionRequestAssistantMessageFunctionCallWithArgumentsAndName?
   public var name: String?
   public var refusal: String?
-  public var role: OpenAIChatCompletionRequestAssistantMessageRole
+  public var role: OpenAIAssistantRole
   public var toolCalls: OpenAIChatCompletionMessageToolCalls?
   public var weight: OpenAIFineTuneChatCompletionRequestAssistantMessageWeight?
 
   public init(
-    role: OpenAIChatCompletionRequestAssistantMessageRole,
+    role: OpenAIAssistantRole = .assistant,
     audio: OpenAIChatCompletionRequestAssistantMessageAudioWithId? = nil,
     content: OpenAIChatCompletionRequestAssistantMessageContentVariant? = nil,
     functionCall: OpenAIChatCompletionRequestAssistantMessageFunctionCallWithArgumentsAndName? =

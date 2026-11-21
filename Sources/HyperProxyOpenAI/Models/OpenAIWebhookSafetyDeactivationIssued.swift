@@ -14,15 +14,15 @@ public struct OpenAIWebhookSafetyDeactivationIssued: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookSafetyDeactivationIssued.DataValue
   public var id: String
-  public var object: OpenAIWebhookSafetyDeactivationIssued.Object
+  public var object: OpenAIEventObject
   public var kind: OpenAIWebhookSafetyDeactivationIssued.Kind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookSafetyDeactivationIssued.DataValue,
     id: String,
-    object: OpenAIWebhookSafetyDeactivationIssued.Object,
-    kind: OpenAIWebhookSafetyDeactivationIssued.Kind
+    object: OpenAIEventObject = .event,
+    kind: OpenAIWebhookSafetyDeactivationIssued.Kind = .safetyDeactivationIssued
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -39,6 +39,10 @@ public struct OpenAIWebhookSafetyDeactivationIssued: Codable, Sendable {
     case kind = "type"
   }
 
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case safetyDeactivationIssued = "safety.deactivation_issued"
+  }
+
   public struct DataValue: Codable, Sendable {
     public var id: String
 
@@ -51,13 +55,5 @@ public struct OpenAIWebhookSafetyDeactivationIssued: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case id
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case safetyDeactivationIssued = "safety.deactivation_issued"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

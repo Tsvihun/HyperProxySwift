@@ -22,6 +22,7 @@ public struct ElevenLabsProcedureListItemResponseModel: Codable, Sendable {
   public var trigger: String?
   public var kind: ElevenLabsProcedureType?
   public var versionId: String?
+  public var writtenDynamicVariables: [String]?
 
   public init(
     hasDraft: Bool,
@@ -34,7 +35,8 @@ public struct ElevenLabsProcedureListItemResponseModel: Codable, Sendable {
     referencedToolIds: [String]? = nil,
     trigger: String? = nil,
     kind: ElevenLabsProcedureType? = nil,
-    versionId: String? = nil
+    versionId: String? = nil,
+    writtenDynamicVariables: [String]? = nil
   ) {
     self.folderParentId = folderParentId
     self.hasDraft = hasDraft
@@ -47,6 +49,7 @@ public struct ElevenLabsProcedureListItemResponseModel: Codable, Sendable {
     self.trigger = trigger
     self.kind = kind
     self.versionId = versionId
+    self.writtenDynamicVariables = writtenDynamicVariables
   }
 
   enum CodingKeys: String, CodingKey {
@@ -61,5 +64,6 @@ public struct ElevenLabsProcedureListItemResponseModel: Codable, Sendable {
     case trigger
     case kind = "type"
     case versionId = "version_id"
+    case writtenDynamicVariables = "written_dynamic_variables"
   }
 }

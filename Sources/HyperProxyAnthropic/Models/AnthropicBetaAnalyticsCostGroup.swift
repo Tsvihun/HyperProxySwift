@@ -23,6 +23,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
   public var environmentId: String?
   public var inferenceGeo: AnthropicBetaAnalyticsUsageCostInferenceGeo?
   public var model: String?
+  public var organizationId: String?
   public var product: String?
   public var rbacGroupId: String?
   public var serviceTier: AnthropicBetaAnalyticsServiceTier?
@@ -46,6 +47,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     environmentId: String? = nil,
     inferenceGeo: AnthropicBetaAnalyticsUsageCostInferenceGeo? = nil,
     model: String? = nil,
+    organizationId: String? = nil,
     product: String? = nil,
     rbacGroupId: String? = nil,
     serviceTier: AnthropicBetaAnalyticsServiceTier? = nil,
@@ -68,6 +70,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     self.environmentId = environmentId
     self.inferenceGeo = inferenceGeo
     self.model = model
+    self.organizationId = organizationId
     self.product = product
     self.rbacGroupId = rbacGroupId
     self.serviceTier = serviceTier
@@ -92,6 +95,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     case environmentId = "environment_id"
     case inferenceGeo = "inference_geo"
     case model
+    case organizationId = "organization_id"
     case product
     case rbacGroupId = "rbac_group_id"
     case serviceTier = "service_tier"

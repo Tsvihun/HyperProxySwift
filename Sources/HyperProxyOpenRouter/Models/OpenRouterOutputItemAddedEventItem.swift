@@ -20,6 +20,10 @@ public enum OpenRouterOutputItemAddedEventItem: Codable, Sendable {
   case outputItemImageGenerationCall(OpenRouterOutputItemImageGenerationCall)
   case outputItemApplyPatchCall(OpenRouterOutputItemApplyPatchCall)
   case outputItemCodeInterpreterCall(OpenRouterOutputItemCodeInterpreterCall)
+  case outputItemCompaction(OpenRouterOutputItemCompaction)
+  case outputItemMcpListTools(OpenRouterOutputItemMcpListTools)
+  case outputItemMcpCall(OpenRouterOutputItemMcpCall)
+  case outputItemMcpApprovalRequest(OpenRouterOutputItemMcpApprovalRequest)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -55,8 +59,24 @@ public enum OpenRouterOutputItemAddedEventItem: Codable, Sendable {
       self = .outputItemApplyPatchCall(value)
       return
     }
-    self = .outputItemCodeInterpreterCall(
-      try container.decode(OpenRouterOutputItemCodeInterpreterCall.self))
+    if let value = try? container.decode(OpenRouterOutputItemCodeInterpreterCall.self) {
+      self = .outputItemCodeInterpreterCall(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterOutputItemCompaction.self) {
+      self = .outputItemCompaction(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterOutputItemMcpListTools.self) {
+      self = .outputItemMcpListTools(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterOutputItemMcpCall.self) {
+      self = .outputItemMcpCall(value)
+      return
+    }
+    self = .outputItemMcpApprovalRequest(
+      try container.decode(OpenRouterOutputItemMcpApprovalRequest.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -79,6 +99,14 @@ public enum OpenRouterOutputItemAddedEventItem: Codable, Sendable {
     case .outputItemApplyPatchCall(let value):
       try container.encode(value)
     case .outputItemCodeInterpreterCall(let value):
+      try container.encode(value)
+    case .outputItemCompaction(let value):
+      try container.encode(value)
+    case .outputItemMcpListTools(let value):
+      try container.encode(value)
+    case .outputItemMcpCall(let value):
+      try container.encode(value)
+    case .outputItemMcpApprovalRequest(let value):
       try container.encode(value)
     }
   }

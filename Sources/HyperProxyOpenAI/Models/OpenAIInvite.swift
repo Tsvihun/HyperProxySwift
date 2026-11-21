@@ -25,10 +25,10 @@ public struct OpenAIInvite: Codable, Sendable {
     createdAt: Int,
     email: String,
     id: String,
-    object: OpenAIInvite.Object,
     projects: [OpenAIInvite.ProjectsElement],
     role: OpenAIInvite.Role,
     status: OpenAIInvite.Status,
+    object: OpenAIInvite.Object = .organizationInvite,
     acceptedAt: Int? = nil,
     expiresAt: Int? = nil
   ) {
@@ -53,10 +53,6 @@ public struct OpenAIInvite: Codable, Sendable {
     case projects
     case role
     case status
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationInvite = "organization.invite"
   }
 
   public struct ProjectsElement: Codable, Sendable {
@@ -91,5 +87,9 @@ public struct OpenAIInvite: Codable, Sendable {
     case accepted = "accepted"
     case expired = "expired"
     case pending = "pending"
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case organizationInvite = "organization.invite"
   }
 }

@@ -13,17 +13,21 @@ import HyperProxyCore
 public struct OpenRouterListMemberAssignmentsParameters: Codable, Sendable {
   public var limit: Int?
   public var offset: Int?
+  public var workspaceId: String?
 
   public init(
     limit: Int? = nil,
-    offset: Int? = nil
+    offset: Int? = nil,
+    workspaceId: String? = nil
   ) {
     self.limit = limit
     self.offset = offset
+    self.workspaceId = workspaceId
   }
 
   enum CodingKeys: String, CodingKey {
     case limit
     case offset
+    case workspaceId = "workspace_id"
   }
 }

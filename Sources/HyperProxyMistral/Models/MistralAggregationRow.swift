@@ -38,6 +38,7 @@ public struct MistralAggregationRow: Codable, Sendable {
   public enum MetricValue: Codable, Sendable {
     case integer(Int)
     case number(Double)
+    case string(String)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -45,7 +46,11 @@ public struct MistralAggregationRow: Codable, Sendable {
         self = .integer(value)
         return
       }
-      self = .number(try container.decode(Double.self))
+      if let value = try? container.decode(Double.self) {
+        self = .number(value)
+        return
+      }
+      self = .string(try container.decode(String.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -55,6 +60,8 @@ public struct MistralAggregationRow: Codable, Sendable {
         try container.encode(value)
       case .number(let value):
         try container.encode(value)
+      case .string(let value):
+        try container.encode(value)
       }
     }
   }
@@ -63,5 +70,11 @@ public struct MistralAggregationRow: Codable, Sendable {
 extension MistralAggregationRow.MetricValue: ExpressibleByIntegerLiteral {
   public init(integerLiteral value: Int) {
     self = .integer(value)
+  }
+}
+
+extension MistralAggregationRow.MetricValue: ExpressibleByStringLiteral {
+  public init(stringLiteral value: String) {
+    self = .string(value)
   }
 }

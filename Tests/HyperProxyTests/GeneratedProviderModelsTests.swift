@@ -109,6 +109,20 @@ struct GeneratedProviderModelsTests {
     #expect(text["size"] == "1024x1024")
     #expect(text["stream"] == "true")
     #expect(text["user"] == "end-user-42")
+
+    let svgRequest = OpenAIImageEditMultipartRequest(
+      images: [.png(Data([1]))], prompt: "Outline", n: 1, outputFormat: .svg,
+      safetyIdentifier: "local-user", svg: .init(model: "example", reasoning: .init(effort: .low))
+    )
+    let fields = Dictionary(
+      uniqueKeysWithValues: try svgRequest.multipart().parts.compactMap {
+        $0.filename == nil ? ($0.name, String(decoding: $0.data, as: UTF8.self)) : nil
+      })
+    #expect(fields["n"] == "1")
+    #expect(fields["output_format"] == "svg")
+    #expect(fields["svg[model]"] == "example")
+    #expect(fields["svg[reasoning][effort]"] == "low")
+    #expect(fields["safety_identifier"] == "local-user")
   }
 
   @Test("BFL FLUX 2 preserves references and webhook fields")
@@ -391,6 +405,7 @@ struct GeneratedProviderModelsTests {
         ],
       ],
       model: "future-model-with-runtime-schema",
+      safetyIdentifier: "fixture-user-42",
       version: "1.0.0",
       webhookSecret: "secret",
       webhookUrl: "https://example.com/hook"
@@ -401,6 +416,7 @@ struct GeneratedProviderModelsTests {
     let input = try #require(json["input"] as? [String: Any])
     let control = try #require(input["control"] as? [String: Any])
     #expect(json["webhook_secret"] as? String == "secret")
+    #expect(json["safety_identifier"] as? String == "fixture-user-42")
     #expect(input["enable_safety_checker"] as? Bool == false)
     #expect(control["strength"] as? Double == 0.75)
     #expect(control["frames"] as? [Int] == [1, 4, 9])

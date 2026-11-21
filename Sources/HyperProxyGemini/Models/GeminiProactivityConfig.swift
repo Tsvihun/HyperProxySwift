@@ -12,14 +12,18 @@ import HyperProxyCore
 
 public struct GeminiProactivityConfig: Codable, Sendable {
   public var proactiveAudio: Bool?
+  public var proactiveVideo: Bool?
 
   public init(
-    proactiveAudio: Bool? = nil
+    proactiveAudio: Bool? = nil,
+    proactiveVideo: Bool? = nil
   ) {
     self.proactiveAudio = proactiveAudio
+    self.proactiveVideo = proactiveVideo
   }
 
   enum CodingKeys: String, CodingKey {
     case proactiveAudio
+    case proactiveVideo
   }
 }

@@ -23,7 +23,7 @@ public struct OpenAIBetaResponseInjectFailedEvent: Codable, Sendable {
     input: [OpenAIBetaInputItem],
     responseId: String,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseInjectFailedEvent.Kind,
+    kind: OpenAIBetaResponseInjectFailedEvent.Kind = .responseInjectFailed,
     streamId: String? = nil
   ) {
     self.error = error

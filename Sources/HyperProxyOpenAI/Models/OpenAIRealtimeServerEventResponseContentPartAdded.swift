@@ -17,7 +17,7 @@ public struct OpenAIRealtimeServerEventResponseContentPartAdded: Codable, Sendab
   public var outputIndex: Int
   public var part: OpenAIRealtimeServerEventResponseContentPartAdded.Part
   public var responseId: String
-  public var kind: OpenAIRealtimeServerEventResponseContentPartAdded.Kind
+  public var kind: OpenAIResponseContentPartAddedKind
 
   public init(
     contentIndex: Int,
@@ -26,7 +26,7 @@ public struct OpenAIRealtimeServerEventResponseContentPartAdded: Codable, Sendab
     outputIndex: Int,
     part: OpenAIRealtimeServerEventResponseContentPartAdded.Part,
     responseId: String,
-    kind: OpenAIRealtimeServerEventResponseContentPartAdded.Kind
+    kind: OpenAIResponseContentPartAddedKind = .responseContentPartAdded
   ) {
     self.contentIndex = contentIndex
     self.eventId = eventId
@@ -45,12 +45,6 @@ public struct OpenAIRealtimeServerEventResponseContentPartAdded: Codable, Sendab
     case part
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case responseContentPartAdded = "response.content_part.added"
   }
 
   public struct Part: Codable, Sendable {

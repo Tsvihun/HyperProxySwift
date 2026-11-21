@@ -14,11 +14,11 @@ public struct OpenAIRealtimeBetaClientEventConversationItemCreate: Codable, Send
   public var eventId: String?
   public var item: OpenAIRealtimeConversationItem
   public var previousItemId: String?
-  public var kind: OpenAIRealtimeBetaClientEventConversationItemCreate.Kind
+  public var kind: OpenAIConversationItemCreateKind
 
   public init(
     item: OpenAIRealtimeConversationItem,
-    kind: OpenAIRealtimeBetaClientEventConversationItemCreate.Kind,
+    kind: OpenAIConversationItemCreateKind = .conversationItemCreate,
     eventId: String? = nil,
     previousItemId: String? = nil
   ) {
@@ -33,11 +33,5 @@ public struct OpenAIRealtimeBetaClientEventConversationItemCreate: Codable, Send
     case item
     case previousItemId = "previous_item_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case conversationItemCreate = "conversation.item.create"
   }
 }

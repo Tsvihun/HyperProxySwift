@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIWebhookAgentSessionEnvelope: Codable, Sendable {
   public var createdAt: Int
   public var id: String
-  public var object: OpenAIWebhookAgentSessionEnvelopeObject
+  public var object: OpenAIEventObject
 
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAIWebhookAgentSessionEnvelopeObject
+    object: OpenAIEventObject = .event
   ) {
     self.createdAt = createdAt
     self.id = id

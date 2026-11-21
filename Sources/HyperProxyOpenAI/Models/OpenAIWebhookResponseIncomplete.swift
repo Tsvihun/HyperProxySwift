@@ -14,15 +14,15 @@ public struct OpenAIWebhookResponseIncomplete: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookResponseIncomplete.DataValue
   public var id: String
-  public var object: OpenAIWebhookResponseIncomplete.Object?
-  public var kind: OpenAIWebhookResponseIncomplete.Kind
+  public var object: OpenAIEventObject?
+  public var kind: OpenAIResponseIncompleteKind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookResponseIncomplete.DataValue,
     id: String,
-    kind: OpenAIWebhookResponseIncomplete.Kind,
-    object: OpenAIWebhookResponseIncomplete.Object? = nil
+    kind: OpenAIResponseIncompleteKind = .responseIncomplete,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -51,13 +51,5 @@ public struct OpenAIWebhookResponseIncomplete: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case id
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseIncomplete = "response.incomplete"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

@@ -22,7 +22,7 @@ public struct OpenAIRealtimeTranslationSession: Codable, Sendable {
     expiresAt: Int,
     id: String,
     model: String,
-    kind: OpenAIRealtimeTranslationSession.Kind
+    kind: OpenAIRealtimeTranslationSession.Kind = .translation
   ) {
     self.audio = audio
     self.expiresAt = expiresAt

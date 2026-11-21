@@ -17,6 +17,7 @@ public struct OpenAITurnResource: Codable, Sendable {
   public var error: OpenAISessionTurnErrorResource?
   public var id: String
   public var object: OpenAITurnObjectResource
+  public var promptCacheOptions: OpenAIPromptCacheOptionsResource?
   public var sessionId: String
   public var startedAt: Int64
   public var status: OpenAITurnStatusResource
@@ -34,7 +35,8 @@ public struct OpenAITurnResource: Codable, Sendable {
     startedAt: Int64,
     status: OpenAITurnStatusResource,
     subagentId: String,
-    usage: OpenAITokenUsageResource?
+    usage: OpenAITokenUsageResource?,
+    promptCacheOptions: OpenAIPromptCacheOptionsResource? = nil
   ) {
     self.agentId = agentId
     self.completedAt = completedAt
@@ -42,6 +44,7 @@ public struct OpenAITurnResource: Codable, Sendable {
     self.error = error
     self.id = id
     self.object = object
+    self.promptCacheOptions = promptCacheOptions
     self.sessionId = sessionId
     self.startedAt = startedAt
     self.status = status
@@ -56,6 +59,7 @@ public struct OpenAITurnResource: Codable, Sendable {
     case error
     case id
     case object
+    case promptCacheOptions = "prompt_cache_options"
     case sessionId = "session_id"
     case startedAt = "started_at"
     case status

@@ -10,24 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError: Codable,
-  Sendable
-{
-  public var kind: AnthropicBetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError.Kind
-
-  public init(
-    kind: AnthropicBetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError.Kind
-  ) {
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case kind = "type"
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case environmentArchivedError = "environment_archived_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError =
+  AnthropicBetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorObject

@@ -15,14 +15,14 @@ public struct OpenAIResponseFunctionCallArgumentsDoneEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseFunctionCallArgumentsDoneEventKind
+  public var kind: OpenAIResponseFunctionCallArgumentsDoneKind
 
   public init(
     arguments: String,
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseFunctionCallArgumentsDoneEventKind
+    kind: OpenAIResponseFunctionCallArgumentsDoneKind = .responseFunctionCallArgumentsDone
   ) {
     self.arguments = arguments
     self.itemId = itemId

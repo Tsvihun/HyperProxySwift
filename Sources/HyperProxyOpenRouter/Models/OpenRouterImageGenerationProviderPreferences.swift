@@ -12,35 +12,50 @@ import HyperProxyCore
 
 public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
   public var allowFallbacks: Bool?
+  public var dataCollection: OpenRouterImageGenerationProviderPreferences.DataCollection?
   public var ignore: [OpenRouterImageGenerationProviderPreferences.IgnoreElement]?
   public var only: [OpenRouterImageGenerationProviderPreferences.OnlyElement]?
   public var options: OpenRouterProviderOptions?
   public var order: [OpenRouterImageGenerationProviderPreferences.OrderElement]?
   public var sort: OpenRouterImageGenerationProviderPreferences.Sort?
+  public var zdr: Bool?
 
   public init(
     allowFallbacks: Bool? = nil,
+    dataCollection: OpenRouterImageGenerationProviderPreferences.DataCollection? = nil,
     ignore: [OpenRouterImageGenerationProviderPreferences.IgnoreElement]? = nil,
     only: [OpenRouterImageGenerationProviderPreferences.OnlyElement]? = nil,
     options: OpenRouterProviderOptions? = nil,
     order: [OpenRouterImageGenerationProviderPreferences.OrderElement]? = nil,
-    sort: OpenRouterImageGenerationProviderPreferences.Sort? = nil
+    sort: OpenRouterImageGenerationProviderPreferences.Sort? = nil,
+    zdr: Bool? = nil
   ) {
     self.allowFallbacks = allowFallbacks
+    self.dataCollection = dataCollection
     self.ignore = ignore
     self.only = only
     self.options = options
     self.order = order
     self.sort = sort
+    self.zdr = zdr
   }
 
   enum CodingKeys: String, CodingKey {
     case allowFallbacks = "allow_fallbacks"
+    case dataCollection = "data_collection"
     case ignore
     case only
     case options
     case order
     case sort
+    case zdr
+  }
+
+  public enum DataCollection: String, Codable, Hashable,
+    Sendable
+  {
+    case deny = "deny"
+    case allow = "allow"
   }
 
   public enum IgnoreElement: RawRepresentable, Codable,
@@ -84,6 +99,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case deepSeek
     case dekaLlm
     case digitalOcean
+    case doubleword
     case elevenLabs
     case featherless
     case fireworks
@@ -141,6 +157,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case reka
     case relace
     case respan
+    case river
     case sailResearch
     case sakanaAI
     case sambaNova
@@ -148,6 +165,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case seed
     case siliconFlow
     case sourceful
+    case speechify
     case stepFun
     case stealth
     case streamLake
@@ -248,6 +266,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .dekaLlm
       case "DigitalOcean":
         self = .digitalOcean
+      case "Doubleword":
+        self = .doubleword
       case "ElevenLabs":
         self = .elevenLabs
       case "Featherless":
@@ -362,6 +382,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .relace
       case "Respan":
         self = .respan
+      case "River":
+        self = .river
       case "Sail Research":
         self = .sailResearch
       case "Sakana AI":
@@ -376,6 +398,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .siliconFlow
       case "Sourceful":
         self = .sourceful
+      case "Speechify":
+        self = .speechify
       case "StepFun":
         self = .stepFun
       case "Stealth":
@@ -499,6 +523,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "DekaLLM"
       case .digitalOcean:
         return "DigitalOcean"
+      case .doubleword:
+        return "Doubleword"
       case .elevenLabs:
         return "ElevenLabs"
       case .featherless:
@@ -613,6 +639,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "Relace"
       case .respan:
         return "Respan"
+      case .river:
+        return "River"
       case .sailResearch:
         return "Sail Research"
       case .sakanaAI:
@@ -627,6 +655,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "SiliconFlow"
       case .sourceful:
         return "Sourceful"
+      case .speechify:
+        return "Speechify"
       case .stepFun:
         return "StepFun"
       case .stealth:
@@ -724,6 +754,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case deepSeek
     case dekaLlm
     case digitalOcean
+    case doubleword
     case elevenLabs
     case featherless
     case fireworks
@@ -781,6 +812,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case reka
     case relace
     case respan
+    case river
     case sailResearch
     case sakanaAI
     case sambaNova
@@ -788,6 +820,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case seed
     case siliconFlow
     case sourceful
+    case speechify
     case stepFun
     case stealth
     case streamLake
@@ -888,6 +921,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .dekaLlm
       case "DigitalOcean":
         self = .digitalOcean
+      case "Doubleword":
+        self = .doubleword
       case "ElevenLabs":
         self = .elevenLabs
       case "Featherless":
@@ -1002,6 +1037,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .relace
       case "Respan":
         self = .respan
+      case "River":
+        self = .river
       case "Sail Research":
         self = .sailResearch
       case "Sakana AI":
@@ -1016,6 +1053,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .siliconFlow
       case "Sourceful":
         self = .sourceful
+      case "Speechify":
+        self = .speechify
       case "StepFun":
         self = .stepFun
       case "Stealth":
@@ -1139,6 +1178,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "DekaLLM"
       case .digitalOcean:
         return "DigitalOcean"
+      case .doubleword:
+        return "Doubleword"
       case .elevenLabs:
         return "ElevenLabs"
       case .featherless:
@@ -1253,6 +1294,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "Relace"
       case .respan:
         return "Respan"
+      case .river:
+        return "River"
       case .sailResearch:
         return "Sail Research"
       case .sakanaAI:
@@ -1267,6 +1310,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "SiliconFlow"
       case .sourceful:
         return "Sourceful"
+      case .speechify:
+        return "Speechify"
       case .stepFun:
         return "StepFun"
       case .stealth:
@@ -1364,6 +1409,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case deepSeek
     case dekaLlm
     case digitalOcean
+    case doubleword
     case elevenLabs
     case featherless
     case fireworks
@@ -1421,6 +1467,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case reka
     case relace
     case respan
+    case river
     case sailResearch
     case sakanaAI
     case sambaNova
@@ -1428,6 +1475,7 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
     case seed
     case siliconFlow
     case sourceful
+    case speechify
     case stepFun
     case stealth
     case streamLake
@@ -1528,6 +1576,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .dekaLlm
       case "DigitalOcean":
         self = .digitalOcean
+      case "Doubleword":
+        self = .doubleword
       case "ElevenLabs":
         self = .elevenLabs
       case "Featherless":
@@ -1642,6 +1692,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .relace
       case "Respan":
         self = .respan
+      case "River":
+        self = .river
       case "Sail Research":
         self = .sailResearch
       case "Sakana AI":
@@ -1656,6 +1708,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         self = .siliconFlow
       case "Sourceful":
         self = .sourceful
+      case "Speechify":
+        self = .speechify
       case "StepFun":
         self = .stepFun
       case "Stealth":
@@ -1779,6 +1833,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "DekaLLM"
       case .digitalOcean:
         return "DigitalOcean"
+      case .doubleword:
+        return "Doubleword"
       case .elevenLabs:
         return "ElevenLabs"
       case .featherless:
@@ -1893,6 +1949,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "Relace"
       case .respan:
         return "Respan"
+      case .river:
+        return "River"
       case .sailResearch:
         return "Sail Research"
       case .sakanaAI:
@@ -1907,6 +1965,8 @@ public struct OpenRouterImageGenerationProviderPreferences: Codable, Sendable {
         return "SiliconFlow"
       case .sourceful:
         return "Sourceful"
+      case .speechify:
+        return "Speechify"
       case .stepFun:
         return "StepFun"
       case .stealth:

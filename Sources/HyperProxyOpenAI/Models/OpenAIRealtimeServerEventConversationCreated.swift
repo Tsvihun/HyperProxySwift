@@ -18,7 +18,7 @@ public struct OpenAIRealtimeServerEventConversationCreated: Codable, Sendable {
   public init(
     conversation: OpenAIRealtimeServerEventConversationCreated.Conversation,
     eventId: String,
-    kind: OpenAIRealtimeServerEventConversationCreated.Kind
+    kind: OpenAIRealtimeServerEventConversationCreated.Kind = .conversationCreated
   ) {
     self.conversation = conversation
     self.eventId = eventId
@@ -29,6 +29,10 @@ public struct OpenAIRealtimeServerEventConversationCreated: Codable, Sendable {
     case conversation
     case eventId = "event_id"
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case conversationCreated = "conversation.created"
   }
 
   public struct Conversation: Codable, Sendable {
@@ -47,9 +51,5 @@ public struct OpenAIRealtimeServerEventConversationCreated: Codable, Sendable {
       case id
       case object
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case conversationCreated = "conversation.created"
   }
 }

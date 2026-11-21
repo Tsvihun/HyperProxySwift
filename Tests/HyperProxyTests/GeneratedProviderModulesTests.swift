@@ -140,7 +140,8 @@ struct GeneratedProviderModulesTests {
       service.route(.listAdminAuditEventsV1AdminAuditEventsGet).operation
         == PerplexityOperation.listAdminAuditEventsV1AdminAuditEventsGet.rawValue)
     #expect(
-      service.searchSearchPost.operation.rawValue == PerplexityOperation.searchSearchPost.rawValue)
+      service.gatewayCreateChatCompletion.operation.rawValue
+        == PerplexityOperation.gatewayCreateChatCompletion.rawValue)
     #expect(
       service.admin.listAdminAuditEventsV1AdminAuditEventsGet.operation.rawValue
         == PerplexityOperation.listAdminAuditEventsV1AdminAuditEventsGet.rawValue)
@@ -270,14 +271,14 @@ struct GeneratedProviderModulesTests {
     )
     #expect(service.definition.id == "elevenlabs")
     #expect(
-      service.route(.getWorkspaceServiceAccounts).operation
-        == ElevenLabsOperation.getWorkspaceServiceAccounts.rawValue)
+      service.route(.smbListResellerInvoices).operation
+        == ElevenLabsOperation.smbListResellerInvoices.rawValue)
     #expect(
       service.rebasePreviewRoute.operation.rawValue
         == ElevenLabsOperation.rebasePreviewRoute.rawValue)
     #expect(
-      service.admin.getWorkspaceServiceAccounts.operation.rawValue
-        == ElevenLabsOperation.getWorkspaceServiceAccounts.rawValue)
+      service.admin.smbListResellerInvoices.operation.rawValue
+        == ElevenLabsOperation.smbListResellerInvoices.rawValue)
   }
 
   @Test("Each AI operations match the catalog")

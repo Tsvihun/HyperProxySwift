@@ -19,7 +19,7 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCo
   public var languages: [OpenAITranscriptionLanguage]?
   public var logprobs: [OpenAILogProbProperties]?
   public var transcript: String
-  public var kind: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCompleted.Kind
+  public var kind: OpenAIConversationItemInputAudioTranscriptionCompletedKind
   public var usage: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCompleted.Usage
 
   public init(
@@ -27,8 +27,9 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCo
     eventId: String,
     itemId: String,
     transcript: String,
-    kind: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCompleted.Kind,
     usage: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCompleted.Usage,
+    kind: OpenAIConversationItemInputAudioTranscriptionCompletedKind =
+      .conversationItemInputAudioTranscriptionCompleted,
     languages: [OpenAITranscriptionLanguage]? = nil,
     logprobs: [OpenAILogProbProperties]? = nil
   ) {
@@ -51,13 +52,6 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCo
     case transcript
     case kind = "type"
     case usage
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case conversationItemInputAudioTranscriptionCompleted =
-      "conversation.item.input_audio_transcription.completed"
   }
 
   public enum Usage: Codable,

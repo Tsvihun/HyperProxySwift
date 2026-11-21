@@ -16,7 +16,8 @@ public struct OpenAIOrganizationProjectCertificateActivationResponse: Codable, S
 
   public init(
     data: [OpenAIOrganizationProjectCertificate],
-    object: OpenAIOrganizationProjectCertificateActivationResponse.Object
+    object: OpenAIOrganizationProjectCertificateActivationResponse.Object =
+      .organizationProjectCertificateActivation
   ) {
     self.data = data
     self.object = object

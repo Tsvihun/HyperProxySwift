@@ -14,15 +14,15 @@ public struct OpenAIWebhookAgentEnvironmentExpired: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIAgentEnvironmentEvent
   public var id: String
-  public var object: OpenAIWebhookAgentSessionEnvelopeObject
-  public var kind: OpenAIWebhookAgentEnvironmentExpiredKind
+  public var object: OpenAIEventObject
+  public var kind: OpenAIAgentEnvironmentExpiredKind
 
   public init(
     createdAt: Int,
     data: OpenAIAgentEnvironmentEvent,
     id: String,
-    object: OpenAIWebhookAgentSessionEnvelopeObject,
-    kind: OpenAIWebhookAgentEnvironmentExpiredKind
+    object: OpenAIEventObject = .event,
+    kind: OpenAIAgentEnvironmentExpiredKind = .agentEnvironmentExpired
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -41,11 +41,11 @@ public struct OpenAIWebhookAgentEnvironmentExpired: Codable, Sendable {
 
   public struct AgentEnvironmentExpired: Codable, Sendable {
     public var data: OpenAIAgentEnvironmentEvent
-    public var kind: OpenAIWebhookAgentEnvironmentExpiredKind
+    public var kind: OpenAIAgentEnvironmentExpiredKind
 
     public init(
       data: OpenAIAgentEnvironmentEvent,
-      kind: OpenAIWebhookAgentEnvironmentExpiredKind
+      kind: OpenAIAgentEnvironmentExpiredKind = .agentEnvironmentExpired
     ) {
       self.data = data
       self.kind = kind

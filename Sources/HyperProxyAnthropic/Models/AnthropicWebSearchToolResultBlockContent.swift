@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public enum AnthropicWebSearchToolResultBlockContent: Codable, Sendable {
   case webSearchResultBlockArray([AnthropicWebSearchResultBlock])
-  case webSearchToolResultError(AnthropicWebSearchToolResultError)
+  case webSearchToolResultErrorObject(AnthropicWebSearchToolResultErrorObject)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,7 +20,8 @@ public enum AnthropicWebSearchToolResultBlockContent: Codable, Sendable {
       self = .webSearchResultBlockArray(value)
       return
     }
-    self = .webSearchToolResultError(try container.decode(AnthropicWebSearchToolResultError.self))
+    self = .webSearchToolResultErrorObject(
+      try container.decode(AnthropicWebSearchToolResultErrorObject.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -28,7 +29,7 @@ public enum AnthropicWebSearchToolResultBlockContent: Codable, Sendable {
     switch self {
     case .webSearchResultBlockArray(let value):
       try container.encode(value)
-    case .webSearchToolResultError(let value):
+    case .webSearchToolResultErrorObject(let value):
       try container.encode(value)
     }
   }

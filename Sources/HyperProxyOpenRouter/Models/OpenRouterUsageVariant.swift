@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenRouterUsageVariant: Codable, Sendable {
   public var cost: Double?
   public var costDetails: OpenRouterUsageCostDetails?
+  public var deferredToolsDetails: OpenRouterDeferredToolsDetails?
   public var inputTokens: Int
   public var inputTokensDetails: OpenRouterOpenAIResponsesUsageInputTokensDetails
   public var isByok: Bool?
@@ -29,11 +30,13 @@ public struct OpenRouterUsageVariant: Codable, Sendable {
     totalTokens: Int,
     cost: Double? = nil,
     costDetails: OpenRouterUsageCostDetails? = nil,
+    deferredToolsDetails: OpenRouterDeferredToolsDetails? = nil,
     isByok: Bool? = nil,
     serverToolUseDetails: OpenRouterServerToolUseDetails? = nil
   ) {
     self.cost = cost
     self.costDetails = costDetails
+    self.deferredToolsDetails = deferredToolsDetails
     self.inputTokens = inputTokens
     self.inputTokensDetails = inputTokensDetails
     self.isByok = isByok
@@ -46,6 +49,7 @@ public struct OpenRouterUsageVariant: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case cost
     case costDetails = "cost_details"
+    case deferredToolsDetails = "deferred_tools_details"
     case inputTokens = "input_tokens"
     case inputTokensDetails = "input_tokens_details"
     case isByok = "is_byok"
@@ -55,20 +59,23 @@ public struct OpenRouterUsageVariant: Codable, Sendable {
     case totalTokens = "total_tokens"
   }
 
-  public struct WithCostAndCostDetailsAndIsByok: Codable, Sendable {
+  public struct WithCostAndCostDetailsAndDeferredToolsDetails: Codable, Sendable {
     public var cost: Double?
     public var costDetails: OpenRouterUsageCostDetails?
+    public var deferredToolsDetails: OpenRouterDeferredToolsDetails?
     public var isByok: Bool?
     public var serverToolUseDetails: OpenRouterServerToolUseDetails?
 
     public init(
       cost: Double? = nil,
       costDetails: OpenRouterUsageCostDetails? = nil,
+      deferredToolsDetails: OpenRouterDeferredToolsDetails? = nil,
       isByok: Bool? = nil,
       serverToolUseDetails: OpenRouterServerToolUseDetails? = nil
     ) {
       self.cost = cost
       self.costDetails = costDetails
+      self.deferredToolsDetails = deferredToolsDetails
       self.isByok = isByok
       self.serverToolUseDetails = serverToolUseDetails
     }
@@ -76,6 +83,7 @@ public struct OpenRouterUsageVariant: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case cost
       case costDetails = "cost_details"
+      case deferredToolsDetails = "deferred_tools_details"
       case isByok = "is_byok"
       case serverToolUseDetails = "server_tool_use_details"
     }

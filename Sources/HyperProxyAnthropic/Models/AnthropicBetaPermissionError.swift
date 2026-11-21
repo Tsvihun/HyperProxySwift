@@ -10,24 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaPermissionError: Codable, Sendable {
-  public var message: String
-  public var kind: AnthropicBetaPermissionError.Kind
-
-  public init(
-    message: String,
-    kind: AnthropicBetaPermissionError.Kind
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case permissionError = "permission_error"
-  }
-}
+public typealias AnthropicBetaPermissionError = AnthropicBetaPermissionErrorObject

@@ -1,0 +1,53 @@
+//
+//  OpenRouterUpdateModelAvailabilityGuardrailPolicyRequest.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public struct OpenRouterUpdateModelAvailabilityGuardrailPolicyRequest: Codable, Sendable {
+  public var apiKeyHashes: [String]?
+  public var config: OpenRouterGuardrailModelAvailabilityPolicyAuthoringConfig
+  public var isWorkspaceDefault: Bool?
+  public var memberIds: [String]?
+  public var name: String
+  public var optedOutApiKeyHashes: [String]?
+  public var optedOutMemberIds: [String]?
+  public var workspaceId: String?
+
+  public init(
+    config: OpenRouterGuardrailModelAvailabilityPolicyAuthoringConfig,
+    name: String,
+    apiKeyHashes: [String]? = nil,
+    isWorkspaceDefault: Bool? = nil,
+    memberIds: [String]? = nil,
+    optedOutApiKeyHashes: [String]? = nil,
+    optedOutMemberIds: [String]? = nil,
+    workspaceId: String? = nil
+  ) {
+    self.apiKeyHashes = apiKeyHashes
+    self.config = config
+    self.isWorkspaceDefault = isWorkspaceDefault
+    self.memberIds = memberIds
+    self.name = name
+    self.optedOutApiKeyHashes = optedOutApiKeyHashes
+    self.optedOutMemberIds = optedOutMemberIds
+    self.workspaceId = workspaceId
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case apiKeyHashes = "api_key_hashes"
+    case config
+    case isWorkspaceDefault = "is_workspace_default"
+    case memberIds = "member_ids"
+    case name
+    case optedOutApiKeyHashes = "opted_out_api_key_hashes"
+    case optedOutMemberIds = "opted_out_member_ids"
+    case workspaceId = "workspace_id"
+  }
+}

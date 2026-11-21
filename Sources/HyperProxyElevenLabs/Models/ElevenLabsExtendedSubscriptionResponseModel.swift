@@ -17,6 +17,7 @@ public struct ElevenLabsExtendedSubscriptionResponseModel: Codable, Sendable {
   public var canExtendVoiceLimit: Bool
   public var canUseInstantVoiceCloning: Bool
   public var canUseProfessionalVoiceCloning: Bool
+  public var cancelsImmediately: Bool?
   public var characterCount: Int
   public var characterLimit: Int
   public var characterRefreshPeriod: ElevenLabsCharacterRefreshPeriod?
@@ -65,6 +66,7 @@ public struct ElevenLabsExtendedSubscriptionResponseModel: Codable, Sendable {
     voiceLimit: Int,
     voiceSlotsUsed: Int,
     billingPeriod: ElevenLabsBillingPeriod? = nil,
+    cancelsImmediately: Bool? = nil,
     characterRefreshPeriod: ElevenLabsCharacterRefreshPeriod? = nil,
     currency: ElevenLabsCurrency? = nil,
     hasUsedCreatorCouponOnAccount: Bool? = nil,
@@ -81,6 +83,7 @@ public struct ElevenLabsExtendedSubscriptionResponseModel: Codable, Sendable {
     self.canExtendVoiceLimit = canExtendVoiceLimit
     self.canUseInstantVoiceCloning = canUseInstantVoiceCloning
     self.canUseProfessionalVoiceCloning = canUseProfessionalVoiceCloning
+    self.cancelsImmediately = cancelsImmediately
     self.characterCount = characterCount
     self.characterLimit = characterLimit
     self.characterRefreshPeriod = characterRefreshPeriod
@@ -114,6 +117,7 @@ public struct ElevenLabsExtendedSubscriptionResponseModel: Codable, Sendable {
     case canExtendVoiceLimit = "can_extend_voice_limit"
     case canUseInstantVoiceCloning = "can_use_instant_voice_cloning"
     case canUseProfessionalVoiceCloning = "can_use_professional_voice_cloning"
+    case cancelsImmediately = "cancels_immediately"
     case characterCount = "character_count"
     case characterLimit = "character_limit"
     case characterRefreshPeriod = "character_refresh_period"

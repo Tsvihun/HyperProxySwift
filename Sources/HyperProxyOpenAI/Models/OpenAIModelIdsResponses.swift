@@ -38,7 +38,13 @@ public enum OpenAIModelIdsResponses: Codable, Sendable {
   public static var gpt6Astra: Self { .modelIdsShared(.gpt6Astra) }
 
   /// Provider-native value without the schema union wrapper.
+  public static var gpt6_2Astra: Self { .modelIdsShared(.gpt6_2Astra) }
+
+  /// Provider-native value without the schema union wrapper.
   public static var gpt6_1Sol: Self { .modelIdsShared(.gpt6_1Sol) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_2Sol: Self { .modelIdsShared(.gpt6_2Sol) }
 
   /// Provider-native value without the schema union wrapper.
   public static var gpt6_1Terra: Self { .modelIdsShared(.gpt6_1Terra) }
@@ -380,10 +386,16 @@ public enum OpenAIModelIdsResponses: Codable, Sendable {
   public static var gpt5_6Cyber: Self { .responsesOnlyModel(.gpt5_6Cyber) }
 
   /// Provider-native value without the schema union wrapper.
+  public static var gpt6Cyber: Self { .responsesOnlyModel(.gpt6Cyber) }
+
+  /// Provider-native value without the schema union wrapper.
   public static var gptRosalindResearch: Self { .responsesOnlyModel(.gptRosalindResearch) }
 
   /// Provider-native value without the schema union wrapper.
   public static var gpt6Rosalind: Self { .responsesOnlyModel(.gpt6Rosalind) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_2AstraLaw: Self { .responsesOnlyModel(.gpt6_2AstraLaw) }
 
   public enum ResponsesOnlyModel: String, Codable, Hashable, Sendable {
     case o1Pro = "o1-pro"
@@ -405,7 +417,9 @@ public enum OpenAIModelIdsResponses: Codable, Sendable {
     case gptDaybreakBlueLatest = "gpt-daybreak-blue-latest"
     case gptDaybreakRedLatest = "gpt-daybreak-red-latest"
     case gpt5_6Cyber = "gpt-5.6-cyber"
+    case gpt6Cyber = "gpt-6-cyber"
     case gptRosalindResearch = "gpt-rosalind-research"
     case gpt6Rosalind = "gpt-6-rosalind"
+    case gpt6_2AstraLaw = "gpt-6.2-astra-law"
   }
 }

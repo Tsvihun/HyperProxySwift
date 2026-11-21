@@ -18,6 +18,7 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
   public var conversationConfig: ElevenLabsConversationalConfigAPIModelOutput
   public var defaultHoldAudioUrl: String?
   public var mainBranchId: String?
+  public var mergeError: String?
   public var metadata: ElevenLabsAgentMetadataResponseModel
   public var name: String
   public var overriddenFields: [String]?
@@ -25,7 +26,9 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
   public var platformSettings: ElevenLabsAgentPlatformSettingsResponseModel?
   public var procedures: [String: ElevenLabsProcedureRefResponseModel]?
   public var sourceIdenticalToTarget: Bool?
+  public var sourceTipVersionId: String?
   public var tags: [String]?
+  public var targetTipVersionId: String?
   public var versionId: String?
   public var whatsappAccounts: [ElevenLabsGetWhatsAppAccountResponse]?
   public var workflow: ElevenLabsAgentWorkflowResponseModel?
@@ -40,12 +43,15 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
     conflicts: [ElevenLabsFieldConflict]? = nil,
     defaultHoldAudioUrl: String? = nil,
     mainBranchId: String? = nil,
+    mergeError: String? = nil,
     overriddenFields: [String]? = nil,
     phoneNumbers: [ElevenLabsMergePreviewResponseModel.PhoneNumbersElement]? = nil,
     platformSettings: ElevenLabsAgentPlatformSettingsResponseModel? = nil,
     procedures: [String: ElevenLabsProcedureRefResponseModel]? = nil,
     sourceIdenticalToTarget: Bool? = nil,
+    sourceTipVersionId: String? = nil,
     tags: [String]? = nil,
+    targetTipVersionId: String? = nil,
     versionId: String? = nil,
     whatsappAccounts: [ElevenLabsGetWhatsAppAccountResponse]? = nil,
     workflow: ElevenLabsAgentWorkflowResponseModel? = nil
@@ -57,6 +63,7 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
     self.conversationConfig = conversationConfig
     self.defaultHoldAudioUrl = defaultHoldAudioUrl
     self.mainBranchId = mainBranchId
+    self.mergeError = mergeError
     self.metadata = metadata
     self.name = name
     self.overriddenFields = overriddenFields
@@ -64,7 +71,9 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
     self.platformSettings = platformSettings
     self.procedures = procedures
     self.sourceIdenticalToTarget = sourceIdenticalToTarget
+    self.sourceTipVersionId = sourceTipVersionId
     self.tags = tags
+    self.targetTipVersionId = targetTipVersionId
     self.versionId = versionId
     self.whatsappAccounts = whatsappAccounts
     self.workflow = workflow
@@ -78,6 +87,7 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
     case conversationConfig = "conversation_config"
     case defaultHoldAudioUrl = "default_hold_audio_url"
     case mainBranchId = "main_branch_id"
+    case mergeError = "merge_error"
     case metadata
     case name
     case overriddenFields = "overridden_fields"
@@ -85,7 +95,9 @@ public struct ElevenLabsMergePreviewResponseModel: Codable, Sendable {
     case platformSettings = "platform_settings"
     case procedures
     case sourceIdenticalToTarget = "source_identical_to_target"
+    case sourceTipVersionId = "source_tip_version_id"
     case tags
+    case targetTipVersionId = "target_tip_version_id"
     case versionId = "version_id"
     case whatsappAccounts = "whatsapp_accounts"
     case workflow

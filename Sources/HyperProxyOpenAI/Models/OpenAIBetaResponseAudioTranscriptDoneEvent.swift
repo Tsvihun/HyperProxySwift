@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIBetaResponseAudioTranscriptDoneEvent: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseAudioTranscriptDoneEventKind
+  public var kind: OpenAIResponseAudioTranscriptDoneKind
 
   public init(
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseAudioTranscriptDoneEventKind,
+    kind: OpenAIResponseAudioTranscriptDoneKind = .responseAudioTranscriptDone,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

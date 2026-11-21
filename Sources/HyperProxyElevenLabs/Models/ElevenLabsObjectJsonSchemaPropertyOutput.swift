@@ -55,6 +55,7 @@ public struct ElevenLabsObjectJsonSchemaPropertyOutput: Codable, Sendable {
     case literalJsonSchemaProperty(ElevenLabsLiteralJsonSchemaProperty)
     case objectJsonSchemaPropertyOutput(ElevenLabsObjectJsonSchemaPropertyOutput)
     case arrayJsonSchemaPropertyOutput(ElevenLabsArrayJsonSchemaPropertyOutput)
+    case anyOfJsonSchemaPropertyOutput(ElevenLabsAnyOfJsonSchemaPropertyOutput)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -66,8 +67,12 @@ public struct ElevenLabsObjectJsonSchemaPropertyOutput: Codable, Sendable {
         self = .objectJsonSchemaPropertyOutput(value)
         return
       }
-      self = .arrayJsonSchemaPropertyOutput(
-        try container.decode(ElevenLabsArrayJsonSchemaPropertyOutput.self))
+      if let value = try? container.decode(ElevenLabsArrayJsonSchemaPropertyOutput.self) {
+        self = .arrayJsonSchemaPropertyOutput(value)
+        return
+      }
+      self = .anyOfJsonSchemaPropertyOutput(
+        try container.decode(ElevenLabsAnyOfJsonSchemaPropertyOutput.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -78,6 +83,8 @@ public struct ElevenLabsObjectJsonSchemaPropertyOutput: Codable, Sendable {
       case .objectJsonSchemaPropertyOutput(let value):
         try container.encode(value)
       case .arrayJsonSchemaPropertyOutput(let value):
+        try container.encode(value)
+      case .anyOfJsonSchemaPropertyOutput(let value):
         try container.encode(value)
       }
     }

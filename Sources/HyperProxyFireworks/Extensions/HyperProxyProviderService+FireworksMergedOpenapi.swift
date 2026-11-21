@@ -38,6 +38,20 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayAccount.self)
   }
 
+  public func gatewayGetAccountAcceleratorUsage(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayGetAccountAcceleratorUsageResponse {
+    let call = self.call(.gatewayGetAccountAcceleratorUsage)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayGetAccountAcceleratorUsageResponse.self)
+  }
+
   public func gatewayGetAccountUsageFilterOptions(
     accountId: String,
     query: [URLQueryItem] = [],
@@ -2137,6 +2151,36 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(FireworksGatewayReinforcementFineTuningJob.self)
+  }
+
+  public func gatewayListReservations(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListReservationsResponse {
+    let call = self.call(.gatewayListReservations)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListReservationsResponse.self)
+  }
+
+  public func gatewayGetReservation(
+    accountId: String,
+    reservationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayReservation {
+    let call = self.call(.gatewayGetReservation)
+      .path("account_id", accountId)
+      .path("reservation_id", reservationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayReservation.self)
   }
 
   public func gatewayListRlorTrainerJobs(

@@ -16,6 +16,7 @@ public struct DeepSeekChatMessage: Codable, Sendable {
   public var prefixValue: Bool?
   public var reasoningContent: String?
   public var role: DeepSeekChatRole
+  public var serverToolCalls: [[String: HyperProxyJSONValue]]?
   public var toolCallId: String?
   public var toolCalls: [DeepSeekChatToolCall]?
 
@@ -25,6 +26,7 @@ public struct DeepSeekChatMessage: Codable, Sendable {
     name: String? = nil,
     prefixValue: Bool? = nil,
     reasoningContent: String? = nil,
+    serverToolCalls: [[String: HyperProxyJSONValue]]? = nil,
     toolCallId: String? = nil,
     toolCalls: [DeepSeekChatToolCall]? = nil
   ) {
@@ -33,6 +35,7 @@ public struct DeepSeekChatMessage: Codable, Sendable {
     self.prefixValue = prefixValue
     self.reasoningContent = reasoningContent
     self.role = role
+    self.serverToolCalls = serverToolCalls
     self.toolCallId = toolCallId
     self.toolCalls = toolCalls
   }
@@ -43,6 +46,7 @@ public struct DeepSeekChatMessage: Codable, Sendable {
     case prefixValue = "prefix"
     case reasoningContent = "reasoning_content"
     case role
+    case serverToolCalls = "server_tool_calls"
     case toolCallId = "tool_call_id"
     case toolCalls = "tool_calls"
   }

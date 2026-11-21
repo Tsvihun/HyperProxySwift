@@ -18,7 +18,8 @@ public struct OpenAIProjectServiceAccountDeleteResponse: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIProjectServiceAccountDeleteResponse.Object
+    object: OpenAIProjectServiceAccountDeleteResponse.Object =
+      .organizationProjectServiceAccountDeleted
   ) {
     self.deleted = deleted
     self.id = id
@@ -31,7 +32,9 @@ public struct OpenAIProjectServiceAccountDeleteResponse: Codable, Sendable {
     case object
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
+  public enum Object: String, Codable, Hashable,
+    Sendable
+  {
     case organizationProjectServiceAccountDeleted = "organization.project.service_account.deleted"
   }
 }

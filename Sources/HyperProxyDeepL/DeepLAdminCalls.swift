@@ -24,6 +24,10 @@ public struct DeepLAdminCalls: Sendable {
   public var adminGetCustomTagAnalytics: HyperProxyProviderCall<DeepLOperation> {
     self.service.call(.adminGetCustomTagAnalytics)
   }
+  /// `GET v2/admin/analytics/language-pairs`
+  public var adminGetLanguagePairAnalytics: HyperProxyProviderCall<DeepLOperation> {
+    self.service.call(.adminGetLanguagePairAnalytics)
+  }
   /// `GET v2/admin/developer-keys`
   public var adminGetDeveloperKeys: HyperProxyProviderCall<DeepLOperation> {
     self.service.call(.adminGetDeveloperKeys)

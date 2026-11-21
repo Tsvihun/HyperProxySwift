@@ -18,7 +18,7 @@ public struct OpenAIBetaResponseInjectEvent: Codable, Sendable {
   public init(
     input: [OpenAIBetaInputItem],
     responseId: String,
-    kind: OpenAIBetaResponseInjectEvent.Kind
+    kind: OpenAIBetaResponseInjectEvent.Kind = .responseInject
   ) {
     self.input = input
     self.responseId = responseId

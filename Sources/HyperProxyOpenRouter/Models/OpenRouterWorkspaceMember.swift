@@ -42,5 +42,7 @@ public struct OpenRouterWorkspaceMember: Codable, Sendable {
   public enum Role: String, Codable, Hashable, Sendable {
     case admin = "admin"
     case member = "member"
+    case viewer = "viewer"
+    case restrictedViewer = "restricted_viewer"
   }
 }

@@ -12,14 +12,18 @@ import HyperProxyCore
 
 public struct OpenRouterCreatePresetsMessagesParameters: Codable, Sendable {
   public var slug: String
+  public var workspaceId: String?
 
   public init(
-    slug: String
+    slug: String,
+    workspaceId: String? = nil
   ) {
     self.slug = slug
+    self.workspaceId = workspaceId
   }
 
   enum CodingKeys: String, CodingKey {
     case slug
+    case workspaceId = "workspace_id"
   }
 }

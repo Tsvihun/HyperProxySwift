@@ -14,15 +14,15 @@ public struct OpenAIProjectServiceAccount: Codable, Sendable {
   public var createdAt: Int
   public var id: String
   public var name: String
-  public var object: OpenAIProjectServiceAccount.Object
+  public var object: OpenAIOrganizationProjectServiceAccountObject
   public var role: OpenAIProjectServiceAccount.Role
 
   public init(
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIProjectServiceAccount.Object,
-    role: OpenAIProjectServiceAccount.Role
+    role: OpenAIProjectServiceAccount.Role,
+    object: OpenAIOrganizationProjectServiceAccountObject = .organizationProjectServiceAccount
   ) {
     self.createdAt = createdAt
     self.id = id
@@ -37,10 +37,6 @@ public struct OpenAIProjectServiceAccount: Codable, Sendable {
     case name
     case object
     case role
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationProjectServiceAccount = "organization.project.service_account"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

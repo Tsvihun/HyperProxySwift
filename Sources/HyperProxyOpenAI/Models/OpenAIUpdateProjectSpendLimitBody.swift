@@ -13,21 +13,25 @@ import HyperProxyCore
 public struct OpenAIUpdateProjectSpendLimitBody: Codable, Sendable {
   public var currency: OpenAIUpdateProjectSpendLimitBody.Currency
   public var interval: OpenAIUpdateProjectSpendLimitBody.Interval
+  public var notificationChannel: OpenAISpendLimitEmailNotificationChannelParams?
   public var thresholdAmount: Int
 
   public init(
     currency: OpenAIUpdateProjectSpendLimitBody.Currency,
     interval: OpenAIUpdateProjectSpendLimitBody.Interval,
-    thresholdAmount: Int
+    thresholdAmount: Int,
+    notificationChannel: OpenAISpendLimitEmailNotificationChannelParams? = nil
   ) {
     self.currency = currency
     self.interval = interval
+    self.notificationChannel = notificationChannel
     self.thresholdAmount = thresholdAmount
   }
 
   enum CodingKeys: String, CodingKey {
     case currency
     case interval
+    case notificationChannel = "notification_channel"
     case thresholdAmount = "threshold_amount"
   }
 

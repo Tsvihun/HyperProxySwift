@@ -16,14 +16,14 @@ public struct OpenAIBetaResponseCodeInterpreterCallCodeDoneEvent: Codable, Senda
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseCodeInterpreterCallCodeDoneEventKind
+  public var kind: OpenAIResponseCodeInterpreterCallCodeDoneKind
 
   public init(
     code: String,
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseCodeInterpreterCallCodeDoneEventKind,
+    kind: OpenAIResponseCodeInterpreterCallCodeDoneKind = .responseCodeInterpreterCallCodeDone,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

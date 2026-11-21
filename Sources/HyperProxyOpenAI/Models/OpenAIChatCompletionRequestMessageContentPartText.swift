@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIChatCompletionRequestMessageContentPartText: Codable, Sendable {
   public var promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam?
   public var text: String
-  public var kind: OpenAIChatCompletionRequestMessageContentPartText.Kind
+  public var kind: OpenAITextKind
 
   public init(
     text: String,
-    kind: OpenAIChatCompletionRequestMessageContentPartText.Kind,
+    kind: OpenAITextKind = .text,
     promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam? = nil
   ) {
     self.promptCacheBreakpoint = promptCacheBreakpoint
@@ -29,11 +29,5 @@ public struct OpenAIChatCompletionRequestMessageContentPartText: Codable, Sendab
     case promptCacheBreakpoint = "prompt_cache_breakpoint"
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case text = "text"
   }
 }

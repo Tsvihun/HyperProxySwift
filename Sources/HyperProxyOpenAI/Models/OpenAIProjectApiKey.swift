@@ -26,10 +26,10 @@ public struct OpenAIProjectApiKey: Codable, Sendable {
     id: String,
     lastUsedAt: Int?,
     name: String,
-    object: OpenAIProjectApiKey.Object,
     owner: OpenAIProjectApiKey.Owner,
     ownerProjectAccess: OpenAIProjectApiKey.OwnerProjectAccess,
     redactedValue: String,
+    object: OpenAIProjectApiKey.Object = .organizationProjectApiKey,
     expiresAt: Int? = nil
   ) {
     self.createdAt = createdAt

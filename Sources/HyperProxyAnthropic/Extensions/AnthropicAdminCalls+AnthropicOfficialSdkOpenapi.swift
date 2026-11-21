@@ -211,6 +211,115 @@ extension AnthropicAdminCalls {
     return try await prepared.decoded(AnthropicAPIKey.self)
   }
 
+  public func betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeCodeManagedSettingsConfiguration {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaClaudeCodeManagedSettingsConfiguration.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsConfigurationUpdate(
+    _ body: AnthropicBetaOrganizationClaudeCodeManagedSettingsConfigurationUpdateRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeCodeManagedSettingsConfiguration {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsConfigurationUpdate)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeCodeManagedSettingsConfiguration.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultRetrieve(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeCodeRBACGroupDefaultManagedSettings {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultRetrieve)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaClaudeCodeRBACGroupDefaultManagedSettings.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdate(
+    _ body: AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdateRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeCodeRBACGroupDefaultManagedSettings {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdate)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeCodeRBACGroupDefaultManagedSettings.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsRbacGroupsRetrieve(
+    rbacGroupId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeCodeRBACGroupManagedSettings {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsRetrieve)
+      .path("rbac_group_id", rbacGroupId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaClaudeCodeRBACGroupManagedSettings.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsRbacGroupsSet(
+    _ body: AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupsSetRequest,
+    rbacGroupId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeCodeRBACGroupManagedSettings {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsSet)
+      .path("rbac_group_id", rbacGroupId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeCodeRBACGroupManagedSettings.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsRbacGroupsDelete(
+    rbacGroupId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaDeletedClaudeCodeRBACGroupManagedSettings {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsDelete)
+      .path("rbac_group_id", rbacGroupId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaDeletedClaudeCodeRBACGroupManagedSettings.self)
+  }
+
+  public func betaOrganizationClaudeCodeManagedSettingsRbacGroupsList(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupsListResponse {
+    let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsList)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(
+      AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupsListResponse.self)
+  }
+
   public func betaOrganizationClaudeTagBundlesTargetsRetrieve(
     bundleId: String,
     targetId: String,
@@ -285,6 +394,22 @@ extension AnthropicAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(AnthropicBetaClaudeTagBundle.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesUpdate(
+    _ body: AnthropicBetaOrganizationClaudeTagBundlesUpdateRequest,
+    bundleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagBundle {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesUpdate)
+      .path("bundle_id", bundleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeTagBundle.self)
   }
 
   public func betaOrganizationClaudeTagBundlesList(
@@ -1756,6 +1881,20 @@ extension AnthropicAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(AnthropicUserRemoveResponse.self)
+  }
+
+  public func betaOrganizationUsersSignOut(
+    userId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaOrganizationUser {
+    let call = self.service.call(.betaOrganizationUsersSignOut)
+      .path("user_id", userId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaOrganizationUser.self)
   }
 
   public func betaOrganizationWebhooksRegenerateSigningSecret(

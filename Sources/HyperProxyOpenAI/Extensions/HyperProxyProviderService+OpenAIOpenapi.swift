@@ -2017,13 +2017,13 @@ extension HyperProxyProviderService where Operation == OpenAIOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> OpenAICreateModerationResponse {
+  ) async throws -> OpenAICreateModerationResponsefdc5f3ef {
     let call = self.call(.moderationsCreate)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(OpenAICreateModerationResponse.self)
+    return try await prepared.decoded(OpenAICreateModerationResponsefdc5f3ef.self)
   }
 
   public func listProjectGroupRoleAssignments(

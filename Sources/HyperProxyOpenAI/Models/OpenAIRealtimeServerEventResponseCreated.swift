@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRealtimeServerEventResponseCreated: Codable, Sendable {
   public var eventId: String
   public var response: OpenAIRealtimeResponse
-  public var kind: OpenAIRealtimeServerEventResponseCreated.Kind
+  public var kind: OpenAIResponseCreatedKind
 
   public init(
     eventId: String,
     response: OpenAIRealtimeResponse,
-    kind: OpenAIRealtimeServerEventResponseCreated.Kind
+    kind: OpenAIResponseCreatedKind = .responseCreated
   ) {
     self.eventId = eventId
     self.response = response
@@ -29,9 +29,5 @@ public struct OpenAIRealtimeServerEventResponseCreated: Codable, Sendable {
     case eventId = "event_id"
     case response
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseCreated = "response.created"
   }
 }

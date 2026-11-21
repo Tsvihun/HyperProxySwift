@@ -29,11 +29,11 @@ public struct OpenAICreateChatCompletionRequestWebSearchOptions: Codable, Sendab
 
   public struct UserLocation: Codable, Sendable {
     public var approximate: OpenAIWebSearchLocation
-    public var kind: OpenAICreateChatCompletionRequestWebSearchOptions.UserLocation.Kind
+    public var kind: OpenAIApproximateKind
 
     public init(
       approximate: OpenAIWebSearchLocation,
-      kind: OpenAICreateChatCompletionRequestWebSearchOptions.UserLocation.Kind
+      kind: OpenAIApproximateKind = .approximate
     ) {
       self.approximate = approximate
       self.kind = kind
@@ -42,12 +42,6 @@ public struct OpenAICreateChatCompletionRequestWebSearchOptions: Codable, Sendab
     enum CodingKeys: String, CodingKey {
       case approximate
       case kind = "type"
-    }
-
-    public enum Kind: String,
-      Codable, Hashable, Sendable
-    {
-      case approximate = "approximate"
     }
   }
 }

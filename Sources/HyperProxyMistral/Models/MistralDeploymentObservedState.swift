@@ -16,6 +16,7 @@ public struct MistralDeploymentObservedState: Codable, Sendable {
   public var deployedRevision: String?
   public var endpoint: String?
   public var generation: Int?
+  public var lastPhaseChangedAt: String?
   public var lastSeen: String?
   public var message: String?
   public var phase: String?
@@ -27,6 +28,7 @@ public struct MistralDeploymentObservedState: Codable, Sendable {
     deployedRevision: String? = nil,
     endpoint: String? = nil,
     generation: Int? = nil,
+    lastPhaseChangedAt: String? = nil,
     lastSeen: String? = nil,
     message: String? = nil,
     phase: String? = nil,
@@ -37,6 +39,7 @@ public struct MistralDeploymentObservedState: Codable, Sendable {
     self.deployedRevision = deployedRevision
     self.endpoint = endpoint
     self.generation = generation
+    self.lastPhaseChangedAt = lastPhaseChangedAt
     self.lastSeen = lastSeen
     self.message = message
     self.phase = phase
@@ -49,6 +52,7 @@ public struct MistralDeploymentObservedState: Codable, Sendable {
     case deployedRevision = "deployed_revision"
     case endpoint
     case generation
+    case lastPhaseChangedAt = "last_phase_changed_at"
     case lastSeen = "last_seen"
     case message
     case phase

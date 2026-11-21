@@ -16,7 +16,7 @@ public struct OpenAIFile: Codable, Sendable {
   public var expiresAt: Int?
   public var filename: String
   public var id: String
-  public var object: OpenAIFile.Object
+  public var object: OpenAIFileObject
   public var purpose: OpenAIFile.Purpose
   public var status: OpenAIFile.Status
   public var statusDetails: String?
@@ -26,9 +26,9 @@ public struct OpenAIFile: Codable, Sendable {
     createdAt: Int,
     filename: String,
     id: String,
-    object: OpenAIFile.Object,
     purpose: OpenAIFile.Purpose,
     status: OpenAIFile.Status,
+    object: OpenAIFileObject = .file,
     expiresAt: Int? = nil,
     statusDetails: String? = nil
   ) {
@@ -53,10 +53,6 @@ public struct OpenAIFile: Codable, Sendable {
     case purpose
     case status
     case statusDetails = "status_details"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case file = "file"
   }
 
   public enum Purpose: String, Codable, Hashable, Sendable {

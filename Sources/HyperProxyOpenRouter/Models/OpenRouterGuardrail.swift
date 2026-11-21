@@ -17,7 +17,7 @@ public struct OpenRouterGuardrail: Codable, Sendable {
   public var allowedModels: [String]?
   public var allowedProviders: [String]?
   public var contentFilterBuiltins: [OpenRouterContentFilterBuiltinEntry]?
-  public var contentFilters: [OpenRouterContentFilterEntry]?
+  public var contentFilters: [OpenRouterContentFilterReadEntry]?
   public var createdAt: String
   public var description: String?
   public var enableFreeModelPublication: Bool?
@@ -52,7 +52,7 @@ public struct OpenRouterGuardrail: Codable, Sendable {
     allowedModels: [String]? = nil,
     allowedProviders: [String]? = nil,
     contentFilterBuiltins: [OpenRouterContentFilterBuiltinEntry]? = nil,
-    contentFilters: [OpenRouterContentFilterEntry]? = nil,
+    contentFilters: [OpenRouterContentFilterReadEntry]? = nil,
     description: String? = nil,
     enableFreeModelPublication: Bool? = nil,
     enableFreeModelTraining: Bool? = nil,

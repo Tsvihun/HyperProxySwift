@@ -15,14 +15,14 @@ public struct OpenAIBetaInputMessage: Codable, Sendable {
   public var content: OpenAIBetaInputMessageContentList
   public var role: OpenAIBetaInputMessageRole
   public var status: OpenAIBetaInputMessageStatus?
-  public var kind: OpenAIBetaInputMessageKind?
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIBetaInputMessageContentList,
     role: OpenAIBetaInputMessageRole,
     agent: OpenAIBetaAgentTag? = nil,
     status: OpenAIBetaInputMessageStatus? = nil,
-    kind: OpenAIBetaInputMessageKind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.agent = agent
     self.content = content

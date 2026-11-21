@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIResponseFormatText: Codable, Sendable {
-  public var kind: OpenAIResponseFormatText.Kind
+  public var kind: OpenAITextKind
 
   public init(
-    kind: OpenAIResponseFormatText.Kind
+    kind: OpenAITextKind = .text
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case text = "text"
   }
 }

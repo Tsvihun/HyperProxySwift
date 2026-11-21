@@ -12,6 +12,121 @@ import HyperProxyCore
 import HyperProxyProviders
 
 extension HyperProxyProviderService where Operation == PerplexityOperation {
+  public func gatewayCreateChatCompletion(
+    _ body: PerplexityOrchestratorChatCreateChatCompletionRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityOrchestratorChatCreateChatCompletionResponse {
+    let call = self.call(.gatewayCreateChatCompletion)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    if body.stream == true {
+      throw HyperProxyProviderRouteError.streamingBodyOnJSONCall(
+        operation: "gatewayCreateChatCompletion",
+        streamingVariant: "gatewayCreateChatCompletionStream"
+      )
+    }
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityOrchestratorChatCreateChatCompletionResponse.self)
+  }
+
+  public func gatewayCreateChatCompletionStream(
+    _ body: PerplexityOrchestratorChatCreateChatCompletionRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) throws -> AsyncThrowingStream<
+    PerplexityOrchestratorChatCreateChatCompletionStreamResponse, Error
+  > {
+    let call = self.call(.gatewayCreateChatCompletion)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    var streamingBody = body
+    streamingBody.stream = true
+    let prepared = try call.json(streamingBody)
+    return try prepared.events(
+      decoding: PerplexityOrchestratorChatCreateChatCompletionStreamResponse.self)
+  }
+
+  public func gatewayCreateMessage(
+    _ body: PerplexityOrchestratorMessagesCreateMessageRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityOrchestratorMessagesMessage {
+    let call = self.call(.gatewayCreateMessage)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityOrchestratorMessagesMessage.self)
+  }
+
+  public func gatewayListModels(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityOrchestratorChatModelList {
+    let call = self.call(.gatewayListModels)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityOrchestratorChatModelList.self)
+  }
+
+  public func gatewayRetrieveModel(
+    model: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityOrchestratorChatModel {
+    let call = self.call(.gatewayRetrieveModel)
+      .path("model", model)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityOrchestratorChatModel.self)
+  }
+
+  public func gatewayCreateResponse(
+    _ body: PerplexityOrchestratorResponsesCreateResponseBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityOrchestratorResponsesResponseResource {
+    let call = self.call(.gatewayCreateResponse)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    if body.stream == true {
+      throw HyperProxyProviderRouteError.streamingBodyOnJSONCall(
+        operation: "gatewayCreateResponse",
+        streamingVariant: "gatewayCreateResponseStream"
+      )
+    }
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityOrchestratorResponsesResponseResource.self)
+  }
+
+  public func gatewayCreateResponseStream(
+    _ body: PerplexityOrchestratorResponsesCreateResponseBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) throws -> AsyncThrowingStream<PerplexityOrchestratorResponsesResponseStreamEvent, Error> {
+    let call = self.call(.gatewayCreateResponse)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    var streamingBody = body
+    streamingBody.stream = true
+    let prepared = try call.json(streamingBody)
+    return try prepared.events(decoding: PerplexityOrchestratorResponsesResponseStreamEvent.self)
+  }
+
   public func searchSearchPost(
     _ body: PerplexityApiSearchRequest,
     query: [URLQueryItem] = [],
@@ -226,6 +341,20 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
     return try await call.decoded(PerplexityBatch.self)
   }
 
+  public func context(
+    _ body: PerplexityContextRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityContextResponse {
+    let call = self.call(.context)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityContextResponse.self)
+  }
+
   public func contextualizedEmbeddingsV1ContextualizedembeddingsPost(
     _ body: PerplexityContextualizedEmbeddingsRequest,
     query: [URLQueryItem] = [],
@@ -332,6 +461,162 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(PerplexityListModelsResponse.self)
+  }
+
+  public func listMonitors(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitorList {
+    let call = self.call(.listMonitors)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitorList.self)
+  }
+
+  public func createMonitor(
+    _ body: PerplexityCreateMonitorRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitor {
+    let call = self.call(.createMonitor)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityMonitor.self)
+  }
+
+  public func getMonitor(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitor {
+    let call = self.call(.getMonitor)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitor.self)
+  }
+
+  public func updateMonitor(
+    _ body: PerplexityUpdateMonitorRequest,
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitor {
+    let call = self.call(.updateMonitor)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityMonitor.self)
+  }
+
+  public func deleteMonitor(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityDeleteMonitorResponse {
+    let call = self.call(.deleteMonitor)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityDeleteMonitorResponse.self)
+  }
+
+  public func pauseMonitor(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitor {
+    let call = self.call(.pauseMonitor)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitor.self)
+  }
+
+  public func resumeMonitor(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitor {
+    let call = self.call(.resumeMonitor)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitor.self)
+  }
+
+  public func runMonitor(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitorRun {
+    let call = self.call(.runMonitor)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitorRun.self)
+  }
+
+  public func listMonitorRuns(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitorRunList {
+    let call = self.call(.listMonitorRuns)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitorRunList.self)
+  }
+
+  public func getMonitorRun(
+    monitorId: String,
+    runId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitorRun {
+    let call = self.call(.getMonitorRun)
+      .path("monitor_id", monitorId)
+      .path("run_id", runId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitorRun.self)
+  }
+
+  public func testMonitorWebhook(
+    monitorId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityMonitorWebhookTest {
+    let call = self.call(.testMonitorWebhook)
+      .path("monitor_id", monitorId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityMonitorWebhookTest.self)
   }
 
   public func listSkills(

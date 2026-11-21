@@ -17,7 +17,7 @@ public struct OpenAIRealtimeBetaServerEventResponseContentPartDone: Codable, Sen
   public var outputIndex: Int
   public var part: OpenAIRealtimeBetaServerEventResponseContentPartDone.Part
   public var responseId: String
-  public var kind: OpenAIRealtimeBetaServerEventResponseContentPartDone.Kind
+  public var kind: OpenAIResponseContentPartDoneKind
 
   public init(
     contentIndex: Int,
@@ -26,7 +26,7 @@ public struct OpenAIRealtimeBetaServerEventResponseContentPartDone: Codable, Sen
     outputIndex: Int,
     part: OpenAIRealtimeBetaServerEventResponseContentPartDone.Part,
     responseId: String,
-    kind: OpenAIRealtimeBetaServerEventResponseContentPartDone.Kind
+    kind: OpenAIResponseContentPartDoneKind = .responseContentPartDone
   ) {
     self.contentIndex = contentIndex
     self.eventId = eventId
@@ -45,12 +45,6 @@ public struct OpenAIRealtimeBetaServerEventResponseContentPartDone: Codable, Sen
     case part
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case responseContentPartDone = "response.content_part.done"
   }
 
   public struct Part: Codable, Sendable {

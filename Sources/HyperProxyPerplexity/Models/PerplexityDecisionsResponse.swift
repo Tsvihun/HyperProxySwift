@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct PerplexityDecisionsResponse: Codable, Sendable {
   public var answers: [String: PerplexityAnswer]
+  public var fetchedResults: [PerplexityDecisionFetchedResult]?
   public var model: String
   public var searchResults: [PerplexityDecisionSearchResult]?
   public var usage: PerplexityUsage
@@ -20,9 +21,11 @@ public struct PerplexityDecisionsResponse: Codable, Sendable {
     answers: [String: PerplexityAnswer],
     model: String,
     usage: PerplexityUsage,
+    fetchedResults: [PerplexityDecisionFetchedResult]? = nil,
     searchResults: [PerplexityDecisionSearchResult]? = nil
   ) {
     self.answers = answers
+    self.fetchedResults = fetchedResults
     self.model = model
     self.searchResults = searchResults
     self.usage = usage
@@ -30,6 +33,7 @@ public struct PerplexityDecisionsResponse: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case answers
+    case fetchedResults = "fetched_results"
     case model
     case searchResults = "search_results"
     case usage

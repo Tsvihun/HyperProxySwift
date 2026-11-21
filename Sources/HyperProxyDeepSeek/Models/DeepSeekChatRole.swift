@@ -15,4 +15,5 @@ public enum DeepSeekChatRole: String, Codable, Hashable, Sendable {
   case user = "user"
   case assistant = "assistant"
   case tool = "tool"
+  case latestReminder = "latest_reminder"
 }

@@ -29,13 +29,16 @@ public enum OpenRouterOutputItems: Codable, Sendable {
   case outputTextEditorServerToolItem(OpenRouterOutputTextEditorServerToolItem)
   case outputApplyPatchServerToolItem(OpenRouterOutputApplyPatchServerToolItem)
   case outputApplyPatchCallItem(OpenRouterOutputApplyPatchCallItem)
+  case outputCompactionItem(OpenRouterOutputCompactionItem)
   case outputShellCallItem(OpenRouterOutputShellCallItem)
   case outputShellCallOutputItem(OpenRouterOutputShellCallOutputItem)
   case outputShellServerToolItem(OpenRouterOutputShellServerToolItem)
   case outputWebFetchServerToolItem(OpenRouterOutputWebFetchServerToolItem)
   case outputToolSearchServerToolItem(OpenRouterOutputToolSearchServerToolItem)
   case outputMemoryServerToolItem(OpenRouterOutputMemoryServerToolItem)
-  case outputMcpServerToolItem(OpenRouterOutputMcpServerToolItem)
+  case mcpListToolsItem(OpenRouterMcpListToolsItem)
+  case mcpCallItem(OpenRouterMcpCallItem)
+  case mcpApprovalRequestItem(OpenRouterMcpApprovalRequestItem)
   case outputSearchModelsServerToolItem(OpenRouterOutputSearchModelsServerToolItem)
   case outputFusionServerToolItem(OpenRouterOutputFusionServerToolItem)
   case outputAdvisorServerToolItem(OpenRouterOutputAdvisorServerToolItem)
@@ -119,6 +122,10 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       self = .outputApplyPatchCallItem(value)
       return
     }
+    if let value = try? container.decode(OpenRouterOutputCompactionItem.self) {
+      self = .outputCompactionItem(value)
+      return
+    }
     if let value = try? container.decode(OpenRouterOutputShellCallItem.self) {
       self = .outputShellCallItem(value)
       return
@@ -143,8 +150,16 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       self = .outputMemoryServerToolItem(value)
       return
     }
-    if let value = try? container.decode(OpenRouterOutputMcpServerToolItem.self) {
-      self = .outputMcpServerToolItem(value)
+    if let value = try? container.decode(OpenRouterMcpListToolsItem.self) {
+      self = .mcpListToolsItem(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpCallItem.self) {
+      self = .mcpCallItem(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterMcpApprovalRequestItem.self) {
+      self = .mcpApprovalRequestItem(value)
       return
     }
     if let value = try? container.decode(OpenRouterOutputSearchModelsServerToolItem.self) {
@@ -217,6 +232,8 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       try container.encode(value)
     case .outputApplyPatchCallItem(let value):
       try container.encode(value)
+    case .outputCompactionItem(let value):
+      try container.encode(value)
     case .outputShellCallItem(let value):
       try container.encode(value)
     case .outputShellCallOutputItem(let value):
@@ -229,7 +246,11 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       try container.encode(value)
     case .outputMemoryServerToolItem(let value):
       try container.encode(value)
-    case .outputMcpServerToolItem(let value):
+    case .mcpListToolsItem(let value):
+      try container.encode(value)
+    case .mcpCallItem(let value):
+      try container.encode(value)
+    case .mcpApprovalRequestItem(let value):
       try container.encode(value)
     case .outputSearchModelsServerToolItem(let value):
       try container.encode(value)

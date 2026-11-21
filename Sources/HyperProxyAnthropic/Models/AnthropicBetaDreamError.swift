@@ -10,20 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaDreamError: Codable, Sendable {
-  public var message: String
-  public var kind: String
-
-  public init(
-    message: String,
-    kind: String
-  ) {
-    self.message = message
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case kind = "type"
-  }
-}
+public typealias AnthropicBetaDreamError = AnthropicBetaDreamErrorObject

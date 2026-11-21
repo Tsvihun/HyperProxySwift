@@ -13,4 +13,5 @@ import HyperProxyCore
 public enum DeepSeekAnthropicInputRole: String, Codable, Hashable, Sendable {
   case user = "user"
   case assistant = "assistant"
+  case latestReminder = "latest_reminder"
 }

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct ElevenLabsSIPUriDynamicVariableTransferDestination: Codable, Sendable {
   public var sipUri: String
-  public var kind: ElevenLabsSIPUriDynamicVariableTransferDestination.Kind?
+  public var kind: ElevenLabsSipUriDynamicVariableKind?
 
   public init(
     sipUri: String,
-    kind: ElevenLabsSIPUriDynamicVariableTransferDestination.Kind? = nil
+    kind: ElevenLabsSipUriDynamicVariableKind? = nil
   ) {
     self.sipUri = sipUri
     self.kind = kind
@@ -25,9 +25,5 @@ public struct ElevenLabsSIPUriDynamicVariableTransferDestination: Codable, Senda
   enum CodingKeys: String, CodingKey {
     case sipUri = "sip_uri"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sipUriDynamicVariable = "sip_uri_dynamic_variable"
   }
 }

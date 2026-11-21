@@ -28,8 +28,8 @@ public struct OpenAIImageGenCompletedEvent: Codable, Sendable {
     outputFormat: OpenAIImageGenCompletedEvent.OutputFormat,
     quality: OpenAIImageGenCompletedEvent.Quality,
     size: OpenAIImageGenCompletedEvent.Size,
-    kind: OpenAIImageGenCompletedEvent.Kind,
     usage: OpenAIImagesUsage,
+    kind: OpenAIImageGenCompletedEvent.Kind = .imageGenerationCompleted,
     safetyIdentifier: String? = nil
   ) {
     self.b64Json = b64Json
@@ -59,10 +59,6 @@ public struct OpenAIImageGenCompletedEvent: Codable, Sendable {
     case transparent = "transparent"
     case opaque = "opaque"
     case auto = "auto"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageGenerationCompleted = "image_generation.completed"
   }
 
   public enum OutputFormat: String, Codable, Hashable, Sendable {
@@ -133,5 +129,9 @@ public struct OpenAIImageGenCompletedEvent: Codable, Sendable {
       case value1536x1024 = "1536x1024"
       case auto = "auto"
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case imageGenerationCompleted = "image_generation.completed"
   }
 }

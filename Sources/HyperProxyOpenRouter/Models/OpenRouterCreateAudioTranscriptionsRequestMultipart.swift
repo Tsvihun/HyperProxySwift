@@ -16,6 +16,7 @@ public struct OpenRouterCreateAudioTranscriptionsRequestMultipart: Codable, Send
   public var keyterms: [String]?
   public var language: String?
   public var model: String
+  public var prompt: String?
   public var provider: String?
   public var responseFormat: OpenRouterCreateAudioTranscriptionsRequestMultipart.ResponseFormat?
   public var sessionId: String?
@@ -32,6 +33,7 @@ public struct OpenRouterCreateAudioTranscriptionsRequestMultipart: Codable, Send
     file: String? = nil,
     keyterms: [String]? = nil,
     language: String? = nil,
+    prompt: String? = nil,
     provider: String? = nil,
     responseFormat: OpenRouterCreateAudioTranscriptionsRequestMultipart.ResponseFormat? = nil,
     sessionId: String? = nil,
@@ -47,6 +49,7 @@ public struct OpenRouterCreateAudioTranscriptionsRequestMultipart: Codable, Send
     self.keyterms = keyterms
     self.language = language
     self.model = model
+    self.prompt = prompt
     self.provider = provider
     self.responseFormat = responseFormat
     self.sessionId = sessionId
@@ -63,6 +66,7 @@ public struct OpenRouterCreateAudioTranscriptionsRequestMultipart: Codable, Send
     case keyterms = "keyterms[]"
     case language
     case model
+    case prompt
     case provider
     case responseFormat = "response_format"
     case sessionId = "session_id"

@@ -18,7 +18,7 @@ public struct OpenAIEmbedding: Codable, Sendable {
   public init(
     embedding: OpenAIEmbedding.Embedding,
     index: Int,
-    object: OpenAIEmbedding.Object
+    object: OpenAIEmbedding.Object = .embedding
   ) {
     self.embedding = embedding
     self.index = index

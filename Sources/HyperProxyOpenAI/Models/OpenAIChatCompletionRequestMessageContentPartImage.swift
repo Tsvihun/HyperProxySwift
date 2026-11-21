@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIChatCompletionRequestMessageContentPartImage: Codable, Sendable {
   public var imageUrl: OpenAIChatCompletionRequestMessageContentPartImage.ImageUrl
   public var promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam?
-  public var kind: OpenAIChatCompletionRequestMessageContentPartImage.Kind
+  public var kind: OpenAIImageUrlKind
 
   public init(
     imageUrl: OpenAIChatCompletionRequestMessageContentPartImage.ImageUrl,
-    kind: OpenAIChatCompletionRequestMessageContentPartImage.Kind,
+    kind: OpenAIImageUrlKind = .imageUrl,
     promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam? = nil
   ) {
     self.imageUrl = imageUrl
@@ -56,11 +56,5 @@ public struct OpenAIChatCompletionRequestMessageContentPartImage: Codable, Senda
       case high = "high"
       case original = "original"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case imageUrl = "image_url"
   }
 }

@@ -16,7 +16,7 @@ public struct OpenAISpeechAudioDeltaEvent: Codable, Sendable {
 
   public init(
     audio: String,
-    kind: OpenAISpeechAudioDeltaEvent.Kind
+    kind: OpenAISpeechAudioDeltaEvent.Kind = .speechAudioDelta
   ) {
     self.audio = audio
     self.kind = kind

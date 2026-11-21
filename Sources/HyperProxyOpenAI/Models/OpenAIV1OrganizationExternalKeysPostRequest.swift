@@ -14,6 +14,7 @@ public enum OpenAIV1OrganizationExternalKeysPostRequest: Codable, Sendable {
   case awsExternalKeyParams(OpenAIAwsExternalKeyParams)
   case gcpExternalKeyParams(OpenAIGcpExternalKeyParams)
   case azureExternalKeyParams(OpenAIAzureExternalKeyParams)
+  case ociExternalKeyParams(OpenAIOciExternalKeyParams)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,7 +26,11 @@ public enum OpenAIV1OrganizationExternalKeysPostRequest: Codable, Sendable {
       self = .gcpExternalKeyParams(value)
       return
     }
-    self = .azureExternalKeyParams(try container.decode(OpenAIAzureExternalKeyParams.self))
+    if let value = try? container.decode(OpenAIAzureExternalKeyParams.self) {
+      self = .azureExternalKeyParams(value)
+      return
+    }
+    self = .ociExternalKeyParams(try container.decode(OpenAIOciExternalKeyParams.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -36,6 +41,8 @@ public enum OpenAIV1OrganizationExternalKeysPostRequest: Codable, Sendable {
     case .gcpExternalKeyParams(let value):
       try container.encode(value)
     case .azureExternalKeyParams(let value):
+      try container.encode(value)
+    case .ociExternalKeyParams(let value):
       try container.encode(value)
     }
   }

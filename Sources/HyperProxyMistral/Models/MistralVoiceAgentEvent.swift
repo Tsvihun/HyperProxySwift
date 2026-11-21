@@ -16,7 +16,6 @@ public enum MistralVoiceAgentEvent: Codable, Sendable {
   case voiceAgentErrorEvent(MistralVoiceAgentErrorEvent)
   case voiceAgentTranscriptEvent(MistralVoiceAgentTranscriptEvent)
   case voiceAgentStateChangedEvent(MistralVoiceAgentStateChangedEvent)
-  case voiceAgentSessionUpdatedEvent(MistralVoiceAgentSessionUpdatedEvent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -36,12 +35,8 @@ public enum MistralVoiceAgentEvent: Codable, Sendable {
       self = .voiceAgentTranscriptEvent(value)
       return
     }
-    if let value = try? container.decode(MistralVoiceAgentStateChangedEvent.self) {
-      self = .voiceAgentStateChangedEvent(value)
-      return
-    }
-    self = .voiceAgentSessionUpdatedEvent(
-      try container.decode(MistralVoiceAgentSessionUpdatedEvent.self))
+    self = .voiceAgentStateChangedEvent(
+      try container.decode(MistralVoiceAgentStateChangedEvent.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -56,8 +51,6 @@ public enum MistralVoiceAgentEvent: Codable, Sendable {
     case .voiceAgentTranscriptEvent(let value):
       try container.encode(value)
     case .voiceAgentStateChangedEvent(let value):
-      try container.encode(value)
-    case .voiceAgentSessionUpdatedEvent(let value):
       try container.encode(value)
     }
   }

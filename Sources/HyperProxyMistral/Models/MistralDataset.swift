@@ -17,6 +17,7 @@ public struct MistralDataset: Codable, Sendable {
   public var id: String
   public var name: String
   public var ownerId: String
+  public var ownerType: MistralPrincipalType?
   public var slug: String
   public var updatedAt: String
   public var workspaceId: String
@@ -30,7 +31,8 @@ public struct MistralDataset: Codable, Sendable {
     ownerId: String,
     slug: String,
     updatedAt: String,
-    workspaceId: String
+    workspaceId: String,
+    ownerType: MistralPrincipalType? = nil
   ) {
     self.createdAt = createdAt
     self.deletedAt = deletedAt
@@ -38,6 +40,7 @@ public struct MistralDataset: Codable, Sendable {
     self.id = id
     self.name = name
     self.ownerId = ownerId
+    self.ownerType = ownerType
     self.slug = slug
     self.updatedAt = updatedAt
     self.workspaceId = workspaceId
@@ -50,6 +53,7 @@ public struct MistralDataset: Codable, Sendable {
     case id
     case name
     case ownerId = "owner_id"
+    case ownerType = "owner_type"
     case slug
     case updatedAt = "updated_at"
     case workspaceId = "workspace_id"

@@ -24,13 +24,19 @@ public struct OpenAIImageEditMultipartRequest: Sendable {
   public var model: OpenAICreateImageEditRequest.Model?
   public var n: Int?
   public var outputCompression: Int?
-  public var outputFormat: OpenAICreateImageEditRequest.OutputFormat?
+  public var outputFormat: OpenAIImagesApiOutputFormat?
   public var partialImages: Int?
   public var quality: OpenAICreateImageEditRequest.Quality?
   public var responseFormat: OpenAICreateImageEditRequest.ResponseFormat?
   public var size: OpenAICreateImageEditRequest.Size?
   public var stream: Bool?
   public var user: String?
+  public var complexity: OpenAIComplexity?
+  public var frameCount: Int?
+  public var frameDurationMs: Int?
+  public var markup: OpenAIImageEditFile?
+  public var safetyIdentifier: String?
+  public var svg: OpenAISvgParam?
 
   public init(
     images: [OpenAIImageEditFile],
@@ -41,13 +47,19 @@ public struct OpenAIImageEditMultipartRequest: Sendable {
     model: OpenAICreateImageEditRequest.Model? = nil,
     n: Int? = nil,
     outputCompression: Int? = nil,
-    outputFormat: OpenAICreateImageEditRequest.OutputFormat? = nil,
+    outputFormat: OpenAIImagesApiOutputFormat? = nil,
     partialImages: Int? = nil,
     quality: OpenAICreateImageEditRequest.Quality? = nil,
     responseFormat: OpenAICreateImageEditRequest.ResponseFormat? = nil,
     size: OpenAICreateImageEditRequest.Size? = nil,
     stream: Bool? = nil,
-    user: String? = nil
+    user: String? = nil,
+    complexity: OpenAIComplexity? = nil,
+    frameCount: Int? = nil,
+    frameDurationMs: Int? = nil,
+    markup: OpenAIImageEditFile? = nil,
+    safetyIdentifier: String? = nil,
+    svg: OpenAISvgParam? = nil
   ) {
     self.images = images
     self.prompt = prompt
@@ -64,6 +76,12 @@ public struct OpenAIImageEditMultipartRequest: Sendable {
     self.size = size
     self.stream = stream
     self.user = user
+    self.complexity = complexity
+    self.frameCount = frameCount
+    self.frameDurationMs = frameDurationMs
+    self.markup = markup
+    self.safetyIdentifier = safetyIdentifier
+    self.svg = svg
   }
 
   public func multipart() throws -> HyperProxyMultipart {
@@ -102,6 +120,18 @@ public struct OpenAIImageEditMultipartRequest: Sendable {
     try self.appendText(self.size, name: "size", to: &parts)
     try self.appendText(self.stream, name: "stream", to: &parts)
     try self.appendText(self.user, name: "user", to: &parts)
+    if let markup {
+      parts.append(
+        .file(
+          name: "markup", filename: markup.filename, contentType: markup.contentType,
+          data: markup.data))
+    }
+    try self.appendText(self.complexity, name: "complexity", to: &parts)
+    try self.appendText(self.frameCount, name: "frame_count", to: &parts)
+    try self.appendText(self.frameDurationMs, name: "frame_duration_ms", to: &parts)
+    try self.appendText(self.safetyIdentifier, name: "safety_identifier", to: &parts)
+    try self.appendText(self.svg?.model, name: "svg[model]", to: &parts)
+    try self.appendText(self.svg?.reasoning?.effort, name: "svg[reasoning][effort]", to: &parts)
     return HyperProxyMultipart(parts: parts)
   }
 
@@ -116,10 +146,9 @@ public struct OpenAIImageEditMultipartRequest: Sendable {
     let text: String
     if let value = object as? String {
       text = value
-    } else if let value = object as? Bool {
-      text = value ? "true" : "false"
-    } else if let value = object as? NSNumber {
-      text = value.stringValue
+    } else if object is NSNumber {
+      // Foundation bridges 0 and 1 to Bool as well. Keep the JSON scalar spelling.
+      text = String(decoding: encoded, as: UTF8.self)
     } else {
       throw EncodingError.invalidValue(
         value,

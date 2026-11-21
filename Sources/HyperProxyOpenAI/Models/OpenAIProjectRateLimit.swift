@@ -26,7 +26,7 @@ public struct OpenAIProjectRateLimit: Codable, Sendable {
     maxRequestsPer1Minute: Int,
     maxTokensPer1Minute: Int,
     model: String,
-    object: OpenAIProjectRateLimit.Object,
+    object: OpenAIProjectRateLimit.Object = .projectRateLimit,
     batch1DayMaxInputTokens: Int? = nil,
     maxAudioMegabytesPer1Minute: Int? = nil,
     maxImagesPer1Minute: Int? = nil,

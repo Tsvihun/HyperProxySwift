@@ -306,19 +306,39 @@ public struct OpenRouterChatRequest: Codable, Sendable {
   }
 
   public struct Reasoning: Codable, Sendable {
+    public var context: OpenRouterReasoningContext?
     public var effort: OpenRouterChatRequest.Reasoning.Effort?
+    public var enabled: Bool?
+    public var exclude: Bool?
+    public var maxTokens: Int?
+    public var mode: OpenRouterReasoningMode?
     public var summary: OpenRouterChatReasoningSummaryVerbosityEnum?
 
     public init(
+      context: OpenRouterReasoningContext? = nil,
       effort: OpenRouterChatRequest.Reasoning.Effort? = nil,
+      enabled: Bool? = nil,
+      exclude: Bool? = nil,
+      maxTokens: Int? = nil,
+      mode: OpenRouterReasoningMode? = nil,
       summary: OpenRouterChatReasoningSummaryVerbosityEnum? = nil
     ) {
+      self.context = context
       self.effort = effort
+      self.enabled = enabled
+      self.exclude = exclude
+      self.maxTokens = maxTokens
+      self.mode = mode
       self.summary = summary
     }
 
     enum CodingKeys: String, CodingKey {
+      case context
       case effort
+      case enabled
+      case exclude
+      case maxTokens = "max_tokens"
+      case mode
       case summary
     }
 

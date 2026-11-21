@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaAdvisorToolResultBlockContent: Codable, Sendable {
-  case betaAdvisorToolResultError(AnthropicBetaAdvisorToolResultError)
+  case betaAdvisorToolResultErrorObject(AnthropicBetaAdvisorToolResultErrorObject)
   case betaAdvisorResultBlock(AnthropicBetaAdvisorResultBlock)
   case betaAdvisorRedactedResultBlock(AnthropicBetaAdvisorRedactedResultBlock)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaAdvisorToolResultError.self) {
-      self = .betaAdvisorToolResultError(value)
+    if let value = try? container.decode(AnthropicBetaAdvisorToolResultErrorObject.self) {
+      self = .betaAdvisorToolResultErrorObject(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaAdvisorResultBlock.self) {
@@ -32,7 +32,7 @@ public enum AnthropicBetaAdvisorToolResultBlockContent: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaAdvisorToolResultError(let value):
+    case .betaAdvisorToolResultErrorObject(let value):
       try container.encode(value)
     case .betaAdvisorResultBlock(let value):
       try container.encode(value)

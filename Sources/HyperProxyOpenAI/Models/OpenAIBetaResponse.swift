@@ -20,13 +20,14 @@ public struct OpenAIBetaResponse: Codable, Sendable {
   public var id: String
   public var image: OpenAIBetaResolvedImageOptions?
   public var incompleteDetails: OpenAIBetaResponseIncompleteDetailsWithReason?
+  public var inputTransformations: [OpenAIBetaReasoningInputTransformation]?
   public var instructions: OpenAIBetaResponseInstructionsVariant?
   public var maxOutputTokens: Int?
   public var maxToolCalls: Int?
   public var metadata: OpenAIBetaMetadata?
   public var model: OpenAIBetaModelIdsResponses
   public var moderation: OpenAIBetaModeration?
-  public var object: OpenAIBetaResponseObject
+  public var object: OpenAIResponseObject
   public var output: [OpenAIBetaOutputItem]
   public var outputText: String?
   public var parallelToolCalls: Bool
@@ -60,17 +61,18 @@ public struct OpenAIBetaResponse: Codable, Sendable {
     instructions: OpenAIBetaResponseInstructionsVariant?,
     metadata: OpenAIBetaMetadata?,
     model: OpenAIBetaModelIdsResponses,
-    object: OpenAIBetaResponseObject,
     output: [OpenAIBetaOutputItem],
     parallelToolCalls: Bool,
     temperature: Double?,
     toolChoice: OpenAIBetaToolChoiceParam,
     tools: OpenAIBetaToolsArray,
     topP: Double?,
+    object: OpenAIResponseObject = .response,
     background: Bool? = nil,
     completedAt: Double? = nil,
     conversation: OpenAIBetaResponseConversation? = nil,
     image: OpenAIBetaResolvedImageOptions? = nil,
+    inputTransformations: [OpenAIBetaReasoningInputTransformation]? = nil,
     maxOutputTokens: Int? = nil,
     maxToolCalls: Int? = nil,
     moderation: OpenAIBetaModeration? = nil,
@@ -101,6 +103,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
     self.id = id
     self.image = image
     self.incompleteDetails = incompleteDetails
+    self.inputTransformations = inputTransformations
     self.instructions = instructions
     self.maxOutputTokens = maxOutputTokens
     self.maxToolCalls = maxToolCalls
@@ -143,6 +146,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
     case id
     case image
     case incompleteDetails = "incomplete_details"
+    case inputTransformations = "input_transformations"
     case instructions
     case maxOutputTokens = "max_output_tokens"
     case maxToolCalls = "max_tool_calls"
@@ -184,10 +188,11 @@ public struct OpenAIBetaResponse: Codable, Sendable {
     public var id: String
     public var image: OpenAIBetaResolvedImageOptions?
     public var incompleteDetails: OpenAIBetaResponseIncompleteDetailsWithReason?
+    public var inputTransformations: [OpenAIBetaReasoningInputTransformation]?
     public var instructions: OpenAIBetaResponseInstructionsVariant?
     public var maxOutputTokens: Int?
     public var moderation: OpenAIBetaModeration?
-    public var object: OpenAIBetaResponseObject
+    public var object: OpenAIResponseObject
     public var output: [OpenAIBetaOutputItem]
     public var outputText: String?
     public var parallelToolCalls: Bool
@@ -207,12 +212,13 @@ public struct OpenAIBetaResponse: Codable, Sendable {
       id: String,
       incompleteDetails: OpenAIBetaResponseIncompleteDetailsWithReason?,
       instructions: OpenAIBetaResponseInstructionsVariant?,
-      object: OpenAIBetaResponseObject,
       output: [OpenAIBetaOutputItem],
       parallelToolCalls: Bool,
+      object: OpenAIResponseObject = .response,
       completedAt: Double? = nil,
       conversation: OpenAIBetaResponseConversation? = nil,
       image: OpenAIBetaResolvedImageOptions? = nil,
+      inputTransformations: [OpenAIBetaReasoningInputTransformation]? = nil,
       maxOutputTokens: Int? = nil,
       moderation: OpenAIBetaModeration? = nil,
       outputText: String? = nil,
@@ -233,6 +239,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
       self.id = id
       self.image = image
       self.incompleteDetails = incompleteDetails
+      self.inputTransformations = inputTransformations
       self.instructions = instructions
       self.maxOutputTokens = maxOutputTokens
       self.moderation = moderation
@@ -259,6 +266,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
       case id
       case image
       case incompleteDetails = "incomplete_details"
+      case inputTransformations = "input_transformations"
       case instructions
       case maxOutputTokens = "max_output_tokens"
       case moderation

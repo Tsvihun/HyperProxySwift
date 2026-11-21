@@ -10,24 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError: Codable,
-  Sendable
-{
-  public var kind: AnthropicBetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError.Kind
-
-  public init(
-    kind: AnthropicBetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError.Kind
-  ) {
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case kind = "type"
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case mcpEgressBlockedError = "mcp_egress_blocked_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError =
+  AnthropicBetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonErrorObject

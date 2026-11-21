@@ -680,6 +680,38 @@ extension HyperProxyProviderService where Operation == GeminiOperation {
     return try await call.decoded(GeminiOperationModel.self)
   }
 
+  public func generativelanguageInteractionsAuthTokensCreate(
+    _ body: GeminiHttpBody,
+    interactionsId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> GeminiHttpBody {
+    let call = self.call(.generativelanguageInteractionsAuthTokensCreate)
+      .path("interactionsId", interactionsId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(GeminiHttpBody.self)
+  }
+
+  public func generativelanguageInteractionsAuthTokensDelete(
+    interactionsId: String,
+    authTokensId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> GeminiHttpBody {
+    let call = self.call(.generativelanguageInteractionsAuthTokensDelete)
+      .path("interactionsId", interactionsId)
+      .path("auth_tokensId", authTokensId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(GeminiHttpBody.self)
+  }
+
   public func generativelanguageMediaUpload(
     _ body: GeminiCreateFileRequest,
     query: [URLQueryItem] = [],

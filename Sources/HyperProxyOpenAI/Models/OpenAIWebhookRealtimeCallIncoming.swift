@@ -14,15 +14,15 @@ public struct OpenAIWebhookRealtimeCallIncoming: Codable, Sendable {
   public var createdAt: Int
   public var data: OpenAIWebhookRealtimeCallIncoming.DataValue
   public var id: String
-  public var object: OpenAIWebhookRealtimeCallIncoming.Object?
+  public var object: OpenAIEventObject?
   public var kind: OpenAIWebhookRealtimeCallIncoming.Kind
 
   public init(
     createdAt: Int,
     data: OpenAIWebhookRealtimeCallIncoming.DataValue,
     id: String,
-    kind: OpenAIWebhookRealtimeCallIncoming.Kind,
-    object: OpenAIWebhookRealtimeCallIncoming.Object? = nil
+    kind: OpenAIWebhookRealtimeCallIncoming.Kind = .realtimeCallIncoming,
+    object: OpenAIEventObject? = nil
   ) {
     self.createdAt = createdAt
     self.data = data
@@ -37,6 +37,10 @@ public struct OpenAIWebhookRealtimeCallIncoming: Codable, Sendable {
     case id
     case object
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case realtimeCallIncoming = "realtime.call.incoming"
   }
 
   public struct DataValue: Codable, Sendable {
@@ -124,13 +128,5 @@ public struct OpenAIWebhookRealtimeCallIncoming: Codable, Sendable {
         case srtp = "srtp"
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case realtimeCallIncoming = "realtime.call.incoming"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case event = "event"
   }
 }

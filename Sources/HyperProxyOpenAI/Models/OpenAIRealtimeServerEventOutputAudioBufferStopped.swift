@@ -18,7 +18,7 @@ public struct OpenAIRealtimeServerEventOutputAudioBufferStopped: Codable, Sendab
   public init(
     eventId: String,
     responseId: String,
-    kind: OpenAIRealtimeServerEventOutputAudioBufferStopped.Kind
+    kind: OpenAIRealtimeServerEventOutputAudioBufferStopped.Kind = .outputAudioBufferStopped
   ) {
     self.eventId = eventId
     self.responseId = responseId
@@ -31,9 +31,7 @@ public struct OpenAIRealtimeServerEventOutputAudioBufferStopped: Codable, Sendab
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case outputAudioBufferStopped = "output_audio_buffer.stopped"
   }
 }

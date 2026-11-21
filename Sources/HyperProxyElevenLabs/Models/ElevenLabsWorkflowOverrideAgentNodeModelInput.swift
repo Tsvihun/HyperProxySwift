@@ -14,6 +14,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelInput: Codable, Sendable {
   public var additionalKnowledgeBase: [ElevenLabsKnowledgeBaseLocator]?
   public var additionalPrompt: String?
   public var additionalToolIds: [String]?
+  public var allowInterruptionsOnEntry: Bool?
   public var conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideInput?
   public var edgeOrder: [String]?
   public var entryBehavior: ElevenLabsEntryBehavior?
@@ -26,6 +27,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelInput: Codable, Sendable {
     additionalKnowledgeBase: [ElevenLabsKnowledgeBaseLocator]? = nil,
     additionalPrompt: String? = nil,
     additionalToolIds: [String]? = nil,
+    allowInterruptionsOnEntry: Bool? = nil,
     conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideInput? = nil,
     edgeOrder: [String]? = nil,
     entryBehavior: ElevenLabsEntryBehavior? = nil,
@@ -35,6 +37,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelInput: Codable, Sendable {
     self.additionalKnowledgeBase = additionalKnowledgeBase
     self.additionalPrompt = additionalPrompt
     self.additionalToolIds = additionalToolIds
+    self.allowInterruptionsOnEntry = allowInterruptionsOnEntry
     self.conversationConfig = conversationConfig
     self.edgeOrder = edgeOrder
     self.entryBehavior = entryBehavior
@@ -47,6 +50,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelInput: Codable, Sendable {
     case additionalKnowledgeBase = "additional_knowledge_base"
     case additionalPrompt = "additional_prompt"
     case additionalToolIds = "additional_tool_ids"
+    case allowInterruptionsOnEntry = "allow_interruptions_on_entry"
     case conversationConfig = "conversation_config"
     case edgeOrder = "edge_order"
     case entryBehavior = "entry_behavior"

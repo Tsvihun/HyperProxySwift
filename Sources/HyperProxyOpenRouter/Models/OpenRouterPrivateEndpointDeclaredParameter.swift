@@ -28,6 +28,7 @@ public enum OpenRouterPrivateEndpointDeclaredParameter: String, Codable, Hashabl
   case seed = "seed"
   case responseFormat = "response_format"
   case structuredOutputs = "structured_outputs"
+  case strictToolSchemas = "strict_tool_schemas"
   case stop = "stop"
   case tools = "tools"
   case toolChoice = "tool_choice"

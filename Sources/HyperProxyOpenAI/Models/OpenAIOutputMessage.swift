@@ -14,16 +14,16 @@ public struct OpenAIOutputMessage: Codable, Sendable {
   public var content: [OpenAIOutputMessageContent]
   public var id: String
   public var phase: OpenAIMessagePhase?
-  public var role: OpenAIOutputMessage.Role
+  public var role: OpenAIAssistantRole
   public var status: OpenAIOutputMessage.Status
-  public var kind: OpenAIOutputMessage.Kind
+  public var kind: OpenAIMessageKind
 
   public init(
     content: [OpenAIOutputMessageContent],
     id: String,
-    role: OpenAIOutputMessage.Role,
     status: OpenAIOutputMessage.Status,
-    kind: OpenAIOutputMessage.Kind,
+    role: OpenAIAssistantRole = .assistant,
+    kind: OpenAIMessageKind = .message,
     phase: OpenAIMessagePhase? = nil
   ) {
     self.content = content
@@ -41,14 +41,6 @@ public struct OpenAIOutputMessage: Codable, Sendable {
     case role
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case assistant = "assistant"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

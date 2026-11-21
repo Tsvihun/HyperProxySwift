@@ -10,34 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsRepositoryNotFoundError: Codable, Sendable {
-  public var message: String
-  public var repositoryUrl: String?
-  public var retryStatus: AnthropicBetaSessionsManagedAgentsRepositoryNotFoundErrorRetryStatus
-  public var kind: AnthropicBetaManagedAgentsRepositoryNotFoundError.Kind
-
-  public init(
-    message: String,
-    retryStatus: AnthropicBetaSessionsManagedAgentsRepositoryNotFoundErrorRetryStatus,
-    kind: AnthropicBetaManagedAgentsRepositoryNotFoundError.Kind,
-    repositoryUrl: String? = nil
-  ) {
-    self.message = message
-    self.repositoryUrl = repositoryUrl
-    self.retryStatus = retryStatus
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case repositoryUrl = "repository_url"
-    case retryStatus = "retry_status"
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case repositoryNotFoundError = "repository_not_found_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsRepositoryNotFoundError =
+  AnthropicBetaManagedAgentsRepositoryNotFoundErrorObject

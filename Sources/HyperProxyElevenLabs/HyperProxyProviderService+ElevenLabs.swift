@@ -89,6 +89,10 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var getAudioNativeProjectSettingsEndpoint: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getAudioNativeProjectSettingsEndpoint)
   }
+  /// `POST v1/content-provenance/watermark`
+  public var checkContentProvenanceWatermark: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.checkContentProvenanceWatermark)
+  }
   /// `GET v1/convai/agent-testing`
   public var listChatResponseTestsRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.listChatResponseTestsRoute)
@@ -301,6 +305,10 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var runConversationSimulationRouteStream: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.runConversationSimulationRouteStream)
   }
+  /// `GET v1/convai/agents/{agent_id}/subagent-dependents`
+  public var getAgentSubagentDependentsRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getAgentSubagentDependentsRoute)
+  }
   /// `GET v1/convai/agents/{agent_id}/topics`
   public var getAgentTopicsRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getAgentTopicsRoute)
@@ -413,6 +421,10 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var getConversationHistoriesRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getConversationHistoriesRoute)
   }
+  /// `POST v1/convai/conversations`
+  public var createAgentConversationRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.createAgentConversationRoute)
+  }
   /// `GET v1/convai/conversations/messages/smart-search`
   public var smartSearchConversationMessagesRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.smartSearchConversationMessagesRoute)
@@ -457,6 +469,18 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var cancelFileUploadRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.cancelFileUploadRoute)
   }
+  /// `GET v1/convai/conversations/{conversation_id}/files/{file_id}`
+  public var getConversationFileRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getConversationFileRoute)
+  }
+  /// `POST v1/convai/conversations/{conversation_id}/messages`
+  public var sendConversationMessageRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.sendConversationMessageRoute)
+  }
+  /// `POST v1/convai/conversations/{conversation_id}/messages/stream`
+  public var sendConversationMessageStreamRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.sendConversationMessageStreamRoute)
+  }
   /// `GET v1/convai/conversations/{conversation_id}/sip-messages`
   public var getConversationSipMessages: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getConversationSipMessages)
@@ -472,6 +496,14 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   /// `DELETE v1/convai/conversations/{conversation_id}/tags/{tag_id}`
   public var unassignConversationTagRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.unassignConversationTagRoute)
+  }
+  /// `GET v1/convai/conversations/{conversation_id}/turns/{turn_id}`
+  public var getConversationTurnRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getConversationTurnRoute)
+  }
+  /// `GET v1/convai/conversations/{conversation_id}/turns/{turn_id}/events`
+  public var streamConversationTurnEventsRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.streamConversationTurnEventsRoute)
   }
   /// `GET v1/convai/environment-variables`
   public var listEnvironmentVariables: HyperProxyProviderCall<ElevenLabsOperation> {
@@ -597,6 +629,14 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var getDocumentationChunkFromKnowledgeBase: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getDocumentationChunkFromKnowledgeBase)
   }
+  /// `GET v1/convai/knowledge-base/{documentation_id}/chunking-override`
+  public var getChunkingOverrideRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getChunkingOverrideRoute)
+  }
+  /// `PATCH v1/convai/knowledge-base/{documentation_id}/chunking-override`
+  public var updateChunkingOverrideRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.updateChunkingOverrideRoute)
+  }
   /// `GET v1/convai/knowledge-base/{documentation_id}/chunks`
   public var getDocumentationChunksFromKnowledgeBase: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getDocumentationChunksFromKnowledgeBase)
@@ -692,6 +732,86 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   /// `GET v1/convai/mcp-servers/{mcp_server_id}/tools`
   public var listMcpServerToolsRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.listMcpServerToolsRoute)
+  }
+  /// `GET v1/convai/outbound-campaigns/attention`
+  public var listAttention: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.listAttention)
+  }
+  /// `POST v1/convai/outbound-campaigns/attention/{attention_id}/resolve`
+  public var resolveAttention: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.resolveAttention)
+  }
+  /// `POST v1/convai/outbound-campaigns/attention/{attention_id}/retry`
+  public var retryAttention: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.retryAttention)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns`
+  public var listCampaigns: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.listCampaigns)
+  }
+  /// `POST v1/convai/outbound-campaigns/campaigns/pause-all`
+  public var pauseAllCampaigns: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.pauseAllCampaigns)
+  }
+  /// `POST v1/convai/outbound-campaigns/campaigns/stop-all`
+  public var stopAllCampaigns: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.stopAllCampaigns)
+  }
+  /// `POST v1/convai/outbound-campaigns/campaigns/submit`
+  public var submitCampaign: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.submitCampaign)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}`
+  public var getCampaign: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getCampaign)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/calls`
+  public var listCampaignCalls: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.listCampaignCalls)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/export`
+  public var exportCampaign: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.exportCampaign)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/follow-up-requests`
+  public var getCampaignFollowUpRequests: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getCampaignFollowUpRequests)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+  public var listCampaignLeads: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.listCampaignLeads)
+  }
+  /// `DELETE v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
+  public var suppressLead: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.suppressLead)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
+  public var getCampaignLead: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getCampaignLead)
+  }
+  /// `POST v1/convai/outbound-campaigns/campaigns/{campaign_id}/pause`
+  public var pauseCampaign: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.pauseCampaign)
+  }
+  /// `GET v1/convai/outbound-campaigns/campaigns/{campaign_id}/progress`
+  public var getCampaignProgress: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getCampaignProgress)
+  }
+  /// `POST v1/convai/outbound-campaigns/campaigns/{campaign_id}/resume`
+  public var resumeCampaign: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.resumeCampaign)
+  }
+  /// `POST v1/convai/outbound-campaigns/campaigns/{campaign_id}/stop`
+  public var stopCampaign: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.stopCampaign)
+  }
+  /// `GET v1/convai/outbound-campaigns/config`
+  public var getWorkspaceConfig: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.getWorkspaceConfig)
+  }
+  /// `PUT v1/convai/outbound-campaigns/config`
+  public var replaceWorkspaceConfig: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.replaceWorkspaceConfig)
   }
   /// `GET v1/convai/phone-numbers`
   public var listPhoneNumbersRoute: HyperProxyProviderCall<ElevenLabsOperation> {
@@ -1297,6 +1417,286 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var setRules: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.setRules)
   }
+  /// `GET v1/reception/agent-info`
+  public var smbGetAgentInfo: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetAgentInfo)
+  }
+  /// `PUT v1/reception/agent-info`
+  public var smbUpdateAgentInfo: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateAgentInfo)
+  }
+  /// `GET v1/reception/assets`
+  public var smbListAssets: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListAssets)
+  }
+  /// `POST v1/reception/assets`
+  public var smbCreateAsset: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCreateAsset)
+  }
+  /// `DELETE v1/reception/assets/{asset_id}`
+  public var smbDeleteAsset: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteAsset)
+  }
+  /// `GET v1/reception/assets/{asset_id}`
+  public var smbGetAsset: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetAsset)
+  }
+  /// `PUT v1/reception/assets/{asset_id}`
+  public var smbUpdateAsset: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateAsset)
+  }
+  /// `GET v1/reception/customer-facing-agents`
+  public var smbListCustomerFacingAgents: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListCustomerFacingAgents)
+  }
+  /// `PATCH v1/reception/customer-facing-agents/{agent_id}`
+  public var smbUpdateCustomerFacingAgent: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateCustomerFacingAgent)
+  }
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/activate`
+  public var smbActivateCustomerFacingAgent: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbActivateCustomerFacingAgent)
+  }
+  /// `GET v1/reception/customer-facing-agents/{agent_id}/procedures`
+  public var smbListAgentProcedures: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListAgentProcedures)
+  }
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/procedures`
+  public var smbAddAgentProcedure: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAddAgentProcedure)
+  }
+  /// `DELETE v1/reception/customer-facing-agents/{agent_id}/procedures/{procedure_id}`
+  public var smbDeleteAgentProcedure: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteAgentProcedure)
+  }
+  /// `PUT v1/reception/customer-facing-agents/{agent_id}/procedures/{procedure_id}`
+  public var smbUpdateAgentProcedure: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateAgentProcedure)
+  }
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/rules`
+  public var smbAddAgentRule: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAddAgentRule)
+  }
+  /// `DELETE v1/reception/customer-facing-agents/{agent_id}/rules/{rule_id}`
+  public var smbDeleteAgentRule: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteAgentRule)
+  }
+  /// `PUT v1/reception/customer-facing-agents/{agent_id}/rules/{rule_id}`
+  public var smbUpdateAgentRule: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateAgentRule)
+  }
+  /// `POST v1/reception/customer-facing-agents/{agent_id}/transfer-rules`
+  public var smbAddTransferRule: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAddTransferRule)
+  }
+  /// `DELETE v1/reception/customer-facing-agents/{agent_id}/transfer-rules/{rule_id}`
+  public var smbDeleteTransferRule: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteTransferRule)
+  }
+  /// `PUT v1/reception/customer-facing-agents/{agent_id}/transfer-rules/{rule_id}`
+  public var smbUpdateTransferRule: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateTransferRule)
+  }
+  /// `GET v1/reception/holidays`
+  public var smbListHolidays: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListHolidays)
+  }
+  /// `POST v1/reception/holidays`
+  public var smbCreateHoliday: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCreateHoliday)
+  }
+  /// `DELETE v1/reception/holidays/{holiday_id}`
+  public var smbDeleteHoliday: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteHoliday)
+  }
+  /// `GET v1/reception/holidays/{holiday_id}`
+  public var smbGetHoliday: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetHoliday)
+  }
+  /// `PUT v1/reception/holidays/{holiday_id}`
+  public var smbUpdateHoliday: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateHoliday)
+  }
+  /// `GET v1/reception/knowledge-sources`
+  public var smbListKnowledgeSources: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListKnowledgeSources)
+  }
+  /// `POST v1/reception/knowledge-sources`
+  public var smbUploadKnowledgeSource: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUploadKnowledgeSource)
+  }
+  /// `POST v1/reception/knowledge-sources/urls`
+  public var smbAddUrlSource: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAddUrlSource)
+  }
+  /// `DELETE v1/reception/knowledge-sources/{source_id}`
+  public var smbDeleteKnowledgeSource: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteKnowledgeSource)
+  }
+  /// `GET v1/reception/knowledge-sources/{source_id}`
+  public var smbGetKnowledgeSource: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetKnowledgeSource)
+  }
+  /// `GET v1/reception/locations`
+  public var smbListLocations: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListLocations)
+  }
+  /// `POST v1/reception/locations`
+  public var smbCreateLocation: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCreateLocation)
+  }
+  /// `DELETE v1/reception/locations/{location_id}`
+  public var smbDeleteLocation: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteLocation)
+  }
+  /// `GET v1/reception/locations/{location_id}`
+  public var smbGetLocation: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetLocation)
+  }
+  /// `PUT v1/reception/locations/{location_id}`
+  public var smbUpdateLocation: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateLocation)
+  }
+  /// `GET v1/reception/phone-numbers/assignments`
+  public var smbListWorkspacePhoneAssignments: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListWorkspacePhoneAssignments)
+  }
+  /// `POST v1/reception/phone-numbers/assignments`
+  public var smbAssignPhoneNumber: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAssignPhoneNumber)
+  }
+  /// `DELETE v1/reception/phone-numbers/assignments/{phone_assignment_id}`
+  public var smbReleasePhoneAssignment: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbReleasePhoneAssignment)
+  }
+  /// `PATCH v1/reception/phone-numbers/assignments/{phone_assignment_id}`
+  public var smbReassignPhoneToAgent: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbReassignPhoneToAgent)
+  }
+  /// `GET v1/reception/products`
+  public var smbListProducts: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListProducts)
+  }
+  /// `POST v1/reception/products`
+  public var smbCreateProduct: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCreateProduct)
+  }
+  /// `DELETE v1/reception/products/{product_id}`
+  public var smbDeleteProduct: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteProduct)
+  }
+  /// `GET v1/reception/products/{product_id}`
+  public var smbGetProduct: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetProduct)
+  }
+  /// `PUT v1/reception/products/{product_id}`
+  public var smbUpdateProduct: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateProduct)
+  }
+  /// `PATCH v1/reception/products/{product_id}/stock`
+  public var smbUpdateProductStock: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateProductStock)
+  }
+  /// `POST v1/reception/products/{product_id}/stock/adjust`
+  public var smbAdjustProductStock: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAdjustProductStock)
+  }
+  /// `GET v1/reception/reseller/tier-ladder`
+  public var smbListResellerTierLadder: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListResellerTierLadder)
+  }
+  /// `GET v1/reception/reseller/workspaces`
+  public var smbListResellerWorkspaces: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListResellerWorkspaces)
+  }
+  /// `POST v1/reception/reseller/workspaces`
+  public var smbResellerProvisionWorkspace: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbResellerProvisionWorkspace)
+  }
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding`
+  public var smbResellerCompleteWorkspaceOnboarding: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbResellerCompleteWorkspaceOnboarding)
+  }
+  /// `DELETE v1/reception/reseller/workspaces/{workspace_id}/subscription`
+  public var smbUnassignResellerTier: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUnassignResellerTier)
+  }
+  /// `PATCH v1/reception/reseller/workspaces/{workspace_id}/subscription`
+  public var smbChangeResellerTier: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbChangeResellerTier)
+  }
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/subscription`
+  public var smbAssignResellerTier: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbAssignResellerTier)
+  }
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/subscription/cancel-downgrade`
+  public var smbCancelResellerPendingDowngrade: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCancelResellerPendingDowngrade)
+  }
+  /// `POST v1/reception/reseller/workspaces/{workspace_id}/subscription/restore`
+  public var smbRestoreResellerSubscription: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbRestoreResellerSubscription)
+  }
+  /// `GET v1/reception/services`
+  public var smbListServices: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListServices)
+  }
+  /// `POST v1/reception/services`
+  public var smbCreateService: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCreateService)
+  }
+  /// `DELETE v1/reception/services/{service_id}`
+  public var smbDeleteService: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteService)
+  }
+  /// `GET v1/reception/services/{service_id}`
+  public var smbGetService: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetService)
+  }
+  /// `PUT v1/reception/services/{service_id}`
+  public var smbUpdateService: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateService)
+  }
+  /// `POST v1/reception/services/{service_id}/confirm-update`
+  public var smbConfirmServiceUpdate: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbConfirmServiceUpdate)
+  }
+  /// `GET v1/reception/staff`
+  public var smbListStaff: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListStaff)
+  }
+  /// `POST v1/reception/staff`
+  public var smbCreateStaffMember: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbCreateStaffMember)
+  }
+  /// `DELETE v1/reception/staff/{staff_id}`
+  public var smbDeleteStaffMember: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbDeleteStaffMember)
+  }
+  /// `GET v1/reception/staff/{staff_id}`
+  public var smbGetStaffMember: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbGetStaffMember)
+  }
+  /// `PUT v1/reception/staff/{staff_id}`
+  public var smbUpdateStaffMember: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateStaffMember)
+  }
+  /// `GET v1/reception/team/invites`
+  public var smbListTeamInvites: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListTeamInvites)
+  }
+  /// `GET v1/reception/team/members`
+  public var smbListTeamMembers: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbListTeamMembers)
+  }
+  /// `DELETE v1/reception/team/members/{user_id}`
+  public var smbRemoveTeamMember: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbRemoveTeamMember)
+  }
+  /// `PATCH v1/reception/team/members/{user_id}`
+  public var smbUpdateTeamMemberRole: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.smbUpdateTeamMemberRole)
+  }
   /// `GET v1/shared-voices`
   public var getLibraryVoices: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getLibraryVoices)
@@ -1649,6 +2049,10 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var requestsList: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.requestsList)
   }
+  /// `POST v1/workspace/analytics/usage`
+  public var workspaceUsage: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.workspaceUsage)
+  }
   /// `GET v1/workspace/auth-connections`
   public var listAuthConnections: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.listAuthConnections)
@@ -1689,6 +2093,10 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   public var updateWorkspaceMember: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.updateWorkspaceMember)
   }
+  /// `PUT v1/workspace/members/{user_id}/usage-limit`
+  public var updateWorkspaceMemberUsageLimit: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.updateWorkspaceMemberUsageLimit)
+  }
   /// `GET v1/workspace/resources/{resource_id}`
   public var getResourceMetadata: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.getResourceMetadata)
@@ -1716,6 +2124,14 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   /// `PATCH v1/workspace/webhooks/{webhook_id}`
   public var editWorkspaceWebhookRoute: HyperProxyProviderCall<ElevenLabsOperation> {
     self.call(.editWorkspaceWebhookRoute)
+  }
+  /// `POST v1/workspace/webhooks/{webhook_id}/deliveries/{delivery_id}/redeliver`
+  public var redeliverWebhookDeliveryRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.redeliverWebhookDeliveryRoute)
+  }
+  /// `POST v1/workspace/webhooks/{webhook_id}/test`
+  public var sendTestWebhookEventRoute: HyperProxyProviderCall<ElevenLabsOperation> {
+    self.call(.sendTestWebhookEventRoute)
   }
   /// `GET v2/voices`
   public var voicesList: HyperProxyProviderCall<ElevenLabsOperation> {

@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBashCodeExecutionToolResultBlockContent: Codable, Sendable {
-  case bashCodeExecutionToolResultError(AnthropicBashCodeExecutionToolResultError)
+  case bashCodeExecutionToolResultErrorObject(AnthropicBashCodeExecutionToolResultErrorObject)
   case bashCodeExecutionResultBlock(AnthropicBashCodeExecutionResultBlock)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBashCodeExecutionToolResultError.self) {
-      self = .bashCodeExecutionToolResultError(value)
+    if let value = try? container.decode(AnthropicBashCodeExecutionToolResultErrorObject.self) {
+      self = .bashCodeExecutionToolResultErrorObject(value)
       return
     }
     self = .bashCodeExecutionResultBlock(
@@ -27,7 +27,7 @@ public enum AnthropicBashCodeExecutionToolResultBlockContent: Codable, Sendable 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .bashCodeExecutionToolResultError(let value):
+    case .bashCodeExecutionToolResultErrorObject(let value):
       try container.encode(value)
     case .bashCodeExecutionResultBlock(let value):
       try container.encode(value)

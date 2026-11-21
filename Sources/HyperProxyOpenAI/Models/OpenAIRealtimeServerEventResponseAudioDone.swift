@@ -16,7 +16,7 @@ public struct OpenAIRealtimeServerEventResponseAudioDone: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var responseId: String
-  public var kind: OpenAIRealtimeServerEventResponseAudioDone.Kind
+  public var kind: OpenAIResponseOutputAudioDoneKind
 
   public init(
     contentIndex: Int,
@@ -24,7 +24,7 @@ public struct OpenAIRealtimeServerEventResponseAudioDone: Codable, Sendable {
     itemId: String,
     outputIndex: Int,
     responseId: String,
-    kind: OpenAIRealtimeServerEventResponseAudioDone.Kind
+    kind: OpenAIResponseOutputAudioDoneKind = .responseOutputAudioDone
   ) {
     self.contentIndex = contentIndex
     self.eventId = eventId
@@ -41,9 +41,5 @@ public struct OpenAIRealtimeServerEventResponseAudioDone: Codable, Sendable {
     case outputIndex = "output_index"
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responseOutputAudioDone = "response.output_audio.done"
   }
 }

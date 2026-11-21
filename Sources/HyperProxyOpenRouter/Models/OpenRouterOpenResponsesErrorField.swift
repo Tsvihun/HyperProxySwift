@@ -54,6 +54,7 @@ public struct OpenRouterOpenResponsesErrorField: Codable, Sendable {
     case cyberPolicy = "cyber_policy"
     case misalignmentPolicyViolation = "misalignment_policy_violation"
     case dataResidencyMismatch = "data_residency_mismatch"
+    case flexUnavailable = "flex_unavailable"
     case permissionDenied = "permission_denied"
   }
 }

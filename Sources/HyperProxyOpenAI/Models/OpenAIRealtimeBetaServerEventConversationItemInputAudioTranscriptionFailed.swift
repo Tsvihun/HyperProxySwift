@@ -18,14 +18,15 @@ public struct OpenAIRealtimeBetaServerEventConversationItemInputAudioTranscripti
     OpenAIRealtimeBetaServerEventConversationItemInputAudioTranscriptionFailed.ErrorValue
   public var eventId: String
   public var itemId: String
-  public var kind: OpenAIRealtimeBetaServerEventConversationItemInputAudioTranscriptionFailed.Kind
+  public var kind: OpenAIConversationItemInputAudioTranscriptionFailedKind
 
   public init(
     contentIndex: Int,
     error: OpenAIRealtimeBetaServerEventConversationItemInputAudioTranscriptionFailed.ErrorValue,
     eventId: String,
     itemId: String,
-    kind: OpenAIRealtimeBetaServerEventConversationItemInputAudioTranscriptionFailed.Kind
+    kind: OpenAIConversationItemInputAudioTranscriptionFailedKind =
+      .conversationItemInputAudioTranscriptionFailed
   ) {
     self.contentIndex = contentIndex
     self.error = error
@@ -68,12 +69,5 @@ public struct OpenAIRealtimeBetaServerEventConversationItemInputAudioTranscripti
       case param
       case kind = "type"
     }
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case conversationItemInputAudioTranscriptionFailed =
-      "conversation.item.input_audio_transcription.failed"
   }
 }

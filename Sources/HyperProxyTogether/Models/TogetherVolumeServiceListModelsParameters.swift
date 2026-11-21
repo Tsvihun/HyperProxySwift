@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct TogetherVolumeServiceListModelsParameters: Codable, Sendable {
   public var after: String?
   public var limit: Int?
+  public var orderBy: String?
   public var organizationId: String?
   public var projectId: String
   public var visibility: TogetherVolumeServiceListModelsParameters.Visibility?
@@ -21,11 +22,13 @@ public struct TogetherVolumeServiceListModelsParameters: Codable, Sendable {
     projectId: String,
     after: String? = nil,
     limit: Int? = nil,
+    orderBy: String? = nil,
     organizationId: String? = nil,
     visibility: TogetherVolumeServiceListModelsParameters.Visibility? = nil
   ) {
     self.after = after
     self.limit = limit
+    self.orderBy = orderBy
     self.organizationId = organizationId
     self.projectId = projectId
     self.visibility = visibility
@@ -34,6 +37,7 @@ public struct TogetherVolumeServiceListModelsParameters: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case after
     case limit
+    case orderBy
     case organizationId
     case projectId
     case visibility

@@ -69,6 +69,10 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
     AnthropicBetaWebhookUserProfileEnforcementActionOpenedEventData)
   case betaWebhookUserProfileEnforcementActionResolvedEventData(
     AnthropicBetaWebhookUserProfileEnforcementActionResolvedEventData)
+  case betaWebhookUserProfileProgramStatusUpdatedEventData(
+    AnthropicBetaWebhookUserProfileProgramStatusUpdatedEventData)
+  case betaWebhookExternalKeyFailedEventData(AnthropicBetaWebhookExternalKeyFailedEventData)
+  case betaWebhookExternalKeyRecoveredEventData(AnthropicBetaWebhookExternalKeyRecoveredEventData)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -263,8 +267,24 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       self = .betaWebhookUserProfileEnforcementActionOpenedEventData(value)
       return
     }
-    self = .betaWebhookUserProfileEnforcementActionResolvedEventData(
-      try container.decode(AnthropicBetaWebhookUserProfileEnforcementActionResolvedEventData.self))
+    if let value = try? container.decode(
+      AnthropicBetaWebhookUserProfileEnforcementActionResolvedEventData.self)
+    {
+      self = .betaWebhookUserProfileEnforcementActionResolvedEventData(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaWebhookUserProfileProgramStatusUpdatedEventData.self)
+    {
+      self = .betaWebhookUserProfileProgramStatusUpdatedEventData(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicBetaWebhookExternalKeyFailedEventData.self) {
+      self = .betaWebhookExternalKeyFailedEventData(value)
+      return
+    }
+    self = .betaWebhookExternalKeyRecoveredEventData(
+      try container.decode(AnthropicBetaWebhookExternalKeyRecoveredEventData.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -361,6 +381,12 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
     case .betaWebhookUserProfileEnforcementActionOpenedEventData(let value):
       try container.encode(value)
     case .betaWebhookUserProfileEnforcementActionResolvedEventData(let value):
+      try container.encode(value)
+    case .betaWebhookUserProfileProgramStatusUpdatedEventData(let value):
+      try container.encode(value)
+    case .betaWebhookExternalKeyFailedEventData(let value):
+      try container.encode(value)
+    case .betaWebhookExternalKeyRecoveredEventData(let value):
       try container.encode(value)
     }
   }

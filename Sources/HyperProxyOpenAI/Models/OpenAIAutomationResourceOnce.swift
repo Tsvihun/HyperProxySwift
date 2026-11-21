@@ -17,6 +17,7 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
   public var metadata: [String: String]
   public var name: String
   public var object: OpenAIAutomationResourceOnce.Object
+  public var pauseReason: OpenAIAutomationResourceOnce.PauseReason?
   public var runAt: Int64
   public var status: OpenAIOnceAutomationStatusResource
   public var target: OpenAIAutomationTargetResource
@@ -32,7 +33,8 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
     runAt: Int64,
     status: OpenAIOnceAutomationStatusResource,
     target: OpenAIAutomationTargetResource,
-    kind: OpenAIAutomationResourceOnce.Kind
+    kind: OpenAIAutomationResourceOnce.Kind,
+    pauseReason: OpenAIAutomationResourceOnce.PauseReason? = nil
   ) {
     self.createdAt = createdAt
     self.createdBy = createdBy
@@ -40,6 +42,7 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
     self.metadata = metadata
     self.name = name
     self.object = object
+    self.pauseReason = pauseReason
     self.runAt = runAt
     self.status = status
     self.target = target
@@ -53,6 +56,7 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
     case metadata
     case name
     case object
+    case pauseReason = "pause_reason"
     case runAt = "run_at"
     case status
     case target
@@ -65,5 +69,9 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
 
   public enum Object: String, Codable, Hashable, Sendable {
     case agentAutomation = "agent.automation"
+  }
+
+  public enum PauseReason: String, Codable, Hashable, Sendable {
+    case targetSessionFailed = "target_session_failed"
   }
 }

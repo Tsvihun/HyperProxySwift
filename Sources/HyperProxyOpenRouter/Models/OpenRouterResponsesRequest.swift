@@ -411,6 +411,7 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
     case bashServerTool(OpenRouterBashServerTool)
     case shellServerToolOpenRouter(OpenRouterShellServerToolOpenRouter)
     case toolSearchServerTool(OpenRouterToolSearchServerTool)
+    case mcpServerToolOpenRouter(OpenRouterMcpServerToolOpenRouter)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -522,7 +523,11 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
         self = .shellServerToolOpenRouter(value)
         return
       }
-      self = .toolSearchServerTool(try container.decode(OpenRouterToolSearchServerTool.self))
+      if let value = try? container.decode(OpenRouterToolSearchServerTool.self) {
+        self = .toolSearchServerTool(value)
+        return
+      }
+      self = .mcpServerToolOpenRouter(try container.decode(OpenRouterMcpServerToolOpenRouter.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -583,6 +588,8 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
       case .shellServerToolOpenRouter(let value):
         try container.encode(value)
       case .toolSearchServerTool(let value):
+        try container.encode(value)
+      case .mcpServerToolOpenRouter(let value):
         try container.encode(value)
       }
     }

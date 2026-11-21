@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsConversationHistoryTranscriptCommonModelOutput: Codable, Sendable {
   public var agentMetadata: ElevenLabsAgentMetadata?
   public var conversationTurnMetrics: ElevenLabsConversationTurnMetrics?
+  public var createdAtUnixMs: Int?
   public var feedback: ElevenLabsUserFeedback?
   public var id: String?
   public var ignoredAsBackchannel: Bool?
@@ -42,6 +43,7 @@ public struct ElevenLabsConversationHistoryTranscriptCommonModelOutput: Codable,
     timeInCallSecs: Int,
     agentMetadata: ElevenLabsAgentMetadata? = nil,
     conversationTurnMetrics: ElevenLabsConversationTurnMetrics? = nil,
+    createdAtUnixMs: Int? = nil,
     feedback: ElevenLabsUserFeedback? = nil,
     id: String? = nil,
     ignoredAsBackchannel: Bool? = nil,
@@ -66,6 +68,7 @@ public struct ElevenLabsConversationHistoryTranscriptCommonModelOutput: Codable,
   ) {
     self.agentMetadata = agentMetadata
     self.conversationTurnMetrics = conversationTurnMetrics
+    self.createdAtUnixMs = createdAtUnixMs
     self.feedback = feedback
     self.id = id
     self.ignoredAsBackchannel = ignoredAsBackchannel
@@ -93,6 +96,7 @@ public struct ElevenLabsConversationHistoryTranscriptCommonModelOutput: Codable,
   enum CodingKeys: String, CodingKey {
     case agentMetadata = "agent_metadata"
     case conversationTurnMetrics = "conversation_turn_metrics"
+    case createdAtUnixMs = "created_at_unix_ms"
     case feedback
     case id
     case ignoredAsBackchannel = "ignored_as_backchannel"

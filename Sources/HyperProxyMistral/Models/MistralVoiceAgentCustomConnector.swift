@@ -13,14 +13,14 @@ import HyperProxyCore
 public struct MistralVoiceAgentCustomConnector: Codable, Sendable {
   public var authorization: MistralVoiceAgentCustomConnectorAuthorizationVariant?
   public var connectorId: String
-  public var filler: MistralStaticToolFiller?
+  public var filler: MistralVoiceAgentCustomConnectorFillerVariant?
   public var toolConfiguration: MistralToolConfiguration?
   public var kind: MistralVoiceAgentCustomConnector.Kind?
 
   public init(
     connectorId: String,
     authorization: MistralVoiceAgentCustomConnectorAuthorizationVariant? = nil,
-    filler: MistralStaticToolFiller? = nil,
+    filler: MistralVoiceAgentCustomConnectorFillerVariant? = nil,
     toolConfiguration: MistralToolConfiguration? = nil,
     kind: MistralVoiceAgentCustomConnector.Kind? = nil
   ) {

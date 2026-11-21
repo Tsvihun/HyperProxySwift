@@ -20,6 +20,7 @@ public struct OpenRouterBatchObject: Codable, Sendable {
   public var id: String
   public var model: String
   public var object: OpenRouterBatchObject.Object
+  public var output: OpenRouterBatchOutputReference?
   public var provider: String
   public var requestCounts: OpenRouterBatchObject.RequestCounts
   public var results: [OpenRouterBatchObject.ResultsElement]
@@ -40,7 +41,8 @@ public struct OpenRouterBatchObject: Codable, Sendable {
     requestCounts: OpenRouterBatchObject.RequestCounts,
     results: [OpenRouterBatchObject.ResultsElement],
     status: OpenRouterBatchObject.Status,
-    usage: OpenRouterBatchObject.Usage?
+    usage: OpenRouterBatchObject.Usage?,
+    output: OpenRouterBatchOutputReference? = nil
   ) {
     self.completionWindow = completionWindow
     self.createdAt = createdAt
@@ -51,6 +53,7 @@ public struct OpenRouterBatchObject: Codable, Sendable {
     self.id = id
     self.model = model
     self.object = object
+    self.output = output
     self.provider = provider
     self.requestCounts = requestCounts
     self.results = results
@@ -68,6 +71,7 @@ public struct OpenRouterBatchObject: Codable, Sendable {
     case id
     case model
     case object
+    case output
     case provider
     case requestCounts = "request_counts"
     case results
@@ -196,6 +200,7 @@ public struct OpenRouterBatchObject: Codable, Sendable {
         case openResponsesResult(OpenRouterOpenResponsesResult)
         case message(OpenRouterBatchObject.ResultsElement.Response.Body.Message)
         case list(OpenRouterBatchObject.ResultsElement.Response.Body.List)
+        case audioSpeech(OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech)
 
         public init(from decoder: any Decoder) throws {
           let container = try decoder.singleValueContainer()
@@ -215,8 +220,15 @@ public struct OpenRouterBatchObject: Codable, Sendable {
             self = .message(value)
             return
           }
-          self = .list(
-            try container.decode(OpenRouterBatchObject.ResultsElement.Response.Body.List.self))
+          if let value = try? container.decode(
+            OpenRouterBatchObject.ResultsElement.Response.Body.List.self)
+          {
+            self = .list(value)
+            return
+          }
+          self = .audioSpeech(
+            try container.decode(
+              OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.self))
         }
 
         public func encode(to encoder: any Encoder) throws {
@@ -229,6 +241,8 @@ public struct OpenRouterBatchObject: Codable, Sendable {
           case .message(let value):
             try container.encode(value)
           case .list(let value):
+            try container.encode(value)
+          case .audioSpeech(let value):
             try container.encode(value)
           }
         }
@@ -834,6 +848,10 @@ public struct OpenRouterBatchObject: Codable, Sendable {
                     public var endIndex: Int
                     public var startIndex: Int
                     public var title: String
+                    public var uncited:
+                      OpenRouterBatchObject.ResultsElement.Response.Body.ChatCompletion
+                        .ChoicesElement.Message.AnnotationsElement.UrlCitation.UrlCitationValue
+                        .Uncited?
                     public var url: String
 
                     public init(
@@ -841,12 +859,18 @@ public struct OpenRouterBatchObject: Codable, Sendable {
                       startIndex: Int,
                       title: String,
                       url: String,
-                      content: String? = nil
+                      content: String? = nil,
+                      uncited:
+                        OpenRouterBatchObject.ResultsElement.Response.Body.ChatCompletion
+                        .ChoicesElement.Message.AnnotationsElement.UrlCitation.UrlCitationValue
+                        .Uncited? =
+                        nil
                     ) {
                       self.content = content
                       self.endIndex = endIndex
                       self.startIndex = startIndex
                       self.title = title
+                      self.uncited = uncited
                       self.url = url
                     }
 
@@ -855,7 +879,41 @@ public struct OpenRouterBatchObject: Codable, Sendable {
                       case endIndex = "end_index"
                       case startIndex = "start_index"
                       case title
+                      case uncited
                       case url
+                    }
+
+                    public enum
+                      Uncited:
+                        Codable, Sendable
+                    {
+                      case booleanTrue
+
+                      public init(from decoder: any Decoder) throws {
+                        let container = try decoder.singleValueContainer()
+                        if let value = try? container.decode(Bool.self) {
+                          switch value {
+                          case true:
+                            self = .booleanTrue
+                            return
+                          default:
+                            break
+                          }
+                        }
+                        throw DecodingError.dataCorruptedError(
+                          in: container,
+                          debugDescription:
+                            "Expected a documented OpenRouterBatchObject.ResultsElement.Response.Body.ChatCompletion.ChoicesElement.Message.AnnotationsElement.UrlCitation.UrlCitationValue.Uncited value."
+                        )
+                      }
+
+                      public func encode(to encoder: any Encoder) throws {
+                        var container = encoder.singleValueContainer()
+                        switch self {
+                        case .booleanTrue:
+                          try container.encode(true)
+                        }
+                      }
                     }
                   }
                 }
@@ -1474,6 +1532,7 @@ public struct OpenRouterBatchObject: Codable, Sendable {
           }
 
           public struct DataElement: Codable, Sendable {
+            public var documentIndex: Int?
             public var embedding:
               OpenRouterBatchObject.ResultsElement.Response.Body.List.DataElement.Embedding
             public var index: Int?
@@ -1484,14 +1543,17 @@ public struct OpenRouterBatchObject: Codable, Sendable {
               embedding: OpenRouterBatchObject.ResultsElement.Response.Body.List.DataElement
                 .Embedding,
               object: OpenRouterBatchObject.ResultsElement.Response.Body.List.DataElement.Object,
+              documentIndex: Int? = nil,
               index: Int? = nil
             ) {
+              self.documentIndex = documentIndex
               self.embedding = embedding
               self.index = index
               self.object = object
             }
 
             enum CodingKeys: String, CodingKey {
+              case documentIndex = "document_index"
               case embedding
               case index
               case object
@@ -1600,6 +1662,194 @@ public struct OpenRouterBatchObject: Codable, Sendable {
                 case textTokens = "text_tokens"
                 case videoTokens = "video_tokens"
               }
+            }
+          }
+        }
+
+        public struct AudioSpeech: Codable, Sendable {
+          public var audio: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+          public var model: String
+          public var object: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Object
+          public var usage: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Usage
+
+          public init(
+            audio: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio,
+            model: String,
+            object: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Object,
+            usage: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Usage
+          ) {
+            self.audio = audio
+            self.model = model
+            self.object = object
+            self.usage = usage
+          }
+
+          enum CodingKeys: String, CodingKey {
+            case audio
+            case model
+            case object
+            case usage
+          }
+
+          public enum Audio: Codable, Sendable {
+            case withBitsPerSampleAndChannelsAndData(
+              OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                .WithBitsPerSampleAndChannelsAndData)
+            case withBitsPerSampleAndByteLengthAndChannels(
+              OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                .WithBitsPerSampleAndByteLengthAndChannels)
+
+            public init(from decoder: any Decoder) throws {
+              let container = try decoder.singleValueContainer()
+              if let value = try? container.decode(
+                OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndChannelsAndData.self)
+              {
+                self = .withBitsPerSampleAndChannelsAndData(value)
+                return
+              }
+              self = .withBitsPerSampleAndByteLengthAndChannels(
+                try container.decode(
+                  OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                    .WithBitsPerSampleAndByteLengthAndChannels.self))
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+              var container = encoder.singleValueContainer()
+              switch self {
+              case .withBitsPerSampleAndChannelsAndData(let value):
+                try container.encode(value)
+              case .withBitsPerSampleAndByteLengthAndChannels(let value):
+                try container.encode(value)
+              }
+            }
+
+            public struct WithBitsPerSampleAndChannelsAndData: Codable, Sendable {
+              public var bitsPerSample:
+                OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndChannelsAndData.BitsPerSample
+              public var channels: Int
+              public var data: String
+              public var format:
+                OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndChannelsAndData.Format
+              public var sampleRate: Int
+
+              public init(
+                bitsPerSample: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndChannelsAndData.BitsPerSample,
+                channels: Int,
+                data: String,
+                format: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndChannelsAndData.Format,
+                sampleRate: Int
+              ) {
+                self.bitsPerSample = bitsPerSample
+                self.channels = channels
+                self.data = data
+                self.format = format
+                self.sampleRate = sampleRate
+              }
+
+              enum CodingKeys: String, CodingKey {
+                case bitsPerSample = "bits_per_sample"
+                case channels
+                case data
+                case format
+                case sampleRate = "sample_rate"
+              }
+
+              public enum BitsPerSample: Int,
+                Codable, Hashable, Sendable
+              {
+                case value16 = 16
+              }
+
+              public enum Format: String, Codable,
+                Hashable, Sendable
+              {
+                case pcm = "pcm"
+              }
+            }
+
+            public struct WithBitsPerSampleAndByteLengthAndChannels: Codable, Sendable {
+              public var bitsPerSample:
+                OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndByteLengthAndChannels.BitsPerSample
+              public var byteLength: Int
+              public var channels: Int
+              public var format:
+                OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndByteLengthAndChannels.Format
+              public var sampleRate: Int
+              public var sha256: String
+
+              public init(
+                bitsPerSample: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndByteLengthAndChannels.BitsPerSample,
+                byteLength: Int,
+                channels: Int,
+                format: OpenRouterBatchObject.ResultsElement.Response.Body.AudioSpeech.Audio
+                  .WithBitsPerSampleAndByteLengthAndChannels.Format,
+                sampleRate: Int,
+                sha256: String
+              ) {
+                self.bitsPerSample = bitsPerSample
+                self.byteLength = byteLength
+                self.channels = channels
+                self.format = format
+                self.sampleRate = sampleRate
+                self.sha256 = sha256
+              }
+
+              enum CodingKeys: String, CodingKey {
+                case bitsPerSample = "bits_per_sample"
+                case byteLength = "byte_length"
+                case channels
+                case format
+                case sampleRate = "sample_rate"
+                case sha256
+              }
+
+              public enum BitsPerSample: Int,
+                Codable, Hashable, Sendable
+              {
+                case value16 = 16
+              }
+
+              public enum Format: String, Codable,
+                Hashable, Sendable
+              {
+                case pcm = "pcm"
+              }
+            }
+          }
+
+          public enum Object: String, Codable, Hashable,
+            Sendable
+          {
+            case audioSpeech = "audio.speech"
+          }
+
+          public struct Usage: Codable, Sendable {
+            public var completionTokens: Int
+            public var promptTokens: Int
+            public var totalTokens: Int
+
+            public init(
+              completionTokens: Int,
+              promptTokens: Int,
+              totalTokens: Int
+            ) {
+              self.completionTokens = completionTokens
+              self.promptTokens = promptTokens
+              self.totalTokens = totalTokens
+            }
+
+            enum CodingKeys: String, CodingKey {
+              case completionTokens = "completion_tokens"
+              case promptTokens = "prompt_tokens"
+              case totalTokens = "total_tokens"
             }
           }
         }

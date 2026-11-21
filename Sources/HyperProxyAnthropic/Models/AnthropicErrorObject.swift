@@ -11,73 +11,73 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicErrorObject: Codable, Sendable {
-  case invalidRequestError(AnthropicInvalidRequestError)
-  case authenticationError(AnthropicAuthenticationError)
-  case billingError(AnthropicBillingError)
-  case permissionError(AnthropicPermissionError)
-  case notFoundError(AnthropicNotFoundError)
-  case rateLimitError(AnthropicRateLimitError)
-  case gatewayTimeoutError(AnthropicGatewayTimeoutError)
+  case invalidRequestErrorObject(AnthropicInvalidRequestErrorObject)
+  case authenticationErrorObject(AnthropicAuthenticationErrorObject)
+  case billingErrorObject(AnthropicBillingErrorObject)
+  case permissionErrorObject(AnthropicPermissionErrorObject)
+  case notFoundErrorObject(AnthropicNotFoundErrorObject)
+  case rateLimitErrorObject(AnthropicRateLimitErrorObject)
+  case gatewayTimeoutErrorObject(AnthropicGatewayTimeoutErrorObject)
   case apiErrorObject(AnthropicAPIErrorObject)
-  case overloadedError(AnthropicOverloadedError)
+  case overloadedErrorObject(AnthropicOverloadedErrorObject)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicInvalidRequestError.self) {
-      self = .invalidRequestError(value)
+    if let value = try? container.decode(AnthropicInvalidRequestErrorObject.self) {
+      self = .invalidRequestErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicAuthenticationError.self) {
-      self = .authenticationError(value)
+    if let value = try? container.decode(AnthropicAuthenticationErrorObject.self) {
+      self = .authenticationErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBillingError.self) {
-      self = .billingError(value)
+    if let value = try? container.decode(AnthropicBillingErrorObject.self) {
+      self = .billingErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicPermissionError.self) {
-      self = .permissionError(value)
+    if let value = try? container.decode(AnthropicPermissionErrorObject.self) {
+      self = .permissionErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicNotFoundError.self) {
-      self = .notFoundError(value)
+    if let value = try? container.decode(AnthropicNotFoundErrorObject.self) {
+      self = .notFoundErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicRateLimitError.self) {
-      self = .rateLimitError(value)
+    if let value = try? container.decode(AnthropicRateLimitErrorObject.self) {
+      self = .rateLimitErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicGatewayTimeoutError.self) {
-      self = .gatewayTimeoutError(value)
+    if let value = try? container.decode(AnthropicGatewayTimeoutErrorObject.self) {
+      self = .gatewayTimeoutErrorObject(value)
       return
     }
     if let value = try? container.decode(AnthropicAPIErrorObject.self) {
       self = .apiErrorObject(value)
       return
     }
-    self = .overloadedError(try container.decode(AnthropicOverloadedError.self))
+    self = .overloadedErrorObject(try container.decode(AnthropicOverloadedErrorObject.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .invalidRequestError(let value):
+    case .invalidRequestErrorObject(let value):
       try container.encode(value)
-    case .authenticationError(let value):
+    case .authenticationErrorObject(let value):
       try container.encode(value)
-    case .billingError(let value):
+    case .billingErrorObject(let value):
       try container.encode(value)
-    case .permissionError(let value):
+    case .permissionErrorObject(let value):
       try container.encode(value)
-    case .notFoundError(let value):
+    case .notFoundErrorObject(let value):
       try container.encode(value)
-    case .rateLimitError(let value):
+    case .rateLimitErrorObject(let value):
       try container.encode(value)
-    case .gatewayTimeoutError(let value):
+    case .gatewayTimeoutErrorObject(let value):
       try container.encode(value)
     case .apiErrorObject(let value):
       try container.encode(value)
-    case .overloadedError(let value):
+    case .overloadedErrorObject(let value):
       try container.encode(value)
     }
   }

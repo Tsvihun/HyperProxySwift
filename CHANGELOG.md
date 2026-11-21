@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased — 2026-11-04
+## Unreleased — 2026-11-21
+
+- Refresh 64 provider sources. The SDK now covers 2,699 routes across 18 families,
+  with 24,393 generated types and 2,478 typed helpers.
+- Add DeepSeek OCR, speech recognition, speech synthesis, file parsing and server
+  web tools. EachAI native requests now require a pseudonymous `safetyIdentifier`.
+- Support additional OpenAI multipart image-edit fields and preserve the existing
+  Swift output-format type name. OpenRouter embeddings accept nested text arrays
+  alongside numeric arrays.
+
+### November 4
 
 - Refresh provider contracts: 2,523 normalized routes across 18 families, 22,922
   generated types and 2,303 typed helpers. Reconcile Anthropic organization APIs,

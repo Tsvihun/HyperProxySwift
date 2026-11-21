@@ -17,7 +17,7 @@ public struct OpenAIRealtimeServerEventResponseAudioTranscriptDelta: Codable, Se
   public var itemId: String
   public var outputIndex: Int
   public var responseId: String
-  public var kind: OpenAIRealtimeServerEventResponseAudioTranscriptDelta.Kind
+  public var kind: OpenAIResponseOutputAudioTranscriptDeltaKind
 
   public init(
     contentIndex: Int,
@@ -26,7 +26,7 @@ public struct OpenAIRealtimeServerEventResponseAudioTranscriptDelta: Codable, Se
     itemId: String,
     outputIndex: Int,
     responseId: String,
-    kind: OpenAIRealtimeServerEventResponseAudioTranscriptDelta.Kind
+    kind: OpenAIResponseOutputAudioTranscriptDeltaKind = .responseOutputAudioTranscriptDelta
   ) {
     self.contentIndex = contentIndex
     self.delta = delta
@@ -45,11 +45,5 @@ public struct OpenAIRealtimeServerEventResponseAudioTranscriptDelta: Codable, Se
     case outputIndex = "output_index"
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case responseOutputAudioTranscriptDelta = "response.output_audio_transcript.delta"
   }
 }

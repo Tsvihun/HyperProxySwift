@@ -298,20 +298,6 @@ extension MistralAdminCalls {
     return try await call.decoded(MistralAdminUserGroupMembersOut.self)
   }
 
-  public func usersApiAdminUserGroupsGetNestedGroups(
-    groupUuid: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> MistralNestedGroupsOut {
-    let call = self.service.call(.usersApiAdminUserGroupsGetNestedGroups)
-      .path("group_uuid", groupUuid)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(MistralNestedGroupsOut.self)
-  }
-
   public func usersAdminUserGroupsGetGroupWorkspaceAssignments(
     groupUuid: String,
     query: [URLQueryItem] = [],
@@ -448,6 +434,34 @@ extension MistralAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(MistralDeactivateUserOUT.self)
+  }
+
+  public func usersApiAdminUsersReactivateUser(
+    userId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralReactivateUserOUT {
+    let call = self.service.call(.usersApiAdminUsersReactivateUser)
+      .path("user_id", userId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralReactivateUserOUT.self)
+  }
+
+  public func usersApiAdminUsersGetUserWorkspaces(
+    userId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminUserWorkspacesOUT {
+    let call = self.service.call(.usersApiAdminUsersGetUserWorkspaces)
+      .path("user_id", userId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralAdminUserWorkspacesOUT.self)
   }
 
   public func usersApiAdminWorkspacesGetWorkspaces(

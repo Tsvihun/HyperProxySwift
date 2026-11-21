@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicToolSearchToolResultBlockContent: Codable, Sendable {
-  case toolSearchToolResultError(AnthropicToolSearchToolResultError)
+  case toolSearchToolResultErrorObject(AnthropicToolSearchToolResultErrorObject)
   case toolSearchToolSearchResultBlock(AnthropicToolSearchToolSearchResultBlock)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicToolSearchToolResultError.self) {
-      self = .toolSearchToolResultError(value)
+    if let value = try? container.decode(AnthropicToolSearchToolResultErrorObject.self) {
+      self = .toolSearchToolResultErrorObject(value)
       return
     }
     self = .toolSearchToolSearchResultBlock(
@@ -27,7 +27,7 @@ public enum AnthropicToolSearchToolResultBlockContent: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .toolSearchToolResultError(let value):
+    case .toolSearchToolResultErrorObject(let value):
       try container.encode(value)
     case .toolSearchToolSearchResultBlock(let value):
       try container.encode(value)

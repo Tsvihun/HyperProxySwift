@@ -22,7 +22,8 @@ public struct OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta: Codab
   public init(
     delta: String,
     eventId: String,
-    kind: OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta.Kind,
+    kind: OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta.Kind =
+      .sessionOutputAudioDelta,
     channels: Int? = nil,
     elapsedMs: Int? = nil,
     format: OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta.Format? = nil,
@@ -47,15 +48,11 @@ public struct OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta: Codab
     case kind = "type"
   }
 
-  public enum Format: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Format: String, Codable, Hashable, Sendable {
     case pcm16 = "pcm16"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case sessionOutputAudioDelta = "session.output_audio.delta"
   }
 }

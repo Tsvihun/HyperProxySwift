@@ -21,7 +21,7 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSe
   public var speaker: String
   public var start: Double
   public var text: String
-  public var kind: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSegment.Kind
+  public var kind: OpenAIConversationItemInputAudioTranscriptionSegmentKind
 
   public init(
     contentIndex: Int,
@@ -32,7 +32,8 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSe
     speaker: String,
     start: Double,
     text: String,
-    kind: OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSegment.Kind
+    kind: OpenAIConversationItemInputAudioTranscriptionSegmentKind =
+      .conversationItemInputAudioTranscriptionSegment
   ) {
     self.contentIndex = contentIndex
     self.end = end
@@ -55,12 +56,5 @@ public struct OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSe
     case start
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case conversationItemInputAudioTranscriptionSegment =
-      "conversation.item.input_audio_transcription.segment"
   }
 }

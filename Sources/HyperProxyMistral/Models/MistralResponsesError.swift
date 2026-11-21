@@ -13,25 +13,43 @@ import HyperProxyCore
 public struct MistralResponsesError: Codable, Sendable {
   public var code: MistralResponsesError.Code
   public var message: String
+  public var misalignment: MistralResponsesMisalignment?
+  public var param: String?
+  public var reason: MistralResponsesError.Reason
+  public var kind: String?
 
   public init(
     code: MistralResponsesError.Code,
-    message: String
+    message: String,
+    reason: MistralResponsesError.Reason,
+    misalignment: MistralResponsesMisalignment? = nil,
+    param: String? = nil,
+    kind: String? = nil
   ) {
     self.code = code
     self.message = message
+    self.misalignment = misalignment
+    self.param = param
+    self.reason = reason
+    self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case code
     case message
+    case misalignment
+    case param
+    case reason
+    case kind = "type"
   }
 
   public enum Code: String, Codable, Hashable, Sendable {
     case serverError = "server_error"
     case rateLimitExceeded = "rate_limit_exceeded"
     case invalidPrompt = "invalid_prompt"
+    case dataResidencyMismatch = "data_residency_mismatch"
     case bioPolicy = "bio_policy"
+    case misalignmentPolicyViolation = "misalignment_policy_violation"
     case vectorStoreTimeout = "vector_store_timeout"
     case invalidImage = "invalid_image"
     case invalidImageFormat = "invalid_image_format"
@@ -47,5 +65,11 @@ public struct MistralResponsesError: Codable, Sendable {
     case emptyImageFile = "empty_image_file"
     case failedToDownloadImage = "failed_to_download_image"
     case imageFileNotFound = "image_file_not_found"
+  }
+
+  public enum Reason: String, Codable, Hashable, Sendable {
+    case invalidOutputFormat = "invalid_output_format"
+    case generationFailed = "generation_failed"
+    case missingFinishReason = "missing_finish_reason"
   }
 }

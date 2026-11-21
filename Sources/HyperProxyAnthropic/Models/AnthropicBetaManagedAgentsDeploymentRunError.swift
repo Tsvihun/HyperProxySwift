@@ -11,144 +11,161 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaManagedAgentsDeploymentRunError: Codable, Sendable {
-  case betaManagedAgentsEnvironmentArchivedRunError(
-    AnthropicBetaManagedAgentsEnvironmentArchivedRunError)
-  case betaManagedAgentsAgentArchivedRunError(AnthropicBetaManagedAgentsAgentArchivedRunError)
-  case betaManagedAgentsEnvironmentNotFoundRunError(
-    AnthropicBetaManagedAgentsEnvironmentNotFoundRunError)
-  case betaManagedAgentsVaultNotFoundRunError(AnthropicBetaManagedAgentsVaultNotFoundRunError)
-  case betaManagedAgentsVaultArchivedRunError(AnthropicBetaManagedAgentsVaultArchivedRunError)
-  case betaManagedAgentsFileNotFoundRunError(AnthropicBetaManagedAgentsFileNotFoundRunError)
-  case betaManagedAgentsMemoryStoreArchivedRunError(
-    AnthropicBetaManagedAgentsMemoryStoreArchivedRunError)
-  case betaManagedAgentsSkillNotFoundRunError(AnthropicBetaManagedAgentsSkillNotFoundRunError)
-  case betaManagedAgentsSessionResourceNotFoundRunError(
-    AnthropicBetaManagedAgentsSessionResourceNotFoundRunError)
-  case betaManagedAgentsWorkspaceArchivedRunError(
-    AnthropicBetaManagedAgentsWorkspaceArchivedRunError)
-  case betaManagedAgentsOrganizationDisabledRunError(
-    AnthropicBetaManagedAgentsOrganizationDisabledRunError)
-  case betaManagedAgentsSessionRateLimitedRunError(
-    AnthropicBetaManagedAgentsSessionRateLimitedRunError)
-  case betaManagedAgentsSessionCreationRejectedRunError(
-    AnthropicBetaManagedAgentsSessionCreationRejectedRunError)
-  case betaManagedAgentsUnknownRunError(AnthropicBetaManagedAgentsUnknownRunError)
-  case betaManagedAgentsSelfHostedResourcesUnsupportedRunError(
-    AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedRunError)
-  case betaManagedAgentsMCPEgressBlockedRunError(AnthropicBetaManagedAgentsMCPEgressBlockedRunError)
+  case betaManagedAgentsEnvironmentArchivedRunErrorObject(
+    AnthropicBetaManagedAgentsEnvironmentArchivedRunErrorObject)
+  case betaManagedAgentsAgentArchivedRunErrorObject(
+    AnthropicBetaManagedAgentsAgentArchivedRunErrorObject)
+  case betaManagedAgentsEnvironmentNotFoundRunErrorObject(
+    AnthropicBetaManagedAgentsEnvironmentNotFoundRunErrorObject)
+  case betaManagedAgentsVaultNotFoundRunErrorObject(
+    AnthropicBetaManagedAgentsVaultNotFoundRunErrorObject)
+  case betaManagedAgentsVaultArchivedRunErrorObject(
+    AnthropicBetaManagedAgentsVaultArchivedRunErrorObject)
+  case betaManagedAgentsFileNotFoundRunErrorObject(
+    AnthropicBetaManagedAgentsFileNotFoundRunErrorObject)
+  case betaManagedAgentsMemoryStoreArchivedRunErrorObject(
+    AnthropicBetaManagedAgentsMemoryStoreArchivedRunErrorObject)
+  case betaManagedAgentsSkillNotFoundRunErrorObject(
+    AnthropicBetaManagedAgentsSkillNotFoundRunErrorObject)
+  case betaManagedAgentsSessionResourceNotFoundRunErrorObject(
+    AnthropicBetaManagedAgentsSessionResourceNotFoundRunErrorObject)
+  case betaManagedAgentsWorkspaceArchivedRunErrorObject(
+    AnthropicBetaManagedAgentsWorkspaceArchivedRunErrorObject)
+  case betaManagedAgentsOrganizationDisabledRunErrorObject(
+    AnthropicBetaManagedAgentsOrganizationDisabledRunErrorObject)
+  case betaManagedAgentsSessionRateLimitedRunErrorObject(
+    AnthropicBetaManagedAgentsSessionRateLimitedRunErrorObject)
+  case betaManagedAgentsSessionCreationRejectedRunErrorObject(
+    AnthropicBetaManagedAgentsSessionCreationRejectedRunErrorObject)
+  case betaManagedAgentsUnknownRunErrorObject(AnthropicBetaManagedAgentsUnknownRunErrorObject)
+  case betaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject(
+    AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject)
+  case betaManagedAgentsMCPEgressBlockedRunErrorObject(
+    AnthropicBetaManagedAgentsMCPEgressBlockedRunErrorObject)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaManagedAgentsEnvironmentArchivedRunError.self)
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsEnvironmentArchivedRunErrorObject.self)
     {
-      self = .betaManagedAgentsEnvironmentArchivedRunError(value)
+      self = .betaManagedAgentsEnvironmentArchivedRunErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsAgentArchivedRunError.self) {
-      self = .betaManagedAgentsAgentArchivedRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsEnvironmentNotFoundRunError.self)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsAgentArchivedRunErrorObject.self)
     {
-      self = .betaManagedAgentsEnvironmentNotFoundRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsVaultNotFoundRunError.self) {
-      self = .betaManagedAgentsVaultNotFoundRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsVaultArchivedRunError.self) {
-      self = .betaManagedAgentsVaultArchivedRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsFileNotFoundRunError.self) {
-      self = .betaManagedAgentsFileNotFoundRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsMemoryStoreArchivedRunError.self)
-    {
-      self = .betaManagedAgentsMemoryStoreArchivedRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsSkillNotFoundRunError.self) {
-      self = .betaManagedAgentsSkillNotFoundRunError(value)
+      self = .betaManagedAgentsAgentArchivedRunErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsSessionResourceNotFoundRunError.self)
+      AnthropicBetaManagedAgentsEnvironmentNotFoundRunErrorObject.self)
     {
-      self = .betaManagedAgentsSessionResourceNotFoundRunError(value)
+      self = .betaManagedAgentsEnvironmentNotFoundRunErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsWorkspaceArchivedRunError.self) {
-      self = .betaManagedAgentsWorkspaceArchivedRunError(value)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsVaultNotFoundRunErrorObject.self)
+    {
+      self = .betaManagedAgentsVaultNotFoundRunErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicBetaManagedAgentsVaultArchivedRunErrorObject.self)
+    {
+      self = .betaManagedAgentsVaultArchivedRunErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicBetaManagedAgentsFileNotFoundRunErrorObject.self)
+    {
+      self = .betaManagedAgentsFileNotFoundRunErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsOrganizationDisabledRunError.self)
+      AnthropicBetaManagedAgentsMemoryStoreArchivedRunErrorObject.self)
     {
-      self = .betaManagedAgentsOrganizationDisabledRunError(value)
+      self = .betaManagedAgentsMemoryStoreArchivedRunErrorObject(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsSessionRateLimitedRunError.self)
+    if let value = try? container.decode(AnthropicBetaManagedAgentsSkillNotFoundRunErrorObject.self)
     {
-      self = .betaManagedAgentsSessionRateLimitedRunError(value)
+      self = .betaManagedAgentsSkillNotFoundRunErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsSessionCreationRejectedRunError.self)
+      AnthropicBetaManagedAgentsSessionResourceNotFoundRunErrorObject.self)
     {
-      self = .betaManagedAgentsSessionCreationRejectedRunError(value)
-      return
-    }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUnknownRunError.self) {
-      self = .betaManagedAgentsUnknownRunError(value)
+      self = .betaManagedAgentsSessionResourceNotFoundRunErrorObject(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedRunError.self)
+      AnthropicBetaManagedAgentsWorkspaceArchivedRunErrorObject.self)
     {
-      self = .betaManagedAgentsSelfHostedResourcesUnsupportedRunError(value)
+      self = .betaManagedAgentsWorkspaceArchivedRunErrorObject(value)
       return
     }
-    self = .betaManagedAgentsMCPEgressBlockedRunError(
-      try container.decode(AnthropicBetaManagedAgentsMCPEgressBlockedRunError.self))
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsOrganizationDisabledRunErrorObject.self)
+    {
+      self = .betaManagedAgentsOrganizationDisabledRunErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsSessionRateLimitedRunErrorObject.self)
+    {
+      self = .betaManagedAgentsSessionRateLimitedRunErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsSessionCreationRejectedRunErrorObject.self)
+    {
+      self = .betaManagedAgentsSessionCreationRejectedRunErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicBetaManagedAgentsUnknownRunErrorObject.self) {
+      self = .betaManagedAgentsUnknownRunErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject.self)
+    {
+      self = .betaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject(value)
+      return
+    }
+    self = .betaManagedAgentsMCPEgressBlockedRunErrorObject(
+      try container.decode(AnthropicBetaManagedAgentsMCPEgressBlockedRunErrorObject.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsEnvironmentArchivedRunError(let value):
+    case .betaManagedAgentsEnvironmentArchivedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsAgentArchivedRunError(let value):
+    case .betaManagedAgentsAgentArchivedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsEnvironmentNotFoundRunError(let value):
+    case .betaManagedAgentsEnvironmentNotFoundRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsVaultNotFoundRunError(let value):
+    case .betaManagedAgentsVaultNotFoundRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsVaultArchivedRunError(let value):
+    case .betaManagedAgentsVaultArchivedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsFileNotFoundRunError(let value):
+    case .betaManagedAgentsFileNotFoundRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsMemoryStoreArchivedRunError(let value):
+    case .betaManagedAgentsMemoryStoreArchivedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsSkillNotFoundRunError(let value):
+    case .betaManagedAgentsSkillNotFoundRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsSessionResourceNotFoundRunError(let value):
+    case .betaManagedAgentsSessionResourceNotFoundRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsWorkspaceArchivedRunError(let value):
+    case .betaManagedAgentsWorkspaceArchivedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsOrganizationDisabledRunError(let value):
+    case .betaManagedAgentsOrganizationDisabledRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsSessionRateLimitedRunError(let value):
+    case .betaManagedAgentsSessionRateLimitedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsSessionCreationRejectedRunError(let value):
+    case .betaManagedAgentsSessionCreationRejectedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsUnknownRunError(let value):
+    case .betaManagedAgentsUnknownRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsSelfHostedResourcesUnsupportedRunError(let value):
+    case .betaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject(let value):
       try container.encode(value)
-    case .betaManagedAgentsMCPEgressBlockedRunError(let value):
+    case .betaManagedAgentsMCPEgressBlockedRunErrorObject(let value):
       try container.encode(value)
     }
   }

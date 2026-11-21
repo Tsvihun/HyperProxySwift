@@ -18,11 +18,11 @@ public struct OpenAIFunctionToolCallOutput: Codable, Sendable {
   public var namespace: String?
   public var output: OpenAIFunctionToolCallOutputOutput
   public var status: OpenAIFunctionToolCallOutputStatus?
-  public var kind: OpenAIFunctionToolCallOutputKind
+  public var kind: OpenAIFunctionCallOutputKind
 
   public init(
     output: OpenAIFunctionToolCallOutputOutput,
-    kind: OpenAIFunctionToolCallOutputKind,
+    kind: OpenAIFunctionCallOutputKind = .functionCallOutput,
     callId: String? = nil,
     caller: OpenAIToolCallCallerParam? = nil,
     id: String? = nil,

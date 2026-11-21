@@ -181,6 +181,8 @@ public struct MistralCreateResponseResponse: Codable, Sendable {
     case flex = "flex"
     case scale = "scale"
     case priority = "priority"
+    case fast = "fast"
+    case ultrafast = "ultrafast"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityDecisionsRequest: Codable, Sendable {
+  public var maxStaleness: Int64?
   public var mode: PerplexityDecisionsRequest.Mode?
   public var model: String
   public var questions: [String: PerplexityQuestion]
@@ -20,8 +21,10 @@ public struct PerplexityDecisionsRequest: Codable, Sendable {
     model: String,
     questions: [String: PerplexityQuestion],
     state: PerplexityDecisionsRequest.State,
+    maxStaleness: Int64? = nil,
     mode: PerplexityDecisionsRequest.Mode? = nil
   ) {
+    self.maxStaleness = maxStaleness
     self.mode = mode
     self.model = model
     self.questions = questions
@@ -29,6 +32,7 @@ public struct PerplexityDecisionsRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case maxStaleness = "max_staleness"
     case mode
     case model
     case questions

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAICustomToolChatCompletions: Codable, Sendable {
   public var custom: OpenAICustomToolChatCompletions.Custom
-  public var kind: OpenAICustomToolChatCompletions.Kind
+  public var kind: OpenAICustomKind
 
   public init(
     custom: OpenAICustomToolChatCompletions.Custom,
-    kind: OpenAICustomToolChatCompletions.Kind
+    kind: OpenAICustomKind = .custom
   ) {
     self.custom = custom
     self.kind = kind
@@ -146,9 +146,5 @@ public struct OpenAICustomToolChatCompletions: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case custom = "custom"
   }
 }

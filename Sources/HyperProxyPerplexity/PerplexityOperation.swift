@@ -18,6 +18,16 @@ public enum PerplexityOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/admin/audit-events`
   case listAdminAuditEventsV1AdminAuditEventsGet =
     "list.admin.audit.events.v1.admin.audit.events.get"
+  /// `POST orchestrator/v1/chat/completions`
+  case gatewayCreateChatCompletion = "gateway.create.chat.completion"
+  /// `POST orchestrator/v1/messages`
+  case gatewayCreateMessage = "gateway.create.message"
+  /// `GET orchestrator/v1/models`
+  case gatewayListModels = "gateway.list.models"
+  /// `GET orchestrator/v1/models/{model}`
+  case gatewayRetrieveModel = "gateway.retrieve.model"
+  /// `POST orchestrator/v1/responses`
+  case gatewayCreateResponse = "gateway.create.response"
   /// `POST search`
   case searchSearchPost = "search.search.post"
   /// `POST v1/agent`
@@ -47,6 +57,8 @@ public enum PerplexityOperation: String, HyperProxyCatalogOperation {
   case getBatch = "getBatch"
   /// `POST v1/batches/{batch_id}/cancel`
   case cancelBatch = "cancelBatch"
+  /// `POST v1/context`
+  case context = "context"
   /// `POST v1/contextualizedembeddings`
   case contextualizedEmbeddingsV1ContextualizedembeddingsPost =
     "contextualized.embeddings.v1.contextualizedembeddings.post"
@@ -66,6 +78,28 @@ public enum PerplexityOperation: String, HyperProxyCatalogOperation {
   case getFileContent = "getFileContent"
   /// `GET v1/models`
   case modelsList = "models.list"
+  /// `GET v1/monitors`
+  case listMonitors = "listMonitors"
+  /// `POST v1/monitors`
+  case createMonitor = "createMonitor"
+  /// `DELETE v1/monitors/{monitor_id}`
+  case deleteMonitor = "deleteMonitor"
+  /// `GET v1/monitors/{monitor_id}`
+  case getMonitor = "getMonitor"
+  /// `PATCH v1/monitors/{monitor_id}`
+  case updateMonitor = "updateMonitor"
+  /// `POST v1/monitors/{monitor_id}/pause`
+  case pauseMonitor = "pauseMonitor"
+  /// `POST v1/monitors/{monitor_id}/resume`
+  case resumeMonitor = "resumeMonitor"
+  /// `POST v1/monitors/{monitor_id}/run`
+  case runMonitor = "runMonitor"
+  /// `GET v1/monitors/{monitor_id}/runs`
+  case listMonitorRuns = "listMonitorRuns"
+  /// `GET v1/monitors/{monitor_id}/runs/{run_id}`
+  case getMonitorRun = "getMonitorRun"
+  /// `POST v1/monitors/{monitor_id}/webhook/test`
+  case testMonitorWebhook = "testMonitorWebhook"
   /// `POST v1/search`
   case searchCreate = "search.create"
   /// `GET v1/skills`

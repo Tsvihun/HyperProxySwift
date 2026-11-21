@@ -14,7 +14,7 @@ public struct OpenAIOtherChunkingStrategyResponseParam: Codable, Sendable {
   public var kind: OpenAIOtherChunkingStrategyResponseParam.Kind
 
   public init(
-    kind: OpenAIOtherChunkingStrategyResponseParam.Kind
+    kind: OpenAIOtherChunkingStrategyResponseParam.Kind = .other
   ) {
     self.kind = kind
   }

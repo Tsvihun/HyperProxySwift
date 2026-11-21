@@ -17,6 +17,8 @@ public enum DeepLOperation: String, HyperProxyCatalogOperation {
   case adminGetAnalytics = "adminGetAnalytics"
   /// `GET v2/admin/analytics/custom-tags`
   case adminGetCustomTagAnalytics = "adminGetCustomTagAnalytics"
+  /// `GET v2/admin/analytics/language-pairs`
+  case adminGetLanguagePairAnalytics = "adminGetLanguagePairAnalytics"
   /// `GET v2/admin/developer-keys`
   case adminGetDeveloperKeys = "adminGetDeveloperKeys"
   /// `POST v2/admin/developer-keys`

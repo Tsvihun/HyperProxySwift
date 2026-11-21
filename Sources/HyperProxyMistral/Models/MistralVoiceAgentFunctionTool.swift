@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralVoiceAgentFunctionTool: Codable, Sendable {
-  public var filler: MistralStaticToolFiller?
+  public var filler: MistralVoiceAgentFunctionToolFillerVariant?
   public var function: MistralFunction
   public var timeoutMs: Int?
   public var kind: MistralVoiceAgentFunctionTool.Kind?
 
   public init(
     function: MistralFunction,
-    filler: MistralStaticToolFiller? = nil,
+    filler: MistralVoiceAgentFunctionToolFillerVariant? = nil,
     timeoutMs: Int? = nil,
     kind: MistralVoiceAgentFunctionTool.Kind? = nil
   ) {

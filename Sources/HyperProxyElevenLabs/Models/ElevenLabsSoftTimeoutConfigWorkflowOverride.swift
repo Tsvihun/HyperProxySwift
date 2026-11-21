@@ -16,6 +16,7 @@ public struct ElevenLabsSoftTimeoutConfigWorkflowOverride: Codable, Sendable {
   public var llmGeneratedMessagePromptOverride: String?
   public var maxSoftTimeoutsPerGeneration: Int?
   public var message: String?
+  public var pauseAfterFiller: Bool?
   public var randomizeFillers: Bool?
   public var timeoutSeconds: Double?
   public var useLlmGeneratedMessage: Bool?
@@ -26,6 +27,7 @@ public struct ElevenLabsSoftTimeoutConfigWorkflowOverride: Codable, Sendable {
     llmGeneratedMessagePromptOverride: String? = nil,
     maxSoftTimeoutsPerGeneration: Int? = nil,
     message: String? = nil,
+    pauseAfterFiller: Bool? = nil,
     randomizeFillers: Bool? = nil,
     timeoutSeconds: Double? = nil,
     useLlmGeneratedMessage: Bool? = nil
@@ -35,6 +37,7 @@ public struct ElevenLabsSoftTimeoutConfigWorkflowOverride: Codable, Sendable {
     self.llmGeneratedMessagePromptOverride = llmGeneratedMessagePromptOverride
     self.maxSoftTimeoutsPerGeneration = maxSoftTimeoutsPerGeneration
     self.message = message
+    self.pauseAfterFiller = pauseAfterFiller
     self.randomizeFillers = randomizeFillers
     self.timeoutSeconds = timeoutSeconds
     self.useLlmGeneratedMessage = useLlmGeneratedMessage
@@ -46,6 +49,7 @@ public struct ElevenLabsSoftTimeoutConfigWorkflowOverride: Codable, Sendable {
     case llmGeneratedMessagePromptOverride = "llm_generated_message_prompt_override"
     case maxSoftTimeoutsPerGeneration = "max_soft_timeouts_per_generation"
     case message
+    case pauseAfterFiller = "pause_after_filler"
     case randomizeFillers = "randomize_fillers"
     case timeoutSeconds = "timeout_seconds"
     case useLlmGeneratedMessage = "use_llm_generated_message"

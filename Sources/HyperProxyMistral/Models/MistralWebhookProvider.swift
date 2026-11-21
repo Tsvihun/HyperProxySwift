@@ -18,5 +18,6 @@ public enum MistralWebhookProvider: String, Codable, Hashable, Sendable {
   case linear = "linear"
   case microsoft = "microsoft"
   case ashby = "ashby"
+  case whatsapp = "whatsapp"
   case custom = "custom"
 }

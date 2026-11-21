@@ -35,6 +35,7 @@ public struct OpenRouterExtractionAsset: Codable, Sendable {
     case png = "png"
     case jpg = "jpg"
     case jpeg = "jpeg"
+    case webp = "webp"
     case pdf = "pdf"
   }
 

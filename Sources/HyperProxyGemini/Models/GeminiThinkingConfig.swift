@@ -37,5 +37,6 @@ public struct GeminiThinkingConfig: Codable, Sendable {
     case low = "LOW"
     case medium = "MEDIUM"
     case high = "HIGH"
+    case xhigh = "XHIGH"
   }
 }

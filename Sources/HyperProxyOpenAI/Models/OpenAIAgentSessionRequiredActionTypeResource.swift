@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public enum OpenAIAgentSessionRequiredActionTypeResource: String, Codable, Hashable, Sendable {
   case computerUseApprovalRequest = "computer_use_approval_request"
+  case mcpApprovalRequest = "mcp_approval_request"
   case functionCall = "function_call"
   case environmentConnection = "environment_connection"
 }

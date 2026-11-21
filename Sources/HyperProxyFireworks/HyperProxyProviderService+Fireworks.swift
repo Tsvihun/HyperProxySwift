@@ -73,6 +73,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayGetAccount: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetAccount)
   }
+  /// `GET v1/accounts/{account_id}/acceleratorUsage`
+  public var gatewayGetAccountAcceleratorUsage: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetAccountAcceleratorUsage)
+  }
   /// `GET v1/accounts/{account_id}/accountUsageFilterOptions`
   public var gatewayGetAccountUsageFilterOptions: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetAccountUsageFilterOptions)
@@ -607,6 +611,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `POST v1/accounts/{account_id}/reinforcementFineTuningJobs/{reinforcement_fine_tuning_job_id}:resume`
   public var gatewayResumeReinforcementFineTuningJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayResumeReinforcementFineTuningJob)
+  }
+  /// `GET v1/accounts/{account_id}/reservations`
+  public var gatewayListReservations: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListReservations)
+  }
+  /// `GET v1/accounts/{account_id}/reservations/{reservation_id}`
+  public var gatewayGetReservation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetReservation)
   }
   /// `GET v1/accounts/{account_id}/rlorTrainerJobs`
   public var gatewayListRlorTrainerJobs: HyperProxyProviderCall<FireworksOperation> {

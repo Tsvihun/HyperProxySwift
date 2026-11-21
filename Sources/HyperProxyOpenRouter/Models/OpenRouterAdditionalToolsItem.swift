@@ -80,6 +80,7 @@ public struct OpenRouterAdditionalToolsItem: Codable, Sendable {
     case shellServerToolOpenRouter(OpenRouterShellServerToolOpenRouter)
     case toolSearchServerTool(OpenRouterToolSearchServerTool)
     case withValueType(OpenRouterAdditionalToolsItem.ToolsElement.WithValueType)
+    case mcpServerToolOpenRouter(OpenRouterMcpServerToolOpenRouter)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -196,8 +197,13 @@ public struct OpenRouterAdditionalToolsItem: Codable, Sendable {
         self = .toolSearchServerTool(value)
         return
       }
-      self = .withValueType(
-        try container.decode(OpenRouterAdditionalToolsItem.ToolsElement.WithValueType.self))
+      if let value = try? container.decode(
+        OpenRouterAdditionalToolsItem.ToolsElement.WithValueType.self)
+      {
+        self = .withValueType(value)
+        return
+      }
+      self = .mcpServerToolOpenRouter(try container.decode(OpenRouterMcpServerToolOpenRouter.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -260,6 +266,8 @@ public struct OpenRouterAdditionalToolsItem: Codable, Sendable {
       case .toolSearchServerTool(let value):
         try container.encode(value)
       case .withValueType(let value):
+        try container.encode(value)
+      case .mcpServerToolOpenRouter(let value):
         try container.encode(value)
       }
     }

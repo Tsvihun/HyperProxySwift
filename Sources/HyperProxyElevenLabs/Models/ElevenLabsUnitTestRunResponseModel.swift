@@ -29,6 +29,7 @@ public struct ElevenLabsUnitTestRunResponseModel: Codable, Sendable {
   public var testInvocationId: String
   public var testName: String?
   public var testRunId: String
+  public var triggeredGuardrails: [ElevenLabsTriggeredGuardrailCommonModel]?
   public var versionId: String?
   public var workflowNodeId: String?
 
@@ -51,6 +52,7 @@ public struct ElevenLabsUnitTestRunResponseModel: Codable, Sendable {
     rootFolderName: String? = nil,
     testInfo: ElevenLabsUnitTestRunResponseModelTestInfoVariant? = nil,
     testName: String? = nil,
+    triggeredGuardrails: [ElevenLabsTriggeredGuardrailCommonModel]? = nil,
     versionId: String? = nil,
     workflowNodeId: String? = nil
   ) {
@@ -72,6 +74,7 @@ public struct ElevenLabsUnitTestRunResponseModel: Codable, Sendable {
     self.testInvocationId = testInvocationId
     self.testName = testName
     self.testRunId = testRunId
+    self.triggeredGuardrails = triggeredGuardrails
     self.versionId = versionId
     self.workflowNodeId = workflowNodeId
   }
@@ -95,6 +98,7 @@ public struct ElevenLabsUnitTestRunResponseModel: Codable, Sendable {
     case testInvocationId = "test_invocation_id"
     case testName = "test_name"
     case testRunId = "test_run_id"
+    case triggeredGuardrails = "triggered_guardrails"
     case versionId = "version_id"
     case workflowNodeId = "workflow_node_id"
   }

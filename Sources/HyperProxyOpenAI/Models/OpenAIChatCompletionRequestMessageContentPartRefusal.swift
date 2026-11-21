@@ -16,7 +16,7 @@ public struct OpenAIChatCompletionRequestMessageContentPartRefusal: Codable, Sen
 
   public init(
     refusal: String,
-    kind: OpenAIChatCompletionRequestMessageContentPartRefusal.Kind
+    kind: OpenAIChatCompletionRequestMessageContentPartRefusal.Kind = .refusal
   ) {
     self.refusal = refusal
     self.kind = kind
@@ -27,9 +27,7 @@ public struct OpenAIChatCompletionRequestMessageContentPartRefusal: Codable, Sen
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case refusal = "refusal"
   }
 }

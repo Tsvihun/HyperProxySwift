@@ -14,13 +14,13 @@ public struct OpenAIChatCompletionMessageToolCallChunk: Codable, Sendable {
   public var function: OpenAIChatCompletionMessageToolCallChunk.Function?
   public var id: String?
   public var index: Int
-  public var kind: OpenAIChatCompletionMessageToolCallChunk.Kind?
+  public var kind: OpenAIFunctionKind?
 
   public init(
     index: Int,
     function: OpenAIChatCompletionMessageToolCallChunk.Function? = nil,
     id: String? = nil,
-    kind: OpenAIChatCompletionMessageToolCallChunk.Kind? = nil
+    kind: OpenAIFunctionKind? = nil
   ) {
     self.function = function
     self.id = id
@@ -51,9 +51,5 @@ public struct OpenAIChatCompletionMessageToolCallChunk: Codable, Sendable {
       case arguments
       case name
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case function = "function"
   }
 }

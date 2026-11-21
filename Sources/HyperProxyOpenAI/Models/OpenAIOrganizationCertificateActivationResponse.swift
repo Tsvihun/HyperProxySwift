@@ -16,7 +16,8 @@ public struct OpenAIOrganizationCertificateActivationResponse: Codable, Sendable
 
   public init(
     data: [OpenAIOrganizationCertificate],
-    object: OpenAIOrganizationCertificateActivationResponse.Object
+    object: OpenAIOrganizationCertificateActivationResponse.Object =
+      .organizationCertificateActivation
   ) {
     self.data = data
     self.object = object
@@ -27,9 +28,7 @@ public struct OpenAIOrganizationCertificateActivationResponse: Codable, Sendable
     case object
   }
 
-  public enum Object: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Object: String, Codable, Hashable, Sendable {
     case organizationCertificateActivation = "organization.certificate.activation"
   }
 }

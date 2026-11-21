@@ -16,6 +16,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
   public var edgeOrder: [String]
   public var position: ElevenLabsPositionOutput
   public var postDialDigits: ElevenLabsWorkflowPhoneNumberNodeModelOutputPostDialDigitsVariant?
+  public var providerConfigs: [ElevenLabsWorkflowPhoneNumberNodeModelOutput.ProviderConfigsElement]
   public var sipReferPlayDialtone: Bool
   public var transferDestination: ElevenLabsWorkflowPhoneNumberNodeModelOutput.TransferDestination
   public var transferType: ElevenLabsTransferTypeEnum
@@ -27,6 +28,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
     edgeOrder: [String],
     position: ElevenLabsPositionOutput,
     postDialDigits: ElevenLabsWorkflowPhoneNumberNodeModelOutputPostDialDigitsVariant?,
+    providerConfigs: [ElevenLabsWorkflowPhoneNumberNodeModelOutput.ProviderConfigsElement],
     sipReferPlayDialtone: Bool,
     transferDestination: ElevenLabsWorkflowPhoneNumberNodeModelOutput.TransferDestination,
     transferType: ElevenLabsTransferTypeEnum,
@@ -37,6 +39,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
     self.edgeOrder = edgeOrder
     self.position = position
     self.postDialDigits = postDialDigits
+    self.providerConfigs = providerConfigs
     self.sipReferPlayDialtone = sipReferPlayDialtone
     self.transferDestination = transferDestination
     self.transferType = transferType
@@ -49,6 +52,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
     case edgeOrder = "edge_order"
     case position
     case postDialDigits = "post_dial_digits"
+    case providerConfigs = "provider_configs"
     case sipReferPlayDialtone = "sip_refer_play_dialtone"
     case transferDestination = "transfer_destination"
     case transferType = "transfer_type"
@@ -76,6 +80,37 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
       case .customSipHeader(let value):
         try container.encode(value)
       case .customSipHeaderWithDynamicVariable(let value):
+        try container.encode(value)
+      }
+    }
+  }
+
+  public enum ProviderConfigsElement: Codable, Sendable {
+    case twilioTransferOutput(ElevenLabsTwilioTransferOutput)
+    case sipTransferOutput(ElevenLabsSIPTransferOutput)
+    case exotelTransferOutput(ElevenLabsExotelTransferOutput)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(ElevenLabsTwilioTransferOutput.self) {
+        self = .twilioTransferOutput(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsSIPTransferOutput.self) {
+        self = .sipTransferOutput(value)
+        return
+      }
+      self = .exotelTransferOutput(try container.decode(ElevenLabsExotelTransferOutput.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .twilioTransferOutput(let value):
+        try container.encode(value)
+      case .sipTransferOutput(let value):
+        try container.encode(value)
+      case .exotelTransferOutput(let value):
         try container.encode(value)
       }
     }

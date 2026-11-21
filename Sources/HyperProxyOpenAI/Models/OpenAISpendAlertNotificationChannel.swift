@@ -17,7 +17,7 @@ public struct OpenAISpendAlertNotificationChannel: Codable, Sendable {
 
   public init(
     recipients: [String],
-    kind: OpenAISpendAlertNotificationChannel.Kind,
+    kind: OpenAISpendAlertNotificationChannel.Kind = .email,
     subjectPrefix: String? = nil
   ) {
     self.recipients = recipients

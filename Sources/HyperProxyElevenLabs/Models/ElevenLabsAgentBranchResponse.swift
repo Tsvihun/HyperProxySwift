@@ -24,6 +24,7 @@ public struct ElevenLabsAgentBranchResponse: Codable, Sendable {
   public var name: String
   public var parentBranch: ElevenLabsAgentBranchBasicInfo?
   public var protectionStatus: ElevenLabsBranchProtectionStatus?
+  public var syncStatus: ElevenLabsBranchSyncStatus?
 
   public init(
     agentId: String,
@@ -38,7 +39,8 @@ public struct ElevenLabsAgentBranchResponse: Codable, Sendable {
     currentLivePercentage: Double? = nil,
     mostRecentVersions: [ElevenLabsAgentVersionMetadata]? = nil,
     parentBranch: ElevenLabsAgentBranchBasicInfo? = nil,
-    protectionStatus: ElevenLabsBranchProtectionStatus? = nil
+    protectionStatus: ElevenLabsBranchProtectionStatus? = nil,
+    syncStatus: ElevenLabsBranchSyncStatus? = nil
   ) {
     self.accessInfo = accessInfo
     self.agentId = agentId
@@ -53,6 +55,7 @@ public struct ElevenLabsAgentBranchResponse: Codable, Sendable {
     self.name = name
     self.parentBranch = parentBranch
     self.protectionStatus = protectionStatus
+    self.syncStatus = syncStatus
   }
 
   enum CodingKeys: String, CodingKey {
@@ -69,5 +72,6 @@ public struct ElevenLabsAgentBranchResponse: Codable, Sendable {
     case name
     case parentBranch = "parent_branch"
     case protectionStatus = "protection_status"
+    case syncStatus = "sync_status"
   }
 }

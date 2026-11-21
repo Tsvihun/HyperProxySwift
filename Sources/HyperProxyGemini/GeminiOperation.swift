@@ -127,6 +127,12 @@ public enum GeminiOperation: String, HyperProxyCatalogOperation {
     "generativelanguage.generatedFiles.operations.get"
   /// `POST v1beta/interactions`
   case interactionsCreate = "interactions.create"
+  /// `POST v1beta/interactions/{interactionsId}/auth_tokens`
+  case generativelanguageInteractionsAuthTokensCreate =
+    "generativelanguage.interactions.auth.tokens.create"
+  /// `DELETE v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}`
+  case generativelanguageInteractionsAuthTokensDelete =
+    "generativelanguage.interactions.auth.tokens.delete"
   /// `GET v1beta/models`
   case modelsList = "models.list"
   /// `GET v1beta/models/{modelsId}/operations`

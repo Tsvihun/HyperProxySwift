@@ -10,28 +10,5 @@
 import Foundation
 import HyperProxyCore
 
-public struct AnthropicBetaManagedAgentsModelOverloadedError: Codable, Sendable {
-  public var message: String
-  public var retryStatus: AnthropicBetaSessionsManagedAgentsModelOverloadedErrorRetryStatus
-  public var kind: AnthropicBetaManagedAgentsModelOverloadedError.Kind
-
-  public init(
-    message: String,
-    retryStatus: AnthropicBetaSessionsManagedAgentsModelOverloadedErrorRetryStatus,
-    kind: AnthropicBetaManagedAgentsModelOverloadedError.Kind
-  ) {
-    self.message = message
-    self.retryStatus = retryStatus
-    self.kind = kind
-  }
-
-  enum CodingKeys: String, CodingKey {
-    case message
-    case retryStatus = "retry_status"
-    case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case modelOverloadedError = "model_overloaded_error"
-  }
-}
+public typealias AnthropicBetaManagedAgentsModelOverloadedError =
+  AnthropicBetaManagedAgentsModelOverloadedErrorObject

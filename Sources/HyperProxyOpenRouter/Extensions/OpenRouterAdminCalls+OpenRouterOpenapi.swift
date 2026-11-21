@@ -252,6 +252,36 @@ extension OpenRouterAdminCalls {
     return try await call.decoded(OpenRouterListMemberAssignmentsResponse.self)
   }
 
+  public func getApiKeyPolicyAssignment(
+    hash: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterGuardrailPolicyAssignmentResponse {
+    let call = self.service.call(.getApiKeyPolicyAssignment)
+      .path("hash", hash)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterGuardrailPolicyAssignmentResponse.self)
+  }
+
+  public func changeApiKeyPolicyAssignment(
+    _ body: OpenRouterChangeGuardrailPolicyAssignmentRequest,
+    hash: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterChangeGuardrailPolicyAssignmentResponse {
+    let call = self.service.call(.changeApiKeyPolicyAssignment)
+      .path("hash", hash)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterChangeGuardrailPolicyAssignmentResponse.self)
+  }
+
   public func getGuardrail(
     id: String,
     query: [URLQueryItem] = [],

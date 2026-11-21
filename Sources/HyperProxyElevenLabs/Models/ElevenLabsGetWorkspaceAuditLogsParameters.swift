@@ -11,9 +11,9 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsGetWorkspaceAuditLogsParameters: Codable, Sendable {
-  public var activityName: String?
+  public var activityName: ElevenLabsAuditActivityName?
   public var actorUid: String?
-  public var className: String?
+  public var className: ElevenLabsAuditClassName?
   public var cursor: String?
   public var limit: Int?
   public var timeFromUnixMs: Int?
@@ -21,9 +21,9 @@ public struct ElevenLabsGetWorkspaceAuditLogsParameters: Codable, Sendable {
   public var xiApiKey: String?
 
   public init(
-    activityName: String? = nil,
+    activityName: ElevenLabsAuditActivityName? = nil,
     actorUid: String? = nil,
-    className: String? = nil,
+    className: ElevenLabsAuditClassName? = nil,
     cursor: String? = nil,
     limit: Int? = nil,
     timeFromUnixMs: Int? = nil,

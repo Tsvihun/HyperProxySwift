@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIChatCompletionModerationError: Codable, Sendable {
   public var code: String
   public var message: String
-  public var kind: OpenAIChatCompletionModerationError.Kind
+  public var kind: OpenAIErrorKind
 
   public init(
     code: String,
     message: String,
-    kind: OpenAIChatCompletionModerationError.Kind
+    kind: OpenAIErrorKind = .error
   ) {
     self.code = code
     self.message = message
@@ -29,9 +29,5 @@ public struct OpenAIChatCompletionModerationError: Codable, Sendable {
     case code
     case message
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case error = "error"
   }
 }

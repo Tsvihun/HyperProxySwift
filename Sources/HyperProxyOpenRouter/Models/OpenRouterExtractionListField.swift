@@ -13,30 +13,38 @@ import HyperProxyCore
 public struct OpenRouterExtractionListField: Codable, Sendable {
   public var decimals: Int?
   public var instructions: String?
+  public var integer: Bool?
   public var items: OpenRouterExtractionListField.Items
   public var nullThreshold: Double?
   public var kind: OpenRouterExtractionListField.Kind
+  public var unit: String?
 
   public init(
     items: OpenRouterExtractionListField.Items,
     kind: OpenRouterExtractionListField.Kind,
     decimals: Int? = nil,
     instructions: String? = nil,
-    nullThreshold: Double? = nil
+    integer: Bool? = nil,
+    nullThreshold: Double? = nil,
+    unit: String? = nil
   ) {
     self.decimals = decimals
     self.instructions = instructions
+    self.integer = integer
     self.items = items
     self.nullThreshold = nullThreshold
     self.kind = kind
+    self.unit = unit
   }
 
   enum CodingKeys: String, CodingKey {
     case decimals
     case instructions
+    case integer
     case items
     case nullThreshold = "null_threshold"
     case kind = "type"
+    case unit
   }
 
   public enum Items: String, Codable, Hashable, Sendable {

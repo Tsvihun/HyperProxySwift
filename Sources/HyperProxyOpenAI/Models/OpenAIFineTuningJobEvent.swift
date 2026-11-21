@@ -24,7 +24,7 @@ public struct OpenAIFineTuningJobEvent: Codable, Sendable {
     id: String,
     level: OpenAIFineTuningJobEvent.Level,
     message: String,
-    object: OpenAIFineTuningJobEvent.Object,
+    object: OpenAIFineTuningJobEvent.Object = .fineTuningJobEvent,
     data: HyperProxyJSONValue? = nil,
     kind: OpenAIFineTuningJobEvent.Kind? = nil
   ) {

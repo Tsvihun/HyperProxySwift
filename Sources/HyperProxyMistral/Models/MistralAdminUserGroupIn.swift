@@ -13,21 +13,17 @@ import HyperProxyCore
 public struct MistralAdminUserGroupIn: Codable, Sendable {
   public var description: String?
   public var name: String
-  public var parentGroupIds: [String]?
 
   public init(
     name: String,
-    description: String? = nil,
-    parentGroupIds: [String]? = nil
+    description: String? = nil
   ) {
     self.description = description
     self.name = name
-    self.parentGroupIds = parentGroupIds
   }
 
   enum CodingKeys: String, CodingKey {
     case description
     case name
-    case parentGroupIds = "parent_group_ids"
   }
 }

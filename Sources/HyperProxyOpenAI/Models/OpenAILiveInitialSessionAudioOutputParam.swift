@@ -68,16 +68,25 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     public static var brise: Self { .variant(.brise) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var calandria: Self { .variant(.calandria) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var cedar: Self { .variant(.cedar) }
 
     /// Provider-native value without the schema union wrapper.
     public static var cinder: Self { .variant(.cinder) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var compas: Self { .variant(.compas) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var coral: Self { .variant(.coral) }
 
     /// Provider-native value without the schema union wrapper.
     public static var delta: Self { .variant(.delta) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var destello: Self { .variant(.destello) }
 
     /// Provider-native value without the schema union wrapper.
     public static var echo: Self { .variant(.echo) }
@@ -89,10 +98,19 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     public static var gleam: Self { .variant(.gleam) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var halo: Self { .variant(.halo) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var harema: Self { .variant(.harema) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var hornero: Self { .variant(.hornero) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var juni: Self { .variant(.juni) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var luciernaga: Self { .variant(.luciernaga) }
 
     /// Provider-native value without the schema union wrapper.
     public static var marin: Self { .variant(.marin) }
@@ -108,6 +126,9 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
 
     /// Provider-native value without the schema union wrapper.
     public static var nuri: Self { .variant(.nuri) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var pearl: Self { .variant(.pearl) }
 
     /// Provider-native value without the schema union wrapper.
     public static var quartz: Self { .variant(.quartz) }
@@ -151,20 +172,27 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
       case beacon
       case bossa
       case brise
+      case calandria
       case cedar
       case cinder
+      case compas
       case coral
       case delta
+      case destello
       case echo
       case flitz
       case gleam
+      case halo
       case harema
+      case hornero
       case juni
+      case luciernaga
       case marin
       case meridian
       case nira
       case noeul
       case nuri
+      case pearl
       case quartz
       case ripple
       case sage
@@ -192,24 +220,36 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           self = .bossa
         case "brise":
           self = .brise
+        case "calandria":
+          self = .calandria
         case "cedar":
           self = .cedar
         case "cinder":
           self = .cinder
+        case "compas":
+          self = .compas
         case "coral":
           self = .coral
         case "delta":
           self = .delta
+        case "destello":
+          self = .destello
         case "echo":
           self = .echo
         case "flitz":
           self = .flitz
         case "gleam":
           self = .gleam
+        case "halo":
+          self = .halo
         case "harema":
           self = .harema
+        case "hornero":
+          self = .hornero
         case "juni":
           self = .juni
+        case "luciernaga":
+          self = .luciernaga
         case "marin":
           self = .marin
         case "meridian":
@@ -220,6 +260,8 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           self = .noeul
         case "nuri":
           self = .nuri
+        case "pearl":
+          self = .pearl
         case "quartz":
           self = .quartz
         case "ripple":
@@ -261,24 +303,36 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           return "bossa"
         case .brise:
           return "brise"
+        case .calandria:
+          return "calandria"
         case .cedar:
           return "cedar"
         case .cinder:
           return "cinder"
+        case .compas:
+          return "compas"
         case .coral:
           return "coral"
         case .delta:
           return "delta"
+        case .destello:
+          return "destello"
         case .echo:
           return "echo"
         case .flitz:
           return "flitz"
         case .gleam:
           return "gleam"
+        case .halo:
+          return "halo"
         case .harema:
           return "harema"
+        case .hornero:
+          return "hornero"
         case .juni:
           return "juni"
+        case .luciernaga:
+          return "luciernaga"
         case .marin:
           return "marin"
         case .meridian:
@@ -289,6 +343,8 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           return "noeul"
         case .nuri:
           return "nuri"
+        case .pearl:
+          return "pearl"
         case .quartz:
           return "quartz"
         case .ripple:
@@ -335,20 +391,27 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
         case beacon = "beacon"
         case bossa = "bossa"
         case brise = "brise"
+        case calandria = "calandria"
         case cedar = "cedar"
         case cinder = "cinder"
+        case compas = "compas"
         case coral = "coral"
         case delta = "delta"
+        case destello = "destello"
         case echo = "echo"
         case flitz = "flitz"
         case gleam = "gleam"
+        case halo = "halo"
         case harema = "harema"
+        case hornero = "hornero"
         case juni = "juni"
+        case luciernaga = "luciernaga"
         case marin = "marin"
         case meridian = "meridian"
         case nira = "nira"
         case noeul = "noeul"
         case nuri = "nuri"
+        case pearl = "pearl"
         case quartz = "quartz"
         case ripple = "ripple"
         case sage = "sage"

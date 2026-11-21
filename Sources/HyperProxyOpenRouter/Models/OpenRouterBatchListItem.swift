@@ -20,6 +20,7 @@ public struct OpenRouterBatchListItem: Codable, Sendable {
   public var id: String
   public var model: String
   public var object: OpenRouterBatchListItem.Object
+  public var output: OpenRouterBatchOutputReference?
   public var provider: String
   public var requestCounts: OpenRouterBatchListItem.RequestCounts
   public var results: HyperProxyJSONNull
@@ -40,7 +41,8 @@ public struct OpenRouterBatchListItem: Codable, Sendable {
     requestCounts: OpenRouterBatchListItem.RequestCounts,
     results: HyperProxyJSONNull,
     status: OpenRouterBatchListItem.Status,
-    usage: OpenRouterBatchListItem.Usage?
+    usage: OpenRouterBatchListItem.Usage?,
+    output: OpenRouterBatchOutputReference? = nil
   ) {
     self.completionWindow = completionWindow
     self.createdAt = createdAt
@@ -51,6 +53,7 @@ public struct OpenRouterBatchListItem: Codable, Sendable {
     self.id = id
     self.model = model
     self.object = object
+    self.output = output
     self.provider = provider
     self.requestCounts = requestCounts
     self.results = results
@@ -68,6 +71,7 @@ public struct OpenRouterBatchListItem: Codable, Sendable {
     case id
     case model
     case object
+    case output
     case provider
     case requestCounts = "request_counts"
     case results

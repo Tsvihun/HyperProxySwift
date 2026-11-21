@@ -17,7 +17,7 @@ public struct OpenAIBetaResponseReasoningTextDoneEvent: Codable, Sendable {
   public var outputIndex: Int
   public var sequenceNumber: Int
   public var text: String
-  public var kind: OpenAIBetaResponseReasoningTextDoneEventKind
+  public var kind: OpenAIResponseReasoningTextDoneKind
 
   public init(
     contentIndex: Int,
@@ -25,7 +25,7 @@ public struct OpenAIBetaResponseReasoningTextDoneEvent: Codable, Sendable {
     outputIndex: Int,
     sequenceNumber: Int,
     text: String,
-    kind: OpenAIBetaResponseReasoningTextDoneEventKind,
+    kind: OpenAIResponseReasoningTextDoneKind = .responseReasoningTextDone,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

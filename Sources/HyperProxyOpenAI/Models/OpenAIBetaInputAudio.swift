@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIBetaInputAudio: Codable, Sendable {
   public var inputAudio: OpenAIBetaInputAudio.InputAudio
-  public var kind: OpenAIBetaInputAudio.Kind
+  public var kind: OpenAIInputAudioKind
 
   public init(
     inputAudio: OpenAIBetaInputAudio.InputAudio,
-    kind: OpenAIBetaInputAudio.Kind
+    kind: OpenAIInputAudioKind = .inputAudio
   ) {
     self.inputAudio = inputAudio
     self.kind = kind
@@ -48,9 +48,5 @@ public struct OpenAIBetaInputAudio: Codable, Sendable {
       case mp3 = "mp3"
       case wav = "wav"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputAudio = "input_audio"
   }
 }

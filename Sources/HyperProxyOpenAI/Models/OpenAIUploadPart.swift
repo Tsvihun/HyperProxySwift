@@ -19,8 +19,8 @@ public struct OpenAIUploadPart: Codable, Sendable {
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAIUploadPart.Object,
-    uploadId: String
+    uploadId: String,
+    object: OpenAIUploadPart.Object = .uploadPart
   ) {
     self.createdAt = createdAt
     self.id = id

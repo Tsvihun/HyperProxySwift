@@ -17,7 +17,7 @@ public struct OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDelta: C
   public var itemId: String
   public var outputIndex: Int
   public var responseId: String
-  public var kind: OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDelta.Kind
+  public var kind: OpenAIResponseFunctionCallArgumentsDeltaKind
 
   public init(
     callId: String,
@@ -26,7 +26,7 @@ public struct OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDelta: C
     itemId: String,
     outputIndex: Int,
     responseId: String,
-    kind: OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDelta.Kind
+    kind: OpenAIResponseFunctionCallArgumentsDeltaKind = .responseFunctionCallArgumentsDelta
   ) {
     self.callId = callId
     self.delta = delta
@@ -45,11 +45,5 @@ public struct OpenAIRealtimeBetaServerEventResponseFunctionCallArgumentsDelta: C
     case outputIndex = "output_index"
     case responseId = "response_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case responseFunctionCallArgumentsDelta = "response.function_call_arguments.delta"
   }
 }

@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct MistralConnectionPreference: Codable, Sendable {
   public var consumerType: MistralConsumerType?
+  public var httpProxyEnabled: Bool?
   public var isDefault: Bool?
   public var name: String?
   public var toolConfiguration: MistralToolExecutionConfiguration
@@ -19,10 +20,12 @@ public struct MistralConnectionPreference: Codable, Sendable {
   public init(
     toolConfiguration: MistralToolExecutionConfiguration,
     consumerType: MistralConsumerType? = nil,
+    httpProxyEnabled: Bool? = nil,
     isDefault: Bool? = nil,
     name: String? = nil
   ) {
     self.consumerType = consumerType
+    self.httpProxyEnabled = httpProxyEnabled
     self.isDefault = isDefault
     self.name = name
     self.toolConfiguration = toolConfiguration
@@ -30,6 +33,7 @@ public struct MistralConnectionPreference: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case consumerType = "consumer_type"
+    case httpProxyEnabled = "http_proxy_enabled"
     case isDefault = "is_default"
     case name
     case toolConfiguration = "tool_configuration"

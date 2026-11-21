@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct MistralAudioAgentSessionSummary: Codable, Sendable {
   public var agentId: String
+  public var bridgeMetadata: MistralAmazonConnectContact?
   public var duration: Int?
   public var id: String
   public var phoneNumberId: String?
@@ -20,11 +21,13 @@ public struct MistralAudioAgentSessionSummary: Codable, Sendable {
   public init(
     agentId: String,
     id: String,
+    bridgeMetadata: MistralAmazonConnectContact? = nil,
     duration: Int? = nil,
     phoneNumberId: String? = nil,
     startedAt: String? = nil
   ) {
     self.agentId = agentId
+    self.bridgeMetadata = bridgeMetadata
     self.duration = duration
     self.id = id
     self.phoneNumberId = phoneNumberId
@@ -33,6 +36,7 @@ public struct MistralAudioAgentSessionSummary: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case agentId = "agent_id"
+    case bridgeMetadata = "bridge_metadata"
     case duration
     case id
     case phoneNumberId = "phone_number_id"

@@ -14,6 +14,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel: Codable, Sen
   public var accessInfo: ElevenLabsResourceAccessInfo
   public var autoSyncInfo: ElevenLabsAutoSyncInfo?
   public var childrenCount: Int
+  public var chunkingOverride: ElevenLabsChunkingOverride?
   public var dependentAgents:
     [ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel.DependentAgentsElement]
   public var documentCount: Int
@@ -38,6 +39,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel: Codable, Sen
     supportedUsages: [ElevenLabsDocumentUsageModeEnum],
     kind: ElevenLabsFolderKind = .folder,
     autoSyncInfo: ElevenLabsAutoSyncInfo? = nil,
+    chunkingOverride: ElevenLabsChunkingOverride? = nil,
     externalSyncInfo: ElevenLabsExternalFolderSyncInfo? = nil,
     folderParentId: String? = nil,
     folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil,
@@ -46,6 +48,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel: Codable, Sen
     self.accessInfo = accessInfo
     self.autoSyncInfo = autoSyncInfo
     self.childrenCount = childrenCount
+    self.chunkingOverride = chunkingOverride
     self.dependentAgents = dependentAgents
     self.documentCount = documentCount
     self.externalSyncInfo = externalSyncInfo
@@ -63,6 +66,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel: Codable, Sen
     case accessInfo = "access_info"
     case autoSyncInfo = "auto_sync_info"
     case childrenCount = "children_count"
+    case chunkingOverride = "chunking_override"
     case dependentAgents = "dependent_agents"
     case documentCount = "document_count"
     case externalSyncInfo = "external_sync_info"

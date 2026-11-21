@@ -139,6 +139,11 @@ public struct MistralAdminWorkspaceMemberSingleIN: Codable, Sendable {
     }
 
     /// Provider-native value without the schema union wrapper.
+    public static var value24b51cb8_72fe411c8652C719c7270ca2: Self {
+      .staticWorkspaceRoles(.value24b51cb8_72fe411c8652C719c7270ca2)
+    }
+
+    /// Provider-native value without the schema union wrapper.
     public static var value7e69e493Caf6_4671Af60_84951754d9fc: Self {
       .staticWorkspaceRoles(.value7e69e493Caf6_4671Af60_84951754d9fc)
     }

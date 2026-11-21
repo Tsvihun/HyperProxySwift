@@ -18,7 +18,7 @@ public struct OpenAIDeletedWebhookEndpointResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedWebhookEndpointResource.Object
+    object: OpenAIDeletedWebhookEndpointResource.Object = .webhookEndpointDeleted
   ) {
     self.deleted = deleted
     self.id = id

@@ -43,8 +43,14 @@ public enum DeepSeekOperation: String, HyperProxyCatalogOperation {
   case responsesCreate = "responses.create"
   /// `GET user/balance`
   case balanceRetrieve = "balance.retrieve"
+  /// `POST v1/tools/asr`
+  case toolsAsr = "tools.asr"
   /// `POST v1/tools/fetch`
   case toolsFetch = "tools.fetch"
+  /// `POST v1/tools/ocr`
+  case toolsOcr = "tools.ocr"
   /// `POST v1/tools/search`
   case toolsSearch = "tools.search"
+  /// `POST v1/tools/tts`
+  case toolsTts = "tools.tts"
 }

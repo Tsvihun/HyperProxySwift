@@ -14,6 +14,7 @@ public struct MistralWorkflowsWorkerSpecUpdate: Codable, Sendable {
   public var archiveId: String?
   public var backendSpec: MistralDeploymentMistralCloudBackendSpec?
   public var githubUrl: String?
+  public var repositoryUrl: String?
   public var requestedRoles: [String]?
   public var revision: String?
 
@@ -21,12 +22,14 @@ public struct MistralWorkflowsWorkerSpecUpdate: Codable, Sendable {
     archiveId: String? = nil,
     backendSpec: MistralDeploymentMistralCloudBackendSpec? = nil,
     githubUrl: String? = nil,
+    repositoryUrl: String? = nil,
     requestedRoles: [String]? = nil,
     revision: String? = nil
   ) {
     self.archiveId = archiveId
     self.backendSpec = backendSpec
     self.githubUrl = githubUrl
+    self.repositoryUrl = repositoryUrl
     self.requestedRoles = requestedRoles
     self.revision = revision
   }
@@ -35,6 +38,7 @@ public struct MistralWorkflowsWorkerSpecUpdate: Codable, Sendable {
     case archiveId = "archive_id"
     case backendSpec = "backend_spec"
     case githubUrl = "github_url"
+    case repositoryUrl = "repository_url"
     case requestedRoles = "requested_roles"
     case revision
   }

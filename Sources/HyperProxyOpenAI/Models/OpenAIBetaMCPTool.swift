@@ -22,11 +22,11 @@ public struct OpenAIBetaMCPTool: Codable, Sendable {
   public var serverLabel: String
   public var serverUrl: String?
   public var tunnelId: String?
-  public var kind: OpenAIBetaMCPTool.Kind
+  public var kind: OpenAIMcpKind
 
   public init(
     serverLabel: String,
-    kind: OpenAIBetaMCPTool.Kind,
+    kind: OpenAIMcpKind = .mcp,
     allowedCallers: [OpenAIBetaCallableToolAllowedCaller]? = nil,
     allowedTools: OpenAIBetaMCPToolAllowedToolsVariant? = nil,
     authorization: String? = nil,
@@ -76,9 +76,5 @@ public struct OpenAIBetaMCPTool: Codable, Sendable {
     case connectorOutlookcalendar = "connector_outlookcalendar"
     case connectorOutlookemail = "connector_outlookemail"
     case connectorSharepoint = "connector_sharepoint"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcp = "mcp"
   }
 }

@@ -90,18 +90,26 @@ public struct OpenRouterObservabilityOtelCollectorDestination: Codable, Sendable
   public struct Config: Codable, Sendable {
     public var endpoint: String
     public var headers: [String: String]?
+    public var metricsEndpoint: String?
+    public var shouldSendMetrics: Bool?
 
     public init(
       endpoint: String,
-      headers: [String: String]? = nil
+      headers: [String: String]? = nil,
+      metricsEndpoint: String? = nil,
+      shouldSendMetrics: Bool? = nil
     ) {
       self.endpoint = endpoint
       self.headers = headers
+      self.metricsEndpoint = metricsEndpoint
+      self.shouldSendMetrics = shouldSendMetrics
     }
 
     enum CodingKeys: String, CodingKey {
       case endpoint
       case headers
+      case metricsEndpoint
+      case shouldSendMetrics
     }
   }
 
