@@ -17,14 +17,14 @@ public struct OpenAIBrowserAuthenticationHistoryRequestKindResourceBrowserAuthen
   public var fields: [OpenAIBrowserAuthenticationFieldResource]
   public var options: [OpenAIBrowserAuthenticationOptionResource]
   public var reason: String
-  public var kind: OpenAIBrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.Kind
+  public var kind: OpenAIBrowserAuthenticationKind
 
   public init(
     credentialOrigin: String,
     fields: [OpenAIBrowserAuthenticationFieldResource],
     options: [OpenAIBrowserAuthenticationOptionResource],
     reason: String,
-    kind: OpenAIBrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.Kind
+    kind: OpenAIBrowserAuthenticationKind = .browserAuthentication
   ) {
     self.credentialOrigin = credentialOrigin
     self.fields = fields
@@ -39,11 +39,5 @@ public struct OpenAIBrowserAuthenticationHistoryRequestKindResourceBrowserAuthen
     case options
     case reason
     case kind = "type"
-  }
-
-  public enum Kind: String,
-    Codable, Hashable, Sendable
-  {
-    case browserAuthentication = "browser_authentication"
   }
 }

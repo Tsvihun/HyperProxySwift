@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct ElevenLabsWhatsAppTemplateDocumentParam: Codable, Sendable {
   public var document: ElevenLabsWhatsAppTemplateDocumentParamDetails
-  public var kind: ElevenLabsWhatsAppTemplateDocumentParam.Kind?
+  public var kind: ElevenLabsDocumentKind?
 
   public init(
     document: ElevenLabsWhatsAppTemplateDocumentParamDetails,
-    kind: ElevenLabsWhatsAppTemplateDocumentParam.Kind? = nil
+    kind: ElevenLabsDocumentKind? = nil
   ) {
     self.document = document
     self.kind = kind
@@ -25,9 +25,5 @@ public struct ElevenLabsWhatsAppTemplateDocumentParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case document
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case document = "document"
   }
 }

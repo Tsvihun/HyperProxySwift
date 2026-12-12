@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct OpenAIProjectApiKey: Codable, Sendable {
   public var createdAt: Int
+  public var deletedAt: OpenAIDeletedAt?
   public var expiresAt: Int?
   public var id: String
   public var lastUsedAt: Int?
@@ -20,6 +21,8 @@ public struct OpenAIProjectApiKey: Codable, Sendable {
   public var owner: OpenAIProjectApiKey.Owner
   public var ownerProjectAccess: OpenAIProjectApiKey.OwnerProjectAccess
   public var redactedValue: String
+  public var spendLimit: OpenAISpendLimit?
+  public var status: OpenAIProjectApiKeyStatus
 
   public init(
     createdAt: Int,
@@ -29,10 +32,14 @@ public struct OpenAIProjectApiKey: Codable, Sendable {
     owner: OpenAIProjectApiKey.Owner,
     ownerProjectAccess: OpenAIProjectApiKey.OwnerProjectAccess,
     redactedValue: String,
+    status: OpenAIProjectApiKeyStatus,
     object: OpenAIProjectApiKey.Object = .organizationProjectApiKey,
-    expiresAt: Int? = nil
+    deletedAt: OpenAIDeletedAt? = nil,
+    expiresAt: Int? = nil,
+    spendLimit: OpenAISpendLimit? = nil
   ) {
     self.createdAt = createdAt
+    self.deletedAt = deletedAt
     self.expiresAt = expiresAt
     self.id = id
     self.lastUsedAt = lastUsedAt
@@ -41,10 +48,13 @@ public struct OpenAIProjectApiKey: Codable, Sendable {
     self.owner = owner
     self.ownerProjectAccess = ownerProjectAccess
     self.redactedValue = redactedValue
+    self.spendLimit = spendLimit
+    self.status = status
   }
 
   enum CodingKeys: String, CodingKey {
     case createdAt = "created_at"
+    case deletedAt = "deleted_at"
     case expiresAt = "expires_at"
     case id
     case lastUsedAt = "last_used_at"
@@ -53,6 +63,8 @@ public struct OpenAIProjectApiKey: Codable, Sendable {
     case owner
     case ownerProjectAccess = "owner_project_access"
     case redactedValue = "redacted_value"
+    case spendLimit = "spend_limit"
+    case status
   }
 
   public enum Object: String, Codable, Hashable, Sendable {

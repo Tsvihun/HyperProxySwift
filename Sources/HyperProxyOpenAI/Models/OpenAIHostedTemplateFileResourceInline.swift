@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIHostedTemplateFileResourceInline: Codable, Sendable {
   public var path: String
   public var sizeBytes: Int64
-  public var kind: OpenAIHostedTemplateFileResourceInline.Kind
+  public var kind: OpenAIInlineKind
 
   public init(
     path: String,
     sizeBytes: Int64,
-    kind: OpenAIHostedTemplateFileResourceInline.Kind
+    kind: OpenAIInlineKind = .inline
   ) {
     self.path = path
     self.sizeBytes = sizeBytes
@@ -29,9 +29,5 @@ public struct OpenAIHostedTemplateFileResourceInline: Codable, Sendable {
     case path
     case sizeBytes = "size_bytes"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inline = "inline"
   }
 }

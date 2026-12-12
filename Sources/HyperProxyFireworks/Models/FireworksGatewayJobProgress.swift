@@ -15,6 +15,7 @@ public struct FireworksGatewayJobProgress: Codable, Sendable {
   public var epoch: Int?
   public var failedRequests: Int?
   public var inputTokens: Int?
+  public var lengthCappedRequests: Int?
   public var outputRows: Int?
   public var outputTokens: Int?
   public var percent: Int?
@@ -27,6 +28,7 @@ public struct FireworksGatewayJobProgress: Codable, Sendable {
     epoch: Int? = nil,
     failedRequests: Int? = nil,
     inputTokens: Int? = nil,
+    lengthCappedRequests: Int? = nil,
     outputRows: Int? = nil,
     outputTokens: Int? = nil,
     percent: Int? = nil,
@@ -38,6 +40,7 @@ public struct FireworksGatewayJobProgress: Codable, Sendable {
     self.epoch = epoch
     self.failedRequests = failedRequests
     self.inputTokens = inputTokens
+    self.lengthCappedRequests = lengthCappedRequests
     self.outputRows = outputRows
     self.outputTokens = outputTokens
     self.percent = percent
@@ -51,6 +54,7 @@ public struct FireworksGatewayJobProgress: Codable, Sendable {
     case epoch
     case failedRequests
     case inputTokens
+    case lengthCappedRequests
     case outputRows
     case outputTokens
     case percent

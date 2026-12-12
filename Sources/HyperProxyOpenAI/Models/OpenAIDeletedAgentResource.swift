@@ -18,7 +18,7 @@ public struct OpenAIDeletedAgentResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedAgentResource.Object
+    object: OpenAIDeletedAgentResource.Object = .agentDeleted
   ) {
     self.deleted = deleted
     self.id = id

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIVoiceConsentDeletedResource: Codable, Sendable {
   public var deleted: Bool
   public var id: String
-  public var object: OpenAIVoiceConsentDeletedResource.Object
+  public var object: OpenAIAudioVoiceConsentObject
 
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIVoiceConsentDeletedResource.Object
+    object: OpenAIAudioVoiceConsentObject = .audioVoiceConsent
   ) {
     self.deleted = deleted
     self.id = id
@@ -29,9 +29,5 @@ public struct OpenAIVoiceConsentDeletedResource: Codable, Sendable {
     case deleted
     case id
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case audioVoiceConsent = "audio.voice_consent"
   }
 }

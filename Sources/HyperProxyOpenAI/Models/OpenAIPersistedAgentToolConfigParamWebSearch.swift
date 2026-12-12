@@ -15,10 +15,10 @@ public struct OpenAIPersistedAgentToolConfigParamWebSearch: Codable, Sendable {
   public var contextSize: OpenAIWebSearchContextSizeParam?
   public var location: OpenAIWebSearchLocationParam?
   public var mode: OpenAIWebSearchModeParam?
-  public var kind: OpenAIPersistedAgentToolConfigParamWebSearch.Kind
+  public var kind: OpenAIWebSearchKind
 
   public init(
-    kind: OpenAIPersistedAgentToolConfigParamWebSearch.Kind,
+    kind: OpenAIWebSearchKind = .webSearch,
     allowedDomains: [String]? = nil,
     contextSize: OpenAIWebSearchContextSizeParam? = nil,
     location: OpenAIWebSearchLocationParam? = nil,
@@ -37,9 +37,5 @@ public struct OpenAIPersistedAgentToolConfigParamWebSearch: Codable, Sendable {
     case location
     case mode
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case webSearch = "web_search"
   }
 }

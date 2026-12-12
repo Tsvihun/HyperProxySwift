@@ -29,6 +29,8 @@ public enum ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelOu
   case playDtmfResultErrorModel(ElevenLabsPlayDTMFResultErrorModel)
   case voiceMailDetectionResultSuccessModel(ElevenLabsVoiceMailDetectionResultSuccessModel)
   case testToolResultModel(ElevenLabsTestToolResultModel)
+  case updateStateToolSuccessModelOutput(ElevenLabsUpdateStateToolSuccessModelOutput)
+  case updateStateToolErrorModelOutput(ElevenLabsUpdateStateToolErrorModelOutput)
   case knowledgeBaseRagToolResultModel(ElevenLabsKnowledgeBaseRagToolResultModel)
   case knowledgeBaseToolResultModel(ElevenLabsKnowledgeBaseToolResultModel)
   case startProcedureToolResultSuccessModel(ElevenLabsStartProcedureToolResultSuccessModel)
@@ -98,6 +100,14 @@ public enum ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelOu
       self = .testToolResultModel(value)
       return
     }
+    if let value = try? container.decode(ElevenLabsUpdateStateToolSuccessModelOutput.self) {
+      self = .updateStateToolSuccessModelOutput(value)
+      return
+    }
+    if let value = try? container.decode(ElevenLabsUpdateStateToolErrorModelOutput.self) {
+      self = .updateStateToolErrorModelOutput(value)
+      return
+    }
     if let value = try? container.decode(ElevenLabsKnowledgeBaseRagToolResultModel.self) {
       self = .knowledgeBaseRagToolResultModel(value)
       return
@@ -155,6 +165,10 @@ public enum ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelOu
     case .voiceMailDetectionResultSuccessModel(let value):
       try container.encode(value)
     case .testToolResultModel(let value):
+      try container.encode(value)
+    case .updateStateToolSuccessModelOutput(let value):
+      try container.encode(value)
+    case .updateStateToolErrorModelOutput(let value):
       try container.encode(value)
     case .knowledgeBaseRagToolResultModel(let value):
       try container.encode(value)

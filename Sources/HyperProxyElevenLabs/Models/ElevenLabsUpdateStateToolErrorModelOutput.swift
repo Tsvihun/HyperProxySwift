@@ -1,0 +1,33 @@
+//
+//  ElevenLabsUpdateStateToolErrorModelOutput.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public struct ElevenLabsUpdateStateToolErrorModelOutput: Codable, Sendable {
+  public var error: String
+  public var resultType: ElevenLabsUpdateStateErrorResultType
+  public var status: ElevenLabsErrorStatus
+
+  public init(
+    error: String,
+    resultType: ElevenLabsUpdateStateErrorResultType = .updateStateError,
+    status: ElevenLabsErrorStatus = .error
+  ) {
+    self.error = error
+    self.resultType = resultType
+    self.status = status
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case error
+    case resultType = "result_type"
+    case status
+  }
+}

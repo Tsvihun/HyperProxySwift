@@ -20,6 +20,8 @@ public enum PerplexityTool: Codable, Sendable {
   case sandboxTool(PerplexitySandboxTool)
   case mcpTool(PerplexityMcpTool)
   case connectorTool(PerplexityConnectorTool)
+  case programmaticToolCallingTool(PerplexityProgrammaticToolCallingTool)
+  case browserTool(PerplexityBrowserTool)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -55,7 +57,15 @@ public enum PerplexityTool: Codable, Sendable {
       self = .mcpTool(value)
       return
     }
-    self = .connectorTool(try container.decode(PerplexityConnectorTool.self))
+    if let value = try? container.decode(PerplexityConnectorTool.self) {
+      self = .connectorTool(value)
+      return
+    }
+    if let value = try? container.decode(PerplexityProgrammaticToolCallingTool.self) {
+      self = .programmaticToolCallingTool(value)
+      return
+    }
+    self = .browserTool(try container.decode(PerplexityBrowserTool.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -78,6 +88,10 @@ public enum PerplexityTool: Codable, Sendable {
     case .mcpTool(let value):
       try container.encode(value)
     case .connectorTool(let value):
+      try container.encode(value)
+    case .programmaticToolCallingTool(let value):
+      try container.encode(value)
+    case .browserTool(let value):
       try container.encode(value)
     }
   }

@@ -15,13 +15,13 @@ public struct OpenAIComputerScreenshotContent: Codable, Sendable {
   public var fileId: String?
   public var imageUrl: String?
   public var promptCacheBreakpoint: OpenAIPromptCacheBreakpointConfig?
-  public var kind: OpenAIComputerScreenshotContent.Kind
+  public var kind: OpenAIComputerScreenshotKind
 
   public init(
     detail: OpenAIImageDetail,
     fileId: String?,
     imageUrl: String?,
-    kind: OpenAIComputerScreenshotContent.Kind,
+    kind: OpenAIComputerScreenshotKind = .computerScreenshot,
     promptCacheBreakpoint: OpenAIPromptCacheBreakpointConfig? = nil
   ) {
     self.detail = detail
@@ -37,9 +37,5 @@ public struct OpenAIComputerScreenshotContent: Codable, Sendable {
     case imageUrl = "image_url"
     case promptCacheBreakpoint = "prompt_cache_breakpoint"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case computerScreenshot = "computer_screenshot"
   }
 }

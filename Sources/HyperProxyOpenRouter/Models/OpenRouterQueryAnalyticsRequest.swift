@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterQueryAnalyticsRequest: Codable, Sendable {
+  public var apiKeyTagKey: String?
   public var classifierDimensions: OpenRouterQueryAnalyticsRequest.ClassifierDimensions?
   public var classifierFilters: OpenRouterQueryAnalyticsRequest.ClassifierFilters?
   public var dimensions: [String]?
@@ -24,6 +25,7 @@ public struct OpenRouterQueryAnalyticsRequest: Codable, Sendable {
 
   public init(
     metrics: [String],
+    apiKeyTagKey: String? = nil,
     classifierDimensions: OpenRouterQueryAnalyticsRequest.ClassifierDimensions? = nil,
     classifierFilters: OpenRouterQueryAnalyticsRequest.ClassifierFilters? = nil,
     dimensions: [String]? = nil,
@@ -34,6 +36,7 @@ public struct OpenRouterQueryAnalyticsRequest: Codable, Sendable {
     orderBy: OpenRouterQueryAnalyticsRequest.OrderBy? = nil,
     timeRange: OpenRouterQueryAnalyticsRequest.TimeRange? = nil
   ) {
+    self.apiKeyTagKey = apiKeyTagKey
     self.classifierDimensions = classifierDimensions
     self.classifierFilters = classifierFilters
     self.dimensions = dimensions
@@ -47,6 +50,7 @@ public struct OpenRouterQueryAnalyticsRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case apiKeyTagKey = "api_key_tag_key"
     case classifierDimensions = "classifier_dimensions"
     case classifierFilters = "classifier_filters"
     case dimensions

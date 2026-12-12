@@ -23,7 +23,7 @@ public struct OpenAISessionEventAgentSessionTurnInProgress: Codable, Sendable {
     sessionId: String,
     turn: OpenAITurnResource,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnInProgress.Kind,
+    kind: OpenAISessionEventAgentSessionTurnInProgress.Kind = .agentSessionTurnInProgress,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId

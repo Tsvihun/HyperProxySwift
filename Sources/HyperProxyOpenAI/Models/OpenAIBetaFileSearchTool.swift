@@ -14,12 +14,12 @@ public struct OpenAIBetaFileSearchTool: Codable, Sendable {
   public var filters: OpenAIBetaFilters?
   public var maxNumResults: Int?
   public var rankingOptions: OpenAIBetaRankingOptions?
-  public var kind: OpenAIBetaFileSearchTool.Kind
+  public var kind: OpenAIFileSearchKind
   public var vectorStoreIds: [String]
 
   public init(
-    kind: OpenAIBetaFileSearchTool.Kind,
     vectorStoreIds: [String],
+    kind: OpenAIFileSearchKind = .fileSearch,
     filters: OpenAIBetaFilters? = nil,
     maxNumResults: Int? = nil,
     rankingOptions: OpenAIBetaRankingOptions? = nil
@@ -37,9 +37,5 @@ public struct OpenAIBetaFileSearchTool: Codable, Sendable {
     case rankingOptions = "ranking_options"
     case kind = "type"
     case vectorStoreIds = "vector_store_ids"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileSearch = "file_search"
   }
 }

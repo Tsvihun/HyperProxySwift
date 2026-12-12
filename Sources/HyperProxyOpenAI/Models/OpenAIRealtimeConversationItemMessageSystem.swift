@@ -45,11 +45,11 @@ public struct OpenAIRealtimeConversationItemMessageSystem: Codable, Sendable {
 
   public struct ContentElement: Codable, Sendable {
     public var text: String?
-    public var kind: OpenAIRealtimeConversationItemMessageSystem.ContentElement.Kind?
+    public var kind: OpenAIInputTextKind?
 
     public init(
       text: String? = nil,
-      kind: OpenAIRealtimeConversationItemMessageSystem.ContentElement.Kind? = nil
+      kind: OpenAIInputTextKind? = nil
     ) {
       self.text = text
       self.kind = kind
@@ -58,10 +58,6 @@ public struct OpenAIRealtimeConversationItemMessageSystem: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case text
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case inputText = "input_text"
     }
   }
 

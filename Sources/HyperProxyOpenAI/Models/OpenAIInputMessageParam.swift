@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct OpenAIInputMessageParam: Codable, Sendable {
   public var content: [OpenAIInputContentParam]
-  public var role: OpenAIInputMessageParam.Role
-  public var kind: OpenAIInputMessageParam.Kind?
+  public var role: OpenAIUserRole
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: [OpenAIInputContentParam],
-    role: OpenAIInputMessageParam.Role,
-    kind: OpenAIInputMessageParam.Kind? = nil
+    role: OpenAIUserRole = .user,
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.role = role
@@ -29,13 +29,5 @@ public struct OpenAIInputMessageParam: Codable, Sendable {
     case content
     case role
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case user = "user"
   }
 }

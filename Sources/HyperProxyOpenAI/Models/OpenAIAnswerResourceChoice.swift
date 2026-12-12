@@ -15,14 +15,14 @@ public struct OpenAIAnswerResourceChoice: Codable, Sendable {
   public var confidence: Double
   public var name: String
   public var probabilities: [OpenAIChoiceProbabilityResource]
-  public var kind: OpenAIAnswerResourceChoice.Kind
+  public var kind: OpenAIChoiceKind
 
   public init(
     choice: OpenAIChoiceValueResource,
     confidence: Double,
     name: String,
     probabilities: [OpenAIChoiceProbabilityResource],
-    kind: OpenAIAnswerResourceChoice.Kind
+    kind: OpenAIChoiceKind = .choice
   ) {
     self.choice = choice
     self.confidence = confidence
@@ -37,9 +37,5 @@ public struct OpenAIAnswerResourceChoice: Codable, Sendable {
     case name
     case probabilities
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case choice = "choice"
   }
 }

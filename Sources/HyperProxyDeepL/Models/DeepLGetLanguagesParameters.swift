@@ -40,5 +40,6 @@ public struct DeepLGetLanguagesParameters: Codable, Sendable {
     case write = "write"
     case styleRules = "style_rules"
     case translationMemory = "translation_memory"
+    case exampleDocuments = "example_documents"
   }
 }

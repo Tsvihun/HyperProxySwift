@@ -15,14 +15,14 @@ public struct OpenAIProgram: Codable, Sendable {
   public var code: String
   public var fingerprint: String
   public var id: String
-  public var kind: OpenAIProgram.Kind
+  public var kind: OpenAIProgramKind
 
   public init(
     callId: String,
     code: String,
     fingerprint: String,
     id: String,
-    kind: OpenAIProgram.Kind
+    kind: OpenAIProgramKind = .program
   ) {
     self.callId = callId
     self.code = code
@@ -37,9 +37,5 @@ public struct OpenAIProgram: Codable, Sendable {
     case fingerprint
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case program = "program"
   }
 }

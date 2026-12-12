@@ -137,6 +137,66 @@ extension HyperProxyProviderService where Operation == OpenAIOperation {
   public var createAgentEnvironmentFile: HyperProxyProviderCall<OpenAIOperation> {
     self.call(.createAgentEnvironmentFile)
   }
+  /// `GET v1/agents/history_stores`
+  public var listHistoryStores: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.listHistoryStores)
+  }
+  /// `POST v1/agents/history_stores`
+  public var createHistoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.createHistoryStore)
+  }
+  /// `DELETE v1/agents/history_stores/{store_id}`
+  public var deleteHistoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.deleteHistoryStore)
+  }
+  /// `GET v1/agents/history_stores/{store_id}`
+  public var retrieveHistoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.retrieveHistoryStore)
+  }
+  /// `POST v1/agents/history_stores/{store_id}`
+  public var updateHistoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.updateHistoryStore)
+  }
+  /// `GET v1/agents/history_stores/{store_id}/sessions`
+  public var listHistoryStoreSessions: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.listHistoryStoreSessions)
+  }
+  /// `GET v1/agents/memory_stores`
+  public var listMemoryStores: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.listMemoryStores)
+  }
+  /// `POST v1/agents/memory_stores`
+  public var createMemoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.createMemoryStore)
+  }
+  /// `GET v1/agents/memory_stores/{store_id}`
+  public var retrieveMemoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.retrieveMemoryStore)
+  }
+  /// `POST v1/agents/memory_stores/{store_id}`
+  public var updateMemoryStore: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.updateMemoryStore)
+  }
+  /// `GET v1/agents/memory_stores/{store_id}/notes`
+  public var listMemoryNotes: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.listMemoryNotes)
+  }
+  /// `POST v1/agents/memory_stores/{store_id}/notes`
+  public var createMemoryNote: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.createMemoryNote)
+  }
+  /// `DELETE v1/agents/memory_stores/{store_id}/notes/{note_id}`
+  public var deleteMemoryNote: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.deleteMemoryNote)
+  }
+  /// `GET v1/agents/memory_stores/{store_id}/notes/{note_id}`
+  public var retrieveMemoryNote: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.retrieveMemoryNote)
+  }
+  /// `POST v1/agents/memory_stores/{store_id}/notes/{note_id}`
+  public var updateMemoryNote: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.updateMemoryNote)
+  }
   /// `GET v1/agents/sessions`
   public var listAgentSessions: HyperProxyProviderCall<OpenAIOperation> {
     self.call(.listAgentSessions)

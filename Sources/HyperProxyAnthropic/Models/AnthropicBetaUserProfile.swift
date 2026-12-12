@@ -11,40 +11,43 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaUserProfile: Codable, Sendable {
-  public var accessType: AnthropicBetaUserProfile.AccessType?
+  public var accessType: AnthropicBetaUserProfile.AccessType
   public var createdAt: String
-  public var externalId: String?
-  public var externalUserDetails: AnthropicBetaUserProfileExternalUserDetails?
-  public var externalUserOnboardedAt: String?
+  public var enforcementActions: [AnthropicBetaUserProfileEnforcementAction]
+  public var enforcementStatus: AnthropicBetaUserProfileEnforcementStatus
+  public var externalUserDetails: AnthropicBetaUserProfileExternalUserDetails
   public var id: String
   public var metadata: [String: String]
   public var name: String?
-  public var trustGrants: [String: AnthropicBetaUserProfileTrustGrant]
+  public var policyAttestations: [String: AnthropicBetaUserProfilePolicyAttestation]
+  public var programs: AnthropicBetaUserProfilePrograms
   public var kind: AnthropicBetaUserProfile.Kind
   public var updatedAt: String
 
   public init(
+    accessType: AnthropicBetaUserProfile.AccessType,
     createdAt: String,
+    enforcementActions: [AnthropicBetaUserProfileEnforcementAction],
+    enforcementStatus: AnthropicBetaUserProfileEnforcementStatus,
+    externalUserDetails: AnthropicBetaUserProfileExternalUserDetails,
     id: String,
     metadata: [String: String],
-    trustGrants: [String: AnthropicBetaUserProfileTrustGrant],
+    policyAttestations: [String: AnthropicBetaUserProfilePolicyAttestation],
+    programs: AnthropicBetaUserProfilePrograms,
     kind: AnthropicBetaUserProfile.Kind,
     updatedAt: String,
-    accessType: AnthropicBetaUserProfile.AccessType? = nil,
-    externalId: String? = nil,
-    externalUserDetails: AnthropicBetaUserProfileExternalUserDetails? = nil,
-    externalUserOnboardedAt: String? = nil,
     name: String? = nil
   ) {
     self.accessType = accessType
     self.createdAt = createdAt
-    self.externalId = externalId
+    self.enforcementActions = enforcementActions
+    self.enforcementStatus = enforcementStatus
     self.externalUserDetails = externalUserDetails
-    self.externalUserOnboardedAt = externalUserOnboardedAt
     self.id = id
     self.metadata = metadata
     self.name = name
-    self.trustGrants = trustGrants
+    self.policyAttestations = policyAttestations
+    self.programs = programs
     self.kind = kind
     self.updatedAt = updatedAt
   }
@@ -52,13 +55,14 @@ public struct AnthropicBetaUserProfile: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case accessType = "access_type"
     case createdAt = "created_at"
-    case externalId = "external_id"
+    case enforcementActions = "enforcement_actions"
+    case enforcementStatus = "enforcement_status"
     case externalUserDetails = "external_user_details"
-    case externalUserOnboardedAt = "external_user_onboarded_at"
     case id
     case metadata
     case name
-    case trustGrants = "trust_grants"
+    case policyAttestations = "policy_attestations"
+    case programs
     case kind = "type"
     case updatedAt = "updated_at"
   }

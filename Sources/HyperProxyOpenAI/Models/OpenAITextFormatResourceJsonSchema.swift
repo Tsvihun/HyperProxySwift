@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAITextFormatResourceJsonSchema: Codable, Sendable {
   public var schema: [String: HyperProxyJSONValue]
-  public var kind: OpenAITextFormatResourceJsonSchema.Kind
+  public var kind: OpenAIJsonSchemaKind
 
   public init(
     schema: [String: HyperProxyJSONValue],
-    kind: OpenAITextFormatResourceJsonSchema.Kind
+    kind: OpenAIJsonSchemaKind = .jsonSchema
   ) {
     self.schema = schema
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAITextFormatResourceJsonSchema: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case schema
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case jsonSchema = "json_schema"
   }
 }

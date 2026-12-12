@@ -37,7 +37,7 @@ public struct OpenAIResponse: Codable, Sendable {
   public var promptCacheKey: String?
   public var promptCacheOptions: OpenAIPromptCacheOptions?
   public var promptCacheRetention: OpenAIModelResponsePropertiesPromptCacheRetention?
-  public var reasoning: OpenAIReasoning?
+  public var reasoning: OpenAIResolvedReasoning?
   public var safetyIdentifier: String?
   public var serviceTier: OpenAIServiceTierResponses?
   public var status: OpenAIResponseStatus?
@@ -83,7 +83,7 @@ public struct OpenAIResponse: Codable, Sendable {
     promptCacheKey: String? = nil,
     promptCacheOptions: OpenAIPromptCacheOptions? = nil,
     promptCacheRetention: OpenAIModelResponsePropertiesPromptCacheRetention? = nil,
-    reasoning: OpenAIReasoning? = nil,
+    reasoning: OpenAIResolvedReasoning? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenAIServiceTierResponses? = nil,
     status: OpenAIResponseStatus? = nil,
@@ -198,7 +198,7 @@ public struct OpenAIResponse: Codable, Sendable {
     public var parallelToolCalls: Bool
     public var promptCacheDiagnostics: OpenAIPromptCacheDiagnostics?
     public var promptCacheOptions: OpenAIPromptCacheOptions?
-    public var reasoning: OpenAIReasoning?
+    public var reasoning: OpenAIResolvedReasoning?
     public var serviceTier: OpenAIServiceTierResponses?
     public var status: OpenAIResponseStatus?
     public var toolUsage: OpenAIResponseToolUsage?
@@ -224,7 +224,7 @@ public struct OpenAIResponse: Codable, Sendable {
       outputText: String? = nil,
       promptCacheDiagnostics: OpenAIPromptCacheDiagnostics? = nil,
       promptCacheOptions: OpenAIPromptCacheOptions? = nil,
-      reasoning: OpenAIReasoning? = nil,
+      reasoning: OpenAIResolvedReasoning? = nil,
       serviceTier: OpenAIServiceTierResponses? = nil,
       status: OpenAIResponseStatus? = nil,
       toolUsage: OpenAIResponseToolUsage? = nil,

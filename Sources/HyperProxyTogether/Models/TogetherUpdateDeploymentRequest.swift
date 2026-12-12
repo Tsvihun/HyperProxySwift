@@ -26,12 +26,14 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
   public var memory: Double?
   public var minReplicas: Int?
   public var modelMounts: [TogetherModelMount]?
+  public var modelName: String?
   public var name: String?
   public var placementGroup: String?
   public var port: Int?
   public var regions: [String]?
   public var storage: Int?
   public var terminationGracePeriodSeconds: Int?
+  public var trafficWeight: Int?
   public var volumes: [TogetherVolumeMount]?
 
   public init(
@@ -50,12 +52,14 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
     memory: Double? = nil,
     minReplicas: Int? = nil,
     modelMounts: [TogetherModelMount]? = nil,
+    modelName: String? = nil,
     name: String? = nil,
     placementGroup: String? = nil,
     port: Int? = nil,
     regions: [String]? = nil,
     storage: Int? = nil,
     terminationGracePeriodSeconds: Int? = nil,
+    trafficWeight: Int? = nil,
     volumes: [TogetherVolumeMount]? = nil
   ) {
     self.args = args
@@ -73,12 +77,14 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
     self.memory = memory
     self.minReplicas = minReplicas
     self.modelMounts = modelMounts
+    self.modelName = modelName
     self.name = name
     self.placementGroup = placementGroup
     self.port = port
     self.regions = regions
     self.storage = storage
     self.terminationGracePeriodSeconds = terminationGracePeriodSeconds
+    self.trafficWeight = trafficWeight
     self.volumes = volumes
   }
 
@@ -98,12 +104,14 @@ public struct TogetherUpdateDeploymentRequest: Codable, Sendable {
     case memory
     case minReplicas = "min_replicas"
     case modelMounts = "model_mounts"
+    case modelName = "model_name"
     case name
     case placementGroup = "placement_group"
     case port
     case regions
     case storage
     case terminationGracePeriodSeconds = "termination_grace_period_seconds"
+    case trafficWeight = "traffic_weight"
     case volumes
   }
 

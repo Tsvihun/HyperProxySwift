@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct EachAIAPIExecutionSummary: Codable, Sendable {
+  public var apiKeyId: String?
   public var completedAt: String?
   public var createdAt: String?
   public var executionCost: Double?
@@ -25,6 +26,7 @@ public struct EachAIAPIExecutionSummary: Codable, Sendable {
   public var workflowId: String?
 
   public init(
+    apiKeyId: String? = nil,
     completedAt: String? = nil,
     createdAt: String? = nil,
     executionCost: Double? = nil,
@@ -38,6 +40,7 @@ public struct EachAIAPIExecutionSummary: Codable, Sendable {
     workflowExecutionId: String? = nil,
     workflowId: String? = nil
   ) {
+    self.apiKeyId = apiKeyId
     self.completedAt = completedAt
     self.createdAt = createdAt
     self.executionCost = executionCost
@@ -53,6 +56,7 @@ public struct EachAIAPIExecutionSummary: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case apiKeyId = "api_key_id"
     case completedAt = "completed_at"
     case createdAt = "created_at"
     case executionCost = "execution_cost"

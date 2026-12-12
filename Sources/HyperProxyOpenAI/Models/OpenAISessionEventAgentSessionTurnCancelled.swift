@@ -24,8 +24,8 @@ public struct OpenAISessionEventAgentSessionTurnCancelled: Codable, Sendable {
     sessionId: String,
     turn: OpenAITurnResource,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnCancelled.Kind,
     usage: OpenAITokenUsageResource?,
+    kind: OpenAISessionEventAgentSessionTurnCancelled.Kind = .agentSessionTurnCancelled,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId

@@ -22,13 +22,13 @@ public struct OpenAIImageGenToolCall: Codable, Sendable {
   public var size: OpenAIImageGenToolCallSizeVariant?
   public var status: OpenAIImageGenToolCall.Status
   public var svgUsage: OpenAISvgUsage?
-  public var kind: OpenAIImageGenToolCall.Kind
+  public var kind: OpenAIImageGenerationCallKind
 
   public init(
     id: String,
     result: String?,
     status: OpenAIImageGenToolCall.Status,
-    kind: OpenAIImageGenToolCall.Kind,
+    kind: OpenAIImageGenerationCallKind = .imageGenerationCall,
     action: OpenAIImageGenActionEnum? = nil,
     background: OpenAIImageBackground? = nil,
     error: OpenAIImageGenToolCallError? = nil,
@@ -65,10 +65,6 @@ public struct OpenAIImageGenToolCall: Codable, Sendable {
     case status
     case svgUsage = "svg_usage"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageGenerationCall = "image_generation_call"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {

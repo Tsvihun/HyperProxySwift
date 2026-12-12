@@ -15,12 +15,12 @@ public struct OpenAIEvalGraderPython: Codable, Sendable {
   public var name: String
   public var passThreshold: Double?
   public var source: String
-  public var kind: OpenAIGraderPythonKind
+  public var kind: OpenAIPythonKind
 
   public init(
     name: String,
     source: String,
-    kind: OpenAIGraderPythonKind,
+    kind: OpenAIPythonKind = .python,
     imageTag: String? = nil,
     passThreshold: Double? = nil
   ) {

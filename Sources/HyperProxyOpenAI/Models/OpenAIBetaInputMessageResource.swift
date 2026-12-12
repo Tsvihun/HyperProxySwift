@@ -12,19 +12,19 @@ import HyperProxyCore
 
 public struct OpenAIBetaInputMessageResource: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
-  public var content: OpenAIBetaInputMessageContentList
+  public var content: [OpenAIBetaReturnedInputContent]
   public var id: String
-  public var role: OpenAIBetaInputMessageRole
-  public var status: OpenAIBetaInputMessageStatus?
-  public var kind: OpenAIMessageKind
+  public var role: OpenAIBetaInputMessageResource.Role
+  public var status: OpenAIBetaInputMessageResource.Status?
+  public var kind: OpenAIBetaInputMessageResource.Kind
 
   public init(
-    content: OpenAIBetaInputMessageContentList,
+    content: [OpenAIBetaReturnedInputContent],
     id: String,
-    role: OpenAIBetaInputMessageRole,
-    kind: OpenAIMessageKind = .message,
+    role: OpenAIBetaInputMessageResource.Role,
+    kind: OpenAIBetaInputMessageResource.Kind,
     agent: OpenAIBetaAgentTag? = nil,
-    status: OpenAIBetaInputMessageStatus? = nil
+    status: OpenAIBetaInputMessageResource.Status? = nil
   ) {
     self.agent = agent
     self.content = content
@@ -43,17 +43,19 @@ public struct OpenAIBetaInputMessageResource: Codable, Sendable {
     case kind = "type"
   }
 
-  public struct WithId: Codable, Sendable {
-    public var id: String
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case message = "message"
+  }
 
-    public init(
-      id: String
-    ) {
-      self.id = id
-    }
+  public enum Role: String, Codable, Hashable, Sendable {
+    case user = "user"
+    case system = "system"
+    case developer = "developer"
+  }
 
-    enum CodingKeys: String, CodingKey {
-      case id
-    }
+  public enum Status: String, Codable, Hashable, Sendable {
+    case inProgress = "in_progress"
+    case completed = "completed"
+    case incomplete = "incomplete"
   }
 }

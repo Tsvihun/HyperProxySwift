@@ -63,6 +63,16 @@ public enum DeepLOperation: String, HyperProxyCatalogOperation {
   case correctText = "correctText"
   /// `POST v2/write/rephrase`
   case writeRephrase = "write.rephrase"
+  /// `GET v3/example_documents`
+  case listExampleDocuments = "listExampleDocuments"
+  /// `POST v3/example_documents/import`
+  case createExampleDocumentImport = "createExampleDocumentImport"
+  /// `GET v3/example_documents/jobs/{job_id}`
+  case getExampleDocumentJob = "getExampleDocumentJob"
+  /// `DELETE v3/example_documents/{example_document_id}`
+  case deleteExampleDocument = "deleteExampleDocument"
+  /// `GET v3/example_documents/{example_document_id}`
+  case getExampleDocument = "getExampleDocument"
   /// `GET v3/glossaries`
   case glossariesList = "glossaries.list"
   /// `POST v3/glossaries`

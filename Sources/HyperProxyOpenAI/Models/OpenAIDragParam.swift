@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIDragParam: Codable, Sendable {
   public var keys: [String]?
   public var path: [OpenAICoordParam]
-  public var kind: OpenAIDragParam.Kind
+  public var kind: OpenAIDragKind
 
   public init(
     path: [OpenAICoordParam],
-    kind: OpenAIDragParam.Kind,
+    kind: OpenAIDragKind = .drag,
     keys: [String]? = nil
   ) {
     self.keys = keys
@@ -29,9 +29,5 @@ public struct OpenAIDragParam: Codable, Sendable {
     case keys
     case path
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case drag = "drag"
   }
 }

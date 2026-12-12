@@ -16,7 +16,7 @@ public struct OpenAIAutomationTargetResourceNewSession: Codable, Sendable {
   public var environment: OpenAIAutomationEnvironmentResource
   public var input: [OpenAIInputMessageResource2]
   public var metadata: [String: String]
-  public var kind: OpenAIAutomationTargetResourceNewSession.Kind
+  public var kind: OpenAINewSessionKind
   public var vaultIds: [String]
 
   public init(
@@ -25,8 +25,8 @@ public struct OpenAIAutomationTargetResourceNewSession: Codable, Sendable {
     environment: OpenAIAutomationEnvironmentResource,
     input: [OpenAIInputMessageResource2],
     metadata: [String: String],
-    kind: OpenAIAutomationTargetResourceNewSession.Kind,
-    vaultIds: [String]
+    vaultIds: [String],
+    kind: OpenAINewSessionKind = .newSession
   ) {
     self.agent = agent
     self.agentId = agentId
@@ -45,9 +45,5 @@ public struct OpenAIAutomationTargetResourceNewSession: Codable, Sendable {
     case metadata
     case kind = "type"
     case vaultIds = "vault_ids"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case newSession = "new_session"
   }
 }

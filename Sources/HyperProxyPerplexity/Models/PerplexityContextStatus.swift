@@ -41,6 +41,8 @@ public struct PerplexityContextStatus: Codable, Sendable {
     case crawlTimeout = "crawl_timeout"
     case noText = "no_text"
     case noContent = "no_content"
+    case transientError = "transient_error"
+    case persistentError = "persistent_error"
     case internalError = "internal_error"
   }
 }

@@ -14,6 +14,7 @@ public struct OpenAIUsageCompletionsResult: Codable, Sendable {
   public var apiKeyId: String?
   public var apiSource: OpenAIUsageCompletionsResult.ApiSource?
   public var batch: Bool?
+  public var completionWindow: OpenAICompletionWindow?
   public var inputAudioTokens: Int?
   public var inputCacheWrite12hTokens: Int?
   public var inputCacheWrite30mTokens: Int?
@@ -40,11 +41,12 @@ public struct OpenAIUsageCompletionsResult: Codable, Sendable {
   public init(
     inputTokens: Int,
     numModelRequests: Int,
-    object: OpenAIUsageCompletionsResult.Object,
     outputTokens: Int,
+    object: OpenAIUsageCompletionsResult.Object = .organizationUsageCompletionsResult,
     apiKeyId: String? = nil,
     apiSource: OpenAIUsageCompletionsResult.ApiSource? = nil,
     batch: Bool? = nil,
+    completionWindow: OpenAICompletionWindow? = nil,
     inputAudioTokens: Int? = nil,
     inputCacheWrite12hTokens: Int? = nil,
     inputCacheWrite30mTokens: Int? = nil,
@@ -67,6 +69,7 @@ public struct OpenAIUsageCompletionsResult: Codable, Sendable {
     self.apiKeyId = apiKeyId
     self.apiSource = apiSource
     self.batch = batch
+    self.completionWindow = completionWindow
     self.inputAudioTokens = inputAudioTokens
     self.inputCacheWrite12hTokens = inputCacheWrite12hTokens
     self.inputCacheWrite30mTokens = inputCacheWrite30mTokens
@@ -95,6 +98,7 @@ public struct OpenAIUsageCompletionsResult: Codable, Sendable {
     case apiKeyId = "api_key_id"
     case apiSource = "api_source"
     case batch
+    case completionWindow = "completion_window"
     case inputAudioTokens = "input_audio_tokens"
     case inputCacheWrite12hTokens = "input_cache_write_12h_tokens"
     case inputCacheWrite30mTokens = "input_cache_write_30m_tokens"
@@ -119,12 +123,12 @@ public struct OpenAIUsageCompletionsResult: Codable, Sendable {
     case userId = "user_id"
   }
 
+  public enum Object: String, Codable, Hashable, Sendable {
+    case organizationUsageCompletionsResult = "organization.usage.completions.result"
+  }
+
   public enum ApiSource: String, Codable, Hashable, Sendable {
     case agentsApi = "agents_api"
     case unlabeled = "unlabeled"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationUsageCompletionsResult = "organization.usage.completions.result"
   }
 }

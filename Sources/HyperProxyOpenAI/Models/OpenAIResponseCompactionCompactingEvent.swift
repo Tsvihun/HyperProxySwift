@@ -14,13 +14,13 @@ public struct OpenAIResponseCompactionCompactingEvent: Codable, Sendable {
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseCompactionCompactingStreamingEventKind
+  public var kind: OpenAIResponseCompactionCompactingKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseCompactionCompactingStreamingEventKind
+    kind: OpenAIResponseCompactionCompactingKind = .responseCompactionCompacting
   ) {
     self.itemId = itemId
     self.outputIndex = outputIndex

@@ -16,7 +16,7 @@ public struct OpenAICodeInterpreterFileOutput: Codable, Sendable {
 
   public init(
     files: [OpenAICodeInterpreterFileOutput.FilesElement],
-    kind: OpenAICodeInterpreterFileOutput.Kind
+    kind: OpenAICodeInterpreterFileOutput.Kind = .files
   ) {
     self.files = files
     self.kind = kind

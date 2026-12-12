@@ -32,11 +32,11 @@ public struct OpenAIEnvironmentTemplateResource: Codable, Sendable {
     id: String,
     name: String,
     network: OpenAINetworkPolicyResource,
-    object: OpenAIEnvironmentTemplateResource.Object,
     packages: OpenAIEnvironmentPackagesResource,
     plugins: [OpenAIHostedPluginResource],
     skills: [OpenAIHostedTemplateSkillResource],
-    updatedAt: Int64
+    updatedAt: Int64,
+    object: OpenAIEnvironmentTemplateResource.Object = .agentEnvironmentTemplate
   ) {
     self.capabilityDirectories = capabilityDirectories
     self.createdAt = createdAt

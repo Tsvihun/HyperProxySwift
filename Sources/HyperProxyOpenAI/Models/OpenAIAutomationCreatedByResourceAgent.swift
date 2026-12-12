@@ -18,7 +18,7 @@ public struct OpenAIAutomationCreatedByResourceAgent: Codable, Sendable {
   public init(
     sessionId: String,
     toolCallId: String,
-    kind: OpenAIAutomationCreatedByResourceAgent.Kind
+    kind: OpenAIAutomationCreatedByResourceAgent.Kind = .agent
   ) {
     self.sessionId = sessionId
     self.toolCallId = toolCallId

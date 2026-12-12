@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public enum ElevenLabsCampaignStatus: String, Codable, Hashable, Sendable {
+  case draft = "draft"
   case active = "active"
   case paused = "paused"
   case stopping = "stopping"

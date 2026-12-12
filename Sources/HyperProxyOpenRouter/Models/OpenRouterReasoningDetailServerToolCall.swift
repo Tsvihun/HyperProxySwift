@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenRouterReasoningDetailServerToolCall: Codable, Sendable {
   public var arguments: String
-  public var format: OpenRouterReasoningFormat?
+  public var format: String?
   public var id: String?
   public var index: Int?
   public var result: String
@@ -25,7 +25,7 @@ public struct OpenRouterReasoningDetailServerToolCall: Codable, Sendable {
     result: String,
     toolName: String,
     kind: OpenRouterReasoningDetailServerToolCall.Kind,
-    format: OpenRouterReasoningFormat? = nil,
+    format: String? = nil,
     id: String? = nil,
     index: Int? = nil,
     toolCallId: String? = nil

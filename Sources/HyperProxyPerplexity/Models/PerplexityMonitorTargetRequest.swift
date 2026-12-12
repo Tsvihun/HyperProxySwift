@@ -13,6 +13,7 @@ import HyperProxyCore
 public enum PerplexityMonitorTargetRequest: Codable, Sendable {
   case monitorSearchTargetRequest(PerplexityMonitorSearchTargetRequest)
   case monitorPageTargetRequest(PerplexityMonitorPageTargetRequest)
+  case monitorAgentTargetRequest(PerplexityMonitorAgentTargetRequest)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,7 +21,12 @@ public enum PerplexityMonitorTargetRequest: Codable, Sendable {
       self = .monitorSearchTargetRequest(value)
       return
     }
-    self = .monitorPageTargetRequest(try container.decode(PerplexityMonitorPageTargetRequest.self))
+    if let value = try? container.decode(PerplexityMonitorPageTargetRequest.self) {
+      self = .monitorPageTargetRequest(value)
+      return
+    }
+    self = .monitorAgentTargetRequest(
+      try container.decode(PerplexityMonitorAgentTargetRequest.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -29,6 +35,8 @@ public enum PerplexityMonitorTargetRequest: Codable, Sendable {
     case .monitorSearchTargetRequest(let value):
       try container.encode(value)
     case .monitorPageTargetRequest(let value):
+      try container.encode(value)
+    case .monitorAgentTargetRequest(let value):
       try container.encode(value)
     }
   }

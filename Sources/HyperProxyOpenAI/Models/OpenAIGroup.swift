@@ -21,8 +21,8 @@ public struct OpenAIGroup: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIGroup.Object,
-    scimManaged: Bool
+    scimManaged: Bool,
+    object: OpenAIGroup.Object = .group
   ) {
     self.createdAt = createdAt
     self.id = id

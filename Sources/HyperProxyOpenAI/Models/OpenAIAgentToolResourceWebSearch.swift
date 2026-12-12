@@ -15,14 +15,14 @@ public struct OpenAIAgentToolResourceWebSearch: Codable, Sendable {
   public var contextSize: OpenAIWebSearchContextSizeResource
   public var location: OpenAIWebSearchLocationResource?
   public var mode: OpenAIWebSearchModeResource
-  public var kind: OpenAIAgentToolResourceWebSearch.Kind
+  public var kind: OpenAIWebSearchKind
 
   public init(
     allowedDomains: [String],
     contextSize: OpenAIWebSearchContextSizeResource,
     location: OpenAIWebSearchLocationResource?,
     mode: OpenAIWebSearchModeResource,
-    kind: OpenAIAgentToolResourceWebSearch.Kind
+    kind: OpenAIWebSearchKind = .webSearch
   ) {
     self.allowedDomains = allowedDomains
     self.contextSize = contextSize
@@ -37,9 +37,5 @@ public struct OpenAIAgentToolResourceWebSearch: Codable, Sendable {
     case location
     case mode
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case webSearch = "web_search"
   }
 }

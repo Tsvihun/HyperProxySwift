@@ -12,15 +12,19 @@ import HyperProxyCore
 
 public struct OpenRouterUpdateKeysResponse: Codable, Sendable {
   public var data: OpenRouterUpdateKeysResponse.DataValue
+  public var propagationSeconds: OpenRouterUpdateKeysResponse.PropagationSeconds?
 
   public init(
-    data: OpenRouterUpdateKeysResponse.DataValue
+    data: OpenRouterUpdateKeysResponse.DataValue,
+    propagationSeconds: OpenRouterUpdateKeysResponse.PropagationSeconds? = nil
   ) {
     self.data = data
+    self.propagationSeconds = propagationSeconds
   }
 
   enum CodingKeys: String, CodingKey {
     case data
+    case propagationSeconds = "propagation_seconds"
   }
 
   public struct DataValue: Codable, Sendable {
@@ -41,6 +45,7 @@ public struct OpenRouterUpdateKeysResponse: Codable, Sendable {
     public var limitRemaining: Double
     public var limitReset: String
     public var name: String
+    public var tags: [OpenRouterUpdateKeysResponse.DataValue.TagsElement]
     public var updatedAt: String
     public var usage: Double
     public var usageDaily: Double
@@ -65,6 +70,7 @@ public struct OpenRouterUpdateKeysResponse: Codable, Sendable {
       limitRemaining: Double,
       limitReset: String,
       name: String,
+      tags: [OpenRouterUpdateKeysResponse.DataValue.TagsElement],
       updatedAt: String,
       usage: Double,
       usageDaily: Double,
@@ -90,6 +96,7 @@ public struct OpenRouterUpdateKeysResponse: Codable, Sendable {
       self.limitRemaining = limitRemaining
       self.limitReset = limitReset
       self.name = name
+      self.tags = tags
       self.updatedAt = updatedAt
       self.usage = usage
       self.usageDaily = usageDaily
@@ -116,6 +123,7 @@ public struct OpenRouterUpdateKeysResponse: Codable, Sendable {
       case limitRemaining = "limit_remaining"
       case limitReset = "limit_reset"
       case name
+      case tags
       case updatedAt = "updated_at"
       case usage
       case usageDaily = "usage_daily"
@@ -123,5 +131,27 @@ public struct OpenRouterUpdateKeysResponse: Codable, Sendable {
       case usageWeekly = "usage_weekly"
       case workspaceId = "workspace_id"
     }
+
+    public struct TagsElement: Codable, Sendable {
+      public var key: String
+      public var value: String
+
+      public init(
+        key: String,
+        value: String
+      ) {
+        self.key = key
+        self.value = value
+      }
+
+      enum CodingKeys: String, CodingKey {
+        case key
+        case value
+      }
+    }
+  }
+
+  public enum PropagationSeconds: Int, Codable, Hashable, Sendable {
+    case value300 = 300
   }
 }

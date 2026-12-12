@@ -67,7 +67,13 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
   case skills2025_10_02
   case cacheDiagnosis2026_04_07
   case ceUserManagement2026_07_13
+  case adminIpAllowlist2026_10_22
   case ceClaudeCodeManagedSettings2026_10_06
+  case ceConnectors2026_09_16
+  case ceProjectTags2026_10_09
+  case efs2026_10_01
+  case googleManagedDataControls2026_09_01
+  case platformEfsAttestation2026_11_05
   case userProfilesBilling2026_10_01
   case custom(String)
 
@@ -185,8 +191,20 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
       self = .cacheDiagnosis2026_04_07
     case "ce-user-management-2026-07-13":
       self = .ceUserManagement2026_07_13
+    case "admin-ip-allowlist-2026-10-22":
+      self = .adminIpAllowlist2026_10_22
     case "ce-claude-code-managed-settings-2026-10-06":
       self = .ceClaudeCodeManagedSettings2026_10_06
+    case "ce-connectors-2026-09-16":
+      self = .ceConnectors2026_09_16
+    case "ce-project-tags-2026-10-09":
+      self = .ceProjectTags2026_10_09
+    case "efs-2026-10-01":
+      self = .efs2026_10_01
+    case "google-managed-data-controls-2026-09-01":
+      self = .googleManagedDataControls2026_09_01
+    case "platform-efs-attestation-2026-11-05":
+      self = .platformEfsAttestation2026_11_05
     case "user-profiles-billing-2026-10-01":
       self = .userProfilesBilling2026_10_01
     default:
@@ -308,8 +326,20 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
       return "cache-diagnosis-2026-04-07"
     case .ceUserManagement2026_07_13:
       return "ce-user-management-2026-07-13"
+    case .adminIpAllowlist2026_10_22:
+      return "admin-ip-allowlist-2026-10-22"
     case .ceClaudeCodeManagedSettings2026_10_06:
       return "ce-claude-code-managed-settings-2026-10-06"
+    case .ceConnectors2026_09_16:
+      return "ce-connectors-2026-09-16"
+    case .ceProjectTags2026_10_09:
+      return "ce-project-tags-2026-10-09"
+    case .efs2026_10_01:
+      return "efs-2026-10-01"
+    case .googleManagedDataControls2026_09_01:
+      return "google-managed-data-controls-2026-09-01"
+    case .platformEfsAttestation2026_11_05:
+      return "platform-efs-attestation-2026-11-05"
     case .userProfilesBilling2026_10_01:
       return "user-profiles-billing-2026-10-01"
     case .custom(let value):
@@ -384,7 +414,13 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
     case skills2025_10_02 = "skills-2025-10-02"
     case cacheDiagnosis2026_04_07 = "cache-diagnosis-2026-04-07"
     case ceUserManagement2026_07_13 = "ce-user-management-2026-07-13"
+    case adminIpAllowlist2026_10_22 = "admin-ip-allowlist-2026-10-22"
     case ceClaudeCodeManagedSettings2026_10_06 = "ce-claude-code-managed-settings-2026-10-06"
+    case ceConnectors2026_09_16 = "ce-connectors-2026-09-16"
+    case ceProjectTags2026_10_09 = "ce-project-tags-2026-10-09"
+    case efs2026_10_01 = "efs-2026-10-01"
+    case googleManagedDataControls2026_09_01 = "google-managed-data-controls-2026-09-01"
+    case platformEfsAttestation2026_11_05 = "platform-efs-attestation-2026-11-05"
     case userProfilesBilling2026_10_01 = "user-profiles-billing-2026-10-01"
   }
 }

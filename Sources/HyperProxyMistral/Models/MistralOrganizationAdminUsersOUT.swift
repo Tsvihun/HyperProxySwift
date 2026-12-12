@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralOrganizationAdminUsersOUT: Codable, Sendable {
-  public var invites: [MistralOrganizationInviteOUT]
+  public var invites: [MistralAdminOrganizationInviteOUT]
   public var members: [MistralAdminOrganizationMemberOUT]
   public var page: Int?
   public var pageSize: Int?
   public var total: Int?
 
   public init(
-    invites: [MistralOrganizationInviteOUT],
+    invites: [MistralAdminOrganizationInviteOUT],
     members: [MistralAdminOrganizationMemberOUT],
     page: Int?,
     pageSize: Int?,

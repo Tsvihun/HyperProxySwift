@@ -81,6 +81,26 @@ extension HyperProxyProviderService where Operation == DeepLOperation {
   public var writeRephrase: HyperProxyProviderCall<DeepLOperation> {
     self.call(.writeRephrase)
   }
+  /// `GET v3/example_documents`
+  public var listExampleDocuments: HyperProxyProviderCall<DeepLOperation> {
+    self.call(.listExampleDocuments)
+  }
+  /// `POST v3/example_documents/import`
+  public var createExampleDocumentImport: HyperProxyProviderCall<DeepLOperation> {
+    self.call(.createExampleDocumentImport)
+  }
+  /// `GET v3/example_documents/jobs/{job_id}`
+  public var getExampleDocumentJob: HyperProxyProviderCall<DeepLOperation> {
+    self.call(.getExampleDocumentJob)
+  }
+  /// `DELETE v3/example_documents/{example_document_id}`
+  public var deleteExampleDocument: HyperProxyProviderCall<DeepLOperation> {
+    self.call(.deleteExampleDocument)
+  }
+  /// `GET v3/example_documents/{example_document_id}`
+  public var getExampleDocument: HyperProxyProviderCall<DeepLOperation> {
+    self.call(.getExampleDocument)
+  }
   /// `GET v3/glossaries`
   public var glossariesList: HyperProxyProviderCall<DeepLOperation> {
     self.call(.glossariesList)

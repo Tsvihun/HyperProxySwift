@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIFunctionShellCallOutputExitOutcome: Codable, Sendable {
   public var exitCode: Int
-  public var kind: OpenAIFunctionShellCallOutputExitOutcome.Kind
+  public var kind: OpenAIExitKind
 
   public init(
     exitCode: Int,
-    kind: OpenAIFunctionShellCallOutputExitOutcome.Kind
+    kind: OpenAIExitKind = .exit
   ) {
     self.exitCode = exitCode
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIFunctionShellCallOutputExitOutcome: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case exitCode = "exit_code"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case exit = "exit"
   }
 }

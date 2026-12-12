@@ -13,6 +13,30 @@ import Foundation
 
 /// Discoverable calls for every operation in the official provider snapshot.
 extension HyperProxyProviderService where Operation == AnthropicOperation {
+  /// `GET v1/agents`
+  public var betaAgentsList: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaAgentsList)
+  }
+  /// `POST v1/agents`
+  public var betaAgentsCreate: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaAgentsCreate)
+  }
+  /// `GET v1/agents/{agent_id}`
+  public var betaAgentsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaAgentsRetrieve)
+  }
+  /// `POST v1/agents/{agent_id}`
+  public var betaAgentsUpdate: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaAgentsUpdate)
+  }
+  /// `POST v1/agents/{agent_id}/archive`
+  public var betaAgentsArchive: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaAgentsArchive)
+  }
+  /// `GET v1/agents/{agent_id}/versions`
+  public var betaListAgentVersions: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListAgentVersions)
+  }
   /// `GET v1/environments`
   public var betaListEnvironments: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.betaListEnvironments)
@@ -89,6 +113,62 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
   public var filesDownload: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.filesDownload)
   }
+  /// `GET v1/memory_stores`
+  public var betaListMemoryStores: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListMemoryStores)
+  }
+  /// `POST v1/memory_stores`
+  public var betaCreateMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaCreateMemoryStore)
+  }
+  /// `DELETE v1/memory_stores/{memory_store_id}`
+  public var betaDeleteMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaDeleteMemoryStore)
+  }
+  /// `GET v1/memory_stores/{memory_store_id}`
+  public var betaGetMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaGetMemoryStore)
+  }
+  /// `POST v1/memory_stores/{memory_store_id}`
+  public var betaUpdateMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaUpdateMemoryStore)
+  }
+  /// `POST v1/memory_stores/{memory_store_id}/archive`
+  public var betaArchiveMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaArchiveMemoryStore)
+  }
+  /// `GET v1/memory_stores/{memory_store_id}/memories`
+  public var betaListMemories: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListMemories)
+  }
+  /// `POST v1/memory_stores/{memory_store_id}/memories`
+  public var betaCreateMemory: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaCreateMemory)
+  }
+  /// `DELETE v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+  public var betaDeleteMemory: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaDeleteMemory)
+  }
+  /// `GET v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+  public var betaGetMemory: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaGetMemory)
+  }
+  /// `POST v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+  public var betaUpdateMemory: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaUpdateMemory)
+  }
+  /// `GET v1/memory_stores/{memory_store_id}/memory_versions`
+  public var betaListMemoryVersions: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListMemoryVersions)
+  }
+  /// `GET v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`
+  public var betaGetMemoryVersion: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaGetMemoryVersion)
+  }
+  /// `POST v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
+  public var betaRedactMemoryVersion: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaRedactMemoryVersion)
+  }
   /// `POST v1/messages`
   public var messagesCreate: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.messagesCreate)
@@ -128,6 +208,62 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
   /// `GET v1/models/{model_id}`
   public var modelsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.modelsRetrieve)
+  }
+  /// `GET v1/sessions`
+  public var betaSessionsList: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSessionsList)
+  }
+  /// `POST v1/sessions`
+  public var betaSessionsCreate: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSessionsCreate)
+  }
+  /// `DELETE v1/sessions/{session_id}`
+  public var betaSessionsDelete: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSessionsDelete)
+  }
+  /// `GET v1/sessions/{session_id}`
+  public var betaSessionsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSessionsRetrieve)
+  }
+  /// `POST v1/sessions/{session_id}`
+  public var betaSessionsUpdate: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSessionsUpdate)
+  }
+  /// `POST v1/sessions/{session_id}/archive`
+  public var betaSessionsArchive: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSessionsArchive)
+  }
+  /// `GET v1/sessions/{session_id}/events`
+  public var betaListEvents: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListEvents)
+  }
+  /// `POST v1/sessions/{session_id}/events`
+  public var betaSendEvents: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaSendEvents)
+  }
+  /// `GET v1/sessions/{session_id}/events/stream`
+  public var betaStreamSessionEvents: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaStreamSessionEvents)
+  }
+  /// `GET v1/sessions/{session_id}/threads`
+  public var betaListSessionThreads: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListSessionThreads)
+  }
+  /// `GET v1/sessions/{session_id}/threads/{thread_id}`
+  public var betaGetSessionThread: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaGetSessionThread)
+  }
+  /// `POST v1/sessions/{session_id}/threads/{thread_id}/archive`
+  public var betaArchiveSessionThread: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaArchiveSessionThread)
+  }
+  /// `GET v1/sessions/{session_id}/threads/{thread_id}/events`
+  public var betaListSessionThreadEvents: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaListSessionThreadEvents)
+  }
+  /// `GET v1/sessions/{session_id}/threads/{thread_id}/stream`
+  public var betaStreamSessionThreadEvents: HyperProxyProviderCall<AnthropicOperation> {
+    self.call(.betaStreamSessionThreadEvents)
   }
   /// `GET v1/skills`
   public var skillsList: HyperProxyProviderCall<AnthropicOperation> {
@@ -172,30 +308,6 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
   /// `POST v1/user_profiles/{user_profile_id}/action_urls`
   public var userProfilesActionUrlsCreate: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.userProfilesActionUrlsCreate)
-  }
-  /// `GET v1/agents`
-  public var betaListAgents: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListAgents)
-  }
-  /// `POST v1/agents`
-  public var betaCreateAgent: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaCreateAgent)
-  }
-  /// `GET v1/agents/{agent_id}`
-  public var betaGetAgent: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaGetAgent)
-  }
-  /// `POST v1/agents/{agent_id}`
-  public var betaUpdateAgent: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaUpdateAgent)
-  }
-  /// `POST v1/agents/{agent_id}/archive`
-  public var betaArchiveAgent: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaArchiveAgent)
-  }
-  /// `GET v1/agents/{agent_id}/versions`
-  public var betaListAgentVersions: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListAgentVersions)
   }
   /// `POST v1/complete`
   public var completePost: HyperProxyProviderCall<AnthropicOperation> {
@@ -261,98 +373,6 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
   public var betaCancelDream: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.betaCancelDream)
   }
-  /// `GET v1/memory_stores`
-  public var betaListMemoryStores: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListMemoryStores)
-  }
-  /// `POST v1/memory_stores`
-  public var betaCreateMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaCreateMemoryStore)
-  }
-  /// `DELETE v1/memory_stores/{memory_store_id}`
-  public var betaDeleteMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaDeleteMemoryStore)
-  }
-  /// `GET v1/memory_stores/{memory_store_id}`
-  public var betaGetMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaGetMemoryStore)
-  }
-  /// `POST v1/memory_stores/{memory_store_id}`
-  public var betaUpdateMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaUpdateMemoryStore)
-  }
-  /// `POST v1/memory_stores/{memory_store_id}/archive`
-  public var betaArchiveMemoryStore: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaArchiveMemoryStore)
-  }
-  /// `GET v1/memory_stores/{memory_store_id}/memories`
-  public var betaListMemories: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListMemories)
-  }
-  /// `POST v1/memory_stores/{memory_store_id}/memories`
-  public var betaCreateMemory: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaCreateMemory)
-  }
-  /// `DELETE v1/memory_stores/{memory_store_id}/memories/{memory_id}`
-  public var betaDeleteMemory: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaDeleteMemory)
-  }
-  /// `GET v1/memory_stores/{memory_store_id}/memories/{memory_id}`
-  public var betaGetMemory: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaGetMemory)
-  }
-  /// `POST v1/memory_stores/{memory_store_id}/memories/{memory_id}`
-  public var betaUpdateMemory: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaUpdateMemory)
-  }
-  /// `GET v1/memory_stores/{memory_store_id}/memory_versions`
-  public var betaListMemoryVersions: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListMemoryVersions)
-  }
-  /// `GET v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`
-  public var betaGetMemoryVersion: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaGetMemoryVersion)
-  }
-  /// `POST v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
-  public var betaRedactMemoryVersion: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaRedactMemoryVersion)
-  }
-  /// `GET v1/sessions`
-  public var betaListSessions: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListSessions)
-  }
-  /// `POST v1/sessions`
-  public var betaCreateSession: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaCreateSession)
-  }
-  /// `DELETE v1/sessions/{session_id}`
-  public var betaDeleteSession: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaDeleteSession)
-  }
-  /// `GET v1/sessions/{session_id}`
-  public var betaGetSession: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaGetSession)
-  }
-  /// `POST v1/sessions/{session_id}`
-  public var betaUpdateSession: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaUpdateSession)
-  }
-  /// `POST v1/sessions/{session_id}/archive`
-  public var betaArchiveSession: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaArchiveSession)
-  }
-  /// `GET v1/sessions/{session_id}/events`
-  public var betaListEvents: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListEvents)
-  }
-  /// `POST v1/sessions/{session_id}/events`
-  public var betaSendEvents: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaSendEvents)
-  }
-  /// `GET v1/sessions/{session_id}/events/stream`
-  public var betaStreamSessionEvents: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaStreamSessionEvents)
-  }
   /// `GET v1/sessions/{session_id}/resources`
   public var betaListResources: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.betaListResources)
@@ -372,26 +392,6 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
   /// `POST v1/sessions/{session_id}/resources/{resource_id}`
   public var betaUpdateResource: HyperProxyProviderCall<AnthropicOperation> {
     self.call(.betaUpdateResource)
-  }
-  /// `GET v1/sessions/{session_id}/threads`
-  public var betaListSessionThreads: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListSessionThreads)
-  }
-  /// `GET v1/sessions/{session_id}/threads/{thread_id}`
-  public var betaGetSessionThread: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaGetSessionThread)
-  }
-  /// `POST v1/sessions/{session_id}/threads/{thread_id}/archive`
-  public var betaArchiveSessionThread: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaArchiveSessionThread)
-  }
-  /// `GET v1/sessions/{session_id}/threads/{thread_id}/events`
-  public var betaListSessionThreadEvents: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaListSessionThreadEvents)
-  }
-  /// `GET v1/sessions/{session_id}/threads/{thread_id}/stream`
-  public var betaStreamSessionThreadEvents: HyperProxyProviderCall<AnthropicOperation> {
-    self.call(.betaStreamSessionThreadEvents)
   }
   /// `GET v1/tunnels`
   public var betaListTunnels: HyperProxyProviderCall<AnthropicOperation> {

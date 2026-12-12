@@ -20,6 +20,7 @@ public struct MistralAudioSessionCreateRequest: Codable, Sendable {
   public var tts: MistralAudioTTSConfig?
   public var turn: MistralAudioTurnConfig?
   public var welcomeMessage: String?
+  public var workerName: String?
 
   public init(
     agentId: String? = nil,
@@ -30,7 +31,8 @@ public struct MistralAudioSessionCreateRequest: Codable, Sendable {
     tools: [MistralAudioSessionCreateRequestToolsItem]? = nil,
     tts: MistralAudioTTSConfig? = nil,
     turn: MistralAudioTurnConfig? = nil,
-    welcomeMessage: String? = nil
+    welcomeMessage: String? = nil,
+    workerName: String? = nil
   ) {
     self.agentId = agentId
     self.agentVersion = agentVersion
@@ -41,6 +43,7 @@ public struct MistralAudioSessionCreateRequest: Codable, Sendable {
     self.tts = tts
     self.turn = turn
     self.welcomeMessage = welcomeMessage
+    self.workerName = workerName
   }
 
   enum CodingKeys: String, CodingKey {
@@ -53,5 +56,6 @@ public struct MistralAudioSessionCreateRequest: Codable, Sendable {
     case tts
     case turn
     case welcomeMessage = "welcome_message"
+    case workerName = "worker_name"
   }
 }

@@ -17,12 +17,12 @@ public struct OpenAIFunctionShellCallOutputItemParam: Codable, Sendable {
   public var maxOutputLength: Int?
   public var output: [OpenAIFunctionShellCallOutputContentParam]
   public var status: OpenAIFunctionShellCallItemStatus?
-  public var kind: OpenAIFunctionShellCallOutputItemParam.Kind
+  public var kind: OpenAIShellCallOutputKind
 
   public init(
     callId: String,
     output: [OpenAIFunctionShellCallOutputContentParam],
-    kind: OpenAIFunctionShellCallOutputItemParam.Kind,
+    kind: OpenAIShellCallOutputKind = .shellCallOutput,
     caller: OpenAIToolCallCallerParam? = nil,
     id: String? = nil,
     maxOutputLength: Int? = nil,
@@ -45,9 +45,5 @@ public struct OpenAIFunctionShellCallOutputItemParam: Codable, Sendable {
     case output
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shellCallOutput = "shell_call_output"
   }
 }

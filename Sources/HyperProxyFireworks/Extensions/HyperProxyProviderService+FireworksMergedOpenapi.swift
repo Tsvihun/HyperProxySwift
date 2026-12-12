@@ -142,48 +142,32 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayDeleteBatchInferenceJobResponse.self)
   }
 
-  public func gatewayGetBillingSettings(
+  public func gatewayListBillableCheckpoints(
     accountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayBillingSettings {
-    let call = self.call(.gatewayGetBillingSettings)
+  ) async throws -> FireworksGatewayListBillableCheckpointsResponse {
+    let call = self.call(.gatewayListBillableCheckpoints)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayBillingSettings.self)
+    return try await call.decoded(FireworksGatewayListBillableCheckpointsResponse.self)
   }
 
-  public func gatewayUpdateBillingSettings(
-    _ body: FireworksGatewayUpdateBillingSettingsRequest,
+  public func gatewayGetCheckpointStorageSummary(
     accountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayBillingSettings {
-    let call = self.call(.gatewayUpdateBillingSettings)
+  ) async throws -> FireworksGatewayCheckpointStorageSummary {
+    let call = self.call(.gatewayGetCheckpointStorageSummary)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayBillingSettings.self)
-  }
-
-  public func gatewayGetAccountUsage(
-    accountId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayAccountUsage {
-    let call = self.call(.gatewayGetAccountUsage)
-      .path("account_id", accountId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(FireworksGatewayAccountUsage.self)
+    return try await call.decoded(FireworksGatewayCheckpointStorageSummary.self)
   }
 
   public func gatewayPromoteCheckpoint(
@@ -426,6 +410,24 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(FireworksGatewayGetDatasetUploadEndpointResponse.self)
+  }
+
+  public func gatewayRenderDatasetPreview(
+    _ body: FireworksGatewayGatewayRenderDatasetPreviewBody,
+    accountId: String,
+    datasetId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRenderDatasetPreviewResponse {
+    let call = self.call(.gatewayRenderDatasetPreview)
+      .path("account_id", accountId)
+      .path("dataset_id", datasetId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayRenderDatasetPreviewResponse.self)
   }
 
   public func gatewaySplitDataset(
@@ -774,6 +776,22 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayDeleteDeploymentResponse.self)
   }
 
+  public func gatewayListDeploymentEvents(
+    accountId: String,
+    deploymentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListDeploymentEventsResponse {
+    let call = self.call(.gatewayListDeploymentEvents)
+      .path("account_id", accountId)
+      .path("deployment_id", deploymentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListDeploymentEventsResponse.self)
+  }
+
   public func gatewayGetLedger(
     accountId: String,
     deploymentId: String,
@@ -822,6 +840,66 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayListDeploymentShardsResponse.self)
   }
 
+  public func gatewayListReplicaGroups(
+    accountId: String,
+    deploymentId: String,
+    shardId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListReplicaGroupsResponse {
+    let call = self.call(.gatewayListReplicaGroups)
+      .path("account_id", accountId)
+      .path("deployment_id", deploymentId)
+      .path("shard_id", shardId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListReplicaGroupsResponse.self)
+  }
+
+  public func gatewayGetReplicaGroup(
+    accountId: String,
+    deploymentId: String,
+    shardId: String,
+    replicaGroupId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayReplicaGroup {
+    let call = self.call(.gatewayGetReplicaGroup)
+      .path("account_id", accountId)
+      .path("deployment_id", deploymentId)
+      .path("shard_id", shardId)
+      .path("replica_group_id", replicaGroupId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayReplicaGroup.self)
+  }
+
+  public func gatewayUpdateReplicaGroup(
+    _ body: FireworksGatewayUpdateReplicaGroupRequest,
+    accountId: String,
+    deploymentId: String,
+    shardId: String,
+    replicaGroupId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayReplicaGroup {
+    let call = self.call(.gatewayUpdateReplicaGroup)
+      .path("account_id", accountId)
+      .path("deployment_id", deploymentId)
+      .path("shard_id", shardId)
+      .path("replica_group_id", replicaGroupId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayReplicaGroup.self)
+  }
+
   public func gatewayGetTerminationMessage(
     accountId: String,
     deploymentId: String,
@@ -836,6 +914,24 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(FireworksGatewayGetTerminationMessageResponse.self)
+  }
+
+  public func gatewayDeleteDeploymentTags(
+    _ body: FireworksGatewayGatewayDeleteDeploymentTagsBody,
+    accountId: String,
+    deploymentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDeleteDeploymentTagsResponse {
+    let call = self.call(.gatewayDeleteDeploymentTags)
+      .path("account_id", accountId)
+      .path("deployment_id", deploymentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayDeleteDeploymentTagsResponse.self)
   }
 
   public func gatewayGetDeploymentMetrics(
@@ -872,6 +968,24 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await prepared.decoded(FireworksGatewayScaleDeploymentResponse.self)
   }
 
+  public func gatewaySetDeploymentTags(
+    _ body: FireworksGatewayGatewaySetDeploymentTagsBody,
+    accountId: String,
+    deploymentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewaySetDeploymentTagsResponse {
+    let call = self.call(.gatewaySetDeploymentTags)
+      .path("account_id", accountId)
+      .path("deployment_id", deploymentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewaySetDeploymentTagsResponse.self)
+  }
+
   public func gatewayUndeleteDeployment(
     _ body: FireworksGatewayGatewayUndeleteDeploymentBody,
     accountId: String,
@@ -888,6 +1002,22 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(FireworksGatewayDeployment.self)
+  }
+
+  public func gatewayCheckPtuDeploymentCapacity(
+    _ body: FireworksGatewayGatewayCheckPTUDeploymentCapacityBody,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayCheckPTUDeploymentCapacityResponse {
+    let call = self.call(.gatewayCheckPtuDeploymentCapacity)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayCheckPTUDeploymentCapacityResponse.self)
   }
 
   public func gatewayListDeveloperPasses(
@@ -954,6 +1084,84 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await prepared.decoded(FireworksGatewayDeveloperPass.self)
   }
 
+  public func gatewayGetDirectorySyncConfiguration(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDirectorySyncConfiguration {
+    let call = self.call(.gatewayGetDirectorySyncConfiguration)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayDirectorySyncConfiguration.self)
+  }
+
+  public func gatewayUpdateDirectorySyncConfiguration(
+    _ body: FireworksGatewayUpdateDirectorySyncConfigurationRequest,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDirectorySyncConfiguration {
+    let call = self.call(.gatewayUpdateDirectorySyncConfiguration)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayDirectorySyncConfiguration.self)
+  }
+
+  public func gatewayBeginDirectorySyncSetup(
+    _ body: FireworksGatewayGatewayBeginDirectorySyncSetupBody,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDirectorySyncConfiguration {
+    let call = self.call(.gatewayBeginDirectorySyncSetup)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayDirectorySyncConfiguration.self)
+  }
+
+  public func gatewayCancelDirectorySyncSetup(
+    _ body: FireworksGatewayGatewayCancelDirectorySyncSetupBody,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDirectorySyncConfiguration {
+    let call = self.call(.gatewayCancelDirectorySyncSetup)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayDirectorySyncConfiguration.self)
+  }
+
+  public func gatewayResendDirectorySyncInvitation(
+    _ body: FireworksGatewayGatewayResendDirectorySyncInvitationBody,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDirectorySyncConfiguration {
+    let call = self.call(.gatewayResendDirectorySyncInvitation)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayDirectorySyncConfiguration.self)
+  }
+
   public func gatewayListDpoJobs(
     accountId: String,
     query: [URLQueryItem] = [],
@@ -1016,6 +1224,40 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayDeleteDpoJobResponse.self)
   }
 
+  public func gatewayListTrainingJobCheckpoints2(
+    accountId: String,
+    dpoJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListTrainingJobCheckpointsResponse {
+    let call = self.call(.gatewayListTrainingJobCheckpoints2)
+      .path("account_id", accountId)
+      .path("dpo_job_id", dpoJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListTrainingJobCheckpointsResponse.self)
+  }
+
+  public func gatewayPromoteTrainingJobCheckpoint2(
+    accountId: String,
+    dpoJobId: String,
+    checkpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayPromoteCheckpointResponse {
+    let call = self.call(.gatewayPromoteTrainingJobCheckpoint2)
+      .path("account_id", accountId)
+      .path("dpo_job_id", dpoJobId)
+      .path("checkpoint_id", checkpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayPromoteCheckpointResponse.self)
+  }
+
   public func gatewayCancelDpoJob(
     _ body: FireworksGatewayGatewayCancelDpoJobBody,
     accountId: String,
@@ -1066,6 +1308,22 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(FireworksGatewayDpoJob.self)
+  }
+
+  public func gatewayEstimateDpoJobCost(
+    _ body: FireworksGatewayDpoJob,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayEstimateDpoJobCostResponse {
+    let call = self.call(.gatewayEstimateDpoJobCost)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayEstimateDpoJobCostResponse.self)
   }
 
   public func gatewayListEvaluationJobs(
@@ -1594,6 +1852,100 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayDeleteExternalKeyResponse.self)
   }
 
+  public func gatewayListGroupUsageLimitTiers(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListGroupUsageLimitTiersResponse {
+    let call = self.call(.gatewayListGroupUsageLimitTiers)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListGroupUsageLimitTiersResponse.self)
+  }
+
+  public func gatewayCreateGroupUsageLimitTier(
+    _ body: FireworksGatewayGroupUsageLimitTier,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayGroupUsageLimitTier {
+    let call = self.call(.gatewayCreateGroupUsageLimitTier)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayGroupUsageLimitTier.self)
+  }
+
+  public func gatewayGetGroupUsageLimitTier(
+    accountId: String,
+    groupUsageLimitTierId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayGroupUsageLimitTier {
+    let call = self.call(.gatewayGetGroupUsageLimitTier)
+      .path("account_id", accountId)
+      .path("group_usage_limit_tier_id", groupUsageLimitTierId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayGroupUsageLimitTier.self)
+  }
+
+  public func gatewayUpdateGroupUsageLimitTier(
+    _ body: FireworksGatewayUpdateGroupUsageLimitTierRequest,
+    accountId: String,
+    groupUsageLimitTierId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayGroupUsageLimitTier {
+    let call = self.call(.gatewayUpdateGroupUsageLimitTier)
+      .path("account_id", accountId)
+      .path("group_usage_limit_tier_id", groupUsageLimitTierId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayGroupUsageLimitTier.self)
+  }
+
+  public func gatewayDeleteGroupUsageLimitTier(
+    accountId: String,
+    groupUsageLimitTierId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDeleteGroupUsageLimitTierResponse {
+    let call = self.call(.gatewayDeleteGroupUsageLimitTier)
+      .path("account_id", accountId)
+      .path("group_usage_limit_tier_id", groupUsageLimitTierId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayDeleteGroupUsageLimitTierResponse.self)
+  }
+
+  public func gatewayListGroupUsageLimits(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListGroupUsageLimitsResponse {
+    let call = self.call(.gatewayListGroupUsageLimits)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListGroupUsageLimitsResponse.self)
+  }
+
   public func gatewayListIdentityProviders(
     accountId: String,
     query: [URLQueryItem] = [],
@@ -1672,6 +2024,20 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(FireworksGatewayDeleteIdentityProviderResponse.self)
+  }
+
+  public func gatewayListModelPrices(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListModelPricesResponse {
+    let call = self.call(.gatewayListModelPrices)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListModelPricesResponse.self)
   }
 
   public func modelsList(
@@ -1954,6 +2320,150 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayPricingPlan.self)
   }
 
+  public func gatewayListProviderKeyBindings(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListProviderKeyBindingsResponse {
+    let call = self.call(.gatewayListProviderKeyBindings)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListProviderKeyBindingsResponse.self)
+  }
+
+  public func gatewayGetProviderKeyBinding(
+    accountId: String,
+    providerKeyBindingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayProviderKeyBinding {
+    let call = self.call(.gatewayGetProviderKeyBinding)
+      .path("account_id", accountId)
+      .path("provider_key_binding_id", providerKeyBindingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayProviderKeyBinding.self)
+  }
+
+  public func gatewayBindProviderKey(
+    _ body: FireworksGatewayGatewayBindProviderKeyBody,
+    accountId: String,
+    providerKeyBindingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayProviderKeyBinding {
+    let call = self.call(.gatewayBindProviderKey)
+      .path("account_id", accountId)
+      .path("provider_key_binding_id", providerKeyBindingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayProviderKeyBinding.self)
+  }
+
+  public func gatewayUnbindProviderKey(
+    _ body: FireworksGatewayGatewayUnbindProviderKeyBody,
+    accountId: String,
+    providerKeyBindingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayProviderKeyBinding {
+    let call = self.call(.gatewayUnbindProviderKey)
+      .path("account_id", accountId)
+      .path("provider_key_binding_id", providerKeyBindingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayProviderKeyBinding.self)
+  }
+
+  public func gatewayListProviderKeys(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListProviderKeysResponse {
+    let call = self.call(.gatewayListProviderKeys)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListProviderKeysResponse.self)
+  }
+
+  public func gatewayGetProviderKey(
+    accountId: String,
+    providerKeyId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayProviderKey {
+    let call = self.call(.gatewayGetProviderKey)
+      .path("account_id", accountId)
+      .path("provider_key_id", providerKeyId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayProviderKey.self)
+  }
+
+  public func gatewayDeleteProviderKey(
+    accountId: String,
+    providerKeyId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDeleteProviderKeyResponse {
+    let call = self.call(.gatewayDeleteProviderKey)
+      .path("account_id", accountId)
+      .path("provider_key_id", providerKeyId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayDeleteProviderKeyResponse.self)
+  }
+
+  public func gatewayUploadProviderKey(
+    _ body: FireworksGatewayGatewayUploadProviderKeyBody,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayProviderKey {
+    let call = self.call(.gatewayUploadProviderKey)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayProviderKey.self)
+  }
+
+  public func gatewayVerifyFoundryWorkloadIdentity(
+    _ body: FireworksGatewayGatewayVerifyFoundryWorkloadIdentityBody,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayVerifyFoundryWorkloadIdentityResponse {
+    let call = self.call(.gatewayVerifyFoundryWorkloadIdentity)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayVerifyFoundryWorkloadIdentityResponse.self)
+  }
+
   public func gatewayListQuotas(
     accountId: String,
     query: [URLQueryItem] = [],
@@ -2183,6 +2693,224 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayReservation.self)
   }
 
+  public func gatewayListReservedThroughputListPrices(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListReservedThroughputListPricesResponse {
+    let call = self.call(.gatewayListReservedThroughputListPrices)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListReservedThroughputListPricesResponse.self)
+  }
+
+  public func gatewayListAccountReservedThroughputMetrics(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListAccountReservedThroughputMetricsResponse {
+    let call = self.call(.gatewayListAccountReservedThroughputMetrics)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListAccountReservedThroughputMetricsResponse.self)
+  }
+
+  public func gatewayListRewardGuidedFineTuningJobs(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListRewardGuidedFineTuningJobsResponse {
+    let call = self.call(.gatewayListRewardGuidedFineTuningJobs)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListRewardGuidedFineTuningJobsResponse.self)
+  }
+
+  public func gatewayCreateRewardGuidedFineTuningJob(
+    _ body: FireworksGatewayRewardGuidedFineTuningJob,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRewardGuidedFineTuningJob {
+    let call = self.call(.gatewayCreateRewardGuidedFineTuningJob)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayRewardGuidedFineTuningJob.self)
+  }
+
+  public func gatewayGetRewardGuidedFineTuningJob(
+    accountId: String,
+    rewardGuidedFineTuningJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRewardGuidedFineTuningJob {
+    let call = self.call(.gatewayGetRewardGuidedFineTuningJob)
+      .path("account_id", accountId)
+      .path("reward_guided_fine_tuning_job_id", rewardGuidedFineTuningJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayRewardGuidedFineTuningJob.self)
+  }
+
+  public func gatewayCancelRewardGuidedFineTuningJob(
+    _ body: FireworksGatewayGatewayCancelRewardGuidedFineTuningJobBody,
+    accountId: String,
+    rewardGuidedFineTuningJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayCancelRewardGuidedFineTuningJobResponse {
+    let call = self.call(.gatewayCancelRewardGuidedFineTuningJob)
+      .path("account_id", accountId)
+      .path("reward_guided_fine_tuning_job_id", rewardGuidedFineTuningJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayCancelRewardGuidedFineTuningJobResponse.self)
+  }
+
+  public func gatewayListRewardModelTrainingJobs(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListRewardModelTrainingJobsResponse {
+    let call = self.call(.gatewayListRewardModelTrainingJobs)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListRewardModelTrainingJobsResponse.self)
+  }
+
+  public func gatewayCreateRewardModelTrainingJob(
+    _ body: FireworksGatewayRewardModelTrainingJob,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRewardModelTrainingJob {
+    let call = self.call(.gatewayCreateRewardModelTrainingJob)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayRewardModelTrainingJob.self)
+  }
+
+  public func gatewayGetRewardModelTrainingJob(
+    accountId: String,
+    rewardModelTrainingJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRewardModelTrainingJob {
+    let call = self.call(.gatewayGetRewardModelTrainingJob)
+      .path("account_id", accountId)
+      .path("reward_model_training_job_id", rewardModelTrainingJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayRewardModelTrainingJob.self)
+  }
+
+  public func gatewayCancelRewardModelTrainingJob(
+    _ body: FireworksGatewayGatewayCancelRewardModelTrainingJobBody,
+    accountId: String,
+    rewardModelTrainingJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayCancelRewardModelTrainingJobResponse {
+    let call = self.call(.gatewayCancelRewardModelTrainingJob)
+      .path("account_id", accountId)
+      .path("reward_model_training_job_id", rewardModelTrainingJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayCancelRewardModelTrainingJobResponse.self)
+  }
+
+  public func gatewayListRewards(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListRewardsResponse {
+    let call = self.call(.gatewayListRewards)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListRewardsResponse.self)
+  }
+
+  public func gatewayCreateReward(
+    _ body: FireworksGatewayReward,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayReward {
+    let call = self.call(.gatewayCreateReward)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayReward.self)
+  }
+
+  public func gatewayGetReward(
+    accountId: String,
+    rewardId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayReward {
+    let call = self.call(.gatewayGetReward)
+      .path("account_id", accountId)
+      .path("reward_id", rewardId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayReward.self)
+  }
+
+  public func gatewayDeleteReward(
+    accountId: String,
+    rewardId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDeleteRewardResponse {
+    let call = self.call(.gatewayDeleteReward)
+      .path("account_id", accountId)
+      .path("reward_id", rewardId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayDeleteRewardResponse.self)
+  }
+
   public func gatewayListRlorTrainerJobs(
     accountId: String,
     query: [URLQueryItem] = [],
@@ -2261,6 +2989,24 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayListRlorTrainerJobCheckpointsResponse.self)
   }
 
+  public func gatewayDeleteCheckpoint(
+    accountId: String,
+    rlorTrainerJobId: String,
+    checkpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDeleteCheckpointResponse {
+    let call = self.call(.gatewayDeleteCheckpoint)
+      .path("account_id", accountId)
+      .path("rlor_trainer_job_id", rlorTrainerJobId)
+      .path("checkpoint_id", checkpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayDeleteCheckpointResponse.self)
+  }
+
   public func gatewaySyncRlorTrainerJobCheckpoint(
     _ body: FireworksGatewayGatewaySyncRlorTrainerJobCheckpointBody,
     accountId: String,
@@ -2313,6 +3059,40 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(FireworksGatewayCancelRlorTrainerJobResponse.self)
+  }
+
+  public func gatewayGetRlorTrainerJobMetricsFileEndpoint(
+    accountId: String,
+    rlorTrainerJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayGetRlorTrainerJobMetricsFileEndpointResponse {
+    let call = self.call(.gatewayGetRlorTrainerJobMetricsFileEndpoint)
+      .path("account_id", accountId)
+      .path("rlor_trainer_job_id", rlorTrainerJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayGetRlorTrainerJobMetricsFileEndpointResponse.self)
+  }
+
+  public func gatewayLogRlorTrainerJobMetrics(
+    _ body: FireworksGatewayGatewayLogRlorTrainerJobMetricsBody,
+    accountId: String,
+    rlorTrainerJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayLogRlorTrainerJobMetricsResponse {
+    let call = self.call(.gatewayLogRlorTrainerJobMetrics)
+      .path("account_id", accountId)
+      .path("rlor_trainer_job_id", rlorTrainerJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayLogRlorTrainerJobMetricsResponse.self)
   }
 
   public func gatewayResumeRlorTrainerJob(
@@ -2493,6 +3273,20 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayDeleteSecretResponse.self)
   }
 
+  public func gatewayListAccountServerlessMetrics(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListAccountServerlessMetricsResponse {
+    let call = self.call(.gatewayListAccountServerlessMetrics)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListAccountServerlessMetricsResponse.self)
+  }
+
   public func gatewayListServerlessModels(
     accountId: String,
     query: [URLQueryItem] = [],
@@ -2597,6 +3391,40 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayDeleteSupervisedFineTuningJobResponse.self)
   }
 
+  public func gatewayListTrainingJobCheckpoints(
+    accountId: String,
+    supervisedFineTuningJobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListTrainingJobCheckpointsResponse {
+    let call = self.call(.gatewayListTrainingJobCheckpoints)
+      .path("account_id", accountId)
+      .path("supervised_fine_tuning_job_id", supervisedFineTuningJobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListTrainingJobCheckpointsResponse.self)
+  }
+
+  public func gatewayPromoteTrainingJobCheckpoint(
+    accountId: String,
+    supervisedFineTuningJobId: String,
+    checkpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayPromoteCheckpointResponse {
+    let call = self.call(.gatewayPromoteTrainingJobCheckpoint)
+      .path("account_id", accountId)
+      .path("supervised_fine_tuning_job_id", supervisedFineTuningJobId)
+      .path("checkpoint_id", checkpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayPromoteCheckpointResponse.self)
+  }
+
   public func gatewayCancelSupervisedFineTuningJob(
     _ body: FireworksGatewayGatewayCancelSupervisedFineTuningJobBody,
     accountId: String,
@@ -2650,100 +3478,195 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       FireworksGatewayEstimateSupervisedFineTuningJobCostResponse.self)
   }
 
-  public func gatewayListTrails(
+  public func gatewayListThirdPartyModels(
     accountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListTrailsResponse {
-    let call = self.call(.gatewayListTrails)
+  ) async throws -> FireworksGatewayListThirdPartyModelsResponse {
+    let call = self.call(.gatewayListThirdPartyModels)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListTrailsResponse.self)
+    return try await call.decoded(FireworksGatewayListThirdPartyModelsResponse.self)
   }
 
-  public func gatewayCreateTrail(
-    _ body: FireworksGatewayTrail,
+  public func gatewayGetThirdPartyModel(
+    accountId: String,
+    thirdPartyModelId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayThirdPartyModel {
+    let call = self.call(.gatewayGetThirdPartyModel)
+      .path("account_id", accountId)
+      .path("third_party_model_id", thirdPartyModelId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayThirdPartyModel.self)
+  }
+
+  public func gatewayListThroughputReservationContracts(
     accountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayTrail {
-    let call = self.call(.gatewayCreateTrail)
+  ) async throws -> FireworksGatewayListThroughputReservationContractsResponse {
+    let call = self.call(.gatewayListThroughputReservationContracts)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListThroughputReservationContractsResponse.self)
+  }
+
+  public func gatewayListThroughputReservationRequests(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListThroughputReservationRequestsResponse {
+    let call = self.call(.gatewayListThroughputReservationRequests)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListThroughputReservationRequestsResponse.self)
+  }
+
+  public func gatewayCreateThroughputReservationRequest(
+    _ body: FireworksGatewayThroughputReservationRequest,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayThroughputReservationRequest {
+    let call = self.call(.gatewayCreateThroughputReservationRequest)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayTrail.self)
+    return try await prepared.decoded(FireworksGatewayThroughputReservationRequest.self)
   }
 
-  public func gatewayGetTrail(
+  public func gatewayGetThroughputReservationRequest(
     accountId: String,
-    trailId: String,
+    throughputReservationRequestId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayTrail {
-    let call = self.call(.gatewayGetTrail)
+  ) async throws -> FireworksGatewayThroughputReservationRequest {
+    let call = self.call(.gatewayGetThroughputReservationRequest)
       .path("account_id", accountId)
-      .path("trail_id", trailId)
+      .path("throughput_reservation_request_id", throughputReservationRequestId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayTrail.self)
+    return try await call.decoded(FireworksGatewayThroughputReservationRequest.self)
   }
 
-  public func gatewayUpdateTrail(
-    _ body: FireworksGatewayUpdateTrailRequest,
+  public func gatewayCancelThroughputReservationRequest(
+    _ body: FireworksGatewayGatewayCancelThroughputReservationRequestBody,
     accountId: String,
-    trailId: String,
+    throughputReservationRequestId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayTrail {
-    let call = self.call(.gatewayUpdateTrail)
+  ) async throws -> FireworksGatewayThroughputReservationRequest {
+    let call = self.call(.gatewayCancelThroughputReservationRequest)
       .path("account_id", accountId)
-      .path("trail_id", trailId)
+      .path("throughput_reservation_request_id", throughputReservationRequestId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayTrail.self)
+    return try await prepared.decoded(FireworksGatewayThroughputReservationRequest.self)
   }
 
-  public func gatewayDeleteTrail(
+  public func gatewayListThroughputReservationLoras(
     accountId: String,
-    trailId: String,
+    throughputReservationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayDeleteTrailResponse {
-    let call = self.call(.gatewayDeleteTrail)
+  ) async throws -> FireworksGatewayListThroughputReservationLorasResponse {
+    let call = self.call(.gatewayListThroughputReservationLoras)
       .path("account_id", accountId)
-      .path("trail_id", trailId)
+      .path("throughput_reservation_id", throughputReservationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayDeleteTrailResponse.self)
+    return try await call.decoded(FireworksGatewayListThroughputReservationLorasResponse.self)
   }
 
-  public func gatewayGetTrailMetrics(
+  public func gatewayListDedicatedThroughputReservationPerformanceMetrics(
     accountId: String,
-    trailId: String,
+    throughputReservationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayTrailMetrics {
-    let call = self.call(.gatewayGetTrailMetrics)
+  ) async throws -> FireworksGatewayListDedicatedThroughputReservationPerformanceMetricsResponse {
+    let call = self.call(.gatewayListDedicatedThroughputReservationPerformanceMetrics)
       .path("account_id", accountId)
-      .path("trail_id", trailId)
+      .path("throughput_reservation_id", throughputReservationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayTrailMetrics.self)
+    return try await call.decoded(
+      FireworksGatewayListDedicatedThroughputReservationPerformanceMetricsResponse.self)
+  }
+
+  public func gatewayLoadThroughputReservationLora(
+    _ body: FireworksGatewayGatewayLoadThroughputReservationLoraBody,
+    accountId: String,
+    throughputReservationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayThroughputReservationLora {
+    let call = self.call(.gatewayLoadThroughputReservationLora)
+      .path("account_id", accountId)
+      .path("throughput_reservation_id", throughputReservationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayThroughputReservationLora.self)
+  }
+
+  public func gatewayUnloadThroughputReservationLora(
+    _ body: FireworksGatewayGatewayUnloadThroughputReservationLoraBody,
+    accountId: String,
+    throughputReservationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayUnloadThroughputReservationLoraResponse {
+    let call = self.call(.gatewayUnloadThroughputReservationLora)
+      .path("account_id", accountId)
+      .path("throughput_reservation_id", throughputReservationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayUnloadThroughputReservationLoraResponse.self)
+  }
+
+  public func gatewayListAccountTokenUsage(
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayListAccountTokenUsageResponse {
+    let call = self.call(.gatewayListAccountTokenUsage)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListAccountTokenUsageResponse.self)
   }
 
   public func gatewayListTrainingRuns(
@@ -2790,6 +3713,24 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(FireworksGatewayTrainingRun.self)
+  }
+
+  public func gatewayDeleteCheckpoint2(
+    accountId: String,
+    trainingRunId: String,
+    checkpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayDeleteCheckpoint2Response {
+    let call = self.call(.gatewayDeleteCheckpoint2)
+      .path("account_id", accountId)
+      .path("training_run_id", trainingRunId)
+      .path("checkpoint_id", checkpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayDeleteCheckpoint2Response.self)
   }
 
   public func gatewayAbortTrainingRunMaterialization(
@@ -3146,116 +4087,102 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await prepared.decoded(FireworksGatewayTrainingShapeVersion.self)
   }
 
-  public func gatewayQueryUsageCosts(
-    _ body: FireworksGatewayGatewayQueryUsageCostsBody,
+  public func gatewayListUserInvitations(
     accountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayQueryUsageCostsResponse {
-    let call = self.call(.gatewayQueryUsageCosts)
+  ) async throws -> FireworksGatewayListUserInvitationsResponse {
+    let call = self.call(.gatewayListUserInvitations)
+      .path("account_id", accountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayListUserInvitationsResponse.self)
+  }
+
+  public func gatewayCreateUserInvitation(
+    _ body: FireworksGatewayUserInvitation,
+    accountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayUserInvitation {
+    let call = self.call(.gatewayCreateUserInvitation)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayQueryUsageCostsResponse.self)
+    return try await prepared.decoded(FireworksGatewayUserInvitation.self)
   }
 
-  public func gatewayListUserUsageLimitIncreaseRequests(
+  public func gatewayGetUserInvitation(
     accountId: String,
+    userInvitationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListUserUsageLimitIncreaseRequestsResponse {
-    let call = self.call(.gatewayListUserUsageLimitIncreaseRequests)
+  ) async throws -> FireworksGatewayUserInvitation {
+    let call = self.call(.gatewayGetUserInvitation)
       .path("account_id", accountId)
+      .path("user_invitation_id", userInvitationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListUserUsageLimitIncreaseRequestsResponse.self)
+    return try await call.decoded(FireworksGatewayUserInvitation.self)
   }
 
-  public func gatewayCreateUserUsageLimitIncreaseRequest(
-    _ body: FireworksGatewayUserUsageLimitIncreaseRequest,
+  public func gatewayDeleteUserInvitation(
     accountId: String,
+    userInvitationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUserUsageLimitIncreaseRequest {
-    let call = self.call(.gatewayCreateUserUsageLimitIncreaseRequest)
+  ) async throws -> FireworksGatewayDeleteUserInvitationResponse {
+    let call = self.call(.gatewayDeleteUserInvitation)
       .path("account_id", accountId)
+      .path("user_invitation_id", userInvitationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayUserUsageLimitIncreaseRequest.self)
+    return try await call.decoded(FireworksGatewayDeleteUserInvitationResponse.self)
   }
 
-  public func gatewayApproveUserUsageLimitIncreaseRequest(
-    _ body: FireworksGatewayGatewayApproveUserUsageLimitIncreaseRequestBody,
+  public func gatewayAcceptUserInvitation(
+    _ body: FireworksGatewayGatewayAcceptUserInvitationBody,
     accountId: String,
-    usageLimitIncreaseRequestId: String,
+    userInvitationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUserUsageLimitIncreaseRequest {
-    let call = self.call(.gatewayApproveUserUsageLimitIncreaseRequest)
+  ) async throws -> FireworksGatewayUser {
+    let call = self.call(.gatewayAcceptUserInvitation)
       .path("account_id", accountId)
-      .path("usage_limit_increase_request_id", usageLimitIncreaseRequestId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayUserUsageLimitIncreaseRequest.self)
-  }
-
-  public func gatewayRejectUserUsageLimitIncreaseRequest(
-    _ body: FireworksGatewayGatewayRejectUserUsageLimitIncreaseRequestBody,
-    accountId: String,
-    usageLimitIncreaseRequestId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUserUsageLimitIncreaseRequest {
-    let call = self.call(.gatewayRejectUserUsageLimitIncreaseRequest)
-      .path("account_id", accountId)
-      .path("usage_limit_increase_request_id", usageLimitIncreaseRequestId)
+      .path("user_invitation_id", userInvitationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayUserUsageLimitIncreaseRequest.self)
+    return try await prepared.decoded(FireworksGatewayUser.self)
   }
 
-  public func gatewayGetAccountUsageLimits(
+  public func gatewayDeclineUserInvitation(
+    _ body: FireworksGatewayGatewayDeclineUserInvitationBody,
     accountId: String,
+    userInvitationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayAccountUsageLimits {
-    let call = self.call(.gatewayGetAccountUsageLimits)
+  ) async throws -> FireworksGatewayDeclineUserInvitationResponse {
+    let call = self.call(.gatewayDeclineUserInvitation)
       .path("account_id", accountId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(FireworksGatewayAccountUsageLimits.self)
-  }
-
-  public func gatewayUpdateAccountUsageLimits(
-    _ body: FireworksGatewayUpdateAccountUsageLimitsRequest,
-    accountId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayAccountUsageLimits {
-    let call = self.call(.gatewayUpdateAccountUsageLimits)
-      .path("account_id", accountId)
+      .path("user_invitation_id", userInvitationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayAccountUsageLimits.self)
+    return try await prepared.decoded(FireworksGatewayDeclineUserInvitationResponse.self)
   }
 
   public func gatewayListUserUsageLimits(
@@ -3272,120 +4199,20 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await call.decoded(FireworksGatewayListUserUsageLimitsResponse.self)
   }
 
-  public func gatewayListUsers(
+  public func gatewayQueryUsageCostReport(
+    _ body: FireworksGatewayGatewayQueryUsageCostReportBody,
     accountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListUsersResponse {
-    let call = self.call(.gatewayListUsers)
-      .path("account_id", accountId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListUsersResponse.self)
-  }
-
-  public func gatewayCreateUser(
-    _ body: FireworksGatewayUser,
-    accountId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUser {
-    let call = self.call(.gatewayCreateUser)
+  ) async throws -> FireworksGatewayQueryUsageCostReportResponse {
+    let call = self.call(.gatewayQueryUsageCostReport)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayUser.self)
-  }
-
-  public func gatewayGetUser(
-    accountId: String,
-    userId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUser {
-    let call = self.call(.gatewayGetUser)
-      .path("account_id", accountId)
-      .path("user_id", userId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(FireworksGatewayUser.self)
-  }
-
-  public func gatewayUpdateUser(
-    _ body: FireworksGatewayUpdateUserRequest,
-    accountId: String,
-    userId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUser {
-    let call = self.call(.gatewayUpdateUser)
-      .path("account_id", accountId)
-      .path("user_id", userId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayUser.self)
-  }
-
-  public func gatewayDeleteApiKey(
-    _ body: FireworksGatewayGatewayDeleteApiKeyBody,
-    accountId: String,
-    userId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayDeleteApiKeyResponse {
-    let call = self.call(.gatewayDeleteApiKey)
-      .path("account_id", accountId)
-      .path("user_id", userId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayDeleteApiKeyResponse.self)
-  }
-
-  public func gatewayGetUserUsageLimits(
-    accountId: String,
-    userId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUserUsageLimits {
-    let call = self.call(.gatewayGetUserUsageLimits)
-      .path("account_id", accountId)
-      .path("user_id", userId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(FireworksGatewayUserUsageLimits.self)
-  }
-
-  public func gatewayUpdateUserUsageLimits(
-    _ body: FireworksGatewayUpdateUserUsageLimitsRequest,
-    accountId: String,
-    userId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayUserUsageLimits {
-    let call = self.call(.gatewayUpdateUserUsageLimits)
-      .path("account_id", accountId)
-      .path("user_id", userId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayUserUsageLimits.self)
+    return try await prepared.decoded(FireworksGatewayQueryUsageCostReportResponse.self)
   }
 
   public func gatewayTestEvaluation(
@@ -3404,18 +4231,96 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     return try await prepared.decoded(FireworksGatewayPreviewEvaluationResponse.self)
   }
 
-  public func gatewayRefreshSessionToken(
-    _ body: FireworksGatewayRefreshSessionTokenRequest,
+  public func gatewayRevokeCurrentIDToken(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayRefreshSessionTokenResponse {
-    let call = self.call(.gatewayRefreshSessionToken)
+  ) async throws -> FireworksGatewayRevokeCurrentIDTokenResponse {
+    let call = self.call(.gatewayRevokeCurrentIDToken)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayRevokeCurrentIDTokenResponse.self)
+  }
+
+  public func gatewayLookupAzurePtuLimit(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayAzurePtuLimit {
+    let call = self.call(.gatewayLookupAzurePtuLimit)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayAzurePtuLimit.self)
+  }
+
+  public func gatewayRevokeAzurePtuLimit(
+    _ body: FireworksGatewayRevokeAzurePtuLimitRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRevokeAzurePtuLimitResponse {
+    let call = self.call(.gatewayRevokeAzurePtuLimit)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(FireworksGatewayRefreshSessionTokenResponse.self)
+    return try await prepared.decoded(FireworksGatewayRevokeAzurePtuLimitResponse.self)
+  }
+
+  public func gatewaySetAzurePtuLimit(
+    _ body: FireworksGatewayAzurePtuLimit,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayAzurePtuLimit {
+    let call = self.call(.gatewaySetAzurePtuLimit)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayAzurePtuLimit.self)
+  }
+
+  public func gatewayLookupAzureTpmLimit(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayAzureTpmLimit {
+    let call = self.call(.gatewayLookupAzureTpmLimit)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayAzureTpmLimit.self)
+  }
+
+  public func gatewayRevokeAzureTpmLimit(
+    _ body: FireworksGatewayRevokeAzureTpmLimitRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayRevokeAzureTpmLimitResponse {
+    let call = self.call(.gatewayRevokeAzureTpmLimit)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayRevokeAzureTpmLimitResponse.self)
+  }
+
+  public func gatewaySetAzureTpmLimit(
+    _ body: FireworksGatewayAzureTpmLimit,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayAzureTpmLimit {
+    let call = self.call(.gatewaySetAzureTpmLimit)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayAzureTpmLimit.self)
   }
 
   public func chatCompletionsCreate(
@@ -3584,5 +4489,67 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(FireworksGatewayValidateModelConfigResponse.self)
+  }
+
+  public func gatewayGetWaitRoomSession(
+    roomName: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayWaitRoomSession {
+    let call = self.call(.gatewayGetWaitRoomSession)
+      .path("roomName", roomName)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FireworksGatewayWaitRoomSession.self)
+  }
+
+  public func gatewayHeartbeatWaitRoomSession(
+    _ body: FireworksGatewayHeartbeatWaitRoomSessionBody,
+    roomName: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayWaitRoomSession {
+    let call = self.call(.gatewayHeartbeatWaitRoomSession)
+      .path("roomName", roomName)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayWaitRoomSession.self)
+  }
+
+  public func gatewayJoinWaitRoom(
+    _ body: FireworksGatewayJoinWaitRoomBody,
+    roomName: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayWaitRoomSession {
+    let call = self.call(.gatewayJoinWaitRoom)
+      .path("roomName", roomName)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayWaitRoomSession.self)
+  }
+
+  public func gatewayLeaveWaitRoom(
+    _ body: FireworksGatewayLeaveWaitRoomBody,
+    roomName: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FireworksGatewayLeaveWaitRoomResponse {
+    let call = self.call(.gatewayLeaveWaitRoom)
+      .path("roomName", roomName)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(FireworksGatewayLeaveWaitRoomResponse.self)
   }
 }

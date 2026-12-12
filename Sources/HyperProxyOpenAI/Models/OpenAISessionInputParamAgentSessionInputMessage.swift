@@ -16,7 +16,7 @@ public struct OpenAISessionInputParamAgentSessionInputMessage: Codable, Sendable
 
   public init(
     input: [OpenAIInputMessageParam],
-    kind: OpenAISessionInputParamAgentSessionInputMessage.Kind
+    kind: OpenAISessionInputParamAgentSessionInputMessage.Kind = .agentSessionInputMessage
   ) {
     self.input = input
     self.kind = kind

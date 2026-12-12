@@ -14,17 +14,20 @@ public struct AnthropicBetaManagedAgentsCustomToolParams: Codable, Sendable {
   public var description: String
   public var inputSchema: AnthropicBetaManagedAgentsCustomToolInputSchemaParam
   public var name: String
+  public var permissionPolicy: AnthropicBetaManagedAgentsCustomToolParamsPermissionPolicy?
   public var kind: AnthropicBetaManagedAgentsCustomToolParams.Kind
 
   public init(
     description: String,
     inputSchema: AnthropicBetaManagedAgentsCustomToolInputSchemaParam,
     name: String,
-    kind: AnthropicBetaManagedAgentsCustomToolParams.Kind
+    kind: AnthropicBetaManagedAgentsCustomToolParams.Kind,
+    permissionPolicy: AnthropicBetaManagedAgentsCustomToolParamsPermissionPolicy? = nil
   ) {
     self.description = description
     self.inputSchema = inputSchema
     self.name = name
+    self.permissionPolicy = permissionPolicy
     self.kind = kind
   }
 
@@ -32,6 +35,7 @@ public struct AnthropicBetaManagedAgentsCustomToolParams: Codable, Sendable {
     case description
     case inputSchema = "input_schema"
     case name
+    case permissionPolicy = "permission_policy"
     case kind = "type"
   }
 

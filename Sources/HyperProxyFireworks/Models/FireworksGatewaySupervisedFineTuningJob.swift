@@ -27,12 +27,15 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
   public var estimatedCost: FireworksTypeMoney?
   public var evalAutoCarveout: Bool?
   public var evaluationDataset: String?
+  public var generationEval: Bool?
+  public var generationEvalSignedUrl: String?
   public var gradientAccumulationSteps: Int?
   public var isTurbo: Bool?
   public var jinjaTemplate: String?
   public var jobProgress: FireworksGatewayJobProgress?
   public var learningRate: Double?
   public var learningRateWarmupSteps: Int?
+  public var loraAlpha: Int?
   public var loraRank: Int?
   public var lrScheduler: FireworksGatewayLearningRateScheduler?
   public var maxContextLength: Int?
@@ -41,15 +44,21 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
   public var mtpFreezeBaseModel: Bool?
   public var mtpNumDraftTokens: Int?
   public var name: String?
-  public var nodes: Int?
   public var optimizerWeightDecay: Double?
   public var outputModel: String?
   public var purpose: FireworksGatewayPurpose?
   public var renderSamplesSignedUrl: String?
+  public var rendererHuggingFaceRepoId: String?
+  public var reservationTarget: String?
+  public var samplerCheckpointSaveIntervalSteps: Int?
   public var state: FireworksGatewayJobState?
+  public var stateTimestamps: [FireworksGatewayJobStateTimestamp]?
   public var status: FireworksGatewayStatus?
+  public var thinkingTraceHistoryMode: FireworksGatewayThinkingTraceHistoryMode?
   public var trainerLogsSignedUrl: String?
+  public var tuneVisionEncoder: Bool?
   public var updateTime: String?
+  public var useReservation: Bool?
   public var wandbConfig: FireworksGatewayWandbConfig?
   public var warmStartFrom: String?
 
@@ -70,12 +79,15 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
     estimatedCost: FireworksTypeMoney? = nil,
     evalAutoCarveout: Bool? = nil,
     evaluationDataset: String? = nil,
+    generationEval: Bool? = nil,
+    generationEvalSignedUrl: String? = nil,
     gradientAccumulationSteps: Int? = nil,
     isTurbo: Bool? = nil,
     jinjaTemplate: String? = nil,
     jobProgress: FireworksGatewayJobProgress? = nil,
     learningRate: Double? = nil,
     learningRateWarmupSteps: Int? = nil,
+    loraAlpha: Int? = nil,
     loraRank: Int? = nil,
     lrScheduler: FireworksGatewayLearningRateScheduler? = nil,
     maxContextLength: Int? = nil,
@@ -84,15 +96,21 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
     mtpFreezeBaseModel: Bool? = nil,
     mtpNumDraftTokens: Int? = nil,
     name: String? = nil,
-    nodes: Int? = nil,
     optimizerWeightDecay: Double? = nil,
     outputModel: String? = nil,
     purpose: FireworksGatewayPurpose? = nil,
     renderSamplesSignedUrl: String? = nil,
+    rendererHuggingFaceRepoId: String? = nil,
+    reservationTarget: String? = nil,
+    samplerCheckpointSaveIntervalSteps: Int? = nil,
     state: FireworksGatewayJobState? = nil,
+    stateTimestamps: [FireworksGatewayJobStateTimestamp]? = nil,
     status: FireworksGatewayStatus? = nil,
+    thinkingTraceHistoryMode: FireworksGatewayThinkingTraceHistoryMode? = nil,
     trainerLogsSignedUrl: String? = nil,
+    tuneVisionEncoder: Bool? = nil,
     updateTime: String? = nil,
+    useReservation: Bool? = nil,
     wandbConfig: FireworksGatewayWandbConfig? = nil,
     warmStartFrom: String? = nil
   ) {
@@ -112,12 +130,15 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
     self.estimatedCost = estimatedCost
     self.evalAutoCarveout = evalAutoCarveout
     self.evaluationDataset = evaluationDataset
+    self.generationEval = generationEval
+    self.generationEvalSignedUrl = generationEvalSignedUrl
     self.gradientAccumulationSteps = gradientAccumulationSteps
     self.isTurbo = isTurbo
     self.jinjaTemplate = jinjaTemplate
     self.jobProgress = jobProgress
     self.learningRate = learningRate
     self.learningRateWarmupSteps = learningRateWarmupSteps
+    self.loraAlpha = loraAlpha
     self.loraRank = loraRank
     self.lrScheduler = lrScheduler
     self.maxContextLength = maxContextLength
@@ -126,15 +147,21 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
     self.mtpFreezeBaseModel = mtpFreezeBaseModel
     self.mtpNumDraftTokens = mtpNumDraftTokens
     self.name = name
-    self.nodes = nodes
     self.optimizerWeightDecay = optimizerWeightDecay
     self.outputModel = outputModel
     self.purpose = purpose
     self.renderSamplesSignedUrl = renderSamplesSignedUrl
+    self.rendererHuggingFaceRepoId = rendererHuggingFaceRepoId
+    self.reservationTarget = reservationTarget
+    self.samplerCheckpointSaveIntervalSteps = samplerCheckpointSaveIntervalSteps
     self.state = state
+    self.stateTimestamps = stateTimestamps
     self.status = status
+    self.thinkingTraceHistoryMode = thinkingTraceHistoryMode
     self.trainerLogsSignedUrl = trainerLogsSignedUrl
+    self.tuneVisionEncoder = tuneVisionEncoder
     self.updateTime = updateTime
+    self.useReservation = useReservation
     self.wandbConfig = wandbConfig
     self.warmStartFrom = warmStartFrom
   }
@@ -156,12 +183,15 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
     case estimatedCost
     case evalAutoCarveout
     case evaluationDataset
+    case generationEval
+    case generationEvalSignedUrl
     case gradientAccumulationSteps
     case isTurbo
     case jinjaTemplate
     case jobProgress
     case learningRate
     case learningRateWarmupSteps
+    case loraAlpha
     case loraRank
     case lrScheduler
     case maxContextLength
@@ -170,15 +200,21 @@ public struct FireworksGatewaySupervisedFineTuningJob: Codable, Sendable {
     case mtpFreezeBaseModel
     case mtpNumDraftTokens
     case name
-    case nodes
     case optimizerWeightDecay
     case outputModel
     case purpose
     case renderSamplesSignedUrl
+    case rendererHuggingFaceRepoId
+    case reservationTarget
+    case samplerCheckpointSaveIntervalSteps
     case state
+    case stateTimestamps
     case status
+    case thinkingTraceHistoryMode
     case trainerLogsSignedUrl
+    case tuneVisionEncoder
     case updateTime
+    case useReservation
     case wandbConfig
     case warmStartFrom
   }

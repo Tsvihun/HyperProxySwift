@@ -42,18 +42,11 @@ public struct MistralUsersApiAdminUserGroupsGetUserGroupsParameters: Codable, Se
   public enum Role: String, Codable, Hashable,
     Sendable
   {
-    case billing = "billing"
     case user = "user"
-    case contributor = "contributor"
     case dev = "dev"
-    case devContributor = "dev_contributor"
     case mistralCodeUser = "mistral_code_user"
-    case vibeCodeCliUser = "vibe_code_cli_user"
     case cloudUser = "cloud_user"
     case workspaceContributor = "workspace_contributor"
     case workspaceAdmin = "workspace_admin"
-    case observabilityViewer = "observability_viewer"
-    case workflowExecutor = "workflow_executor"
-    case member = "member"
   }
 }

@@ -13,6 +13,7 @@ import HyperProxyCore
 public enum OpenAIInputParam: Codable, Sendable {
   case string(String)
   case inputItemArray([OpenAIInputItem])
+  case responsesAudioInputItemArray([OpenAIResponsesAudioInputItem])
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,7 +21,11 @@ public enum OpenAIInputParam: Codable, Sendable {
       self = .string(value)
       return
     }
-    self = .inputItemArray(try container.decode([OpenAIInputItem].self))
+    if let value = try? container.decode([OpenAIInputItem].self) {
+      self = .inputItemArray(value)
+      return
+    }
+    self = .responsesAudioInputItemArray(try container.decode([OpenAIResponsesAudioInputItem].self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -30,6 +35,8 @@ public enum OpenAIInputParam: Codable, Sendable {
       try container.encode(value)
     case .inputItemArray(let value):
       try container.encode(value)
+    case .responsesAudioInputItemArray(let value):
+      try container.encode(value)
     }
   }
 }
@@ -37,11 +44,5 @@ public enum OpenAIInputParam: Codable, Sendable {
 extension OpenAIInputParam: ExpressibleByStringLiteral {
   public init(stringLiteral value: String) {
     self = .string(value)
-  }
-}
-
-extension OpenAIInputParam: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: OpenAIInputItem...) {
-    self = .inputItemArray(elements)
   }
 }

@@ -14,6 +14,7 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
   public var agentId: String
   public var agentMessageCount: Int?
   public var agentName: String?
+  public var agentPhoneNumber: String?
   public var branchId: String?
   public var callDurationSecs: Int
   public var callSuccessScore: Double?
@@ -37,6 +38,7 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
   public var toolNames: [String]?
   public var transcriptSummary: String?
   public var userMessageCount: Int?
+  public var userPhoneNumber: String?
   public var versionId: String?
 
   public init(
@@ -49,6 +51,7 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
     status: ElevenLabsConversationSummaryResponseModel.Status,
     agentMessageCount: Int? = nil,
     agentName: String? = nil,
+    agentPhoneNumber: String? = nil,
     branchId: String? = nil,
     callSuccessScore: Double? = nil,
     callSummaryTitle: String? = nil,
@@ -66,11 +69,13 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
     toolNames: [String]? = nil,
     transcriptSummary: String? = nil,
     userMessageCount: Int? = nil,
+    userPhoneNumber: String? = nil,
     versionId: String? = nil
   ) {
     self.agentId = agentId
     self.agentMessageCount = agentMessageCount
     self.agentName = agentName
+    self.agentPhoneNumber = agentPhoneNumber
     self.branchId = branchId
     self.callDurationSecs = callDurationSecs
     self.callSuccessScore = callSuccessScore
@@ -94,6 +99,7 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
     self.toolNames = toolNames
     self.transcriptSummary = transcriptSummary
     self.userMessageCount = userMessageCount
+    self.userPhoneNumber = userPhoneNumber
     self.versionId = versionId
   }
 
@@ -101,6 +107,7 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
     case agentId = "agent_id"
     case agentMessageCount = "agent_message_count"
     case agentName = "agent_name"
+    case agentPhoneNumber = "agent_phone_number"
     case branchId = "branch_id"
     case callDurationSecs = "call_duration_secs"
     case callSuccessScore = "call_success_score"
@@ -124,6 +131,7 @@ public struct ElevenLabsConversationSummaryResponseModel: Codable, Sendable {
     case toolNames = "tool_names"
     case transcriptSummary = "transcript_summary"
     case userMessageCount = "user_message_count"
+    case userPhoneNumber = "user_phone_number"
     case versionId = "version_id"
   }
 

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIEvalJsonlFileIdSource: Codable, Sendable {
   public var id: String
-  public var kind: OpenAIEvalJsonlFileIdSource.Kind
+  public var kind: OpenAIFileIdKind
 
   public init(
     id: String,
-    kind: OpenAIEvalJsonlFileIdSource.Kind
+    kind: OpenAIFileIdKind = .fileId
   ) {
     self.id = id
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIEvalJsonlFileIdSource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileId = "file_id"
   }
 }

@@ -142,27 +142,16 @@ public struct OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFil
           AutoChunkingStrategy:
             Codable, Sendable
         {
-          public var kind:
-            OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch.FileSearch
-              .VectorStoresElement.ChunkingStrategy.AutoChunkingStrategy.Kind
+          public var kind: OpenAIAutoKind
 
           public init(
-            kind:
-              OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch.FileSearch
-              .VectorStoresElement.ChunkingStrategy.AutoChunkingStrategy.Kind
+            kind: OpenAIAutoKind = .auto
           ) {
             self.kind = kind
           }
 
           enum CodingKeys: String, CodingKey {
             case kind = "type"
-          }
-
-          public enum
-            Kind:
-              String, Codable, Hashable, Sendable
-          {
-            case auto = "auto"
           }
         }
 
@@ -173,17 +162,13 @@ public struct OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFil
           public var staticValue:
             OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch.FileSearch
               .VectorStoresElement.ChunkingStrategy.StaticChunkingStrategy.StaticValue
-          public var kind:
-            OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch.FileSearch
-              .VectorStoresElement.ChunkingStrategy.StaticChunkingStrategy.Kind
+          public var kind: OpenAIStaticKind
 
           public init(
             staticValue:
               OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch.FileSearch
               .VectorStoresElement.ChunkingStrategy.StaticChunkingStrategy.StaticValue,
-            kind:
-              OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch.FileSearch
-              .VectorStoresElement.ChunkingStrategy.StaticChunkingStrategy.Kind
+            kind: OpenAIStaticKind = .staticValue
           ) {
             self.staticValue = staticValue
             self.kind = kind
@@ -192,13 +177,6 @@ public struct OpenAICreateAssistantRequestToolResourcesWithCodeInterpreterAndFil
           enum CodingKeys: String, CodingKey {
             case staticValue = "static"
             case kind = "type"
-          }
-
-          public enum
-            Kind:
-              String, Codable, Hashable, Sendable
-          {
-            case staticValue = "static"
           }
 
           public struct

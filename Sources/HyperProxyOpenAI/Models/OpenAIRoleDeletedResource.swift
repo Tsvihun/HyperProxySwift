@@ -18,7 +18,7 @@ public struct OpenAIRoleDeletedResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIRoleDeletedResource.Object
+    object: OpenAIRoleDeletedResource.Object = .roleDeleted
   ) {
     self.deleted = deleted
     self.id = id

@@ -29,6 +29,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
   public var memory: Double?
   public var minReplicas: Int?
   public var modelMounts: [TogetherModelMount]?
+  public var modelName: String?
   public var name: String?
   public var object: TogetherDeploymentResponseItem.Object?
   public var placementGroup: String?
@@ -39,6 +40,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
   public var status: TogetherDeploymentResponseItem.Status?
   public var storage: Int?
   public var terminationGracePeriodSeconds: Int?
+  public var trafficWeight: Int?
   public var updatedAt: String?
   public var volumes: [TogetherVolumeMount]?
 
@@ -61,6 +63,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     memory: Double? = nil,
     minReplicas: Int? = nil,
     modelMounts: [TogetherModelMount]? = nil,
+    modelName: String? = nil,
     name: String? = nil,
     object: TogetherDeploymentResponseItem.Object? = nil,
     placementGroup: String? = nil,
@@ -71,6 +74,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     status: TogetherDeploymentResponseItem.Status? = nil,
     storage: Int? = nil,
     terminationGracePeriodSeconds: Int? = nil,
+    trafficWeight: Int? = nil,
     updatedAt: String? = nil,
     volumes: [TogetherVolumeMount]? = nil
   ) {
@@ -92,6 +96,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     self.memory = memory
     self.minReplicas = minReplicas
     self.modelMounts = modelMounts
+    self.modelName = modelName
     self.name = name
     self.object = object
     self.placementGroup = placementGroup
@@ -102,6 +107,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     self.status = status
     self.storage = storage
     self.terminationGracePeriodSeconds = terminationGracePeriodSeconds
+    self.trafficWeight = trafficWeight
     self.updatedAt = updatedAt
     self.volumes = volumes
   }
@@ -125,6 +131,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     case memory
     case minReplicas = "min_replicas"
     case modelMounts = "model_mounts"
+    case modelName = "model_name"
     case name
     case object
     case placementGroup = "placement_group"
@@ -135,6 +142,7 @@ public struct TogetherDeploymentResponseItem: Codable, Sendable {
     case status
     case storage
     case terminationGracePeriodSeconds = "termination_grace_period_seconds"
+    case trafficWeight = "traffic_weight"
     case updatedAt = "updated_at"
     case volumes
   }

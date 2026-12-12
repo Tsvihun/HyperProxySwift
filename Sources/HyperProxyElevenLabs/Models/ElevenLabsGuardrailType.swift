@@ -27,5 +27,7 @@ public enum ElevenLabsGuardrailType: String, Codable, Hashable, Sendable {
   case profanity = "profanity"
   case religionOrPolitics = "religion_or_politics"
   case medicalAndLegal = "medical_and_legal"
+  case syntheticVoice = "synthetic_voice"
+  case humanVoice = "human_voice"
   case guardrail = "guardrail"
 }

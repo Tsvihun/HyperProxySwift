@@ -24,11 +24,13 @@ public enum OpenAIItem: Codable, Sendable {
   case additionalToolsItemParam(OpenAIAdditionalToolsItemParam)
   case responseConfigurationUpdateItemParam(OpenAIResponseConfigurationUpdateItemParam)
   case reasoningItem(OpenAIReasoningItem)
+  case reasoningDeadlineItemParam(OpenAIReasoningDeadlineItemParam)
+  case currentTimeReminderItemParam(OpenAICurrentTimeReminderItemParam)
+  case clockCallItemParam(OpenAIClockCallItemParam)
+  case clockCallOutputItemParam(OpenAIClockCallOutputItemParam)
   case compactionSummaryItemParam(OpenAICompactionSummaryItemParam)
   case imageGenToolCall(OpenAIImageGenToolCall)
   case codeInterpreterToolCall(OpenAICodeInterpreterToolCall)
-  case localShellToolCall(OpenAILocalShellToolCall)
-  case localShellToolCallOutput(OpenAILocalShellToolCallOutput)
   case functionShellCallItemParam(OpenAIFunctionShellCallItemParam)
   case functionShellCallOutputItemParam(OpenAIFunctionShellCallOutputItemParam)
   case applyPatchToolCallItemParam(OpenAIApplyPatchToolCallItemParam)
@@ -94,6 +96,22 @@ public enum OpenAIItem: Codable, Sendable {
       self = .reasoningItem(value)
       return
     }
+    if let value = try? container.decode(OpenAIReasoningDeadlineItemParam.self) {
+      self = .reasoningDeadlineItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAICurrentTimeReminderItemParam.self) {
+      self = .currentTimeReminderItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIClockCallItemParam.self) {
+      self = .clockCallItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIClockCallOutputItemParam.self) {
+      self = .clockCallOutputItemParam(value)
+      return
+    }
     if let value = try? container.decode(OpenAICompactionSummaryItemParam.self) {
       self = .compactionSummaryItemParam(value)
       return
@@ -104,14 +122,6 @@ public enum OpenAIItem: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAICodeInterpreterToolCall.self) {
       self = .codeInterpreterToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAILocalShellToolCall.self) {
-      self = .localShellToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAILocalShellToolCallOutput.self) {
-      self = .localShellToolCallOutput(value)
       return
     }
     if let value = try? container.decode(OpenAIFunctionShellCallItemParam.self) {
@@ -182,15 +192,19 @@ public enum OpenAIItem: Codable, Sendable {
       try container.encode(value)
     case .reasoningItem(let value):
       try container.encode(value)
+    case .reasoningDeadlineItemParam(let value):
+      try container.encode(value)
+    case .currentTimeReminderItemParam(let value):
+      try container.encode(value)
+    case .clockCallItemParam(let value):
+      try container.encode(value)
+    case .clockCallOutputItemParam(let value):
+      try container.encode(value)
     case .compactionSummaryItemParam(let value):
       try container.encode(value)
     case .imageGenToolCall(let value):
       try container.encode(value)
     case .codeInterpreterToolCall(let value):
-      try container.encode(value)
-    case .localShellToolCall(let value):
-      try container.encode(value)
-    case .localShellToolCallOutput(let value):
       try container.encode(value)
     case .functionShellCallItemParam(let value):
       try container.encode(value)

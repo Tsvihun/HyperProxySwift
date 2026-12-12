@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIBetaLocalEnvironmentResource: Codable, Sendable {
-  public var kind: OpenAIBetaLocalEnvironmentResource.Kind
+  public var kind: OpenAILocalKind
 
   public init(
-    kind: OpenAIBetaLocalEnvironmentResource.Kind
+    kind: OpenAILocalKind = .local
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case local = "local"
   }
 }

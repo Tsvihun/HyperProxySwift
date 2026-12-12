@@ -16,13 +16,13 @@ public struct OpenAIAutomationTargetParamNewSession: Codable, Sendable {
   public var environment: OpenAIEnvironmentParam
   public var input: [OpenAIInputMessageParam]
   public var metadata: [String: String]?
-  public var kind: OpenAIAutomationTargetParamNewSession.Kind
+  public var kind: OpenAINewSessionKind
   public var vaultIds: [String]?
 
   public init(
     environment: OpenAIEnvironmentParam,
     input: [OpenAIInputMessageParam],
-    kind: OpenAIAutomationTargetParamNewSession.Kind,
+    kind: OpenAINewSessionKind = .newSession,
     agent: OpenAISessionAgentConfigParam? = nil,
     agentId: String? = nil,
     metadata: [String: String]? = nil,
@@ -45,9 +45,5 @@ public struct OpenAIAutomationTargetParamNewSession: Codable, Sendable {
     case metadata
     case kind = "type"
     case vaultIds = "vault_ids"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case newSession = "new_session"
   }
 }

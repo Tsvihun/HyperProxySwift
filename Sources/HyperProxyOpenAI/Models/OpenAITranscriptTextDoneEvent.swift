@@ -19,7 +19,7 @@ public struct OpenAITranscriptTextDoneEvent: Codable, Sendable {
 
   public init(
     text: String,
-    kind: OpenAITranscriptTextDoneEvent.Kind,
+    kind: OpenAITranscriptTextDoneEvent.Kind = .transcriptTextDone,
     languages: [OpenAITranscriptionLanguage]? = nil,
     logprobs: [OpenAITranscriptTextDoneEvent.LogprobsElement]? = nil,
     usage: OpenAITranscriptTextUsageTokens? = nil
@@ -37,10 +37,6 @@ public struct OpenAITranscriptTextDoneEvent: Codable, Sendable {
     case text
     case kind = "type"
     case usage
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case transcriptTextDone = "transcript.text.done"
   }
 
   public struct LogprobsElement: Codable, Sendable {
@@ -63,5 +59,9 @@ public struct OpenAITranscriptTextDoneEvent: Codable, Sendable {
       case logprob
       case token
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case transcriptTextDone = "transcript.text.done"
   }
 }

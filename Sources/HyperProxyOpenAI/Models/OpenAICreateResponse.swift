@@ -34,6 +34,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
   public var reasoning: OpenAIReasoning?
   public var safetyIdentifier: String?
   public var serviceTier: OpenAIServiceTierResponses?
+  public var storageRouting: OpenAIStorageRouting?
   public var store: Bool?
   public var stream: Bool?
   public var streamOptions: OpenAIResponseStreamOptions?
@@ -43,7 +44,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
   public var tools: OpenAIToolsArray?
   public var topLogprobs: Int?
   public var topP: Double?
-  public var truncation: OpenAICreateResponseTruncation?
+  public var truncation: OpenAICreateResponsePropertiesTruncation?
   public var user: String?
 
   public init(
@@ -70,6 +71,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
     reasoning: OpenAIReasoning? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenAIServiceTierResponses? = nil,
+    storageRouting: OpenAIStorageRouting? = nil,
     store: Bool? = nil,
     stream: Bool? = nil,
     streamOptions: OpenAIResponseStreamOptions? = nil,
@@ -79,7 +81,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
     tools: OpenAIToolsArray? = nil,
     topLogprobs: Int? = nil,
     topP: Double? = nil,
-    truncation: OpenAICreateResponseTruncation? = nil,
+    truncation: OpenAICreateResponsePropertiesTruncation? = nil,
     user: String? = nil
   ) {
     self.accessPrograms = accessPrograms
@@ -105,6 +107,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
     self.reasoning = reasoning
     self.safetyIdentifier = safetyIdentifier
     self.serviceTier = serviceTier
+    self.storageRouting = storageRouting
     self.store = store
     self.stream = stream
     self.streamOptions = streamOptions
@@ -142,6 +145,7 @@ public struct OpenAICreateResponse: Codable, Sendable {
     case reasoning
     case safetyIdentifier = "safety_identifier"
     case serviceTier = "service_tier"
+    case storageRouting = "storage_routing"
     case store
     case stream
     case streamOptions = "stream_options"
@@ -155,85 +159,17 @@ public struct OpenAICreateResponse: Codable, Sendable {
     case user
   }
 
-  public struct WithAccessProgramsAndBackgroundOptionsAndContextManagement: Codable, Sendable {
-    public var accessPrograms: OpenAIAccessProgramsParam?
-    public var backgroundOptions: OpenAIBackgroundOptionsParam?
-    public var contextManagement: [OpenAIContextManagementParam]?
-    public var conversation: OpenAIConversationParam?
-    public var image: OpenAIImageOptionsParam?
-    public var include: [OpenAIIncludeEnum]?
+  public struct WithInput: Codable, Sendable {
     public var input: OpenAIInputParam?
-    public var instructions: String?
-    public var maxOutputTokens: Int?
-    public var moderation: OpenAIModerationParam?
-    public var parallelToolCalls: Bool?
-    public var promptCacheOptions: OpenAIResponsePromptCacheOptionsParam?
-    public var reasoning: OpenAIReasoning?
-    public var serviceTier: OpenAIServiceTierResponses?
-    public var store: Bool?
-    public var stream: Bool?
-    public var streamOptions: OpenAIResponseStreamOptions?
-    public var truncation: OpenAICreateResponseTruncation?
 
     public init(
-      accessPrograms: OpenAIAccessProgramsParam? = nil,
-      backgroundOptions: OpenAIBackgroundOptionsParam? = nil,
-      contextManagement: [OpenAIContextManagementParam]? = nil,
-      conversation: OpenAIConversationParam? = nil,
-      image: OpenAIImageOptionsParam? = nil,
-      include: [OpenAIIncludeEnum]? = nil,
-      input: OpenAIInputParam? = nil,
-      instructions: String? = nil,
-      maxOutputTokens: Int? = nil,
-      moderation: OpenAIModerationParam? = nil,
-      parallelToolCalls: Bool? = nil,
-      promptCacheOptions: OpenAIResponsePromptCacheOptionsParam? = nil,
-      reasoning: OpenAIReasoning? = nil,
-      serviceTier: OpenAIServiceTierResponses? = nil,
-      store: Bool? = nil,
-      stream: Bool? = nil,
-      streamOptions: OpenAIResponseStreamOptions? = nil,
-      truncation: OpenAICreateResponseTruncation? = nil
+      input: OpenAIInputParam? = nil
     ) {
-      self.accessPrograms = accessPrograms
-      self.backgroundOptions = backgroundOptions
-      self.contextManagement = contextManagement
-      self.conversation = conversation
-      self.image = image
-      self.include = include
       self.input = input
-      self.instructions = instructions
-      self.maxOutputTokens = maxOutputTokens
-      self.moderation = moderation
-      self.parallelToolCalls = parallelToolCalls
-      self.promptCacheOptions = promptCacheOptions
-      self.reasoning = reasoning
-      self.serviceTier = serviceTier
-      self.store = store
-      self.stream = stream
-      self.streamOptions = streamOptions
-      self.truncation = truncation
     }
 
     enum CodingKeys: String, CodingKey {
-      case accessPrograms = "access_programs"
-      case backgroundOptions = "background_options"
-      case contextManagement = "context_management"
-      case conversation
-      case image
-      case include
       case input
-      case instructions
-      case maxOutputTokens = "max_output_tokens"
-      case moderation
-      case parallelToolCalls = "parallel_tool_calls"
-      case promptCacheOptions = "prompt_cache_options"
-      case reasoning
-      case serviceTier = "service_tier"
-      case store
-      case stream
-      case streamOptions = "stream_options"
-      case truncation
     }
   }
 }

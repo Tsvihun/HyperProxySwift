@@ -12,14 +12,14 @@ import HyperProxyCore
 
 public struct OpenAIBetaMoveParam: Codable, Sendable {
   public var keys: [String]?
-  public var kind: OpenAIBetaMoveParam.Kind
+  public var kind: OpenAIMoveKind
   public var x: Int
   public var y: Int
 
   public init(
-    kind: OpenAIBetaMoveParam.Kind,
     x: Int,
     y: Int,
+    kind: OpenAIMoveKind = .move,
     keys: [String]? = nil
   ) {
     self.keys = keys
@@ -33,9 +33,5 @@ public struct OpenAIBetaMoveParam: Codable, Sendable {
     case kind = "type"
     case x
     case y
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case move = "move"
   }
 }

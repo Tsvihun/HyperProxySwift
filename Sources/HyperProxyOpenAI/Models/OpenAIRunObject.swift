@@ -54,7 +54,6 @@ public struct OpenAIRunObject: Codable, Sendable {
     maxPromptTokens: Int,
     metadata: OpenAIMetadata?,
     model: String,
-    object: OpenAIRunObject.Object,
     parallelToolCalls: Bool,
     requiredAction: OpenAIRunObject.RequiredAction?,
     responseFormat: OpenAIAssistantsApiResponseFormatOption?,
@@ -65,6 +64,7 @@ public struct OpenAIRunObject: Codable, Sendable {
     tools: [OpenAIRunObject.ToolsElement],
     truncationStrategy: OpenAITruncationObject?,
     usage: OpenAIRunCompletionUsage?,
+    object: OpenAIRunObject.Object = .threadRun,
     temperature: Double? = nil,
     topP: Double? = nil
   ) {
@@ -170,17 +170,13 @@ public struct OpenAIRunObject: Codable, Sendable {
     }
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
-    case threadRun = "thread.run"
-  }
-
   public struct RequiredAction: Codable, Sendable {
     public var submitToolOutputs: OpenAIRunObject.RequiredAction.SubmitToolOutputs
     public var kind: OpenAIRunObject.RequiredAction.Kind
 
     public init(
       submitToolOutputs: OpenAIRunObject.RequiredAction.SubmitToolOutputs,
-      kind: OpenAIRunObject.RequiredAction.Kind
+      kind: OpenAIRunObject.RequiredAction.Kind = .submitToolOutputs
     ) {
       self.submitToolOutputs = submitToolOutputs
       self.kind = kind
@@ -189,10 +185,6 @@ public struct OpenAIRunObject: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case submitToolOutputs = "submit_tool_outputs"
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case submitToolOutputs = "submit_tool_outputs"
     }
 
     public struct SubmitToolOutputs: Codable, Sendable {
@@ -207,6 +199,10 @@ public struct OpenAIRunObject: Codable, Sendable {
       enum CodingKeys: String, CodingKey {
         case toolCalls = "tool_calls"
       }
+    }
+
+    public enum Kind: String, Codable, Hashable, Sendable {
+      case submitToolOutputs = "submit_tool_outputs"
     }
   }
 
@@ -251,5 +247,9 @@ public struct OpenAIRunObject: Codable, Sendable {
         try container.encode(value)
       }
     }
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case threadRun = "thread.run"
   }
 }

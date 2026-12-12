@@ -16,13 +16,13 @@ public struct OpenAIAgentToolConfigParamFunction: Codable, Sendable {
   public var description: String
   public var name: String
   public var parameters: [String: HyperProxyJSONValue]
-  public var kind: OpenAIAgentToolConfigParamFunction.Kind
+  public var kind: OpenAIFunctionKind
 
   public init(
     description: String,
     name: String,
     parameters: [String: HyperProxyJSONValue],
-    kind: OpenAIAgentToolConfigParamFunction.Kind,
+    kind: OpenAIFunctionKind = .function,
     async: Bool? = nil,
     deferLoading: Bool? = nil
   ) {
@@ -41,9 +41,5 @@ public struct OpenAIAgentToolConfigParamFunction: Codable, Sendable {
     case name
     case parameters
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case function = "function"
   }
 }

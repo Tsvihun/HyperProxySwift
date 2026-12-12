@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAICompactionSummaryItemParam: Codable, Sendable {
   public var encryptedContent: String
   public var id: String?
-  public var kind: OpenAICompactionSummaryItemParam.Kind
+  public var kind: OpenAICompactionKind
 
   public init(
     encryptedContent: String,
-    kind: OpenAICompactionSummaryItemParam.Kind,
+    kind: OpenAICompactionKind = .compaction,
     id: String? = nil
   ) {
     self.encryptedContent = encryptedContent
@@ -29,9 +29,5 @@ public struct OpenAICompactionSummaryItemParam: Codable, Sendable {
     case encryptedContent = "encrypted_content"
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case compaction = "compaction"
   }
 }

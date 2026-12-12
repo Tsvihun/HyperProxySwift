@@ -20,7 +20,7 @@ public struct OpenAIEnvironmentFileListResource: Codable, Sendable {
     data: [OpenAIEnvironmentFileResource],
     hasMore: Bool,
     next: String,
-    object: OpenAIEnvironmentFilePageObjectResource
+    object: OpenAIEnvironmentFilePageObjectResource = .page
   ) {
     self.data = data
     self.hasMore = hasMore

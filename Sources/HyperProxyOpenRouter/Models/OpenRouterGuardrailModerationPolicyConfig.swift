@@ -178,21 +178,25 @@ public struct OpenRouterGuardrailModerationPolicyConfig: Codable, Sendable {
   public struct ContentFiltersElement: Codable, Sendable {
     public var action: OpenRouterGuardrailModerationPolicyConfig.ContentFiltersElement.Action
     public var label: String?
+    public var name: String?
     public var pattern: String
 
     public init(
       action: OpenRouterGuardrailModerationPolicyConfig.ContentFiltersElement.Action,
       pattern: String,
-      label: String? = nil
+      label: String? = nil,
+      name: String? = nil
     ) {
       self.action = action
       self.label = label
+      self.name = name
       self.pattern = pattern
     }
 
     enum CodingKeys: String, CodingKey {
       case action
       case label
+      case name
       case pattern
     }
 

@@ -17,10 +17,6 @@ extension HyperProxyProviderService where Operation == FalOperation {
   public var getFocusReport: HyperProxyProviderCall<FalOperation> {
     self.call(.getFocusReport)
   }
-  /// `GET v1/account/model-access-controls`
-  public var getModelAccessControls: HyperProxyProviderCall<FalOperation> {
-    self.call(.getModelAccessControls)
-  }
   /// `GET v1/assets`
   public var listAssets: HyperProxyProviderCall<FalOperation> {
     self.call(.listAssets)

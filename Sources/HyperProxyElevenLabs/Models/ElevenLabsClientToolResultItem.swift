@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsClientToolResultItem: Codable, Sendable {
   public var errorType: ElevenLabsClientToolResultItem.ErrorType?
+  public var files: [ElevenLabsFileContentPart]?
   public var isError: Bool
   public var result: String
   public var toolCallId: String
@@ -22,9 +23,11 @@ public struct ElevenLabsClientToolResultItem: Codable, Sendable {
     result: String,
     toolCallId: String,
     kind: ElevenLabsClientToolResultItem.Kind = .clientToolResult,
-    errorType: ElevenLabsClientToolResultItem.ErrorType? = nil
+    errorType: ElevenLabsClientToolResultItem.ErrorType? = nil,
+    files: [ElevenLabsFileContentPart]? = nil
   ) {
     self.errorType = errorType
+    self.files = files
     self.isError = isError
     self.result = result
     self.toolCallId = toolCallId
@@ -33,6 +36,7 @@ public struct ElevenLabsClientToolResultItem: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case errorType = "error_type"
+    case files
     case isError = "is_error"
     case result
     case toolCallId = "tool_call_id"

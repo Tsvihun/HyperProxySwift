@@ -23,8 +23,8 @@ public struct OpenAIC2PAProvenanceResult: Codable, Sendable {
     issuer: String?,
     model: String?,
     outcome: OpenAIProvenanceDetectionResultApi,
-    kind: OpenAIC2PAProvenanceResult.Kind,
-    validationState: OpenAIC2PAValidationStateApi
+    validationState: OpenAIC2PAValidationStateApi,
+    kind: OpenAIC2PAProvenanceResult.Kind = .c2pa
   ) {
     self.generatedAt = generatedAt
     self.issuer = issuer

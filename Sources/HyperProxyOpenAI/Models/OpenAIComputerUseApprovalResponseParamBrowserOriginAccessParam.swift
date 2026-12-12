@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIComputerUseApprovalResponseParamBrowserOriginAccessParam: Codable, Sendable {
   public var decision: OpenAIBrowserOriginAccessDecisionParam
-  public var kind: OpenAIComputerUseApprovalResponseParamBrowserOriginAccessParam.Kind
+  public var kind: OpenAIBrowserOriginAccessKind
 
   public init(
     decision: OpenAIBrowserOriginAccessDecisionParam,
-    kind: OpenAIComputerUseApprovalResponseParamBrowserOriginAccessParam.Kind
+    kind: OpenAIBrowserOriginAccessKind = .browserOriginAccess
   ) {
     self.decision = decision
     self.kind = kind
@@ -25,11 +25,5 @@ public struct OpenAIComputerUseApprovalResponseParamBrowserOriginAccessParam: Co
   enum CodingKeys: String, CodingKey {
     case decision
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case browserOriginAccess = "browser_origin_access"
   }
 }

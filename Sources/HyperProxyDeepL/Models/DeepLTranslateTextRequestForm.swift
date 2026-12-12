@@ -22,6 +22,7 @@ public struct DeepLTranslateTextRequestForm: Codable, Sendable {
   public var outlineDetection: DeepLOutlineDetectionOptionStr?
   public var preserveFormatting: DeepLPreserveFormattingOptionStr?
   public var showBilledCharacters: Bool?
+  public var showTranslationMemoryMatches: Bool?
   public var sourceLang: String?
   public var splitSentences: DeepLSplitSentencesOption?
   public var splittingTags: [String]?
@@ -46,6 +47,7 @@ public struct DeepLTranslateTextRequestForm: Codable, Sendable {
     outlineDetection: DeepLOutlineDetectionOptionStr? = nil,
     preserveFormatting: DeepLPreserveFormattingOptionStr? = nil,
     showBilledCharacters: Bool? = nil,
+    showTranslationMemoryMatches: Bool? = nil,
     sourceLang: String? = nil,
     splitSentences: DeepLSplitSentencesOption? = nil,
     splittingTags: [String]? = nil,
@@ -65,6 +67,7 @@ public struct DeepLTranslateTextRequestForm: Codable, Sendable {
     self.outlineDetection = outlineDetection
     self.preserveFormatting = preserveFormatting
     self.showBilledCharacters = showBilledCharacters
+    self.showTranslationMemoryMatches = showTranslationMemoryMatches
     self.sourceLang = sourceLang
     self.splitSentences = splitSentences
     self.splittingTags = splittingTags
@@ -88,6 +91,7 @@ public struct DeepLTranslateTextRequestForm: Codable, Sendable {
     case outlineDetection = "outline_detection"
     case preserveFormatting = "preserve_formatting"
     case showBilledCharacters = "show_billed_characters"
+    case showTranslationMemoryMatches = "show_translation_memory_matches"
     case sourceLang = "source_lang"
     case splitSentences = "split_sentences"
     case splittingTags = "splitting_tags"

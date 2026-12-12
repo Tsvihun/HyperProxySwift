@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsSupportedVoice: Codable, Sendable {
   public var cloneStrength: Double?
   public var description: String?
+  public var gainDb: Double?
   public var label: String
   public var language: String?
   public var modelFamily: ElevenLabsTTSModelFamily?
@@ -27,6 +28,7 @@ public struct ElevenLabsSupportedVoice: Codable, Sendable {
     voiceId: String,
     cloneStrength: Double? = nil,
     description: String? = nil,
+    gainDb: Double? = nil,
     language: String? = nil,
     modelFamily: ElevenLabsTTSModelFamily? = nil,
     optimizeStreamingLatency: ElevenLabsTTSOptimizeStreamingLatency? = nil,
@@ -36,6 +38,7 @@ public struct ElevenLabsSupportedVoice: Codable, Sendable {
   ) {
     self.cloneStrength = cloneStrength
     self.description = description
+    self.gainDb = gainDb
     self.label = label
     self.language = language
     self.modelFamily = modelFamily
@@ -49,6 +52,7 @@ public struct ElevenLabsSupportedVoice: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case cloneStrength = "clone_strength"
     case description
+    case gainDb = "gain_db"
     case label
     case language
     case modelFamily = "model_family"

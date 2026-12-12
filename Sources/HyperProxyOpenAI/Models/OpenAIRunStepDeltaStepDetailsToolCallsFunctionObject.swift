@@ -14,11 +14,11 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsFunctionObject: Codable, Sen
   public var function: OpenAIRunStepDeltaStepDetailsToolCallsFunctionObject.Function?
   public var id: String?
   public var index: Int
-  public var kind: OpenAIRunStepDeltaStepDetailsToolCallsFunctionObject.Kind
+  public var kind: OpenAIFunctionKind
 
   public init(
     index: Int,
-    kind: OpenAIRunStepDeltaStepDetailsToolCallsFunctionObject.Kind,
+    kind: OpenAIFunctionKind = .function,
     function: OpenAIRunStepDeltaStepDetailsToolCallsFunctionObject.Function? = nil,
     id: String? = nil
   ) {
@@ -55,11 +55,5 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsFunctionObject: Codable, Sen
       case name
       case output
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case function = "function"
   }
 }

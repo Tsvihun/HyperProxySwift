@@ -94,6 +94,9 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
   case responseSteerAcceptedEvent(OpenAIResponseSteerAcceptedEvent)
   case responseSteerPendingEvent(OpenAIResponseSteerPendingEvent)
   case responseSteerFailedEvent(OpenAIResponseSteerFailedEvent)
+  case responseContentPartBufferCreatedEvent(OpenAIResponseContentPartBufferCreatedEvent)
+  case responseContentPartBufferAppendedEvent(OpenAIResponseContentPartBufferAppendedEvent)
+  case responseContentPartBufferDeletedEvent(OpenAIResponseContentPartBufferDeletedEvent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -425,7 +428,20 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
       self = .responseSteerPendingEvent(value)
       return
     }
-    self = .responseSteerFailedEvent(try container.decode(OpenAIResponseSteerFailedEvent.self))
+    if let value = try? container.decode(OpenAIResponseSteerFailedEvent.self) {
+      self = .responseSteerFailedEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIResponseContentPartBufferCreatedEvent.self) {
+      self = .responseContentPartBufferCreatedEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIResponseContentPartBufferAppendedEvent.self) {
+      self = .responseContentPartBufferAppendedEvent(value)
+      return
+    }
+    self = .responseContentPartBufferDeletedEvent(
+      try container.decode(OpenAIResponseContentPartBufferDeletedEvent.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -555,6 +571,12 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
       try container.encode(value)
     case .responseSteerFailedEvent(let value):
       try container.encode(value)
+    case .responseContentPartBufferCreatedEvent(let value):
+      try container.encode(value)
+    case .responseContentPartBufferAppendedEvent(let value):
+      try container.encode(value)
+    case .responseContentPartBufferDeletedEvent(let value):
+      try container.encode(value)
     }
   }
 
@@ -603,13 +625,13 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIResponseCompactionCompactingStreamingEventKind
+    public var kind: OpenAIResponseCompactionCompactingKind
 
     public init(
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIResponseCompactionCompactingStreamingEventKind,
+      kind: OpenAIResponseCompactionCompactingKind = .responseCompactionCompacting,
       streamId: String? = nil
     ) {
       self.itemId = itemId
@@ -1096,14 +1118,14 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIResponseShellCallCommandAddedStreamingEventKind
+    public var kind: OpenAIResponseShellCallCommandAddedKind
 
     public init(
       command: String,
       commandIndex: Int,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIResponseShellCallCommandAddedStreamingEventKind,
+      kind: OpenAIResponseShellCallCommandAddedKind = .responseShellCallCommandAdded,
       streamId: String? = nil
     ) {
       self.command = command
@@ -1145,14 +1167,14 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIResponseShellCallCommandDeltaStreamingEventKind
+    public var kind: OpenAIResponseShellCallCommandDeltaKind
 
     public init(
       commandIndex: Int,
       delta: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIResponseShellCallCommandDeltaStreamingEventKind,
+      kind: OpenAIResponseShellCallCommandDeltaKind = .responseShellCallCommandDelta,
       obfuscation: String? = nil,
       streamId: String? = nil
     ) {
@@ -1196,14 +1218,14 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIResponseShellCallCommandDoneStreamingEventKind
+    public var kind: OpenAIResponseShellCallCommandDoneKind
 
     public init(
       command: String,
       commandIndex: Int,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIResponseShellCallCommandDoneStreamingEventKind,
+      kind: OpenAIResponseShellCallCommandDoneKind = .responseShellCallCommandDone,
       streamId: String? = nil
     ) {
       self.command = command
@@ -1245,7 +1267,7 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIResponseShellCallOutputContentDeltaStreamingEventKind
+    public var kind: OpenAIResponseShellCallOutputContentDeltaKind
 
     public init(
       commandIndex: Int,
@@ -1253,7 +1275,7 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
       itemId: String,
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIResponseShellCallOutputContentDeltaStreamingEventKind,
+      kind: OpenAIResponseShellCallOutputContentDeltaKind = .responseShellCallOutputContentDelta,
       streamId: String? = nil
     ) {
       self.commandIndex = commandIndex
@@ -1297,7 +1319,7 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
     public var outputIndex: Int
     public var sequenceNumber: Int
     public var streamId: String?
-    public var kind: OpenAIResponseShellCallOutputContentDoneStreamingEventKind
+    public var kind: OpenAIResponseShellCallOutputContentDoneKind
 
     public init(
       commandIndex: Int,
@@ -1305,7 +1327,7 @@ public enum OpenAIResponsesServerEvent: Codable, Sendable {
       output: [OpenAIFunctionShellCallOutputContent],
       outputIndex: Int,
       sequenceNumber: Int,
-      kind: OpenAIResponseShellCallOutputContentDoneStreamingEventKind,
+      kind: OpenAIResponseShellCallOutputContentDoneKind = .responseShellCallOutputContentDone,
       streamId: String? = nil
     ) {
       self.commandIndex = commandIndex

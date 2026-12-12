@@ -14,13 +14,13 @@ public struct OpenAIBetaFileCitationParam: Codable, Sendable {
   public var fileId: String
   public var filename: String
   public var index: Int
-  public var kind: OpenAIBetaFileCitationParam.Kind
+  public var kind: OpenAIFileCitationKind
 
   public init(
     fileId: String,
     filename: String,
     index: Int,
-    kind: OpenAIBetaFileCitationParam.Kind
+    kind: OpenAIFileCitationKind = .fileCitation
   ) {
     self.fileId = fileId
     self.filename = filename
@@ -33,9 +33,5 @@ public struct OpenAIBetaFileCitationParam: Codable, Sendable {
     case filename
     case index
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileCitation = "file_citation"
   }
 }

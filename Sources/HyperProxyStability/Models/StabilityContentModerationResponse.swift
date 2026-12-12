@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct StabilityContentModerationResponse: Codable, Sendable {
+  public var details: [String: HyperProxyJSONValue]?
   public var errors: [String]
   public var id: String
   public var name: StabilityContentModerationResponse.Name
@@ -18,14 +19,17 @@ public struct StabilityContentModerationResponse: Codable, Sendable {
   public init(
     errors: [String],
     id: String,
-    name: StabilityContentModerationResponse.Name
+    name: StabilityContentModerationResponse.Name,
+    details: [String: HyperProxyJSONValue]? = nil
   ) {
+    self.details = details
     self.errors = errors
     self.id = id
     self.name = name
   }
 
   enum CodingKeys: String, CodingKey {
+    case details
     case errors
     case id
     case name

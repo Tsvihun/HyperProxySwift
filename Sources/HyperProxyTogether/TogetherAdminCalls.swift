@@ -20,6 +20,10 @@ public struct TogetherAdminCalls: Sendable {
   public var getBillingUsage: HyperProxyProviderCall<TogetherOperation> {
     self.service.call(.getBillingUsage)
   }
+  /// `GET v1/org/billing/usage`
+  public var getOrganizationBillingUsage: HyperProxyProviderCall<TogetherOperation> {
+    self.service.call(.getOrganizationBillingUsage)
+  }
   /// `GET v2/organizations/{organizationId}/endpoints`
   public var endpointServiceListOrganizationEndpoints: HyperProxyProviderCall<TogetherOperation> {
     self.service.call(.endpointServiceListOrganizationEndpoints)

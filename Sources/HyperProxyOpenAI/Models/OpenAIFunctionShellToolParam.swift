@@ -13,10 +13,10 @@ import HyperProxyCore
 public struct OpenAIFunctionShellToolParam: Codable, Sendable {
   public var allowedCallers: [OpenAICallableToolAllowedCaller]?
   public var environment: OpenAIFunctionShellToolParamEnvironmentVariant?
-  public var kind: OpenAIFunctionShellToolParam.Kind
+  public var kind: OpenAIShellKind
 
   public init(
-    kind: OpenAIFunctionShellToolParam.Kind,
+    kind: OpenAIShellKind = .shell,
     allowedCallers: [OpenAICallableToolAllowedCaller]? = nil,
     environment: OpenAIFunctionShellToolParamEnvironmentVariant? = nil
   ) {
@@ -29,9 +29,5 @@ public struct OpenAIFunctionShellToolParam: Codable, Sendable {
     case allowedCallers = "allowed_callers"
     case environment
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shell = "shell"
   }
 }

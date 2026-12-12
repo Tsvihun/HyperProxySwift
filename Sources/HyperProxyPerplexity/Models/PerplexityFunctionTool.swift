@@ -11,8 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityFunctionTool: Codable, Sendable {
+  public var allowedCallers: PerplexityAllowedToolCallers?
   public var description: String?
   public var name: String
+  public var outputSchema: [String: HyperProxyJSONValue]?
   public var parameters: [String: HyperProxyJSONValue]?
   public var strict: Bool?
   public var kind: PerplexityFunctionTool.Kind
@@ -20,20 +22,26 @@ public struct PerplexityFunctionTool: Codable, Sendable {
   public init(
     name: String,
     kind: PerplexityFunctionTool.Kind,
+    allowedCallers: PerplexityAllowedToolCallers? = nil,
     description: String? = nil,
+    outputSchema: [String: HyperProxyJSONValue]? = nil,
     parameters: [String: HyperProxyJSONValue]? = nil,
     strict: Bool? = nil
   ) {
+    self.allowedCallers = allowedCallers
     self.description = description
     self.name = name
+    self.outputSchema = outputSchema
     self.parameters = parameters
     self.strict = strict
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowedCallers = "allowed_callers"
     case description
     case name
+    case outputSchema = "output_schema"
     case parameters
     case strict
     case kind = "type"

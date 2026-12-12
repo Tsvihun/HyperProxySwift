@@ -15,14 +15,14 @@ public struct OpenAIMessageContentTextAnnotationsFileCitationObject: Codable, Se
   public var fileCitation: OpenAIMessageContentTextAnnotationsFileCitationObject.FileCitation
   public var startIndex: Int
   public var text: String
-  public var kind: OpenAIMessageContentTextAnnotationsFileCitationObject.Kind
+  public var kind: OpenAIFileCitationKind
 
   public init(
     endIndex: Int,
     fileCitation: OpenAIMessageContentTextAnnotationsFileCitationObject.FileCitation,
     startIndex: Int,
     text: String,
-    kind: OpenAIMessageContentTextAnnotationsFileCitationObject.Kind
+    kind: OpenAIFileCitationKind = .fileCitation
   ) {
     self.endIndex = endIndex
     self.fileCitation = fileCitation
@@ -51,11 +51,5 @@ public struct OpenAIMessageContentTextAnnotationsFileCitationObject: Codable, Se
     enum CodingKeys: String, CodingKey {
       case fileId = "file_id"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case fileCitation = "file_citation"
   }
 }

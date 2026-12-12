@@ -38,13 +38,13 @@ public struct OpenAIRunStepObject: Codable, Sendable {
     id: String,
     lastError: OpenAIRunStepObjectLastErrorWithCodeAndMessage?,
     metadata: OpenAIMetadata?,
-    object: OpenAIRunStepObject.Object,
     runId: String,
     status: OpenAIRunStepObject.Status,
     stepDetails: OpenAIRunStepObject.StepDetails,
     threadId: String,
     kind: OpenAIRunStepObject.Kind,
-    usage: OpenAIRunStepCompletionUsage?
+    usage: OpenAIRunStepCompletionUsage?,
+    object: OpenAIRunStepObject.Object = .threadRunStep
   ) {
     self.assistantId = assistantId
     self.cancelledAt = cancelledAt
@@ -88,10 +88,6 @@ public struct OpenAIRunStepObject: Codable, Sendable {
     case toolCalls = "tool_calls"
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
-    case threadRunStep = "thread.run.step"
-  }
-
   public enum Status: String, Codable, Hashable, Sendable {
     case inProgress = "in_progress"
     case cancelled = "cancelled"
@@ -123,5 +119,9 @@ public struct OpenAIRunStepObject: Codable, Sendable {
         try container.encode(value)
       }
     }
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case threadRunStep = "thread.run.step"
   }
 }

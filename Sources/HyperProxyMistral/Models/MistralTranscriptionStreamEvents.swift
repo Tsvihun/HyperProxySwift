@@ -32,6 +32,10 @@ public struct MistralTranscriptionStreamEvents: Codable, Sendable {
     case transcriptionStreamLanguage(MistralTranscriptionStreamLanguage)
     case transcriptionStreamSegmentDelta(MistralTranscriptionStreamSegmentDelta)
     case transcriptionStreamDone(MistralTranscriptionStreamDone)
+    case turnDetectionStartEvent(MistralTurnDetectionStartEvent)
+    case turnDetectionEagerEndEvent(MistralTurnDetectionEagerEndEvent)
+    case turnDetectionResumeEvent(MistralTurnDetectionResumeEvent)
+    case turnDetectionEndEvent(MistralTurnDetectionEndEvent)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -47,7 +51,23 @@ public struct MistralTranscriptionStreamEvents: Codable, Sendable {
         self = .transcriptionStreamSegmentDelta(value)
         return
       }
-      self = .transcriptionStreamDone(try container.decode(MistralTranscriptionStreamDone.self))
+      if let value = try? container.decode(MistralTranscriptionStreamDone.self) {
+        self = .transcriptionStreamDone(value)
+        return
+      }
+      if let value = try? container.decode(MistralTurnDetectionStartEvent.self) {
+        self = .turnDetectionStartEvent(value)
+        return
+      }
+      if let value = try? container.decode(MistralTurnDetectionEagerEndEvent.self) {
+        self = .turnDetectionEagerEndEvent(value)
+        return
+      }
+      if let value = try? container.decode(MistralTurnDetectionResumeEvent.self) {
+        self = .turnDetectionResumeEvent(value)
+        return
+      }
+      self = .turnDetectionEndEvent(try container.decode(MistralTurnDetectionEndEvent.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -60,6 +80,14 @@ public struct MistralTranscriptionStreamEvents: Codable, Sendable {
       case .transcriptionStreamSegmentDelta(let value):
         try container.encode(value)
       case .transcriptionStreamDone(let value):
+        try container.encode(value)
+      case .turnDetectionStartEvent(let value):
+        try container.encode(value)
+      case .turnDetectionEagerEndEvent(let value):
+        try container.encode(value)
+      case .turnDetectionResumeEvent(let value):
+        try container.encode(value)
+      case .turnDetectionEndEvent(let value):
         try container.encode(value)
       }
     }

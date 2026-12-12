@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIBetaRefusalContent: Codable, Sendable {
   public var refusal: String
-  public var kind: OpenAIBetaRefusalContent.Kind
+  public var kind: OpenAIRefusalKind
 
   public init(
     refusal: String,
-    kind: OpenAIBetaRefusalContent.Kind
+    kind: OpenAIRefusalKind = .refusal
   ) {
     self.refusal = refusal
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIBetaRefusalContent: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case refusal
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case refusal = "refusal"
   }
 }

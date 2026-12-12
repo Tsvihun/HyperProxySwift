@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIBetaReasoning: Codable, Sendable {
   public var context: OpenAIBetaReasoning.Context?
   public var effort: OpenAIBetaReasoningEffort?
+  public var experimental: OpenAIBetaExperimentalReasoningParam?
   public var generateSummary: OpenAIBetaReasoning.GenerateSummary?
   public var mode: OpenAIBetaReasoningModeEnum?
   public var summary: OpenAIBetaReasoning.Summary?
@@ -20,12 +21,14 @@ public struct OpenAIBetaReasoning: Codable, Sendable {
   public init(
     context: OpenAIBetaReasoning.Context? = nil,
     effort: OpenAIBetaReasoningEffort? = nil,
+    experimental: OpenAIBetaExperimentalReasoningParam? = nil,
     generateSummary: OpenAIBetaReasoning.GenerateSummary? = nil,
     mode: OpenAIBetaReasoningModeEnum? = nil,
     summary: OpenAIBetaReasoning.Summary? = nil
   ) {
     self.context = context
     self.effort = effort
+    self.experimental = experimental
     self.generateSummary = generateSummary
     self.mode = mode
     self.summary = summary
@@ -34,6 +37,7 @@ public struct OpenAIBetaReasoning: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case context
     case effort
+    case experimental
     case generateSummary = "generate_summary"
     case mode
     case summary

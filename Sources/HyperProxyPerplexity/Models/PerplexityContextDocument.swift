@@ -12,7 +12,6 @@ import HyperProxyCore
 
 public struct PerplexityContextDocument: Codable, Sendable {
   public var criteria: [String: PerplexityContextDecisionNoulAnswer]?
-  public var criteriaError: PerplexityContextDocument.CriteriaError?
   public var highlights: String?
   public var html: String?
   public var links: [String]?
@@ -25,7 +24,6 @@ public struct PerplexityContextDocument: Codable, Sendable {
     status: PerplexityContextStatus,
     url: String,
     criteria: [String: PerplexityContextDecisionNoulAnswer]? = nil,
-    criteriaError: PerplexityContextDocument.CriteriaError? = nil,
     highlights: String? = nil,
     html: String? = nil,
     links: [String]? = nil,
@@ -33,7 +31,6 @@ public struct PerplexityContextDocument: Codable, Sendable {
     metadata: PerplexityContextMetadata? = nil
   ) {
     self.criteria = criteria
-    self.criteriaError = criteriaError
     self.highlights = highlights
     self.html = html
     self.links = links
@@ -45,7 +42,6 @@ public struct PerplexityContextDocument: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case criteria
-    case criteriaError = "criteria_error"
     case highlights
     case html
     case links
@@ -53,11 +49,5 @@ public struct PerplexityContextDocument: Codable, Sendable {
     case metadata
     case status
     case url
-  }
-
-  public enum CriteriaError: String, Codable, Hashable, Sendable {
-    case timeout = "timeout"
-    case overloaded = "overloaded"
-    case error = "error"
   }
 }

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIVaultCredentialAuthResourceEnvironmentVariable: Codable, Sendable {
   public var networking: OpenAIVaultCredentialNetworkingResource
   public var secretName: String
-  public var kind: OpenAIVaultCredentialAuthResourceEnvironmentVariable.Kind
+  public var kind: OpenAIEnvironmentVariableKind
 
   public init(
     networking: OpenAIVaultCredentialNetworkingResource,
     secretName: String,
-    kind: OpenAIVaultCredentialAuthResourceEnvironmentVariable.Kind
+    kind: OpenAIEnvironmentVariableKind = .environmentVariable
   ) {
     self.networking = networking
     self.secretName = secretName
@@ -29,11 +29,5 @@ public struct OpenAIVaultCredentialAuthResourceEnvironmentVariable: Codable, Sen
     case networking
     case secretName = "secret_name"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case environmentVariable = "environment_variable"
   }
 }

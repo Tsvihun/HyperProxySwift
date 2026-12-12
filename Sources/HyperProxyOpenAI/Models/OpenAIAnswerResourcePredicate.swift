@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIAnswerResourcePredicate: Codable, Sendable {
   public var name: String
   public var probability: Double
-  public var kind: OpenAIAnswerResourcePredicate.Kind
+  public var kind: OpenAIPredicateKind
 
   public init(
     name: String,
     probability: Double,
-    kind: OpenAIAnswerResourcePredicate.Kind
+    kind: OpenAIPredicateKind = .predicate
   ) {
     self.name = name
     self.probability = probability
@@ -29,9 +29,5 @@ public struct OpenAIAnswerResourcePredicate: Codable, Sendable {
     case name
     case probability
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case predicate = "predicate"
   }
 }

@@ -16,13 +16,13 @@ public struct OpenAIBetaAgentMessageItemParam: Codable, Sendable {
   public var content: [OpenAIBetaAgentMessageItemParam.ContentElement]
   public var id: String?
   public var recipient: String
-  public var kind: OpenAIBetaAgentMessageItemParam.Kind
+  public var kind: OpenAIAgentMessageKind
 
   public init(
     author: String,
     content: [OpenAIBetaAgentMessageItemParam.ContentElement],
     recipient: String,
-    kind: OpenAIBetaAgentMessageItemParam.Kind,
+    kind: OpenAIAgentMessageKind = .agentMessage,
     agent: OpenAIBetaAgentTagParam? = nil,
     id: String? = nil
   ) {
@@ -72,9 +72,5 @@ public struct OpenAIBetaAgentMessageItemParam: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case agentMessage = "agent_message"
   }
 }

@@ -144,16 +144,12 @@ public enum GeminiOperation: String, HyperProxyCatalogOperation {
     "generativelanguage.models.asyncBatchEmbedContent"
   /// `POST v1beta/models/{modelsId}:batchEmbedText`
   case generativelanguageModelsBatchEmbedText = "generativelanguage.models.batchEmbedText"
-  /// `POST v1beta/models/{modelsId}:countMessageTokens`
-  case generativelanguageModelsCountMessageTokens = "generativelanguage.models.countMessageTokens"
   /// `POST v1beta/models/{modelsId}:countTextTokens`
   case generativelanguageModelsCountTextTokens = "generativelanguage.models.countTextTokens"
   /// `POST v1beta/models/{modelsId}:embedText`
   case generativelanguageModelsEmbedText = "generativelanguage.models.embedText"
   /// `POST v1beta/models/{modelsId}:generateAnswer`
   case generativelanguageModelsGenerateAnswer = "generativelanguage.models.generateAnswer"
-  /// `POST v1beta/models/{modelsId}:generateMessage`
-  case generativelanguageModelsGenerateMessage = "generativelanguage.models.generateMessage"
   /// `POST v1beta/models/{modelsId}:generateText`
   case generativelanguageModelsGenerateText = "generativelanguage.models.generateText"
   /// `POST v1beta/models/{modelsId}:streamGenerateContent`

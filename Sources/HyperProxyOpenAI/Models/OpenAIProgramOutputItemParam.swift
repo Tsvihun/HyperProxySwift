@@ -15,14 +15,14 @@ public struct OpenAIProgramOutputItemParam: Codable, Sendable {
   public var id: String
   public var result: String
   public var status: OpenAIProgramOutputItemStatus
-  public var kind: OpenAIProgramOutputItemParam.Kind
+  public var kind: OpenAIProgramOutputKind
 
   public init(
     callId: String,
     id: String,
     result: String,
     status: OpenAIProgramOutputItemStatus,
-    kind: OpenAIProgramOutputItemParam.Kind
+    kind: OpenAIProgramOutputKind = .programOutput
   ) {
     self.callId = callId
     self.id = id
@@ -37,9 +37,5 @@ public struct OpenAIProgramOutputItemParam: Codable, Sendable {
     case result
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case programOutput = "program_output"
   }
 }

@@ -35,6 +35,7 @@ public struct FireworksGatewayReinforcementFineTuningJob: Codable, Sendable {
   public var outputMetrics: String?
   public var outputStats: String?
   public var purpose: FireworksGatewayPurpose?
+  public var reservationTarget: String?
   public var state: FireworksGatewayJobState?
   public var status: FireworksGatewayStatus?
   public var trainerLogsSignedUrl: String?
@@ -67,6 +68,7 @@ public struct FireworksGatewayReinforcementFineTuningJob: Codable, Sendable {
     outputMetrics: String? = nil,
     outputStats: String? = nil,
     purpose: FireworksGatewayPurpose? = nil,
+    reservationTarget: String? = nil,
     state: FireworksGatewayJobState? = nil,
     status: FireworksGatewayStatus? = nil,
     trainerLogsSignedUrl: String? = nil,
@@ -98,6 +100,7 @@ public struct FireworksGatewayReinforcementFineTuningJob: Codable, Sendable {
     self.outputMetrics = outputMetrics
     self.outputStats = outputStats
     self.purpose = purpose
+    self.reservationTarget = reservationTarget
     self.state = state
     self.status = status
     self.trainerLogsSignedUrl = trainerLogsSignedUrl
@@ -131,6 +134,7 @@ public struct FireworksGatewayReinforcementFineTuningJob: Codable, Sendable {
     case outputMetrics
     case outputStats
     case purpose
+    case reservationTarget
     case state
     case status
     case trainerLogsSignedUrl

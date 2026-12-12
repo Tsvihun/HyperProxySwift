@@ -48,12 +48,12 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
   }
 
   public struct AnnotationsElement: Codable, Sendable {
-    public var kind: OpenAIChatCompletionResponseMessage.AnnotationsElement.Kind
+    public var kind: OpenAIUrlCitationKind
     public var urlCitation: OpenAIChatCompletionResponseMessage.AnnotationsElement.UrlCitation
 
     public init(
       urlCitation: OpenAIChatCompletionResponseMessage.AnnotationsElement.UrlCitation,
-      kind: OpenAIChatCompletionResponseMessage.AnnotationsElement.Kind = .urlCitation
+      kind: OpenAIUrlCitationKind = .urlCitation
     ) {
       self.kind = kind
       self.urlCitation = urlCitation
@@ -88,10 +88,6 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
         case title
         case url
       }
-    }
-
-    public enum Kind: String, Codable, Hashable, Sendable {
-      case urlCitation = "url_citation"
     }
   }
 

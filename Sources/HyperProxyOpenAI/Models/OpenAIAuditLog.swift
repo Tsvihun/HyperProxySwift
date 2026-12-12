@@ -578,11 +578,11 @@ public struct OpenAIAuditLog: Codable, Sendable {
 
     public struct DataValue: Codable, Sendable {
       public var geography: String?
-      public var provider: OpenAIProvider?
+      public var provider: OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider?
 
       public init(
         geography: String? = nil,
-        provider: OpenAIProvider? = nil
+        provider: OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider? = nil
       ) {
         self.geography = geography
         self.provider = provider
@@ -591,6 +591,74 @@ public struct OpenAIAuditLog: Codable, Sendable {
       enum CodingKeys: String, CodingKey {
         case geography
         case provider
+      }
+
+      public enum Provider: Codable, Sendable {
+        case awsExternalStorageProviderResponse(OpenAIAwsExternalStorageProviderResponse)
+        case azureExternalStorageProviderResponse(OpenAIAzureExternalStorageProviderResponse)
+        case gcpExternalStorageProviderResponse(OpenAIGcpExternalStorageProviderResponse)
+        case ociExternalStorageProviderResponse(OpenAIOciExternalStorageProviderResponse)
+        case customEndpoint(
+          OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider.CustomEndpoint)
+
+        public init(from decoder: any Decoder) throws {
+          let container = try decoder.singleValueContainer()
+          if let value = try? container.decode(OpenAIAwsExternalStorageProviderResponse.self) {
+            self = .awsExternalStorageProviderResponse(value)
+            return
+          }
+          if let value = try? container.decode(OpenAIAzureExternalStorageProviderResponse.self) {
+            self = .azureExternalStorageProviderResponse(value)
+            return
+          }
+          if let value = try? container.decode(OpenAIGcpExternalStorageProviderResponse.self) {
+            self = .gcpExternalStorageProviderResponse(value)
+            return
+          }
+          if let value = try? container.decode(OpenAIOciExternalStorageProviderResponse.self) {
+            self = .ociExternalStorageProviderResponse(value)
+            return
+          }
+          self = .customEndpoint(
+            try container.decode(
+              OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider.CustomEndpoint.self))
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+          var container = encoder.singleValueContainer()
+          switch self {
+          case .awsExternalStorageProviderResponse(let value):
+            try container.encode(value)
+          case .azureExternalStorageProviderResponse(let value):
+            try container.encode(value)
+          case .gcpExternalStorageProviderResponse(let value):
+            try container.encode(value)
+          case .ociExternalStorageProviderResponse(let value):
+            try container.encode(value)
+          case .customEndpoint(let value):
+            try container.encode(value)
+          }
+        }
+
+        public struct CustomEndpoint: Codable, Sendable {
+          public var kind:
+            OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider.CustomEndpoint.Kind
+
+          public init(
+            kind: OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider.CustomEndpoint.Kind =
+              .customEndpoint
+          ) {
+            self.kind = kind
+          }
+
+          enum CodingKeys: String, CodingKey {
+            case kind = "type"
+          }
+
+          public enum Kind: String, Codable, Hashable, Sendable {
+            case customEndpoint = "custom_endpoint"
+          }
+        }
       }
     }
   }

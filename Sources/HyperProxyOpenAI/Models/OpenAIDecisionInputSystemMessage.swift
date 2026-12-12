@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct OpenAIDecisionInputSystemMessage: Codable, Sendable {
   public var content: OpenAIDecisionInputDeveloperContent
-  public var role: OpenAIDecisionInputSystemMessage.Role
-  public var kind: OpenAIDecisionInputSystemMessage.Kind?
+  public var role: OpenAISystemRole
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIDecisionInputDeveloperContent,
-    role: OpenAIDecisionInputSystemMessage.Role,
-    kind: OpenAIDecisionInputSystemMessage.Kind? = nil
+    role: OpenAISystemRole = .system,
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.role = role
@@ -29,13 +29,5 @@ public struct OpenAIDecisionInputSystemMessage: Codable, Sendable {
     case content
     case role
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case system = "system"
   }
 }

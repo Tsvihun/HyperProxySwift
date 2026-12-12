@@ -23,10 +23,10 @@ public struct OpenAIEnvironmentParamOpenaiHosted: Codable, Sendable {
   public var plugins: [OpenAIHostedPluginParam]?
   public var setupCommands: [OpenAISetupCommandParam]?
   public var skills: [OpenAIHostedSkillParam]?
-  public var kind: OpenAIEnvironmentParamOpenaiHosted.Kind
+  public var kind: OpenaiHostedKind
 
   public init(
-    kind: OpenAIEnvironmentParamOpenaiHosted.Kind,
+    kind: OpenaiHostedKind = .openaiHosted,
     capabilityDirectories: [String]? = nil,
     containerSize: OpenAIContainerSizeParam? = nil,
     desktop: OpenAIDesktopParam? = nil,
@@ -69,9 +69,5 @@ public struct OpenAIEnvironmentParamOpenaiHosted: Codable, Sendable {
     case setupCommands = "setup_commands"
     case skills
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case openaiHosted = "openai_hosted"
   }
 }

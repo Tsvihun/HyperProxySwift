@@ -190,24 +190,24 @@ public struct MistralAgentsCompletionRequest: Codable, Sendable {
   }
 
   public enum ToolChoice: Codable, Sendable {
-    case toolChoice(MistralToolChoice)
     case toolChoiceEnum(MistralToolChoiceEnum)
+    case namedToolChoice(MistralNamedToolChoice)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
-      if let value = try? container.decode(MistralToolChoice.self) {
-        self = .toolChoice(value)
+      if let value = try? container.decode(MistralToolChoiceEnum.self) {
+        self = .toolChoiceEnum(value)
         return
       }
-      self = .toolChoiceEnum(try container.decode(MistralToolChoiceEnum.self))
+      self = .namedToolChoice(try container.decode(MistralNamedToolChoice.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .toolChoice(let value):
-        try container.encode(value)
       case .toolChoiceEnum(let value):
+        try container.encode(value)
+      case .namedToolChoice(let value):
         try container.encode(value)
       }
     }

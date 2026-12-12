@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIAgentToolConfigParamComputerUse: Codable, Sendable {
   public var includeScreenshots: Bool?
-  public var kind: OpenAIAgentToolConfigParamComputerUse.Kind
+  public var kind: OpenAIComputerUseKind
 
   public init(
-    kind: OpenAIAgentToolConfigParamComputerUse.Kind,
+    kind: OpenAIComputerUseKind = .computerUse,
     includeScreenshots: Bool? = nil
   ) {
     self.includeScreenshots = includeScreenshots
@@ -25,9 +25,5 @@ public struct OpenAIAgentToolConfigParamComputerUse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case includeScreenshots = "include_screenshots"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case computerUse = "computer_use"
   }
 }

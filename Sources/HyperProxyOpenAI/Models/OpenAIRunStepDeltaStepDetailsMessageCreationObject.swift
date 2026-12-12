@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIRunStepDeltaStepDetailsMessageCreationObject: Codable, Sendable {
   public var messageCreation: OpenAIRunStepDeltaStepDetailsMessageCreationObject.MessageCreation?
-  public var kind: OpenAIRunStepDeltaStepDetailsMessageCreationObject.Kind
+  public var kind: OpenAIMessageCreationKind
 
   public init(
-    kind: OpenAIRunStepDeltaStepDetailsMessageCreationObject.Kind,
+    kind: OpenAIMessageCreationKind = .messageCreation,
     messageCreation: OpenAIRunStepDeltaStepDetailsMessageCreationObject.MessageCreation? = nil
   ) {
     self.messageCreation = messageCreation
@@ -25,12 +25,6 @@ public struct OpenAIRunStepDeltaStepDetailsMessageCreationObject: Codable, Senda
   enum CodingKeys: String, CodingKey {
     case messageCreation = "message_creation"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case messageCreation = "message_creation"
   }
 
   public struct MessageCreation: Codable, Sendable {

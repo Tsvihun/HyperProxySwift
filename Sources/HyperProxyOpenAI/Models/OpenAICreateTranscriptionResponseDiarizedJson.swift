@@ -20,8 +20,8 @@ public struct OpenAICreateTranscriptionResponseDiarizedJson: Codable, Sendable {
   public init(
     duration: Double,
     segments: [OpenAITranscriptionDiarizedSegment],
-    task: OpenAICreateTranscriptionResponseDiarizedJson.Task,
     text: String,
+    task: OpenAICreateTranscriptionResponseDiarizedJson.Task = .transcribe,
     usage: OpenAICreateTranscriptionResponseDiarizedJson.Usage? = nil
   ) {
     self.duration = duration
@@ -37,10 +37,6 @@ public struct OpenAICreateTranscriptionResponseDiarizedJson: Codable, Sendable {
     case task
     case text
     case usage
-  }
-
-  public enum Task: String, Codable, Hashable, Sendable {
-    case transcribe = "transcribe"
   }
 
   public enum Usage: Codable, Sendable {
@@ -66,5 +62,9 @@ public struct OpenAICreateTranscriptionResponseDiarizedJson: Codable, Sendable {
         try container.encode(value)
       }
     }
+  }
+
+  public enum Task: String, Codable, Hashable, Sendable {
+    case transcribe = "transcribe"
   }
 }

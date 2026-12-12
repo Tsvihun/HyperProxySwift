@@ -40,6 +40,9 @@ public enum OpenAIModelIds: Codable, Sendable {
   public static var gpt6_2Astra: Self { .modelIdsShared(.gpt6_2Astra) }
 
   /// Provider-native value without the schema union wrapper.
+  public static var gpt6_3Astra: Self { .modelIdsShared(.gpt6_3Astra) }
+
+  /// Provider-native value without the schema union wrapper.
   public static var gpt6_1Sol: Self { .modelIdsShared(.gpt6_1Sol) }
 
   /// Provider-native value without the schema union wrapper.

@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIBetaPromptCacheBreakpointParam: Codable, Sendable {
-  public var mode: OpenAIBetaPromptCacheBreakpointParam.Mode
+  public var mode: OpenAIExplicitMode
   public var ttl: OpenAIBetaPromptCacheBreakpointParam.Ttl?
 
   public init(
-    mode: OpenAIBetaPromptCacheBreakpointParam.Mode,
+    mode: OpenAIExplicitMode = .explicit,
     ttl: OpenAIBetaPromptCacheBreakpointParam.Ttl? = nil
   ) {
     self.mode = mode
@@ -25,10 +25,6 @@ public struct OpenAIBetaPromptCacheBreakpointParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case mode
     case ttl
-  }
-
-  public enum Mode: String, Codable, Hashable, Sendable {
-    case explicit = "explicit"
   }
 
   public enum Ttl: String, Codable, Hashable, Sendable {

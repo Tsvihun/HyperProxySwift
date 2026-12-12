@@ -14,12 +14,12 @@ public struct OpenAIBetaPromptCacheMissDiagnosticsBody: Codable, Sendable {
   public var cacheMissedTokens: Int
   public var comparisonReusableTokens: Int?
   public var reason: OpenAIBetaCacheMissReasonTypeEnum
-  public var kind: OpenAIBetaPromptCacheMissDiagnosticsBody.Kind
+  public var kind: OpenAICacheMissKind
 
   public init(
     cacheMissedTokens: Int,
     reason: OpenAIBetaCacheMissReasonTypeEnum,
-    kind: OpenAIBetaPromptCacheMissDiagnosticsBody.Kind,
+    kind: OpenAICacheMissKind = .cacheMiss,
     comparisonReusableTokens: Int? = nil
   ) {
     self.cacheMissedTokens = cacheMissedTokens
@@ -33,9 +33,5 @@ public struct OpenAIBetaPromptCacheMissDiagnosticsBody: Codable, Sendable {
     case comparisonReusableTokens = "comparison_reusable_tokens"
     case reason
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case cacheMiss = "cache_miss"
   }
 }

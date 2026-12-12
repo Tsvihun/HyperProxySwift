@@ -18,7 +18,7 @@ public struct OpenAIVoiceDeletedResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIVoiceDeletedResource.Object
+    object: OpenAIVoiceDeletedResource.Object = .audioVoiceDeleted
   ) {
     self.deleted = deleted
     self.id = id

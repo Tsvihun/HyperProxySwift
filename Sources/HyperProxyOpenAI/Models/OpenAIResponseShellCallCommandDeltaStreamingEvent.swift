@@ -16,14 +16,14 @@ public struct OpenAIResponseShellCallCommandDeltaStreamingEvent: Codable, Sendab
   public var obfuscation: String?
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseShellCallCommandDeltaStreamingEventKind
+  public var kind: OpenAIResponseShellCallCommandDeltaKind
 
   public init(
     commandIndex: Int,
     delta: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseShellCallCommandDeltaStreamingEventKind,
+    kind: OpenAIResponseShellCallCommandDeltaKind = .responseShellCallCommandDelta,
     obfuscation: String? = nil
   ) {
     self.commandIndex = commandIndex

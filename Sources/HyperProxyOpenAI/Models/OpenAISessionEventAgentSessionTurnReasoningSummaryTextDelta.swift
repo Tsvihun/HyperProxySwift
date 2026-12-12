@@ -29,7 +29,8 @@ public struct OpenAISessionEventAgentSessionTurnReasoningSummaryTextDelta: Codab
     sessionId: String,
     summaryIndex: Int64,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnReasoningSummaryTextDelta.Kind,
+    kind: OpenAISessionEventAgentSessionTurnReasoningSummaryTextDelta.Kind =
+      .agentSessionTurnReasoningSummaryTextDelta,
     obfuscation: String? = nil
   ) {
     self.delta = delta
@@ -55,9 +56,7 @@ public struct OpenAISessionEventAgentSessionTurnReasoningSummaryTextDelta: Codab
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionTurnReasoningSummaryTextDelta =
       "agent.session.turn.reasoning_summary_text.delta"
   }

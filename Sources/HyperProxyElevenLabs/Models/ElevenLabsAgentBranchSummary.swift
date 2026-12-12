@@ -14,6 +14,7 @@ public struct ElevenLabsAgentBranchSummary: Codable, Sendable {
   public var accessInfo: ElevenLabsResourceAccessInfo?
   public var agentId: String
   public var autoRebase: Bool?
+  public var baseBranchId: String?
   public var calls7d: Int?
   public var commitsAhead: Int?
   public var commitsBehind: Int?
@@ -42,6 +43,7 @@ public struct ElevenLabsAgentBranchSummary: Codable, Sendable {
     name: String,
     accessInfo: ElevenLabsResourceAccessInfo? = nil,
     autoRebase: Bool? = nil,
+    baseBranchId: String? = nil,
     calls7d: Int? = nil,
     commitsAhead: Int? = nil,
     commitsBehind: Int? = nil,
@@ -57,6 +59,7 @@ public struct ElevenLabsAgentBranchSummary: Codable, Sendable {
     self.accessInfo = accessInfo
     self.agentId = agentId
     self.autoRebase = autoRebase
+    self.baseBranchId = baseBranchId
     self.calls7d = calls7d
     self.commitsAhead = commitsAhead
     self.commitsBehind = commitsBehind
@@ -80,6 +83,7 @@ public struct ElevenLabsAgentBranchSummary: Codable, Sendable {
     case accessInfo = "access_info"
     case agentId = "agent_id"
     case autoRebase = "auto_rebase"
+    case baseBranchId = "base_branch_id"
     case calls7d = "calls_7d"
     case commitsAhead = "commits_ahead"
     case commitsBehind = "commits_behind"

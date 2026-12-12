@@ -18,7 +18,6 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
   public var createTime: String?
   public var createdBy: String?
   public var dataset: String?
-  public var directRouteHandle: String?
   public var disableInactivityCleanup: Bool?
   public var displayName: String?
   public var encryptionState: FireworksGatewayEncryptionState?
@@ -34,6 +33,7 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
   public var name: String?
   public var nodeCount: Int?
   public var purpose: FireworksGatewayPurpose?
+  public var reservationTarget: String?
   public var rewardWeights: [String]?
   public var rolloutDeploymentName: String?
   public var serviceMode: Bool?
@@ -41,6 +41,8 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
   public var status: FireworksGatewayStatus?
   public var trainerReplicaCount: Int?
   public var trainingConfig: FireworksGatewayBaseTrainingConfig?
+  public var trainingShapeVersion: String?
+  public var useReservation: Bool?
   public var wandbConfig: FireworksGatewayWandbConfig?
 
   public init(
@@ -51,7 +53,6 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     createTime: String? = nil,
     createdBy: String? = nil,
     dataset: String? = nil,
-    directRouteHandle: String? = nil,
     disableInactivityCleanup: Bool? = nil,
     displayName: String? = nil,
     encryptionState: FireworksGatewayEncryptionState? = nil,
@@ -67,6 +68,7 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     name: String? = nil,
     nodeCount: Int? = nil,
     purpose: FireworksGatewayPurpose? = nil,
+    reservationTarget: String? = nil,
     rewardWeights: [String]? = nil,
     rolloutDeploymentName: String? = nil,
     serviceMode: Bool? = nil,
@@ -74,6 +76,8 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     status: FireworksGatewayStatus? = nil,
     trainerReplicaCount: Int? = nil,
     trainingConfig: FireworksGatewayBaseTrainingConfig? = nil,
+    trainingShapeVersion: String? = nil,
+    useReservation: Bool? = nil,
     wandbConfig: FireworksGatewayWandbConfig? = nil
   ) {
     self.acceleratorSeconds = acceleratorSeconds
@@ -83,7 +87,6 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     self.createTime = createTime
     self.createdBy = createdBy
     self.dataset = dataset
-    self.directRouteHandle = directRouteHandle
     self.disableInactivityCleanup = disableInactivityCleanup
     self.displayName = displayName
     self.encryptionState = encryptionState
@@ -99,6 +102,7 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     self.name = name
     self.nodeCount = nodeCount
     self.purpose = purpose
+    self.reservationTarget = reservationTarget
     self.rewardWeights = rewardWeights
     self.rolloutDeploymentName = rolloutDeploymentName
     self.serviceMode = serviceMode
@@ -106,6 +110,8 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     self.status = status
     self.trainerReplicaCount = trainerReplicaCount
     self.trainingConfig = trainingConfig
+    self.trainingShapeVersion = trainingShapeVersion
+    self.useReservation = useReservation
     self.wandbConfig = wandbConfig
   }
 
@@ -117,7 +123,6 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     case createTime
     case createdBy
     case dataset
-    case directRouteHandle
     case disableInactivityCleanup
     case displayName
     case encryptionState
@@ -133,6 +138,7 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     case name
     case nodeCount
     case purpose
+    case reservationTarget
     case rewardWeights
     case rolloutDeploymentName
     case serviceMode
@@ -140,6 +146,8 @@ public struct FireworksGatewayRlorTrainerJob: Codable, Sendable {
     case status
     case trainerReplicaCount
     case trainingConfig
+    case trainingShapeVersion
+    case useReservation
     case wandbConfig
   }
 }

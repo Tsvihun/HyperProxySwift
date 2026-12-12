@@ -13,15 +13,15 @@ import HyperProxyCore
 public struct OpenAIBetaInputMessage: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
   public var content: OpenAIBetaInputMessageContentList
-  public var role: OpenAIBetaInputMessageRole
-  public var status: OpenAIBetaInputMessageStatus?
+  public var role: OpenAIBetaInputMessage.Role
+  public var status: OpenAIBetaInputMessage.Status?
   public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIBetaInputMessageContentList,
-    role: OpenAIBetaInputMessageRole,
+    role: OpenAIBetaInputMessage.Role,
     agent: OpenAIBetaAgentTag? = nil,
-    status: OpenAIBetaInputMessageStatus? = nil,
+    status: OpenAIBetaInputMessage.Status? = nil,
     kind: OpenAIMessageKind? = nil
   ) {
     self.agent = agent
@@ -37,5 +37,17 @@ public struct OpenAIBetaInputMessage: Codable, Sendable {
     case role
     case status
     case kind = "type"
+  }
+
+  public enum Role: String, Codable, Hashable, Sendable {
+    case user = "user"
+    case system = "system"
+    case developer = "developer"
+  }
+
+  public enum Status: String, Codable, Hashable, Sendable {
+    case inProgress = "in_progress"
+    case completed = "completed"
+    case incomplete = "incomplete"
   }
 }

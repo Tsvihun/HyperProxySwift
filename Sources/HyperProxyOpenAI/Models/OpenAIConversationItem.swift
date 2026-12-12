@@ -28,8 +28,6 @@ public enum OpenAIConversationItem: Codable, Sendable {
   case programOutput(OpenAIProgramOutput)
   case compactionBody(OpenAICompactionBody)
   case codeInterpreterToolCall(OpenAICodeInterpreterToolCall)
-  case localShellToolCall(OpenAILocalShellToolCall)
-  case localShellToolCallOutput(OpenAILocalShellToolCallOutput)
   case functionShellCall(OpenAIFunctionShellCall)
   case functionShellCallOutput(OpenAIFunctionShellCallOutput)
   case applyPatchToolCall(OpenAIApplyPatchToolCall)
@@ -111,14 +109,6 @@ public enum OpenAIConversationItem: Codable, Sendable {
       self = .codeInterpreterToolCall(value)
       return
     }
-    if let value = try? container.decode(OpenAILocalShellToolCall.self) {
-      self = .localShellToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAILocalShellToolCallOutput.self) {
-      self = .localShellToolCallOutput(value)
-      return
-    }
     if let value = try? container.decode(OpenAIFunctionShellCall.self) {
       self = .functionShellCall(value)
       return
@@ -194,10 +184,6 @@ public enum OpenAIConversationItem: Codable, Sendable {
     case .compactionBody(let value):
       try container.encode(value)
     case .codeInterpreterToolCall(let value):
-      try container.encode(value)
-    case .localShellToolCall(let value):
-      try container.encode(value)
-    case .localShellToolCallOutput(let value):
       try container.encode(value)
     case .functionShellCall(let value):
       try container.encode(value)

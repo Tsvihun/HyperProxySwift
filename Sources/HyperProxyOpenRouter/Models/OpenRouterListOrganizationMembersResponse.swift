@@ -29,6 +29,7 @@ public struct OpenRouterListOrganizationMembersResponse: Codable, Sendable {
 
   public struct DataElement: Codable, Sendable {
     public var email: String
+    public var externalId: String
     public var firstName: String
     public var id: String
     public var lastName: String
@@ -36,12 +37,14 @@ public struct OpenRouterListOrganizationMembersResponse: Codable, Sendable {
 
     public init(
       email: String,
+      externalId: String,
       firstName: String,
       id: String,
       lastName: String,
       role: OpenRouterListOrganizationMembersResponse.DataElement.Role
     ) {
       self.email = email
+      self.externalId = externalId
       self.firstName = firstName
       self.id = id
       self.lastName = lastName
@@ -50,6 +53,7 @@ public struct OpenRouterListOrganizationMembersResponse: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
       case email
+      case externalId = "external_id"
       case firstName = "first_name"
       case id
       case lastName = "last_name"

@@ -27,8 +27,6 @@ public enum AnthropicBetaManagedAgentsModel: RawRepresentable, Codable, Hashable
   case claudeHaiku4_5_20251001
   case claudeOpus4_5
   case claudeOpus4_5_20251101
-  case claudeSonnet4_5
-  case claudeSonnet4_5_20250929
   case custom(String)
 
   public init(rawValue: String) {
@@ -65,10 +63,6 @@ public enum AnthropicBetaManagedAgentsModel: RawRepresentable, Codable, Hashable
       self = .claudeOpus4_5
     case "claude-opus-4-5-20251101":
       self = .claudeOpus4_5_20251101
-    case "claude-sonnet-4-5":
-      self = .claudeSonnet4_5
-    case "claude-sonnet-4-5-20250929":
-      self = .claudeSonnet4_5_20250929
     default:
       self = .custom(rawValue)
     }
@@ -108,10 +102,6 @@ public enum AnthropicBetaManagedAgentsModel: RawRepresentable, Codable, Hashable
       return "claude-opus-4-5"
     case .claudeOpus4_5_20251101:
       return "claude-opus-4-5-20251101"
-    case .claudeSonnet4_5:
-      return "claude-sonnet-4-5"
-    case .claudeSonnet4_5_20250929:
-      return "claude-sonnet-4-5-20250929"
     case .custom(let value):
       return value
     }
@@ -144,7 +134,5 @@ public enum AnthropicBetaManagedAgentsModel: RawRepresentable, Codable, Hashable
     case claudeHaiku4_5_20251001 = "claude-haiku-4-5-20251001"
     case claudeOpus4_5 = "claude-opus-4-5"
     case claudeOpus4_5_20251101 = "claude-opus-4-5-20251101"
-    case claudeSonnet4_5 = "claude-sonnet-4-5"
-    case claudeSonnet4_5_20250929 = "claude-sonnet-4-5-20250929"
   }
 }

@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct MistralCreateDatasetRequest: Codable, Sendable {
   public var description: String
+  public var metadata: [String: MistralJsonValue]?
   public var name: String
 
   public init(
     description: String,
-    name: String
+    name: String,
+    metadata: [String: MistralJsonValue]? = nil
   ) {
     self.description = description
+    self.metadata = metadata
     self.name = name
   }
 
   enum CodingKeys: String, CodingKey {
     case description
+    case metadata
     case name
   }
 }

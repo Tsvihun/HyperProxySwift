@@ -17,6 +17,7 @@ public struct TogetherDEEndpoint: Codable, Sendable {
   public var endpointType: TogetherDEEndpoint.EndpointType
   public var etag: String
   public var id: String
+  public var ipAllowlist: TogetherDEIPAllowlist?
   public var name: String
   public var projectId: String
   public var trafficSplit: [TogetherDETrafficSplitEntry]
@@ -34,7 +35,8 @@ public struct TogetherDEEndpoint: Codable, Sendable {
     trafficSplit: [TogetherDETrafficSplitEntry],
     updatedAt: String,
     visibility: TogetherDEEndpoint.Visibility,
-    activeRolloutId: String? = nil
+    activeRolloutId: String? = nil,
+    ipAllowlist: TogetherDEIPAllowlist? = nil
   ) {
     self.activeRolloutId = activeRolloutId
     self.createdAt = createdAt
@@ -42,6 +44,7 @@ public struct TogetherDEEndpoint: Codable, Sendable {
     self.endpointType = endpointType
     self.etag = etag
     self.id = id
+    self.ipAllowlist = ipAllowlist
     self.name = name
     self.projectId = projectId
     self.trafficSplit = trafficSplit
@@ -56,6 +59,7 @@ public struct TogetherDEEndpoint: Codable, Sendable {
     case endpointType
     case etag
     case id
+    case ipAllowlist
     case name
     case projectId
     case trafficSplit

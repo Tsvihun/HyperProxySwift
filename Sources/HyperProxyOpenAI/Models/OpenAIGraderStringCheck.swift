@@ -15,14 +15,14 @@ public struct OpenAIGraderStringCheck: Codable, Sendable {
   public var name: String
   public var operation: OpenAIGraderStringCheckOperation
   public var reference: String
-  public var kind: OpenAIGraderStringCheckKind
+  public var kind: OpenAIStringCheckKind
 
   public init(
     input: String,
     name: String,
     operation: OpenAIGraderStringCheckOperation,
     reference: String,
-    kind: OpenAIGraderStringCheckKind
+    kind: OpenAIStringCheckKind = .stringCheck
   ) {
     self.input = input
     self.name = name

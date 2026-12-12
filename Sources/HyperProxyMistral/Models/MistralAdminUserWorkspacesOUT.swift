@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralAdminUserWorkspacesOUT: Codable, Sendable {
-  public var items: [MistralMemberWorkspaceInfo]
+  public var items: [MistralAdminMemberWorkspaceInfo]
   public var page: Int
   public var pageSize: Int
   public var total: Int
 
   public init(
-    items: [MistralMemberWorkspaceInfo],
+    items: [MistralAdminMemberWorkspaceInfo],
     page: Int,
     pageSize: Int,
     total: Int

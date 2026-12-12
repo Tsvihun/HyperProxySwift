@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct FireworksGatewayDeployedModel: Codable, Sendable {
   public var createTime: String?
+  public var createdBy: String?
   public var defaultValue: Bool?
   public var deployment: String?
   public var description: String?
@@ -26,6 +27,7 @@ public struct FireworksGatewayDeployedModel: Codable, Sendable {
 
   public init(
     createTime: String? = nil,
+    createdBy: String? = nil,
     defaultValue: Bool? = nil,
     deployment: String? = nil,
     description: String? = nil,
@@ -39,6 +41,7 @@ public struct FireworksGatewayDeployedModel: Codable, Sendable {
     updateTime: String? = nil
   ) {
     self.createTime = createTime
+    self.createdBy = createdBy
     self.defaultValue = defaultValue
     self.deployment = deployment
     self.description = description
@@ -54,6 +57,7 @@ public struct FireworksGatewayDeployedModel: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case createTime
+    case createdBy
     case defaultValue = "default"
     case deployment
     case description

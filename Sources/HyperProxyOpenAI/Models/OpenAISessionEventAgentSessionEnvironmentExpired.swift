@@ -23,7 +23,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentExpired: Codable, Sendabl
     eventId: String,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentExpired.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentExpired.Kind = .agentSessionEnvironmentExpired,
     obfuscation: String? = nil
   ) {
     self.environment = environment
@@ -43,9 +43,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentExpired: Codable, Sendabl
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionEnvironmentExpired = "agent.session.environment.expired"
   }
 }

@@ -35,6 +35,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
   public var focusColor: String?
   public var language: String
   public var languagePresets: [String: ElevenLabsWidgetLanguagePresetResponse]?
+  public var layout: ElevenLabsWidgetLayout?
   public var listeningText: String?
   public var markdownLinkAllowHttp: Bool?
   public var markdownLinkAllowedHosts: [ElevenLabsAllowlistItem]?
@@ -51,6 +52,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
   public var showResizeButton: Bool?
   public var speakingText: String?
   public var startCallText: String?
+  public var startCollapsed: ElevenLabsWidgetStartCollapsed?
   public var stripAudioTags: Bool?
   public var styles: ElevenLabsWidgetStyles?
   public var supportedLanguageOverrides: [String]?
@@ -93,6 +95,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     firstMessage: String? = nil,
     focusColor: String? = nil,
     languagePresets: [String: ElevenLabsWidgetLanguagePresetResponse]? = nil,
+    layout: ElevenLabsWidgetLayout? = nil,
     listeningText: String? = nil,
     markdownLinkAllowHttp: Bool? = nil,
     markdownLinkAllowedHosts: [ElevenLabsAllowlistItem]? = nil,
@@ -109,6 +112,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     showResizeButton: Bool? = nil,
     speakingText: String? = nil,
     startCallText: String? = nil,
+    startCollapsed: ElevenLabsWidgetStartCollapsed? = nil,
     stripAudioTags: Bool? = nil,
     styles: ElevenLabsWidgetStyles? = nil,
     supportedLanguageOverrides: [String]? = nil,
@@ -150,6 +154,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     self.focusColor = focusColor
     self.language = language
     self.languagePresets = languagePresets
+    self.layout = layout
     self.listeningText = listeningText
     self.markdownLinkAllowHttp = markdownLinkAllowHttp
     self.markdownLinkAllowedHosts = markdownLinkAllowedHosts
@@ -166,6 +171,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     self.showResizeButton = showResizeButton
     self.speakingText = speakingText
     self.startCallText = startCallText
+    self.startCollapsed = startCollapsed
     self.stripAudioTags = stripAudioTags
     self.styles = styles
     self.supportedLanguageOverrides = supportedLanguageOverrides
@@ -209,6 +215,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     case focusColor = "focus_color"
     case language
     case languagePresets = "language_presets"
+    case layout
     case listeningText = "listening_text"
     case markdownLinkAllowHttp = "markdown_link_allow_http"
     case markdownLinkAllowedHosts = "markdown_link_allowed_hosts"
@@ -225,6 +232,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     case showResizeButton = "show_resize_button"
     case speakingText = "speaking_text"
     case startCallText = "start_call_text"
+    case startCollapsed = "start_collapsed"
     case stripAudioTags = "strip_audio_tags"
     case styles
     case supportedLanguageOverrides = "supported_language_overrides"

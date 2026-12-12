@@ -15,13 +15,13 @@ public struct OpenAISessionEventError: Codable, Sendable {
   public var eventId: String
   public var obfuscation: String?
   public var sessionId: String
-  public var kind: OpenAISessionEventError.Kind
+  public var kind: OpenAIErrorKind
 
   public init(
     error: OpenAISessionErrorResource,
     eventId: String,
     sessionId: String,
-    kind: OpenAISessionEventError.Kind,
+    kind: OpenAIErrorKind = .error,
     obfuscation: String? = nil
   ) {
     self.error = error
@@ -37,9 +37,5 @@ public struct OpenAISessionEventError: Codable, Sendable {
     case obfuscation
     case sessionId = "session_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case error = "error"
   }
 }

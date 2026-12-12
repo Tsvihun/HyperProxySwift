@@ -14,6 +14,7 @@ public struct OpenAIBetaWebSearchToolCall: Codable, Sendable {
   public var action: OpenAIBetaWebSearchToolCall.Action?
   public var agent: OpenAIBetaAgentTag?
   public var id: String
+  public var results: OpenAIBetaresults?
   public var status: OpenAIBetaWebSearchCallStatus
   public var kind: OpenAIWebSearchCallKind
 
@@ -22,11 +23,13 @@ public struct OpenAIBetaWebSearchToolCall: Codable, Sendable {
     status: OpenAIBetaWebSearchCallStatus,
     kind: OpenAIWebSearchCallKind = .webSearchCall,
     action: OpenAIBetaWebSearchToolCall.Action? = nil,
-    agent: OpenAIBetaAgentTag? = nil
+    agent: OpenAIBetaAgentTag? = nil,
+    results: OpenAIBetaresults? = nil
   ) {
     self.action = action
     self.agent = agent
     self.id = id
+    self.results = results
     self.status = status
     self.kind = kind
   }
@@ -35,6 +38,7 @@ public struct OpenAIBetaWebSearchToolCall: Codable, Sendable {
     case action
     case agent
     case id
+    case results
     case status
     case kind = "type"
   }

@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIWebSearchActionResourceOther: Codable, Sendable {
-  public var kind: OpenAIWebSearchActionResourceOther.Kind
+  public var kind: OpenAIOtherKind
 
   public init(
-    kind: OpenAIWebSearchActionResourceOther.Kind
+    kind: OpenAIOtherKind = .other
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case other = "other"
   }
 }

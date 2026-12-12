@@ -16,11 +16,11 @@ public struct OpenAIMessageDeltaContentTextAnnotationsFileCitationObject: Codabl
   public var index: Int
   public var startIndex: Int?
   public var text: String?
-  public var kind: OpenAIMessageDeltaContentTextAnnotationsFileCitationObject.Kind
+  public var kind: OpenAIFileCitationKind
 
   public init(
     index: Int,
-    kind: OpenAIMessageDeltaContentTextAnnotationsFileCitationObject.Kind,
+    kind: OpenAIFileCitationKind = .fileCitation,
     endIndex: Int? = nil,
     fileCitation: OpenAIMessageDeltaContentTextAnnotationsFileCitationObject.FileCitation? = nil,
     startIndex: Int? = nil,
@@ -61,11 +61,5 @@ public struct OpenAIMessageDeltaContentTextAnnotationsFileCitationObject: Codabl
       case fileId = "file_id"
       case quote
     }
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case fileCitation = "file_citation"
   }
 }

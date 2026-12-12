@@ -21,8 +21,9 @@ public struct OpenAIUsageAudioTranscriptionsResult: Codable, Sendable {
 
   public init(
     numModelRequests: Int,
-    object: OpenAIUsageAudioTranscriptionsResult.Object,
     seconds: Int64,
+    object: OpenAIUsageAudioTranscriptionsResult.Object =
+      .organizationUsageAudioTranscriptionsResult,
     apiKeyId: String? = nil,
     model: String? = nil,
     projectId: String? = nil,
@@ -47,7 +48,9 @@ public struct OpenAIUsageAudioTranscriptionsResult: Codable, Sendable {
     case userId = "user_id"
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
+  public enum Object: String, Codable, Hashable,
+    Sendable
+  {
     case organizationUsageAudioTranscriptionsResult =
       "organization.usage.audio_transcriptions.result"
   }

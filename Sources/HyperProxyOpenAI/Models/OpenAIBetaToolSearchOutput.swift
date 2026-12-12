@@ -17,16 +17,16 @@ public struct OpenAIBetaToolSearchOutput: Codable, Sendable {
   public var execution: OpenAIBetaToolSearchExecutionType
   public var id: String
   public var status: OpenAIBetaFunctionCallOutputStatusEnum
-  public var tools: [OpenAIBetaTool]
-  public var kind: OpenAIBetaToolSearchOutput.Kind
+  public var tools: [OpenAIBetaReplayTool]
+  public var kind: OpenAIToolSearchOutputKind
 
   public init(
     callId: String?,
     execution: OpenAIBetaToolSearchExecutionType,
     id: String,
     status: OpenAIBetaFunctionCallOutputStatusEnum,
-    tools: [OpenAIBetaTool],
-    kind: OpenAIBetaToolSearchOutput.Kind,
+    tools: [OpenAIBetaReplayTool],
+    kind: OpenAIToolSearchOutputKind = .toolSearchOutput,
     agent: OpenAIBetaAgentTag? = nil,
     createdBy: String? = nil
   ) {
@@ -49,9 +49,5 @@ public struct OpenAIBetaToolSearchOutput: Codable, Sendable {
     case status
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case toolSearchOutput = "tool_search_output"
   }
 }

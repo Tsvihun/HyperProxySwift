@@ -24,18 +24,6 @@ extension HyperProxyProviderService where Operation == FalOperation {
     return try await call.text()
   }
 
-  public func getModelAccessControls(
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> String {
-    let call = self.call(.getModelAccessControls)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.text()
-  }
-
   public func listAssets(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

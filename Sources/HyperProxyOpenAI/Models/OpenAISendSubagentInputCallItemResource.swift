@@ -26,7 +26,7 @@ public struct OpenAISendSubagentInputCallItemResource: Codable, Sendable {
     senderAgentId: String,
     status: OpenAIFunctionCallStatusResource,
     turnId: String,
-    kind: OpenAISendSubagentInputCallItemResource.Kind
+    kind: OpenAISendSubagentInputCallItemResource.Kind = .sendSubagentInputCall
   ) {
     self.content = content
     self.id = id

@@ -12,15 +12,15 @@ import HyperProxyCore
 
 public struct OpenAIDoubleClickAction: Codable, Sendable {
   public var keys: [String]?
-  public var kind: OpenAIDoubleClickAction.Kind
+  public var kind: OpenAIDoubleClickKind
   public var x: Int
   public var y: Int
 
   public init(
     keys: [String]?,
-    kind: OpenAIDoubleClickAction.Kind,
     x: Int,
-    y: Int
+    y: Int,
+    kind: OpenAIDoubleClickKind = .doubleClick
   ) {
     self.keys = keys
     self.kind = kind
@@ -33,9 +33,5 @@ public struct OpenAIDoubleClickAction: Codable, Sendable {
     case kind = "type"
     case x
     case y
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case doubleClick = "double_click"
   }
 }

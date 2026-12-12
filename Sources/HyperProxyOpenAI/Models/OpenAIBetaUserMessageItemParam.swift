@@ -14,14 +14,14 @@ public struct OpenAIBetaUserMessageItemParam: Codable, Sendable {
   public var agent: OpenAIBetaAgentTagParam?
   public var content: OpenAIBetaUserMessageItemParam.Content
   public var id: String?
-  public var role: OpenAIBetaUserMessageItemParam.Role
+  public var role: OpenAIUserRole
   public var status: String?
-  public var kind: OpenAIBetaUserMessageItemParam.Kind
+  public var kind: OpenAIMessageKind
 
   public init(
     content: OpenAIBetaUserMessageItemParam.Content,
-    role: OpenAIBetaUserMessageItemParam.Role,
-    kind: OpenAIBetaUserMessageItemParam.Kind,
+    role: OpenAIUserRole = .user,
+    kind: OpenAIMessageKind = .message,
     agent: OpenAIBetaAgentTagParam? = nil,
     id: String? = nil,
     status: String? = nil
@@ -99,14 +99,6 @@ public struct OpenAIBetaUserMessageItemParam: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case user = "user"
   }
 }
 

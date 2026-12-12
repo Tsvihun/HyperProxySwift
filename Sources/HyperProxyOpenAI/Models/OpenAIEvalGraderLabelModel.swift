@@ -16,7 +16,7 @@ public struct OpenAIEvalGraderLabelModel: Codable, Sendable {
   public var model: String
   public var name: String
   public var passingLabels: [String]
-  public var kind: OpenAIGraderLabelModelKind
+  public var kind: OpenAILabelModelKind
 
   public init(
     input: [OpenAIEvalItem],
@@ -24,7 +24,7 @@ public struct OpenAIEvalGraderLabelModel: Codable, Sendable {
     model: String,
     name: String,
     passingLabels: [String],
-    kind: OpenAIGraderLabelModelKind
+    kind: OpenAILabelModelKind = .labelModel
   ) {
     self.input = input
     self.labels = labels

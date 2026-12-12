@@ -16,7 +16,9 @@ public struct OpenRouterImageModelListItem: Codable, Sendable {
   public var description: String
   public var endpoints: String
   public var id: String
+  public var inputModalities: [OpenRouterModelInputModalityV2]?
   public var name: String
+  public var outputModalities: [OpenRouterModelOutputModalityV2]?
   public var supportedParameters: OpenRouterSupportedParameters
   public var supportsStreaming: Bool
 
@@ -28,14 +30,18 @@ public struct OpenRouterImageModelListItem: Codable, Sendable {
     id: String,
     name: String,
     supportedParameters: OpenRouterSupportedParameters,
-    supportsStreaming: Bool
+    supportsStreaming: Bool,
+    inputModalities: [OpenRouterModelInputModalityV2]? = nil,
+    outputModalities: [OpenRouterModelOutputModalityV2]? = nil
   ) {
     self.architecture = architecture
     self.created = created
     self.description = description
     self.endpoints = endpoints
     self.id = id
+    self.inputModalities = inputModalities
     self.name = name
+    self.outputModalities = outputModalities
     self.supportedParameters = supportedParameters
     self.supportsStreaming = supportsStreaming
   }
@@ -46,7 +52,9 @@ public struct OpenRouterImageModelListItem: Codable, Sendable {
     case description
     case endpoints
     case id
+    case inputModalities = "input_modalities"
     case name
+    case outputModalities = "output_modalities"
     case supportedParameters = "supported_parameters"
     case supportsStreaming = "supports_streaming"
   }

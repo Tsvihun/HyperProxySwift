@@ -18,6 +18,7 @@ public struct MistralModelCapabilities: Codable, Sendable {
   public var classification: Bool?
   public var completionChat: Bool?
   public var completionFim: Bool?
+  public var embedding: Bool?
   public var fineTuning: Bool?
   public var functionCalling: Bool?
   public var moderation: Bool?
@@ -34,6 +35,7 @@ public struct MistralModelCapabilities: Codable, Sendable {
     classification: Bool? = nil,
     completionChat: Bool? = nil,
     completionFim: Bool? = nil,
+    embedding: Bool? = nil,
     fineTuning: Bool? = nil,
     functionCalling: Bool? = nil,
     moderation: Bool? = nil,
@@ -49,6 +51,7 @@ public struct MistralModelCapabilities: Codable, Sendable {
     self.classification = classification
     self.completionChat = completionChat
     self.completionFim = completionFim
+    self.embedding = embedding
     self.fineTuning = fineTuning
     self.functionCalling = functionCalling
     self.moderation = moderation
@@ -66,6 +69,7 @@ public struct MistralModelCapabilities: Codable, Sendable {
     case classification
     case completionChat = "completion_chat"
     case completionFim = "completion_fim"
+    case embedding
     case fineTuning = "fine_tuning"
     case functionCalling = "function_calling"
     case moderation

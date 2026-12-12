@@ -12,22 +12,30 @@ import HyperProxyCore
 
 public struct OpenRouterRangeCapability: Codable, Sendable {
   public var max: Double
+  public var maxPixels: Int?
   public var min: Double
+  public var minEdge: Int?
   public var kind: OpenRouterRangeCapability.Kind
 
   public init(
     max: Double,
     min: Double,
-    kind: OpenRouterRangeCapability.Kind
+    kind: OpenRouterRangeCapability.Kind,
+    maxPixels: Int? = nil,
+    minEdge: Int? = nil
   ) {
     self.max = max
+    self.maxPixels = maxPixels
     self.min = min
+    self.minEdge = minEdge
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case max
+    case maxPixels = "max_pixels"
     case min
+    case minEdge = "min_edge"
     case kind = "type"
   }
 

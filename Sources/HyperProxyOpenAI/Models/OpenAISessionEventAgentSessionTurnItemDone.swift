@@ -25,7 +25,7 @@ public struct OpenAISessionEventAgentSessionTurnItemDone: Codable, Sendable {
     outputIndex: Int64,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnItemDone.Kind,
+    kind: OpenAISessionEventAgentSessionTurnItemDone.Kind = .agentSessionTurnItemDone,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId

@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIAutoChunkingStrategyRequestParam: Codable, Sendable {
-  public var kind: OpenAIAutoChunkingStrategyRequestParam.Kind
+  public var kind: OpenAIAutoKind
 
   public init(
-    kind: OpenAIAutoChunkingStrategyRequestParam.Kind = .auto
+    kind: OpenAIAutoKind = .auto
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case auto = "auto"
   }
 }

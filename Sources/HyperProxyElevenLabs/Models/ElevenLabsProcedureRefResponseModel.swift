@@ -19,12 +19,14 @@ public struct ElevenLabsProcedureRefResponseModel: Codable, Sendable {
   public var referencedProcedureIds: [String]?
   public var referencedToolIds: [String]?
   public var trigger: String?
-  public var kind: ElevenLabsProcedureType?
+  public var kind: ElevenLabsProcedureType
   public var versionId: String?
+  public var visibility: ElevenLabsProcedureVisibilityOutput?
   public var writtenDynamicVariables: [String]?
 
   public init(
     procedureId: String,
+    kind: ElevenLabsProcedureType,
     folderParentId: String? = nil,
     name: String? = nil,
     referencedDynamicVariables: [String]? = nil,
@@ -32,8 +34,8 @@ public struct ElevenLabsProcedureRefResponseModel: Codable, Sendable {
     referencedProcedureIds: [String]? = nil,
     referencedToolIds: [String]? = nil,
     trigger: String? = nil,
-    kind: ElevenLabsProcedureType? = nil,
     versionId: String? = nil,
+    visibility: ElevenLabsProcedureVisibilityOutput? = nil,
     writtenDynamicVariables: [String]? = nil
   ) {
     self.folderParentId = folderParentId
@@ -46,6 +48,7 @@ public struct ElevenLabsProcedureRefResponseModel: Codable, Sendable {
     self.trigger = trigger
     self.kind = kind
     self.versionId = versionId
+    self.visibility = visibility
     self.writtenDynamicVariables = writtenDynamicVariables
   }
 
@@ -60,6 +63,7 @@ public struct ElevenLabsProcedureRefResponseModel: Codable, Sendable {
     case trigger
     case kind = "type"
     case versionId = "version_id"
+    case visibility
     case writtenDynamicVariables = "written_dynamic_variables"
   }
 }

@@ -18,7 +18,7 @@ public struct OpenAIPersistedAgentToolResourceMcp: Codable, Sendable {
   public var requiredValue: Bool
   public var serverLabel: String
   public var transport: OpenAIPersistedMcpTransportResource
-  public var kind: OpenAIPersistedAgentToolResourceMcp.Kind
+  public var kind: OpenAIMcpKind
 
   public init(
     allowedTools: [String],
@@ -28,7 +28,7 @@ public struct OpenAIPersistedAgentToolResourceMcp: Codable, Sendable {
     requiredValue: Bool,
     serverLabel: String,
     transport: OpenAIPersistedMcpTransportResource,
-    kind: OpenAIPersistedAgentToolResourceMcp.Kind
+    kind: OpenAIMcpKind = .mcp
   ) {
     self.allowedTools = allowedTools
     self.connectionOrigin = connectionOrigin
@@ -49,9 +49,5 @@ public struct OpenAIPersistedAgentToolResourceMcp: Codable, Sendable {
     case serverLabel = "server_label"
     case transport
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcp = "mcp"
   }
 }

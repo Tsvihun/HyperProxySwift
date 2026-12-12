@@ -14,7 +14,7 @@ public struct OpenAIAutomationCreatedByResourceDeveloper: Codable, Sendable {
   public var kind: OpenAIAutomationCreatedByResourceDeveloper.Kind
 
   public init(
-    kind: OpenAIAutomationCreatedByResourceDeveloper.Kind
+    kind: OpenAIAutomationCreatedByResourceDeveloper.Kind = .developer
   ) {
     self.kind = kind
   }

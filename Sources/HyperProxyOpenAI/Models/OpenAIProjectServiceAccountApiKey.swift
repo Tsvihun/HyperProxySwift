@@ -16,6 +16,7 @@ public struct OpenAIProjectServiceAccountApiKey: Codable, Sendable {
   public var id: String
   public var name: String
   public var object: OpenAIProjectServiceAccountApiKey.Object
+  public var spendLimit: OpenAISpendLimit?
   public var value: String
 
   public init(
@@ -25,13 +26,15 @@ public struct OpenAIProjectServiceAccountApiKey: Codable, Sendable {
     value: String,
     object: OpenAIProjectServiceAccountApiKey.Object =
       .organizationProjectServiceAccountApiKey,
-    expiresAt: Int? = nil
+    expiresAt: Int? = nil,
+    spendLimit: OpenAISpendLimit? = nil
   ) {
     self.createdAt = createdAt
     self.expiresAt = expiresAt
     self.id = id
     self.name = name
     self.object = object
+    self.spendLimit = spendLimit
     self.value = value
   }
 
@@ -41,6 +44,7 @@ public struct OpenAIProjectServiceAccountApiKey: Codable, Sendable {
     case id
     case name
     case object
+    case spendLimit = "spend_limit"
     case value
   }
 

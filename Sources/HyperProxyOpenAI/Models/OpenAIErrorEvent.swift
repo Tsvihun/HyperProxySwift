@@ -16,7 +16,7 @@ public struct OpenAIErrorEvent: Codable, Sendable {
 
   public init(
     data: OpenAIError,
-    event: OpenAIErrorEvent.Event
+    event: OpenAIErrorEvent.Event = .error
   ) {
     self.data = data
     self.event = event

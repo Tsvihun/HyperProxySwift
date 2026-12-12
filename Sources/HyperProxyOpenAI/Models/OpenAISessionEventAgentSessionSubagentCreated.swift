@@ -19,7 +19,7 @@ public struct OpenAISessionEventAgentSessionSubagentCreated: Codable, Sendable {
   public init(
     eventId: String,
     subagent: OpenAISubagentResource,
-    kind: OpenAISessionEventAgentSessionSubagentCreated.Kind,
+    kind: OpenAISessionEventAgentSessionSubagentCreated.Kind = .agentSessionSubagentCreated,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId

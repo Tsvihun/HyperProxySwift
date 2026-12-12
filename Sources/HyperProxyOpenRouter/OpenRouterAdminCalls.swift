@@ -92,6 +92,22 @@ public struct OpenRouterAdminCalls: Sendable {
   public var listMemberAssignments: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.listMemberAssignments)
   }
+  /// `GET api/v1/guardrails/policies/account`
+  public var listAccountPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listAccountPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/account`
+  public var createAccountPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createAccountPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/account/{id}`
+  public var deleteAccountPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteAccountPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/account/{id}`
+  public var updateAccountPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateAccountPolicy)
+  }
   /// `GET api/v1/guardrails/policies/assignments/api-keys/{hash}`
   public var getApiKeyPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.getApiKeyPolicyAssignment)
@@ -99,6 +115,114 @@ public struct OpenRouterAdminCalls: Sendable {
   /// `PUT api/v1/guardrails/policies/assignments/api-keys/{hash}`
   public var changeApiKeyPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.changeApiKeyPolicyAssignment)
+  }
+  /// `GET api/v1/guardrails/policies/assignments/members/{member_id}`
+  public var getMemberPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getMemberPolicyAssignment)
+  }
+  /// `PUT api/v1/guardrails/policies/assignments/members/{member_id}`
+  public var changeMemberPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.changeMemberPolicyAssignment)
+  }
+  /// `GET api/v1/guardrails/policies/assignments/scim-groups`
+  public var listScimGroupPolicyAssignments: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listScimGroupPolicyAssignments)
+  }
+  /// `GET api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}`
+  public var getScimGroupPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getScimGroupPolicyAssignment)
+  }
+  /// `PATCH api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}`
+  public var updateScimGroupPolicyAssignment: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateScimGroupPolicyAssignment)
+  }
+  /// `DELETE api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs`
+  public var deleteScimGroupPolicyOptOut: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteScimGroupPolicyOptOut)
+  }
+  /// `GET api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs`
+  public var listScimGroupPolicyOptOuts: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listScimGroupPolicyOptOuts)
+  }
+  /// `GET api/v1/guardrails/policies/budget`
+  public var listBudgetPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listBudgetPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/budget`
+  public var createBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createBudgetPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/budget/{id}`
+  public var deleteBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteBudgetPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/budget/{id}`
+  public var getBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getBudgetPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/budget/{id}`
+  public var updateBudgetPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateBudgetPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/capacity`
+  public var listCapacityPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listCapacityPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/capacity`
+  public var createCapacityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createCapacityPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/capacity/{id}`
+  public var deleteCapacityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteCapacityPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/capacity/{id}`
+  public var getCapacityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getCapacityPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/capacity/{id}`
+  public var updateCapacityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateCapacityPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/model-availability`
+  public var listModelAvailabilityPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listModelAvailabilityPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/model-availability`
+  public var createModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createModelAvailabilityPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/model-availability/{id}`
+  public var deleteModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteModelAvailabilityPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/model-availability/{id}`
+  public var getModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getModelAvailabilityPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/model-availability/{id}`
+  public var updateModelAvailabilityPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateModelAvailabilityPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/moderation`
+  public var listModerationPolicies: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listModerationPolicies)
+  }
+  /// `POST api/v1/guardrails/policies/moderation`
+  public var createModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createModerationPolicy)
+  }
+  /// `DELETE api/v1/guardrails/policies/moderation/{id}`
+  public var deleteModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteModerationPolicy)
+  }
+  /// `GET api/v1/guardrails/policies/moderation/{id}`
+  public var getModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getModerationPolicy)
+  }
+  /// `PUT api/v1/guardrails/policies/moderation/{id}`
+  public var updateModerationPolicy: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateModerationPolicy)
   }
   /// `DELETE api/v1/guardrails/{id}`
   public var deleteGuardrail: HyperProxyProviderCall<OpenRouterOperation> {
@@ -248,6 +372,22 @@ public struct OpenRouterAdminCalls: Sendable {
   public var updatePrivateProvider: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.updatePrivateProvider)
   }
+  /// `GET api/v1/routing/provider-configs`
+  public var listProviderRoutingConfigs: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listProviderRoutingConfigs)
+  }
+  /// `DELETE api/v1/routing/provider-configs/{workspace_id}`
+  public var deleteProviderRoutingConfig: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteProviderRoutingConfig)
+  }
+  /// `GET api/v1/routing/provider-configs/{workspace_id}`
+  public var getProviderRoutingConfig: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getProviderRoutingConfig)
+  }
+  /// `PATCH api/v1/routing/provider-configs/{workspace_id}`
+  public var updateProviderRoutingConfig: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateProviderRoutingConfig)
+  }
   /// `GET api/v1/scim/group-mappings`
   public var listScimGroupMappings: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.listScimGroupMappings)
@@ -271,6 +411,18 @@ public struct OpenRouterAdminCalls: Sendable {
   /// `GET api/v1/scim/groups`
   public var listScimGroups: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.listScimGroups)
+  }
+  /// `GET api/v1/scim/organization-role-mappings`
+  public var listScimOrganizationRoleMappings: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listScimOrganizationRoleMappings)
+  }
+  /// `POST api/v1/scim/organization-role-mappings`
+  public var createScimOrganizationRoleMapping: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createScimOrganizationRoleMapping)
+  }
+  /// `DELETE api/v1/scim/organization-role-mappings/{id}`
+  public var deleteScimOrganizationRoleMapping: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteScimOrganizationRoleMapping)
   }
   /// `POST api/v1/scim/sync-jobs`
   public var createScimSyncJob: HyperProxyProviderCall<OpenRouterOperation> {

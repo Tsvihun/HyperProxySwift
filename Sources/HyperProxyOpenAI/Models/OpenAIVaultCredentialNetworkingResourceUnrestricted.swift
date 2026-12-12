@@ -11,21 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIVaultCredentialNetworkingResourceUnrestricted: Codable, Sendable {
-  public var kind: OpenAIVaultCredentialNetworkingResourceUnrestricted.Kind
+  public var kind: OpenAIUnrestrictedKind
 
   public init(
-    kind: OpenAIVaultCredentialNetworkingResourceUnrestricted.Kind
+    kind: OpenAIUnrestrictedKind = .unrestricted
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case unrestricted = "unrestricted"
   }
 }

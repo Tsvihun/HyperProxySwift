@@ -21,7 +21,7 @@ public struct OpenAIBetaCustomToolCallResource: Codable, Sendable {
   public var name: String
   public var namespace: String?
   public var status: OpenAIBetaFunctionCallStatus
-  public var kind: OpenAIBetaCustomToolCallKind
+  public var kind: OpenAICustomToolCallKind
 
   public init(
     callId: String,
@@ -29,7 +29,7 @@ public struct OpenAIBetaCustomToolCallResource: Codable, Sendable {
     input: String,
     name: String,
     status: OpenAIBetaFunctionCallStatus,
-    kind: OpenAIBetaCustomToolCallKind,
+    kind: OpenAICustomToolCallKind = .customToolCall,
     agent: OpenAIBetaAgentTag? = nil,
     async: Bool? = nil,
     caller: OpenAIBetaToolCallCaller? = nil,

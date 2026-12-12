@@ -11,28 +11,31 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayGatewayQueryUsageCostsBody: Codable, Sendable {
-  public var endTime: String?
+  public var endTime: String
   public var filter: FireworksGatewayUsageCostFilter?
-  public var groupBy: [FireworksQueryUsageCostsRequestDimension]?
+  public var groupBy: [FireworksGatewayQueryUsageCostsRequestDimension]
   public var pageSize: Int?
   public var pageToken: String?
-  public var scope: FireworksGatewayQueryUsageCostsRequestScope?
-  public var startTime: String?
+  public var product: FireworksGatewayQueryUsageCostsRequestProduct?
+  public var scope: FireworksGatewayQueryUsageCostsRequestScope
+  public var startTime: String
 
   public init(
-    endTime: String? = nil,
+    endTime: String,
+    groupBy: [FireworksGatewayQueryUsageCostsRequestDimension],
+    scope: FireworksGatewayQueryUsageCostsRequestScope,
+    startTime: String,
     filter: FireworksGatewayUsageCostFilter? = nil,
-    groupBy: [FireworksQueryUsageCostsRequestDimension]? = nil,
     pageSize: Int? = nil,
     pageToken: String? = nil,
-    scope: FireworksGatewayQueryUsageCostsRequestScope? = nil,
-    startTime: String? = nil
+    product: FireworksGatewayQueryUsageCostsRequestProduct? = nil
   ) {
     self.endTime = endTime
     self.filter = filter
     self.groupBy = groupBy
     self.pageSize = pageSize
     self.pageToken = pageToken
+    self.product = product
     self.scope = scope
     self.startTime = startTime
   }
@@ -43,6 +46,7 @@ public struct FireworksGatewayGatewayQueryUsageCostsBody: Codable, Sendable {
     case groupBy
     case pageSize
     case pageToken
+    case product
     case scope
     case startTime
   }

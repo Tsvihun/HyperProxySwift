@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRealtimeMCPHTTPError: Codable, Sendable {
   public var code: Int
   public var message: String
-  public var kind: OpenAIRealtimeMCPHTTPError.Kind
+  public var kind: OpenAIHttpErrorKind
 
   public init(
     code: Int,
     message: String,
-    kind: OpenAIRealtimeMCPHTTPError.Kind = .httpError
+    kind: OpenAIHttpErrorKind = .httpError
   ) {
     self.code = code
     self.message = message
@@ -29,9 +29,5 @@ public struct OpenAIRealtimeMCPHTTPError: Codable, Sendable {
     case code
     case message
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case httpError = "http_error"
   }
 }

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIComputerUseApprovalRequestKindResourceBrowserOriginAccess: Codable, Sendable {
   public var origin: String
   public var reason: String
-  public var kind: OpenAIComputerUseApprovalRequestKindResourceBrowserOriginAccess.Kind
+  public var kind: OpenAIBrowserOriginAccessKind
 
   public init(
     origin: String,
     reason: String,
-    kind: OpenAIComputerUseApprovalRequestKindResourceBrowserOriginAccess.Kind
+    kind: OpenAIBrowserOriginAccessKind = .browserOriginAccess
   ) {
     self.origin = origin
     self.reason = reason
@@ -29,11 +29,5 @@ public struct OpenAIComputerUseApprovalRequestKindResourceBrowserOriginAccess: C
     case origin
     case reason
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case browserOriginAccess = "browser_origin_access"
   }
 }

@@ -24,7 +24,7 @@ public struct OpenAIComputerUseCallItemResource: Codable, Sendable {
     status: OpenAIFunctionCallStatusResource,
     title: String,
     turnId: String,
-    kind: OpenAIComputerUseCallItemResource.Kind
+    kind: OpenAIComputerUseCallItemResource.Kind = .computerUseCall
   ) {
     self.id = id
     self.output = output

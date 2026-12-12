@@ -17,6 +17,7 @@ public struct ElevenLabsReceptionTransferRule: Codable, Sendable {
   public var label: String
   public var phoneNumber: String
   public var postDialDigits: String?
+  public var updatedAtUnix: Int?
 
   public init(
     condition: String,
@@ -24,7 +25,8 @@ public struct ElevenLabsReceptionTransferRule: Codable, Sendable {
     phoneNumber: String,
     createdAtUnix: Int? = nil,
     id: String? = nil,
-    postDialDigits: String? = nil
+    postDialDigits: String? = nil,
+    updatedAtUnix: Int? = nil
   ) {
     self.condition = condition
     self.createdAtUnix = createdAtUnix
@@ -32,6 +34,7 @@ public struct ElevenLabsReceptionTransferRule: Codable, Sendable {
     self.label = label
     self.phoneNumber = phoneNumber
     self.postDialDigits = postDialDigits
+    self.updatedAtUnix = updatedAtUnix
   }
 
   enum CodingKeys: String, CodingKey {
@@ -41,5 +44,6 @@ public struct ElevenLabsReceptionTransferRule: Codable, Sendable {
     case label
     case phoneNumber = "phone_number"
     case postDialDigits = "post_dial_digits"
+    case updatedAtUnix = "updated_at_unix"
   }
 }

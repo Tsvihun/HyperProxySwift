@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIBetaCustomGrammarFormatParam: Codable, Sendable {
   public var definition: String
   public var syntax: OpenAIBetaGrammarSyntax1
-  public var kind: OpenAIBetaCustomGrammarFormatParam.Kind
+  public var kind: OpenAIGrammarKind
 
   public init(
     definition: String,
     syntax: OpenAIBetaGrammarSyntax1,
-    kind: OpenAIBetaCustomGrammarFormatParam.Kind
+    kind: OpenAIGrammarKind = .grammar
   ) {
     self.definition = definition
     self.syntax = syntax
@@ -29,9 +29,5 @@ public struct OpenAIBetaCustomGrammarFormatParam: Codable, Sendable {
     case definition
     case syntax
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case grammar = "grammar"
   }
 }

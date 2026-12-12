@@ -24,7 +24,7 @@ public struct OpenAICloseSubagentCallItemResource: Codable, Sendable {
     senderAgentId: String,
     status: OpenAIFunctionCallStatusResource,
     turnId: String,
-    kind: OpenAICloseSubagentCallItemResource.Kind
+    kind: OpenAICloseSubagentCallItemResource.Kind = .closeSubagentCall
   ) {
     self.id = id
     self.recipientAgentId = recipientAgentId

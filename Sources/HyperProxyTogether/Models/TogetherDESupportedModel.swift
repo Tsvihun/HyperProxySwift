@@ -35,6 +35,7 @@ public struct TogetherDESupportedModel: Codable, Sendable {
   public var serverlessEndpoint: String?
   public var status: TogetherDESupportedModel.Status
   public var tags: [String]?
+  public var unitPrices: [TogetherDESupportedModelUnitPrice]?
   public var updatedAt: String
 
   public init(
@@ -62,7 +63,8 @@ public struct TogetherDESupportedModel: Codable, Sendable {
     outputFormat: String? = nil,
     pricing: TogetherDESupportedModelPricing? = nil,
     serverlessEndpoint: String? = nil,
-    tags: [String]? = nil
+    tags: [String]? = nil,
+    unitPrices: [TogetherDESupportedModelUnitPrice]? = nil
   ) {
     self.architecture = architecture
     self.baseModel = baseModel
@@ -88,6 +90,7 @@ public struct TogetherDESupportedModel: Codable, Sendable {
     self.serverlessEndpoint = serverlessEndpoint
     self.status = status
     self.tags = tags
+    self.unitPrices = unitPrices
     self.updatedAt = updatedAt
   }
 
@@ -116,6 +119,7 @@ public struct TogetherDESupportedModel: Codable, Sendable {
     case serverlessEndpoint
     case status
     case tags
+    case unitPrices
     case updatedAt
   }
 

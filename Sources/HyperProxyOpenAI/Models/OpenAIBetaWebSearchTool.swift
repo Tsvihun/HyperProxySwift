@@ -13,6 +13,8 @@ import HyperProxyCore
 public struct OpenAIBetaWebSearchTool: Codable, Sendable {
   public var externalWebAccess: Bool?
   public var filters: OpenAIBetaWebSearchToolFiltersWithAllowedDomains?
+  public var imageSettings: OpenAIBetaWebSearchImageSettingsParam?
+  public var searchContentTypes: OpenAIBetasearchContentTypes?
   public var searchContextSize: OpenAIBetaWebSearchTool.SearchContextSize?
   public var kind: OpenAIBetaWebSearchTool.Kind
   public var userLocation: OpenAIBetaWebSearchApproximateLocation?
@@ -21,11 +23,15 @@ public struct OpenAIBetaWebSearchTool: Codable, Sendable {
     kind: OpenAIBetaWebSearchTool.Kind,
     externalWebAccess: Bool? = nil,
     filters: OpenAIBetaWebSearchToolFiltersWithAllowedDomains? = nil,
+    imageSettings: OpenAIBetaWebSearchImageSettingsParam? = nil,
+    searchContentTypes: OpenAIBetasearchContentTypes? = nil,
     searchContextSize: OpenAIBetaWebSearchTool.SearchContextSize? = nil,
     userLocation: OpenAIBetaWebSearchApproximateLocation? = nil
   ) {
     self.externalWebAccess = externalWebAccess
     self.filters = filters
+    self.imageSettings = imageSettings
+    self.searchContentTypes = searchContentTypes
     self.searchContextSize = searchContextSize
     self.kind = kind
     self.userLocation = userLocation
@@ -34,6 +40,8 @@ public struct OpenAIBetaWebSearchTool: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case externalWebAccess = "external_web_access"
     case filters
+    case imageSettings = "image_settings"
+    case searchContentTypes = "search_content_types"
     case searchContextSize = "search_context_size"
     case kind = "type"
     case userLocation = "user_location"

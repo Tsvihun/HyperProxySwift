@@ -19,7 +19,7 @@ public struct ElevenLabsPromptEvaluationCriteria: Codable, Sendable {
   public var scope: ElevenLabsAnalysisScope?
   public var scoreInstructions: String?
   public var scoringMode: ElevenLabsCriteriaScoringMode?
-  public var kind: ElevenLabsPromptEvaluationCriteria.Kind?
+  public var kind: ElevenLabsPromptKind?
   public var useKnowledgeBase: Bool?
 
   public init(
@@ -31,7 +31,7 @@ public struct ElevenLabsPromptEvaluationCriteria: Codable, Sendable {
     scope: ElevenLabsAnalysisScope? = nil,
     scoreInstructions: String? = nil,
     scoringMode: ElevenLabsCriteriaScoringMode? = nil,
-    kind: ElevenLabsPromptEvaluationCriteria.Kind? = nil,
+    kind: ElevenLabsPromptKind? = nil,
     useKnowledgeBase: Bool? = nil
   ) {
     self.conversationGoalPrompt = conversationGoalPrompt
@@ -57,9 +57,5 @@ public struct ElevenLabsPromptEvaluationCriteria: Codable, Sendable {
     case scoringMode = "scoring_mode"
     case kind = "type"
     case useKnowledgeBase = "use_knowledge_base"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case prompt = "prompt"
   }
 }

@@ -11,7 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterReasoningDetailSummary: Codable, Sendable {
-  public var format: OpenRouterReasoningFormat?
+  public var format: String?
   public var id: String?
   public var index: Int?
   public var summary: String
@@ -20,7 +20,7 @@ public struct OpenRouterReasoningDetailSummary: Codable, Sendable {
   public init(
     summary: String,
     kind: OpenRouterReasoningDetailSummary.Kind,
-    format: OpenRouterReasoningFormat? = nil,
+    format: String? = nil,
     id: String? = nil,
     index: Int? = nil
   ) {

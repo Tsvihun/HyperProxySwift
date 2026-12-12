@@ -14,13 +14,13 @@ public struct OpenAINamespaceToolParam: Codable, Sendable {
   public var description: String
   public var name: String
   public var tools: [OpenAINamespaceToolParam.ToolsElement]
-  public var kind: OpenAINamespaceToolParam.Kind
+  public var kind: OpenAINamespaceKind
 
   public init(
     description: String,
     name: String,
     tools: [OpenAINamespaceToolParam.ToolsElement],
-    kind: OpenAINamespaceToolParam.Kind
+    kind: OpenAINamespaceKind = .namespace
   ) {
     self.description = description
     self.name = name
@@ -33,10 +33,6 @@ public struct OpenAINamespaceToolParam: Codable, Sendable {
     case name
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case namespace = "namespace"
   }
 
   public enum ToolsElement: Codable, Sendable {

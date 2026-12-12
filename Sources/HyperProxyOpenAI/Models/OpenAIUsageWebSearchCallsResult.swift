@@ -24,7 +24,7 @@ public struct OpenAIUsageWebSearchCallsResult: Codable, Sendable {
   public init(
     numModelRequests: Int,
     numRequests: Int,
-    object: OpenAIUsageWebSearchCallsResult.Object,
+    object: OpenAIUsageWebSearchCallsResult.Object = .organizationUsageWebSearchesResult,
     apiKeyId: String? = nil,
     apiSource: OpenAIUsageWebSearchCallsResult.ApiSource? = nil,
     contextLevel: String? = nil,
@@ -55,12 +55,12 @@ public struct OpenAIUsageWebSearchCallsResult: Codable, Sendable {
     case userId = "user_id"
   }
 
+  public enum Object: String, Codable, Hashable, Sendable {
+    case organizationUsageWebSearchesResult = "organization.usage.web_searches.result"
+  }
+
   public enum ApiSource: String, Codable, Hashable, Sendable {
     case agentsApi = "agents_api"
     case unlabeled = "unlabeled"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationUsageWebSearchesResult = "organization.usage.web_searches.result"
   }
 }

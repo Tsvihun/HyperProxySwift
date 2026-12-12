@@ -24,7 +24,7 @@ public struct OpenAIWaitForSubagentsCallItemResource: Codable, Sendable {
     senderAgentId: String,
     status: OpenAIFunctionCallStatusResource,
     turnId: String,
-    kind: OpenAIWaitForSubagentsCallItemResource.Kind
+    kind: OpenAIWaitForSubagentsCallItemResource.Kind = .waitForSubagentsCall
   ) {
     self.id = id
     self.recipientAgentIds = recipientAgentIds

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIEvalItem: Codable, Sendable {
   public var content: OpenAIEvalItemContent
   public var role: OpenAIEvalItem.Role
-  public var kind: OpenAIEvalItem.Kind?
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIEvalItemContent,
     role: OpenAIEvalItem.Role,
-    kind: OpenAIEvalItem.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.role = role
@@ -29,10 +29,6 @@ public struct OpenAIEvalItem: Codable, Sendable {
     case content
     case role
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

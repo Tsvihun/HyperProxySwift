@@ -20,7 +20,8 @@ public struct OpenAISessionInputParamAgentSessionInputComputerUseApprovalRequest
   public init(
     requestId: String,
     response: OpenAIComputerUseApprovalResponseParam,
-    kind: OpenAISessionInputParamAgentSessionInputComputerUseApprovalRequestResult.Kind
+    kind: OpenAISessionInputParamAgentSessionInputComputerUseApprovalRequestResult.Kind =
+      .agentSessionInputComputerUseApprovalRequestResult
   ) {
     self.requestId = requestId
     self.response = response
@@ -33,8 +34,8 @@ public struct OpenAISessionInputParamAgentSessionInputComputerUseApprovalRequest
     case kind = "type"
   }
 
-  public enum Kind: String,
-    Codable, Hashable, Sendable
+  public enum Kind: String, Codable, Hashable,
+    Sendable
   {
     case agentSessionInputComputerUseApprovalRequestResult =
       "agent.session.input.computer_use_approval_request_result"

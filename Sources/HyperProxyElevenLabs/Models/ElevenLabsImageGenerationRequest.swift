@@ -16,6 +16,8 @@ public enum ElevenLabsImageGenerationRequest: Codable, Sendable {
   case gptImage2Request(ElevenLabsGPTImage2Request)
   case gptImage25SunburstRequest(ElevenLabsGPTImage25SunburstRequest)
   case gptImage25FlareRequest(ElevenLabsGPTImage25FlareRequest)
+  case gptImage26SunburstRequest(ElevenLabsGPTImage26SunburstRequest)
+  case gptImage26FlareRequest(ElevenLabsGPTImage26FlareRequest)
   case gemini25FlashImageRequest(ElevenLabsGemini25FlashImageRequest)
   case gemini3ProImageRequest(ElevenLabsGemini3ProImageRequest)
   case gemini31FlashImageRequest(ElevenLabsGemini31FlashImageRequest)
@@ -43,6 +45,14 @@ public enum ElevenLabsImageGenerationRequest: Codable, Sendable {
     }
     if let value = try? container.decode(ElevenLabsGPTImage25FlareRequest.self) {
       self = .gptImage25FlareRequest(value)
+      return
+    }
+    if let value = try? container.decode(ElevenLabsGPTImage26SunburstRequest.self) {
+      self = .gptImage26SunburstRequest(value)
+      return
+    }
+    if let value = try? container.decode(ElevenLabsGPTImage26FlareRequest.self) {
+      self = .gptImage26FlareRequest(value)
       return
     }
     if let value = try? container.decode(ElevenLabsGemini25FlashImageRequest.self) {
@@ -81,6 +91,10 @@ public enum ElevenLabsImageGenerationRequest: Codable, Sendable {
     case .gptImage25SunburstRequest(let value):
       try container.encode(value)
     case .gptImage25FlareRequest(let value):
+      try container.encode(value)
+    case .gptImage26SunburstRequest(let value):
+      try container.encode(value)
+    case .gptImage26FlareRequest(let value):
       try container.encode(value)
     case .gemini25FlashImageRequest(let value):
       try container.encode(value)

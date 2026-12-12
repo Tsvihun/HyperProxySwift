@@ -15,6 +15,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
   public var executionMode: ElevenLabsGuardrailExecutionMode?
   public var historyIncludeToolCalls: Bool?
   public var historyMessageCount: Int?
+  public var includeRationale: Bool?
   public var isEnabled: Bool?
   public var model: ElevenLabsCustomGuardrailConfig.Model?
   public var name: String
@@ -29,6 +30,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
     executionMode: ElevenLabsGuardrailExecutionMode? = nil,
     historyIncludeToolCalls: Bool? = nil,
     historyMessageCount: Int? = nil,
+    includeRationale: Bool? = nil,
     isEnabled: Bool? = nil,
     model: ElevenLabsCustomGuardrailConfig.Model? = nil,
     serviceTier: ElevenLabsLLMServiceTier? = nil,
@@ -38,6 +40,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
     self.executionMode = executionMode
     self.historyIncludeToolCalls = historyIncludeToolCalls
     self.historyMessageCount = historyMessageCount
+    self.includeRationale = includeRationale
     self.isEnabled = isEnabled
     self.model = model
     self.name = name
@@ -51,6 +54,7 @@ public struct ElevenLabsCustomGuardrailConfig: Codable, Sendable {
     case executionMode = "execution_mode"
     case historyIncludeToolCalls = "history_include_tool_calls"
     case historyMessageCount = "history_message_count"
+    case includeRationale = "include_rationale"
     case isEnabled = "is_enabled"
     case model
     case name

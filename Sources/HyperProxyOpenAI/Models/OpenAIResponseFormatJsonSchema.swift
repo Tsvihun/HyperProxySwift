@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIResponseFormatJsonSchema: Codable, Sendable {
   public var jsonSchema: OpenAIResponseFormatJsonSchema.JsonSchema
-  public var kind: OpenAIResponseFormatJsonSchema.Kind
+  public var kind: OpenAIJsonSchemaKind
 
   public init(
     jsonSchema: OpenAIResponseFormatJsonSchema.JsonSchema,
-    kind: OpenAIResponseFormatJsonSchema.Kind = .jsonSchema
+    kind: OpenAIJsonSchemaKind = .jsonSchema
   ) {
     self.jsonSchema = jsonSchema
     self.kind = kind
@@ -25,10 +25,6 @@ public struct OpenAIResponseFormatJsonSchema: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case jsonSchema = "json_schema"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case jsonSchema = "json_schema"
   }
 
   public struct JsonSchema: Codable, Sendable {

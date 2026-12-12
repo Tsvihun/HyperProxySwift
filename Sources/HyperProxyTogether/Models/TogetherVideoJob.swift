@@ -14,6 +14,7 @@ public struct TogetherVideoJob: Codable, Sendable {
   public var completedAt: Double?
   public var createdAt: Double
   public var error: TogetherVideoJob.ErrorValue?
+  public var estimatedDoneAt: Double?
   public var id: String
   public var model: String
   public var object: TogetherVideoJob.Object?
@@ -31,12 +32,14 @@ public struct TogetherVideoJob: Codable, Sendable {
     status: TogetherVideoStatus,
     completedAt: Double? = nil,
     error: TogetherVideoJob.ErrorValue? = nil,
+    estimatedDoneAt: Double? = nil,
     object: TogetherVideoJob.Object? = nil,
     outputs: TogetherVideoJob.Outputs? = nil
   ) {
     self.completedAt = completedAt
     self.createdAt = createdAt
     self.error = error
+    self.estimatedDoneAt = estimatedDoneAt
     self.id = id
     self.model = model
     self.object = object
@@ -50,6 +53,7 @@ public struct TogetherVideoJob: Codable, Sendable {
     case completedAt = "completed_at"
     case createdAt = "created_at"
     case error
+    case estimatedDoneAt = "estimated_done_at"
     case id
     case model
     case object

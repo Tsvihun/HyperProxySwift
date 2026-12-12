@@ -21,7 +21,7 @@ public struct OpenAIAutomationEnvironmentResourceOpenaiHosted: Codable, Sendable
   public var packages: OpenAIEnvironmentPackagesResource?
   public var plugins: [OpenAIHostedPluginResource]
   public var skills: [OpenAIHostedTemplateSkillResource]
-  public var kind: OpenAIAutomationEnvironmentResourceOpenaiHosted.Kind
+  public var kind: OpenaiHostedKind
 
   public init(
     capabilityDirectories: [String],
@@ -34,7 +34,7 @@ public struct OpenAIAutomationEnvironmentResourceOpenaiHosted: Codable, Sendable
     packages: OpenAIEnvironmentPackagesResource?,
     plugins: [OpenAIHostedPluginResource],
     skills: [OpenAIHostedTemplateSkillResource],
-    kind: OpenAIAutomationEnvironmentResourceOpenaiHosted.Kind
+    kind: OpenaiHostedKind = .openaiHosted
   ) {
     self.capabilityDirectories = capabilityDirectories
     self.containerSize = containerSize
@@ -61,9 +61,5 @@ public struct OpenAIAutomationEnvironmentResourceOpenaiHosted: Codable, Sendable
     case plugins
     case skills
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case openaiHosted = "openai_hosted"
   }
 }

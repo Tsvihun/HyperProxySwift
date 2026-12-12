@@ -15,6 +15,7 @@ public struct OpenRouterCreateBudgetGuardrailPolicyRequest: Codable, Sendable {
   public var config: OpenRouterGuardrailBudgetPolicyAuthoringConfig
   public var isWorkspaceDefault: Bool?
   public var memberIds: [String]?
+  public var moveExistingAssignments: Bool?
   public var name: String
   public var optedOutApiKeyHashes: [String]?
   public var optedOutMemberIds: [String]?
@@ -28,6 +29,7 @@ public struct OpenRouterCreateBudgetGuardrailPolicyRequest: Codable, Sendable {
     apiKeyHashes: [String]? = nil,
     isWorkspaceDefault: Bool? = nil,
     memberIds: [String]? = nil,
+    moveExistingAssignments: Bool? = nil,
     optedOutApiKeyHashes: [String]? = nil,
     optedOutMemberIds: [String]? = nil,
     workspaceId: String? = nil
@@ -36,6 +38,7 @@ public struct OpenRouterCreateBudgetGuardrailPolicyRequest: Codable, Sendable {
     self.config = config
     self.isWorkspaceDefault = isWorkspaceDefault
     self.memberIds = memberIds
+    self.moveExistingAssignments = moveExistingAssignments
     self.name = name
     self.optedOutApiKeyHashes = optedOutApiKeyHashes
     self.optedOutMemberIds = optedOutMemberIds
@@ -48,6 +51,7 @@ public struct OpenRouterCreateBudgetGuardrailPolicyRequest: Codable, Sendable {
     case config
     case isWorkspaceDefault = "is_workspace_default"
     case memberIds = "member_ids"
+    case moveExistingAssignments = "move_existing_assignments"
     case name
     case optedOutApiKeyHashes = "opted_out_api_key_hashes"
     case optedOutMemberIds = "opted_out_member_ids"

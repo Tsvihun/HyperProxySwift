@@ -14,7 +14,7 @@ public struct OpenAISessionInputParamAgentSessionInputCancel: Codable, Sendable 
   public var kind: OpenAISessionInputParamAgentSessionInputCancel.Kind
 
   public init(
-    kind: OpenAISessionInputParamAgentSessionInputCancel.Kind
+    kind: OpenAISessionInputParamAgentSessionInputCancel.Kind = .agentSessionInputCancel
   ) {
     self.kind = kind
   }

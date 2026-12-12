@@ -16,7 +16,9 @@ public struct PerplexityContextRequest: Codable, Sendable {
   public var formats: [PerplexityContextRequest.FormatsElement]?
   public var highlights: PerplexityContextHighlights?
   public var ifModifiedSince: String?
+  public var markdown: PerplexityContextMarkdownOptions?
   public var maxAgeSeconds: Int?
+  public var snapshotAsOf: String?
   public var timeoutMs: Int?
   public var urls: [String]
 
@@ -27,7 +29,9 @@ public struct PerplexityContextRequest: Codable, Sendable {
     formats: [PerplexityContextRequest.FormatsElement]? = nil,
     highlights: PerplexityContextHighlights? = nil,
     ifModifiedSince: String? = nil,
+    markdown: PerplexityContextMarkdownOptions? = nil,
     maxAgeSeconds: Int? = nil,
+    snapshotAsOf: String? = nil,
     timeoutMs: Int? = nil
   ) {
     self.cacheOnly = cacheOnly
@@ -35,7 +39,9 @@ public struct PerplexityContextRequest: Codable, Sendable {
     self.formats = formats
     self.highlights = highlights
     self.ifModifiedSince = ifModifiedSince
+    self.markdown = markdown
     self.maxAgeSeconds = maxAgeSeconds
+    self.snapshotAsOf = snapshotAsOf
     self.timeoutMs = timeoutMs
     self.urls = urls
   }
@@ -46,7 +52,9 @@ public struct PerplexityContextRequest: Codable, Sendable {
     case formats
     case highlights
     case ifModifiedSince = "if_modified_since"
+    case markdown
     case maxAgeSeconds = "max_age_seconds"
+    case snapshotAsOf = "snapshot_as_of"
     case timeoutMs = "timeout_ms"
     case urls
   }

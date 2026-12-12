@@ -16,6 +16,7 @@ public struct ElevenLabsWorkflowStandaloneAgentNodeModelOutput: Codable, Sendabl
   public var delayMs: Int
   public var edgeOrder: [String]
   public var enableTransferredAgentFirstMessage: Bool
+  public var label: String?
   public var nodeId: String?
   public var position: ElevenLabsPositionOutput
   public var preserveClientTtsOverrides: Bool
@@ -29,6 +30,7 @@ public struct ElevenLabsWorkflowStandaloneAgentNodeModelOutput: Codable, Sendabl
     delayMs: Int,
     edgeOrder: [String],
     enableTransferredAgentFirstMessage: Bool,
+    label: String?,
     nodeId: String?,
     position: ElevenLabsPositionOutput,
     preserveClientTtsOverrides: Bool,
@@ -41,6 +43,7 @@ public struct ElevenLabsWorkflowStandaloneAgentNodeModelOutput: Codable, Sendabl
     self.delayMs = delayMs
     self.edgeOrder = edgeOrder
     self.enableTransferredAgentFirstMessage = enableTransferredAgentFirstMessage
+    self.label = label
     self.nodeId = nodeId
     self.position = position
     self.preserveClientTtsOverrides = preserveClientTtsOverrides
@@ -55,6 +58,7 @@ public struct ElevenLabsWorkflowStandaloneAgentNodeModelOutput: Codable, Sendabl
     case delayMs = "delay_ms"
     case edgeOrder = "edge_order"
     case enableTransferredAgentFirstMessage = "enable_transferred_agent_first_message"
+    case label
     case nodeId = "node_id"
     case position
     case preserveClientTtsOverrides = "preserve_client_tts_overrides"

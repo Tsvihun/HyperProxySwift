@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIDecisionQuestionInputImage: Codable, Sendable {
   public var detail: OpenAIImageDetailParam?
   public var imageUrl: String
-  public var kind: OpenAIDecisionQuestionInputImage.Kind
+  public var kind: OpenAIInputImageKind
 
   public init(
     imageUrl: String,
-    kind: OpenAIDecisionQuestionInputImage.Kind,
+    kind: OpenAIInputImageKind = .inputImage,
     detail: OpenAIImageDetailParam? = nil
   ) {
     self.detail = detail
@@ -29,9 +29,5 @@ public struct OpenAIDecisionQuestionInputImage: Codable, Sendable {
     case detail
     case imageUrl = "image_url"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputImage = "input_image"
   }
 }

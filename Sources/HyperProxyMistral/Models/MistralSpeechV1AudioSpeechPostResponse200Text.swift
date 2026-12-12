@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct MistralSpeechV1AudioSpeechPostResponse200Text: Codable, Sendable {
   public var data: MistralSpeechV1AudioSpeechPostResponse200Text.DataValue
-  public var event: HyperProxyJSONValue
+  public var event: MistralSpeechStreamEventTypes
 
   public init(
     data: MistralSpeechV1AudioSpeechPostResponse200Text.DataValue,
-    event: HyperProxyJSONValue
+    event: MistralSpeechStreamEventTypes
   ) {
     self.data = data
     self.event = event

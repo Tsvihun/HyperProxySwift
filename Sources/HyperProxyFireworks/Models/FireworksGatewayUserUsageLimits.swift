@@ -12,6 +12,8 @@ import HyperProxyCore
 
 public struct FireworksGatewayUserUsageLimits: Codable, Sendable {
   public var effectiveLimit: FireworksTypeMoney?
+  public var effectiveLimitSource: FireworksUserUsageLimitsEffectiveLimitSource?
+  public var effectiveLimitSourceGroups: [String]?
   public var enforcementMode: FireworksGatewayAccountUsageLimitsEnforcementMode?
   public var exceededUntil: String?
   public var limitOverride: FireworksTypeMoney?
@@ -21,6 +23,8 @@ public struct FireworksGatewayUserUsageLimits: Codable, Sendable {
 
   public init(
     effectiveLimit: FireworksTypeMoney? = nil,
+    effectiveLimitSource: FireworksUserUsageLimitsEffectiveLimitSource? = nil,
+    effectiveLimitSourceGroups: [String]? = nil,
     enforcementMode: FireworksGatewayAccountUsageLimitsEnforcementMode? = nil,
     exceededUntil: String? = nil,
     limitOverride: FireworksTypeMoney? = nil,
@@ -29,6 +33,8 @@ public struct FireworksGatewayUserUsageLimits: Codable, Sendable {
     used: FireworksTypeMoney? = nil
   ) {
     self.effectiveLimit = effectiveLimit
+    self.effectiveLimitSource = effectiveLimitSource
+    self.effectiveLimitSourceGroups = effectiveLimitSourceGroups
     self.enforcementMode = enforcementMode
     self.exceededUntil = exceededUntil
     self.limitOverride = limitOverride
@@ -39,6 +45,8 @@ public struct FireworksGatewayUserUsageLimits: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case effectiveLimit
+    case effectiveLimitSource
+    case effectiveLimitSourceGroups
     case enforcementMode
     case exceededUntil
     case limitOverride

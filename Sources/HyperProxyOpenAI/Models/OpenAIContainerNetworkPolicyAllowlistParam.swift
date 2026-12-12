@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIContainerNetworkPolicyAllowlistParam: Codable, Sendable {
   public var allowedDomains: [String]
   public var domainSecrets: [OpenAIContainerNetworkPolicyDomainSecretParam]?
-  public var kind: OpenAIContainerNetworkPolicyAllowlistParam.Kind
+  public var kind: OpenAIAllowlistKind
 
   public init(
     allowedDomains: [String],
-    kind: OpenAIContainerNetworkPolicyAllowlistParam.Kind,
+    kind: OpenAIAllowlistKind = .allowlist,
     domainSecrets: [OpenAIContainerNetworkPolicyDomainSecretParam]? = nil
   ) {
     self.allowedDomains = allowedDomains
@@ -29,9 +29,5 @@ public struct OpenAIContainerNetworkPolicyAllowlistParam: Codable, Sendable {
     case allowedDomains = "allowed_domains"
     case domainSecrets = "domain_secrets"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case allowlist = "allowlist"
   }
 }

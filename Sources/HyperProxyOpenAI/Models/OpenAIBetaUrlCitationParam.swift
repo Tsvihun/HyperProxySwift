@@ -14,15 +14,15 @@ public struct OpenAIBetaUrlCitationParam: Codable, Sendable {
   public var endIndex: Int
   public var startIndex: Int
   public var title: String
-  public var kind: OpenAIBetaUrlCitationParam.Kind
+  public var kind: OpenAIUrlCitationKind
   public var url: String
 
   public init(
     endIndex: Int,
     startIndex: Int,
     title: String,
-    kind: OpenAIBetaUrlCitationParam.Kind,
-    url: String
+    url: String,
+    kind: OpenAIUrlCitationKind = .urlCitation
   ) {
     self.endIndex = endIndex
     self.startIndex = startIndex
@@ -37,9 +37,5 @@ public struct OpenAIBetaUrlCitationParam: Codable, Sendable {
     case title
     case kind = "type"
     case url
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case urlCitation = "url_citation"
   }
 }

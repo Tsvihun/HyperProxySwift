@@ -16,4 +16,5 @@ public enum ElevenLabsAgentOutputStatus: String, Codable, Hashable, Sendable {
   case requiresAction = "requires_action"
   case failed = "failed"
   case timedOut = "timed_out"
+  case interrupted = "interrupted"
 }

@@ -24,7 +24,7 @@ public struct OpenAICustomToolCall: Codable, Sendable {
     callId: String,
     input: String,
     name: String,
-    kind: OpenAICustomToolCallKind,
+    kind: OpenAICustomToolCallKind = .customToolCall,
     async: Bool? = nil,
     caller: OpenAIToolCallCaller? = nil,
     id: String? = nil,

@@ -84,7 +84,6 @@ public struct TogetherAudioSpeechRequest: Codable, Sendable {
   public enum Model: RawRepresentable, Codable, Hashable, Sendable {
     case cartesiaSonic
     case hexgradKokoro82m
-    case canopylabsOrpheus3b0_1Ft
     case custom(String)
 
     public init(rawValue: String) {
@@ -93,8 +92,6 @@ public struct TogetherAudioSpeechRequest: Codable, Sendable {
         self = .cartesiaSonic
       case "hexgrad/Kokoro-82M":
         self = .hexgradKokoro82m
-      case "canopylabs/orpheus-3b-0.1-ft":
-        self = .canopylabsOrpheus3b0_1Ft
       default:
         self = .custom(rawValue)
       }
@@ -106,8 +103,6 @@ public struct TogetherAudioSpeechRequest: Codable, Sendable {
         return "cartesia/sonic"
       case .hexgradKokoro82m:
         return "hexgrad/Kokoro-82M"
-      case .canopylabsOrpheus3b0_1Ft:
-        return "canopylabs/orpheus-3b-0.1-ft"
       case .custom(let value):
         return value
       }
@@ -126,7 +121,6 @@ public struct TogetherAudioSpeechRequest: Codable, Sendable {
     public enum Preset: String, Codable, Hashable, Sendable {
       case cartesiaSonic = "cartesia/sonic"
       case hexgradKokoro82m = "hexgrad/Kokoro-82M"
-      case canopylabsOrpheus3b0_1Ft = "canopylabs/orpheus-3b-0.1-ft"
     }
   }
 

@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIMessageDeltaContentRefusalObject: Codable, Sendable {
   public var index: Int
   public var refusal: String?
-  public var kind: OpenAIMessageDeltaContentRefusalObject.Kind
+  public var kind: OpenAIRefusalKind
 
   public init(
     index: Int,
-    kind: OpenAIMessageDeltaContentRefusalObject.Kind,
+    kind: OpenAIRefusalKind = .refusal,
     refusal: String? = nil
   ) {
     self.index = index
@@ -29,9 +29,5 @@ public struct OpenAIMessageDeltaContentRefusalObject: Codable, Sendable {
     case index
     case refusal
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case refusal = "refusal"
   }
 }

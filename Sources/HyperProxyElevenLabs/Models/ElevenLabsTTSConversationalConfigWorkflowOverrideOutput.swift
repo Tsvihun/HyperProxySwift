@@ -16,6 +16,7 @@ public struct ElevenLabsTTSConversationalConfigWorkflowOverrideOutput: Codable, 
   public var cloneStrength: Double?
   public var enablePhonemeTags: Bool?
   public var expressiveMode: Bool?
+  public var gainDb: Double?
   public var modelId: ElevenLabsTTSConversationalModel?
   public var optimizeStreamingLatency: ElevenLabsTTSOptimizeStreamingLatency?
   public var pronunciationDictionaryLocators:
@@ -34,6 +35,7 @@ public struct ElevenLabsTTSConversationalConfigWorkflowOverrideOutput: Codable, 
     cloneStrength: Double? = nil,
     enablePhonemeTags: Bool? = nil,
     expressiveMode: Bool? = nil,
+    gainDb: Double? = nil,
     modelId: ElevenLabsTTSConversationalModel? = nil,
     optimizeStreamingLatency: ElevenLabsTTSOptimizeStreamingLatency? = nil,
     pronunciationDictionaryLocators: [ElevenLabsPydanticPronunciationDictionaryVersionLocator]? =
@@ -51,6 +53,7 @@ public struct ElevenLabsTTSConversationalConfigWorkflowOverrideOutput: Codable, 
     self.cloneStrength = cloneStrength
     self.enablePhonemeTags = enablePhonemeTags
     self.expressiveMode = expressiveMode
+    self.gainDb = gainDb
     self.modelId = modelId
     self.optimizeStreamingLatency = optimizeStreamingLatency
     self.pronunciationDictionaryLocators = pronunciationDictionaryLocators
@@ -69,6 +72,7 @@ public struct ElevenLabsTTSConversationalConfigWorkflowOverrideOutput: Codable, 
     case cloneStrength = "clone_strength"
     case enablePhonemeTags = "enable_phoneme_tags"
     case expressiveMode = "expressive_mode"
+    case gainDb = "gain_db"
     case modelId = "model_id"
     case optimizeStreamingLatency = "optimize_streaming_latency"
     case pronunciationDictionaryLocators = "pronunciation_dictionary_locators"

@@ -19,8 +19,10 @@ public struct MistralEvaluationRunFilterInput: Codable, Sendable {
   public var projectIds: [String]?
   public var runIds: [String]?
   public var scoreFilters: MistralScoreFilterGroup?
+  public var statuses: [MistralEvaluationRunFilterInputStatusesItem]?
   public var system: MistralSystemFilter?
   public var tags: MistralTagFilter?
+  public var updatedSince: String?
 
   public init(
     creatorIds: [String]? = nil,
@@ -31,8 +33,10 @@ public struct MistralEvaluationRunFilterInput: Codable, Sendable {
     projectIds: [String]? = nil,
     runIds: [String]? = nil,
     scoreFilters: MistralScoreFilterGroup? = nil,
+    statuses: [MistralEvaluationRunFilterInputStatusesItem]? = nil,
     system: MistralSystemFilter? = nil,
-    tags: MistralTagFilter? = nil
+    tags: MistralTagFilter? = nil,
+    updatedSince: String? = nil
   ) {
     self.creatorIds = creatorIds
     self.evaluationIds = evaluationIds
@@ -42,8 +46,10 @@ public struct MistralEvaluationRunFilterInput: Codable, Sendable {
     self.projectIds = projectIds
     self.runIds = runIds
     self.scoreFilters = scoreFilters
+    self.statuses = statuses
     self.system = system
     self.tags = tags
+    self.updatedSince = updatedSince
   }
 
   enum CodingKeys: String, CodingKey {
@@ -55,7 +61,9 @@ public struct MistralEvaluationRunFilterInput: Codable, Sendable {
     case projectIds = "project_ids"
     case runIds = "run_ids"
     case scoreFilters = "score_filters"
+    case statuses
     case system
     case tags
+    case updatedSince = "updated_since"
   }
 }

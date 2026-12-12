@@ -20,7 +20,6 @@ public enum OpenAIToolSearchOutputTool: Codable, Sendable {
   case codeInterpreterTool(OpenAICodeInterpreterTool)
   case programmaticToolCallingParam(OpenAIProgrammaticToolCallingParam)
   case imageGenTool(OpenAIImageGenTool)
-  case localShellToolParam(OpenAILocalShellToolParam)
   case functionShellToolParam(OpenAIFunctionShellToolParam)
   case customToolParam(OpenAICustomToolParam)
   case toolSearchOutputNamespaceToolParam(OpenAIToolSearchOutputNamespaceToolParam)
@@ -66,10 +65,6 @@ public enum OpenAIToolSearchOutputTool: Codable, Sendable {
       self = .imageGenTool(value)
       return
     }
-    if let value = try? container.decode(OpenAILocalShellToolParam.self) {
-      self = .localShellToolParam(value)
-      return
-    }
     if let value = try? container.decode(OpenAIFunctionShellToolParam.self) {
       self = .functionShellToolParam(value)
       return
@@ -113,8 +108,6 @@ public enum OpenAIToolSearchOutputTool: Codable, Sendable {
     case .programmaticToolCallingParam(let value):
       try container.encode(value)
     case .imageGenTool(let value):
-      try container.encode(value)
-    case .localShellToolParam(let value):
       try container.encode(value)
     case .functionShellToolParam(let value):
       try container.encode(value)

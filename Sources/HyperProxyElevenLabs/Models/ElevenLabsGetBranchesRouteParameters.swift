@@ -15,6 +15,7 @@ public struct ElevenLabsGetBranchesRouteParameters: Codable, Sendable {
   public var includeArchived: Bool?
   public var includeCommitStatus: Bool?
   public var limit: Int?
+  public var page: Int?
   public var xiApiKey: String?
 
   public init(
@@ -22,12 +23,14 @@ public struct ElevenLabsGetBranchesRouteParameters: Codable, Sendable {
     includeArchived: Bool? = nil,
     includeCommitStatus: Bool? = nil,
     limit: Int? = nil,
+    page: Int? = nil,
     xiApiKey: String? = nil
   ) {
     self.agentId = agentId
     self.includeArchived = includeArchived
     self.includeCommitStatus = includeCommitStatus
     self.limit = limit
+    self.page = page
     self.xiApiKey = xiApiKey
   }
 
@@ -36,6 +39,7 @@ public struct ElevenLabsGetBranchesRouteParameters: Codable, Sendable {
     case includeArchived = "include_archived"
     case includeCommitStatus = "include_commit_status"
     case limit
+    case page
     case xiApiKey = "xi-api-key"
   }
 }

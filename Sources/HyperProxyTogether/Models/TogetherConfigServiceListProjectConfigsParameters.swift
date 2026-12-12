@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct TogetherConfigServiceListProjectConfigsParameters: Codable, Sendable {
   public var after: String?
+  public var channel: TogetherConfigServiceListProjectConfigsParameters.Channel?
   public var limit: Int?
   public var projectId: String
   public var referenceModel: String?
@@ -20,11 +21,13 @@ public struct TogetherConfigServiceListProjectConfigsParameters: Codable, Sendab
   public init(
     projectId: String,
     after: String? = nil,
+    channel: TogetherConfigServiceListProjectConfigsParameters.Channel? = nil,
     limit: Int? = nil,
     referenceModel: String? = nil,
     referenceModelId: String? = nil
   ) {
     self.after = after
+    self.channel = channel
     self.limit = limit
     self.projectId = projectId
     self.referenceModel = referenceModel
@@ -33,9 +36,16 @@ public struct TogetherConfigServiceListProjectConfigsParameters: Codable, Sendab
 
   enum CodingKeys: String, CodingKey {
     case after
+    case channel
     case limit
     case projectId
     case referenceModel
     case referenceModelId
+  }
+
+  public enum Channel: String, Codable, Hashable,
+    Sendable
+  {
+    case configChannelStable = "CONFIG_CHANNEL_STABLE"
   }
 }

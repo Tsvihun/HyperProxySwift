@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIWebSearchActionResourceOpenPage: Codable, Sendable {
-  public var kind: OpenAIWebSearchActionResourceOpenPage.Kind
+  public var kind: OpenAIOpenPageKind
   public var url: String
 
   public init(
-    kind: OpenAIWebSearchActionResourceOpenPage.Kind,
-    url: String
+    url: String,
+    kind: OpenAIOpenPageKind = .openPage
   ) {
     self.kind = kind
     self.url = url
@@ -25,9 +25,5 @@ public struct OpenAIWebSearchActionResourceOpenPage: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case kind = "type"
     case url
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case openPage = "open_page"
   }
 }

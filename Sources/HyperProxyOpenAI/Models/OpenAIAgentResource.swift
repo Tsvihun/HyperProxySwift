@@ -35,12 +35,12 @@ public struct OpenAIAgentResource: Codable, Sendable {
     model: String,
     multiAgent: OpenAIMultiAgentConfigResource,
     name: String,
-    object: OpenAIAgentResource.Object,
     reasoning: OpenAIReasoningResource,
     serviceTier: OpenAIServiceTierResource,
     text: OpenAITextResource,
     tools: [OpenAIPersistedAgentToolResource],
     updatedAt: Int64,
+    object: OpenAIAgentResource.Object = .agent,
     compaction: OpenAICompactionResource? = nil,
     experimental: OpenAIExperimentalConfigResource? = nil
   ) {

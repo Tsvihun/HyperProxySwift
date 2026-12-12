@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased — 2026-11-21
+## Unreleased — 2026-12-12
+
+- Refresh 65 sources across 18 providers. The development snapshot includes
+  2,988 routes, 26,831 generated types and 2,759 typed operations.
+- Add OpenAI GPT-6.3 Astra identifiers, BFL FLUX 3.1 image and video routes,
+  and DeepSeek deferred tool loading. DeepSeek Responses callers now wrap
+  function arguments in `.string(...)` and tool search arguments in
+  `.objectDictionary(...)`.
+- Move management calls for compliance review, guardrail policies, account
+  spending controls, group membership and reseller workspaces under `.admin`.
+- Check callers of the 15 routes dropped from the generated catalog. These
+  include Gemini `generateMessage` and `countMessageTokens`, Mistral RAG
+  deployments and Playground imports, Fireworks trails and auth refresh,
+  and EachAI `v1/prediction/run`. The catalog reflects the upstream schemas.
+  A missing binding alone does not establish that a provider disabled a route.
+
+### November 21
 
 - Refresh 64 provider sources. The SDK now covers 2,699 routes across 18 families,
   with 24,393 generated types and 2,478 typed helpers.

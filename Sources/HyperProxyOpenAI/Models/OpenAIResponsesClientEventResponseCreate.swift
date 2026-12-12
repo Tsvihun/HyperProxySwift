@@ -19,7 +19,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   public var generate: Bool?
   public var image: OpenAIImageOptionsParam?
   public var include: [OpenAIIncludeEnum]?
-  public var input: OpenAIInputParam?
+  public var input: OpenAIResponsesWebSocketInput?
   public var instructions: String?
   public var maxOutputTokens: Int?
   public var maxToolCalls: Int?
@@ -35,6 +35,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   public var reasoning: OpenAIReasoning?
   public var safetyIdentifier: String?
   public var serviceTier: OpenAIServiceTierResponses?
+  public var storageRouting: OpenAIStorageRouting?
   public var store: Bool?
   public var stream: Bool?
   public var streamId: String?
@@ -45,7 +46,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
   public var tools: OpenAIToolsArray?
   public var topLogprobs: Int?
   public var topP: Double?
-  public var truncation: OpenAICreateResponseTruncation?
+  public var truncation: OpenAICreateResponsePropertiesTruncation?
   public var kind: OpenAIResponseCreateKind
   public var user: String?
 
@@ -59,7 +60,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
     generate: Bool? = nil,
     image: OpenAIImageOptionsParam? = nil,
     include: [OpenAIIncludeEnum]? = nil,
-    input: OpenAIInputParam? = nil,
+    input: OpenAIResponsesWebSocketInput? = nil,
     instructions: String? = nil,
     maxOutputTokens: Int? = nil,
     maxToolCalls: Int? = nil,
@@ -75,6 +76,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
     reasoning: OpenAIReasoning? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenAIServiceTierResponses? = nil,
+    storageRouting: OpenAIStorageRouting? = nil,
     store: Bool? = nil,
     stream: Bool? = nil,
     streamId: String? = nil,
@@ -85,7 +87,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
     tools: OpenAIToolsArray? = nil,
     topLogprobs: Int? = nil,
     topP: Double? = nil,
-    truncation: OpenAICreateResponseTruncation? = nil,
+    truncation: OpenAICreateResponsePropertiesTruncation? = nil,
     user: String? = nil
   ) {
     self.accessPrograms = accessPrograms
@@ -112,6 +114,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
     self.reasoning = reasoning
     self.safetyIdentifier = safetyIdentifier
     self.serviceTier = serviceTier
+    self.storageRouting = storageRouting
     self.store = store
     self.stream = stream
     self.streamId = streamId
@@ -152,6 +155,7 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
     case reasoning
     case safetyIdentifier = "safety_identifier"
     case serviceTier = "service_tier"
+    case storageRouting = "storage_routing"
     case store
     case stream
     case streamId = "stream_id"
@@ -186,6 +190,20 @@ public struct OpenAIResponsesClientEventResponseCreate: Codable, Sendable {
       case generate
       case streamId = "stream_id"
       case kind = "type"
+    }
+  }
+
+  public struct WithInput: Codable, Sendable {
+    public var input: OpenAIResponsesWebSocketInput?
+
+    public init(
+      input: OpenAIResponsesWebSocketInput? = nil
+    ) {
+      self.input = input
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case input
     }
   }
 }

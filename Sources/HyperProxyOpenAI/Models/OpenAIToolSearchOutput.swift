@@ -16,16 +16,16 @@ public struct OpenAIToolSearchOutput: Codable, Sendable {
   public var execution: OpenAIToolSearchExecutionType
   public var id: String
   public var status: OpenAIFunctionCallOutputStatusEnum
-  public var tools: [OpenAITool]
-  public var kind: OpenAIToolSearchOutput.Kind
+  public var tools: [OpenAIReplayTool]
+  public var kind: OpenAIToolSearchOutputKind
 
   public init(
     callId: String?,
     execution: OpenAIToolSearchExecutionType,
     id: String,
     status: OpenAIFunctionCallOutputStatusEnum,
-    tools: [OpenAITool],
-    kind: OpenAIToolSearchOutput.Kind,
+    tools: [OpenAIReplayTool],
+    kind: OpenAIToolSearchOutputKind = .toolSearchOutput,
     createdBy: String? = nil
   ) {
     self.callId = callId
@@ -45,9 +45,5 @@ public struct OpenAIToolSearchOutput: Codable, Sendable {
     case status
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case toolSearchOutput = "tool_search_output"
   }
 }

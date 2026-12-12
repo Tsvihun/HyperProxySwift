@@ -18,6 +18,7 @@ public struct TogetherDEAdapterEntry: Codable, Sendable {
   public var etag: String
   public var id: String
   public var perCluster: [TogetherDEDeploymentAdapterStatus]
+  public var servingState: TogetherDEAdapterEntry.ServingState
 
   public init(
     adapterModelId: String,
@@ -25,6 +26,7 @@ public struct TogetherDEAdapterEntry: Codable, Sendable {
     etag: String,
     id: String,
     perCluster: [TogetherDEDeploymentAdapterStatus],
+    servingState: TogetherDEAdapterEntry.ServingState,
     adapterModel: String? = nil,
     desiredRevision: String? = nil
   ) {
@@ -35,6 +37,7 @@ public struct TogetherDEAdapterEntry: Codable, Sendable {
     self.etag = etag
     self.id = id
     self.perCluster = perCluster
+    self.servingState = servingState
   }
 
   enum CodingKeys: String, CodingKey {
@@ -45,5 +48,13 @@ public struct TogetherDEAdapterEntry: Codable, Sendable {
     case etag
     case id
     case perCluster
+    case servingState
+  }
+
+  public enum ServingState: String, Codable, Hashable, Sendable {
+    case adapterServingStateInactive = "ADAPTER_SERVING_STATE_INACTIVE"
+    case adapterServingStateLoading = "ADAPTER_SERVING_STATE_LOADING"
+    case adapterServingStateReady = "ADAPTER_SERVING_STATE_READY"
+    case adapterServingStateFailed = "ADAPTER_SERVING_STATE_FAILED"
   }
 }

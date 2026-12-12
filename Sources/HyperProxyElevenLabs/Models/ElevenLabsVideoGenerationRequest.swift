@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public enum ElevenLabsVideoGenerationRequest: Codable, Sendable {
   case creatifyAuroraRequest(ElevenLabsCreatifyAuroraRequest)
+  case creatifyAurora2Request(ElevenLabsCreatifyAurora2Request)
   case veo31Request(ElevenLabsVeo31Request)
   case veo31FastRequest(ElevenLabsVeo31FastRequest)
   case bytedanceSeedance2Request(ElevenLabsBytedanceSeedance2Request)
@@ -23,6 +24,10 @@ public enum ElevenLabsVideoGenerationRequest: Codable, Sendable {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(ElevenLabsCreatifyAuroraRequest.self) {
       self = .creatifyAuroraRequest(value)
+      return
+    }
+    if let value = try? container.decode(ElevenLabsCreatifyAurora2Request.self) {
+      self = .creatifyAurora2Request(value)
       return
     }
     if let value = try? container.decode(ElevenLabsVeo31Request.self) {
@@ -53,6 +58,8 @@ public enum ElevenLabsVideoGenerationRequest: Codable, Sendable {
     var container = encoder.singleValueContainer()
     switch self {
     case .creatifyAuroraRequest(let value):
+      try container.encode(value)
+    case .creatifyAurora2Request(let value):
       try container.encode(value)
     case .veo31Request(let value):
       try container.encode(value)

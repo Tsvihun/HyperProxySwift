@@ -11,43 +11,82 @@ import Foundation
 import HyperProxyCore
 
 public enum FalEstimatePricingRequest: Codable, Sendable {
-  case withEndpointsAndEstimateTypeofpbbmic(
-    FalEstimatePricingRequest.WithEndpointsAndEstimateTypeofpbbmic)
-  case withEndpointsAndEstimateTypebgpnghfg(
-    FalEstimatePricingRequest.WithEndpointsAndEstimateTypebgpnghfg)
+  case withItems(FalEstimatePricingRequest.WithItems)
+  case withEndpointsAndEstimateTypejenhnbom(
+    FalEstimatePricingRequest.WithEndpointsAndEstimateTypejenhnbom)
+  case withEndpointsAndEstimateTypedppjkini(
+    FalEstimatePricingRequest.WithEndpointsAndEstimateTypedppjkini)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(
-      FalEstimatePricingRequest.WithEndpointsAndEstimateTypeofpbbmic.self)
-    {
-      self = .withEndpointsAndEstimateTypeofpbbmic(value)
+    if let value = try? container.decode(FalEstimatePricingRequest.WithItems.self) {
+      self = .withItems(value)
       return
     }
-    self = .withEndpointsAndEstimateTypebgpnghfg(
-      try container.decode(FalEstimatePricingRequest.WithEndpointsAndEstimateTypebgpnghfg.self))
+    if let value = try? container.decode(
+      FalEstimatePricingRequest.WithEndpointsAndEstimateTypejenhnbom.self)
+    {
+      self = .withEndpointsAndEstimateTypejenhnbom(value)
+      return
+    }
+    self = .withEndpointsAndEstimateTypedppjkini(
+      try container.decode(FalEstimatePricingRequest.WithEndpointsAndEstimateTypedppjkini.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .withEndpointsAndEstimateTypeofpbbmic(let value):
+    case .withItems(let value):
       try container.encode(value)
-    case .withEndpointsAndEstimateTypebgpnghfg(let value):
+    case .withEndpointsAndEstimateTypejenhnbom(let value):
+      try container.encode(value)
+    case .withEndpointsAndEstimateTypedppjkini(let value):
       try container.encode(value)
     }
   }
 
-  public struct WithEndpointsAndEstimateTypeofpbbmic: Codable, Sendable {
-    public var endpoints:
-      [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypeofpbbmic.EndpointsValue]
-    public var estimateType:
-      FalEstimatePricingRequest.WithEndpointsAndEstimateTypeofpbbmic.EstimateType
+  public struct WithItems: Codable, Sendable {
+    public var items: [FalEstimatePricingRequest.WithItems.ItemsElement]
 
     public init(
-      endpoints: [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypeofpbbmic
+      items: [FalEstimatePricingRequest.WithItems.ItemsElement]
+    ) {
+      self.items = items
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case items
+    }
+
+    public struct ItemsElement: Codable, Sendable {
+      public var endpointId: String
+      public var input: [String: HyperProxyJSONValue]
+
+      public init(
+        endpointId: String,
+        input: [String: HyperProxyJSONValue]
+      ) {
+        self.endpointId = endpointId
+        self.input = input
+      }
+
+      enum CodingKeys: String, CodingKey {
+        case endpointId = "endpoint_id"
+        case input
+      }
+    }
+  }
+
+  public struct WithEndpointsAndEstimateTypejenhnbom: Codable, Sendable {
+    public var endpoints:
+      [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypejenhnbom.EndpointsValue]
+    public var estimateType:
+      FalEstimatePricingRequest.WithEndpointsAndEstimateTypejenhnbom.EstimateType
+
+    public init(
+      endpoints: [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypejenhnbom
         .EndpointsValue],
-      estimateType: FalEstimatePricingRequest.WithEndpointsAndEstimateTypeofpbbmic.EstimateType
+      estimateType: FalEstimatePricingRequest.WithEndpointsAndEstimateTypejenhnbom.EstimateType
     ) {
       self.endpoints = endpoints
       self.estimateType = estimateType
@@ -77,16 +116,16 @@ public enum FalEstimatePricingRequest: Codable, Sendable {
     }
   }
 
-  public struct WithEndpointsAndEstimateTypebgpnghfg: Codable, Sendable {
+  public struct WithEndpointsAndEstimateTypedppjkini: Codable, Sendable {
     public var endpoints:
-      [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypebgpnghfg.EndpointsValue]
+      [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypedppjkini.EndpointsValue]
     public var estimateType:
-      FalEstimatePricingRequest.WithEndpointsAndEstimateTypebgpnghfg.EstimateType
+      FalEstimatePricingRequest.WithEndpointsAndEstimateTypedppjkini.EstimateType
 
     public init(
-      endpoints: [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypebgpnghfg
+      endpoints: [String: FalEstimatePricingRequest.WithEndpointsAndEstimateTypedppjkini
         .EndpointsValue],
-      estimateType: FalEstimatePricingRequest.WithEndpointsAndEstimateTypebgpnghfg.EstimateType
+      estimateType: FalEstimatePricingRequest.WithEndpointsAndEstimateTypedppjkini.EstimateType
     ) {
       self.endpoints = endpoints
       self.estimateType = estimateType

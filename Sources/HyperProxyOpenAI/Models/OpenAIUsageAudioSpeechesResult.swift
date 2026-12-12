@@ -22,7 +22,8 @@ public struct OpenAIUsageAudioSpeechesResult: Codable, Sendable {
   public init(
     characters: Int,
     numModelRequests: Int,
-    object: OpenAIUsageAudioSpeechesResult.Object,
+    object: OpenAIUsageAudioSpeechesResult.Object =
+      .organizationUsageAudioSpeechesResult,
     apiKeyId: String? = nil,
     model: String? = nil,
     projectId: String? = nil,

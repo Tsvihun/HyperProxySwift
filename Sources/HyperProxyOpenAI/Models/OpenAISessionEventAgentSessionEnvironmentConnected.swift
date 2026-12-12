@@ -23,7 +23,8 @@ public struct OpenAISessionEventAgentSessionEnvironmentConnected: Codable, Senda
     eventId: String,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentConnected.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentConnected.Kind =
+      .agentSessionEnvironmentConnected,
     obfuscation: String? = nil
   ) {
     self.environment = environment
@@ -43,9 +44,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentConnected: Codable, Senda
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionEnvironmentConnected = "agent.session.environment.connected"
   }
 }

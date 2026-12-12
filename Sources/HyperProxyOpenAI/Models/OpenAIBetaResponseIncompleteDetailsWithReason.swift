@@ -30,5 +30,6 @@ public struct OpenAIBetaResponseIncompleteDetailsWithReason: Codable, Sendable {
     case maxMessages = "max_messages"
     case contentFilter = "content_filter"
     case steered = "steered"
+    case reasoningDeadlineExceeded = "reasoning_deadline_exceeded"
   }
 }

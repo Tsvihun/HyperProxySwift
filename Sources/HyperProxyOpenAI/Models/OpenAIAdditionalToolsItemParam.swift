@@ -12,14 +12,14 @@ import HyperProxyCore
 
 public struct OpenAIAdditionalToolsItemParam: Codable, Sendable {
   public var id: String?
-  public var role: OpenAIAdditionalToolsItemParam.Role
-  public var tools: [OpenAITool]
-  public var kind: OpenAIAdditionalToolsItemParam.Kind
+  public var role: OpenAIDeveloperRole
+  public var tools: [OpenAIReplayTool]
+  public var kind: OpenAIAdditionalToolsKind
 
   public init(
-    role: OpenAIAdditionalToolsItemParam.Role,
-    tools: [OpenAITool],
-    kind: OpenAIAdditionalToolsItemParam.Kind,
+    tools: [OpenAIReplayTool],
+    role: OpenAIDeveloperRole = .developer,
+    kind: OpenAIAdditionalToolsKind = .additionalTools,
     id: String? = nil
   ) {
     self.id = id
@@ -33,13 +33,5 @@ public struct OpenAIAdditionalToolsItemParam: Codable, Sendable {
     case role
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case additionalTools = "additional_tools"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case developer = "developer"
   }
 }

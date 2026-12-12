@@ -17,7 +17,8 @@ public struct OpenAIUsageCodeInterpreterSessionsResult: Codable, Sendable {
 
   public init(
     numSessions: Int,
-    object: OpenAIUsageCodeInterpreterSessionsResult.Object,
+    object: OpenAIUsageCodeInterpreterSessionsResult.Object =
+      .organizationUsageCodeInterpreterSessionsResult,
     projectId: String? = nil
   ) {
     self.numSessions = numSessions
@@ -31,7 +32,9 @@ public struct OpenAIUsageCodeInterpreterSessionsResult: Codable, Sendable {
     case projectId = "project_id"
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
+  public enum Object: String, Codable, Hashable,
+    Sendable
+  {
     case organizationUsageCodeInterpreterSessionsResult =
       "organization.usage.code_interpreter_sessions.result"
   }

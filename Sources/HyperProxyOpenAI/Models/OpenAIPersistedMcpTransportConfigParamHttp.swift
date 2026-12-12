@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIPersistedMcpTransportConfigParamHttp: Codable, Sendable {
   public var headers: [String: String]?
   public var serverUrl: String
-  public var kind: OpenAIPersistedMcpTransportConfigParamHttp.Kind
+  public var kind: OpenAIHttpKind
 
   public init(
     serverUrl: String,
-    kind: OpenAIPersistedMcpTransportConfigParamHttp.Kind,
+    kind: OpenAIHttpKind = .http,
     headers: [String: String]? = nil
   ) {
     self.headers = headers
@@ -29,9 +29,5 @@ public struct OpenAIPersistedMcpTransportConfigParamHttp: Codable, Sendable {
     case headers
     case serverUrl = "server_url"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case http = "http"
   }
 }

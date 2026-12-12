@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIAgentToolConfigParamProgrammaticToolCalling: Codable, Sendable {
   public var enabled: Bool?
-  public var kind: OpenAIAgentToolConfigParamProgrammaticToolCalling.Kind
+  public var kind: OpenAIProgrammaticToolCallingKind
 
   public init(
-    kind: OpenAIAgentToolConfigParamProgrammaticToolCalling.Kind,
+    kind: OpenAIProgrammaticToolCallingKind = .programmaticToolCalling,
     enabled: Bool? = nil
   ) {
     self.enabled = enabled
@@ -25,11 +25,5 @@ public struct OpenAIAgentToolConfigParamProgrammaticToolCalling: Codable, Sendab
   enum CodingKeys: String, CodingKey {
     case enabled
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case programmaticToolCalling = "programmatic_tool_calling"
   }
 }

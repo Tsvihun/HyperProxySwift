@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct DeepSeekAnthropicTool: Codable, Sendable {
   public var cacheControl: [String: HyperProxyJSONValue]?
+  public var deferLoading: Bool?
   public var description: String?
   public var inputSchema: [String: HyperProxyJSONValue]?
   public var maxUses: Int?
@@ -21,12 +22,14 @@ public struct DeepSeekAnthropicTool: Codable, Sendable {
   public init(
     name: String,
     cacheControl: [String: HyperProxyJSONValue]? = nil,
+    deferLoading: Bool? = nil,
     description: String? = nil,
     inputSchema: [String: HyperProxyJSONValue]? = nil,
     maxUses: Int? = nil,
     kind: DeepSeekAnthropicTool.Kind? = nil
   ) {
     self.cacheControl = cacheControl
+    self.deferLoading = deferLoading
     self.description = description
     self.inputSchema = inputSchema
     self.maxUses = maxUses
@@ -36,6 +39,7 @@ public struct DeepSeekAnthropicTool: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case cacheControl = "cache_control"
+    case deferLoading = "defer_loading"
     case description
     case inputSchema = "input_schema"
     case maxUses = "max_uses"

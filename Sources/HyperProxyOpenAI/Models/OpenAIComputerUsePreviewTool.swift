@@ -14,13 +14,13 @@ public struct OpenAIComputerUsePreviewTool: Codable, Sendable {
   public var displayHeight: Int
   public var displayWidth: Int
   public var environment: OpenAIComputerEnvironment
-  public var kind: OpenAIComputerUsePreviewTool.Kind
+  public var kind: OpenAIComputerUsePreviewKind
 
   public init(
     displayHeight: Int,
     displayWidth: Int,
     environment: OpenAIComputerEnvironment,
-    kind: OpenAIComputerUsePreviewTool.Kind
+    kind: OpenAIComputerUsePreviewKind = .computerUsePreview
   ) {
     self.displayHeight = displayHeight
     self.displayWidth = displayWidth
@@ -33,9 +33,5 @@ public struct OpenAIComputerUsePreviewTool: Codable, Sendable {
     case displayWidth = "display_width"
     case environment
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case computerUsePreview = "computer_use_preview"
   }
 }

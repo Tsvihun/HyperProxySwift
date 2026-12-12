@@ -14,7 +14,7 @@ public struct OpenAIAutomationInvocationSourceResourceManual: Codable, Sendable 
   public var kind: OpenAIAutomationInvocationSourceResourceManual.Kind
 
   public init(
-    kind: OpenAIAutomationInvocationSourceResourceManual.Kind
+    kind: OpenAIAutomationInvocationSourceResourceManual.Kind = .manual
   ) {
     self.kind = kind
   }

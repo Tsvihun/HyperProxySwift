@@ -57,6 +57,8 @@ public struct OpenRouterBatchSubmitBody: Codable, Sendable {
     case v1Messages = "/v1/messages"
     case v1Embeddings = "/v1/embeddings"
     case v1AudioSpeech = "/v1/audio/speech"
+    case v1AudioTranscriptions = "/v1/audio/transcriptions"
+    case v1ImagesGenerations = "/v1/images/generations"
   }
 
   public struct RequestsElement: Codable, Sendable {

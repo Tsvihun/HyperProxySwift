@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIBetaToolChoiceMCP: Codable, Sendable {
   public var name: String?
   public var serverLabel: String
-  public var kind: OpenAIBetaToolChoiceMCP.Kind
+  public var kind: OpenAIMcpKind
 
   public init(
     serverLabel: String,
-    kind: OpenAIBetaToolChoiceMCP.Kind,
+    kind: OpenAIMcpKind = .mcp,
     name: String? = nil
   ) {
     self.name = name
@@ -29,9 +29,5 @@ public struct OpenAIBetaToolChoiceMCP: Codable, Sendable {
     case name
     case serverLabel = "server_label"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcp = "mcp"
   }
 }

@@ -13,25 +13,21 @@ import HyperProxyCore
 public struct FireworksGatewayGatewayCreateDatasetBody: Codable, Sendable {
   public var dataset: FireworksGatewayDataset
   public var datasetId: String
-  public var filter: String?
   public var sourceDatasetId: String?
 
   public init(
     dataset: FireworksGatewayDataset,
     datasetId: String,
-    filter: String? = nil,
     sourceDatasetId: String? = nil
   ) {
     self.dataset = dataset
     self.datasetId = datasetId
-    self.filter = filter
     self.sourceDatasetId = sourceDatasetId
   }
 
   enum CodingKeys: String, CodingKey {
     case dataset
     case datasetId
-    case filter
     case sourceDatasetId
   }
 }

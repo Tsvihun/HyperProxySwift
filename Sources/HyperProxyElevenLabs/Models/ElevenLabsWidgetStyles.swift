@@ -29,6 +29,16 @@ public struct ElevenLabsWidgetStyles: Codable, Sendable {
   public var compactSheetRadius: Double?
   public var dropdownSheetRadius: Double?
   public var inputRadius: Double?
+  public var launcherAccent: String?
+  public var launcherAccentActive: String?
+  public var launcherAccentHover: String?
+  public var launcherAccentPrimary: String?
+  public var launcherBase: String?
+  public var launcherBaseActive: String?
+  public var launcherBaseBorder: String?
+  public var launcherBaseHover: String?
+  public var launcherBasePrimary: String?
+  public var launcherBaseSubtle: String?
   public var overlayPadding: Double?
   public var sheetRadius: Double?
 
@@ -51,6 +61,16 @@ public struct ElevenLabsWidgetStyles: Codable, Sendable {
     compactSheetRadius: Double? = nil,
     dropdownSheetRadius: Double? = nil,
     inputRadius: Double? = nil,
+    launcherAccent: String? = nil,
+    launcherAccentActive: String? = nil,
+    launcherAccentHover: String? = nil,
+    launcherAccentPrimary: String? = nil,
+    launcherBase: String? = nil,
+    launcherBaseActive: String? = nil,
+    launcherBaseBorder: String? = nil,
+    launcherBaseHover: String? = nil,
+    launcherBasePrimary: String? = nil,
+    launcherBaseSubtle: String? = nil,
     overlayPadding: Double? = nil,
     sheetRadius: Double? = nil
   ) {
@@ -72,6 +92,16 @@ public struct ElevenLabsWidgetStyles: Codable, Sendable {
     self.compactSheetRadius = compactSheetRadius
     self.dropdownSheetRadius = dropdownSheetRadius
     self.inputRadius = inputRadius
+    self.launcherAccent = launcherAccent
+    self.launcherAccentActive = launcherAccentActive
+    self.launcherAccentHover = launcherAccentHover
+    self.launcherAccentPrimary = launcherAccentPrimary
+    self.launcherBase = launcherBase
+    self.launcherBaseActive = launcherBaseActive
+    self.launcherBaseBorder = launcherBaseBorder
+    self.launcherBaseHover = launcherBaseHover
+    self.launcherBasePrimary = launcherBasePrimary
+    self.launcherBaseSubtle = launcherBaseSubtle
     self.overlayPadding = overlayPadding
     self.sheetRadius = sheetRadius
   }
@@ -95,6 +125,16 @@ public struct ElevenLabsWidgetStyles: Codable, Sendable {
     case compactSheetRadius = "compact_sheet_radius"
     case dropdownSheetRadius = "dropdown_sheet_radius"
     case inputRadius = "input_radius"
+    case launcherAccent = "launcher_accent"
+    case launcherAccentActive = "launcher_accent_active"
+    case launcherAccentHover = "launcher_accent_hover"
+    case launcherAccentPrimary = "launcher_accent_primary"
+    case launcherBase = "launcher_base"
+    case launcherBaseActive = "launcher_base_active"
+    case launcherBaseBorder = "launcher_base_border"
+    case launcherBaseHover = "launcher_base_hover"
+    case launcherBasePrimary = "launcher_base_primary"
+    case launcherBaseSubtle = "launcher_base_subtle"
     case overlayPadding = "overlay_padding"
     case sheetRadius = "sheet_radius"
   }

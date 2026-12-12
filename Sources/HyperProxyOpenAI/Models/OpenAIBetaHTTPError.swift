@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIBetaHTTPError: Codable, Sendable {
   public var code: Int
   public var message: String
-  public var kind: OpenAIBetaHTTPError.Kind
+  public var kind: OpenAIHttpErrorKind
 
   public init(
     code: Int,
     message: String,
-    kind: OpenAIBetaHTTPError.Kind
+    kind: OpenAIHttpErrorKind = .httpError
   ) {
     self.code = code
     self.message = message
@@ -29,9 +29,5 @@ public struct OpenAIBetaHTTPError: Codable, Sendable {
     case code
     case message
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case httpError = "http_error"
   }
 }

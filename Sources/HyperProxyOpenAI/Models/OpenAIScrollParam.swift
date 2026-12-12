@@ -14,16 +14,16 @@ public struct OpenAIScrollParam: Codable, Sendable {
   public var keys: [String]?
   public var scrollX: Int
   public var scrollY: Int
-  public var kind: OpenAIScrollParam.Kind
+  public var kind: OpenAIScrollKind
   public var x: Int
   public var y: Int
 
   public init(
     scrollX: Int,
     scrollY: Int,
-    kind: OpenAIScrollParam.Kind,
     x: Int,
     y: Int,
+    kind: OpenAIScrollKind = .scroll,
     keys: [String]? = nil
   ) {
     self.keys = keys
@@ -41,9 +41,5 @@ public struct OpenAIScrollParam: Codable, Sendable {
     case kind = "type"
     case x
     case y
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case scroll = "scroll"
   }
 }

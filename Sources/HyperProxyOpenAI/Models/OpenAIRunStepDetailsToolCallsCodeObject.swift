@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRunStepDetailsToolCallsCodeObject: Codable, Sendable {
   public var codeInterpreter: OpenAIRunStepDetailsToolCallsCodeObject.CodeInterpreter
   public var id: String
-  public var kind: OpenAIRunStepDetailsToolCallsCodeObject.Kind
+  public var kind: OpenAICodeInterpreterKind
 
   public init(
     codeInterpreter: OpenAIRunStepDetailsToolCallsCodeObject.CodeInterpreter,
     id: String,
-    kind: OpenAIRunStepDetailsToolCallsCodeObject.Kind
+    kind: OpenAICodeInterpreterKind = .codeInterpreter
   ) {
     self.codeInterpreter = codeInterpreter
     self.id = id
@@ -75,9 +75,5 @@ public struct OpenAIRunStepDetailsToolCallsCodeObject: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case codeInterpreter = "code_interpreter"
   }
 }

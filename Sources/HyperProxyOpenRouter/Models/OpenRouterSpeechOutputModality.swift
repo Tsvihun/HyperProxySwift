@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterSpeechOutputModality: Codable, Sendable {
+  public var languages: [String]?
   public var supportedParameters: OpenRouterSpeechSupportedParameters
   public var kind: OpenRouterSpeechOutputModality.Kind
 
   public init(
     supportedParameters: OpenRouterSpeechSupportedParameters,
-    kind: OpenRouterSpeechOutputModality.Kind
+    kind: OpenRouterSpeechOutputModality.Kind,
+    languages: [String]? = nil
   ) {
+    self.languages = languages
     self.supportedParameters = supportedParameters
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case languages
     case supportedParameters = "supported_parameters"
     case kind = "type"
   }

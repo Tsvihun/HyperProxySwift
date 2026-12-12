@@ -14,6 +14,9 @@ public enum OpenAIBetaResponsesClientEvent: Codable, Sendable {
   case betaResponsesClientEventResponseCreate(OpenAIBetaResponsesClientEventResponseCreate)
   case betaResponseSteerEvent(OpenAIBetaResponseSteerEvent)
   case betaResponseInjectEvent(OpenAIBetaResponseInjectEvent)
+  case betaResponseContentPartBufferCreateEvent(OpenAIBetaResponseContentPartBufferCreateEvent)
+  case betaResponseContentPartBufferAppendEvent(OpenAIBetaResponseContentPartBufferAppendEvent)
+  case betaResponseContentPartBufferDeleteEvent(OpenAIBetaResponseContentPartBufferDeleteEvent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,7 +28,20 @@ public enum OpenAIBetaResponsesClientEvent: Codable, Sendable {
       self = .betaResponseSteerEvent(value)
       return
     }
-    self = .betaResponseInjectEvent(try container.decode(OpenAIBetaResponseInjectEvent.self))
+    if let value = try? container.decode(OpenAIBetaResponseInjectEvent.self) {
+      self = .betaResponseInjectEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaResponseContentPartBufferCreateEvent.self) {
+      self = .betaResponseContentPartBufferCreateEvent(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaResponseContentPartBufferAppendEvent.self) {
+      self = .betaResponseContentPartBufferAppendEvent(value)
+      return
+    }
+    self = .betaResponseContentPartBufferDeleteEvent(
+      try container.decode(OpenAIBetaResponseContentPartBufferDeleteEvent.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -36,6 +52,12 @@ public enum OpenAIBetaResponsesClientEvent: Codable, Sendable {
     case .betaResponseSteerEvent(let value):
       try container.encode(value)
     case .betaResponseInjectEvent(let value):
+      try container.encode(value)
+    case .betaResponseContentPartBufferCreateEvent(let value):
+      try container.encode(value)
+    case .betaResponseContentPartBufferAppendEvent(let value):
+      try container.encode(value)
+    case .betaResponseContentPartBufferDeleteEvent(let value):
       try container.encode(value)
     }
   }

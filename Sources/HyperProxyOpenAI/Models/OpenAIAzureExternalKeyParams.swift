@@ -23,8 +23,8 @@ public struct OpenAIAzureExternalKeyParams: Codable, Sendable {
     keyName: String,
     name: String,
     tenantId: String,
-    kind: OpenAIAzureExternalKeyParams.Kind,
     vaultUri: String,
+    kind: OpenAIAzureExternalKeyParams.Kind = .azure,
     keyVersion: String? = nil,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {

@@ -85,12 +85,4 @@ public enum AnthropicBetaAgentUpdateParamsModel: Codable, Sendable {
   public static var claudeOpus4_5_20251101: Self {
     .betaManagedAgentsModelParam(.claudeOpus4_5_20251101)
   }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var claudeSonnet4_5: Self { .betaManagedAgentsModelParam(.claudeSonnet4_5) }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var claudeSonnet4_5_20250929: Self {
-    .betaManagedAgentsModelParam(.claudeSonnet4_5_20250929)
-  }
 }

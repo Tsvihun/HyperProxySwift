@@ -15,6 +15,8 @@ public enum DeepSeekAnthropicContentBlockType: String, Codable, Hashable, Sendab
   case thinking = "thinking"
   case toolUse = "tool_use"
   case toolResult = "tool_result"
+  case toolReference = "tool_reference"
+  case toolAddition = "tool_addition"
   case serverToolUse = "server_tool_use"
   case webSearchToolResult = "web_search_tool_result"
   case webFetchToolResult = "web_fetch_tool_result"

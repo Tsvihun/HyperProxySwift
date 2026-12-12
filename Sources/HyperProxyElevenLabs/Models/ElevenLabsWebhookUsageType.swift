@@ -19,4 +19,5 @@ public enum ElevenLabsWebhookUsageType: String, Codable, Hashable, Sendable {
   case convAIAlerting = "ConvAI Alerting"
   case flows = "Flows"
   case dubbing = "Dubbing"
+  case supportTickets = "Support Tickets"
 }

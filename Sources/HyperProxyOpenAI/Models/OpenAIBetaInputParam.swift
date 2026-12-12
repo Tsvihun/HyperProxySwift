@@ -13,6 +13,7 @@ import HyperProxyCore
 public enum OpenAIBetaInputParam: Codable, Sendable {
   case string(String)
   case betaInputItemArray([OpenAIBetaInputItem])
+  case betaResponsesAudioInputItemArray([OpenAIBetaResponsesAudioInputItem])
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,7 +21,12 @@ public enum OpenAIBetaInputParam: Codable, Sendable {
       self = .string(value)
       return
     }
-    self = .betaInputItemArray(try container.decode([OpenAIBetaInputItem].self))
+    if let value = try? container.decode([OpenAIBetaInputItem].self) {
+      self = .betaInputItemArray(value)
+      return
+    }
+    self = .betaResponsesAudioInputItemArray(
+      try container.decode([OpenAIBetaResponsesAudioInputItem].self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -30,6 +36,8 @@ public enum OpenAIBetaInputParam: Codable, Sendable {
       try container.encode(value)
     case .betaInputItemArray(let value):
       try container.encode(value)
+    case .betaResponsesAudioInputItemArray(let value):
+      try container.encode(value)
     }
   }
 }
@@ -37,11 +45,5 @@ public enum OpenAIBetaInputParam: Codable, Sendable {
 extension OpenAIBetaInputParam: ExpressibleByStringLiteral {
   public init(stringLiteral value: String) {
     self = .string(value)
-  }
-}
-
-extension OpenAIBetaInputParam: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: OpenAIBetaInputItem...) {
-    self = .betaInputItemArray(elements)
   }
 }

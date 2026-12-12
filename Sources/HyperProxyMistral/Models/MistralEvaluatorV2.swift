@@ -16,9 +16,12 @@ public struct MistralEvaluatorV2: Codable, Sendable {
   public var deletedAt: String?
   public var description: String?
   public var direction: MistralEvaluatorV2.Direction?
+  public var display: [MistralDisplaySpec]?
   public var goal: MistralGoalSpec?
+  public var goals: [MistralGoalSpec]?
   public var id: String
   public var maxValue: Double?
+  public var metricDirections: [MistralMetricDirectionSpec]?
   public var minValue: Double?
   public var name: String
   public var numScores: Int
@@ -38,8 +41,11 @@ public struct MistralEvaluatorV2: Codable, Sendable {
     updatedAt: String,
     aggregateGoal: MistralGoalSpec? = nil,
     direction: MistralEvaluatorV2.Direction? = nil,
+    display: [MistralDisplaySpec]? = nil,
     goal: MistralGoalSpec? = nil,
+    goals: [MistralGoalSpec]? = nil,
     maxValue: Double? = nil,
+    metricDirections: [MistralMetricDirectionSpec]? = nil,
     minValue: Double? = nil,
     statistics: [MistralEvaluatorV2StatisticsItem]? = nil,
     weight: Double? = nil
@@ -49,9 +55,12 @@ public struct MistralEvaluatorV2: Codable, Sendable {
     self.deletedAt = deletedAt
     self.description = description
     self.direction = direction
+    self.display = display
     self.goal = goal
+    self.goals = goals
     self.id = id
     self.maxValue = maxValue
+    self.metricDirections = metricDirections
     self.minValue = minValue
     self.name = name
     self.numScores = numScores
@@ -67,9 +76,12 @@ public struct MistralEvaluatorV2: Codable, Sendable {
     case deletedAt = "deleted_at"
     case description
     case direction
+    case display
     case goal
+    case goals
     case id
     case maxValue = "max_value"
+    case metricDirections = "metric_directions"
     case minValue = "min_value"
     case name
     case numScores = "num_scores"

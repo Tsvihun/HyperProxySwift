@@ -18,14 +18,14 @@ public struct OpenAIBetaApplyPatchToolCall: Codable, Sendable {
   public var id: String
   public var operation: OpenAIBetaApplyPatchToolCall.Operation
   public var status: OpenAIBetaApplyPatchCallStatus
-  public var kind: OpenAIBetaApplyPatchToolCall.Kind
+  public var kind: OpenAIApplyPatchCallKind
 
   public init(
     callId: String,
     id: String,
     operation: OpenAIBetaApplyPatchToolCall.Operation,
     status: OpenAIBetaApplyPatchCallStatus,
-    kind: OpenAIBetaApplyPatchToolCall.Kind,
+    kind: OpenAIApplyPatchCallKind = .applyPatchCall,
     agent: OpenAIBetaAgentTag? = nil,
     caller: OpenAIBetaToolCallCaller? = nil,
     createdBy: String? = nil
@@ -49,10 +49,6 @@ public struct OpenAIBetaApplyPatchToolCall: Codable, Sendable {
     case operation
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case applyPatchCall = "apply_patch_call"
   }
 
   public enum Operation: Codable, Sendable {

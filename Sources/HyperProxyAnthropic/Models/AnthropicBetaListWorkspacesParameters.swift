@@ -18,6 +18,7 @@ public struct AnthropicBetaListWorkspacesParameters: Codable, Sendable {
   public var includeArchived: Bool?
   public var includeDefault: Bool?
   public var limit: Int?
+  public var userProfileIds: [String]?
   public var xApiKey: String?
 
   public init(
@@ -28,6 +29,7 @@ public struct AnthropicBetaListWorkspacesParameters: Codable, Sendable {
     includeArchived: Bool? = nil,
     includeDefault: Bool? = nil,
     limit: Int? = nil,
+    userProfileIds: [String]? = nil,
     xApiKey: String? = nil
   ) {
     self.afterId = afterId
@@ -37,6 +39,7 @@ public struct AnthropicBetaListWorkspacesParameters: Codable, Sendable {
     self.includeArchived = includeArchived
     self.includeDefault = includeDefault
     self.limit = limit
+    self.userProfileIds = userProfileIds
     self.xApiKey = xApiKey
   }
 
@@ -48,6 +51,7 @@ public struct AnthropicBetaListWorkspacesParameters: Codable, Sendable {
     case includeArchived = "include_archived"
     case includeDefault = "include_default"
     case limit
+    case userProfileIds = "user_profile_ids"
     case xApiKey = "x-api-key"
   }
 }

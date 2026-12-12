@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct MistralOptimizationDetail: Codable, Sendable {
   public var algorithm: String
+  public var config: [String: MistralJsonValue]?
   public var createdAt: String
   public var creatorId: String
   public var creatorType: MistralPrincipalType?
@@ -44,6 +45,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
     source: String,
     status: String,
     updatedAt: String,
+    config: [String: MistralJsonValue]? = nil,
     creatorType: MistralPrincipalType? = nil,
     description: String? = nil,
     evaluation: MistralOptimizationReference? = nil,
@@ -57,6 +59,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
     workflowRunId: String? = nil
   ) {
     self.algorithm = algorithm
+    self.config = config
     self.createdAt = createdAt
     self.creatorId = creatorId
     self.creatorType = creatorType
@@ -81,6 +84,7 @@ public struct MistralOptimizationDetail: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case algorithm
+    case config
     case createdAt = "created_at"
     case creatorId = "creator_id"
     case creatorType = "creator_type"

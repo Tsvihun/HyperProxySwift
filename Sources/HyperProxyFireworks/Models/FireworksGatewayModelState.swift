@@ -13,5 +13,7 @@ import HyperProxyCore
 public enum FireworksGatewayModelState: String, Codable, Hashable, Sendable {
   case stateUnspecified = "STATE_UNSPECIFIED"
   case uploading = "UPLOADING"
+  case validating = "VALIDATING"
   case ready = "READY"
+  case failed = "FAILED"
 }

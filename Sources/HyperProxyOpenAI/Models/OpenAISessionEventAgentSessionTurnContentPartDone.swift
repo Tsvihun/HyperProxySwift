@@ -29,7 +29,7 @@ public struct OpenAISessionEventAgentSessionTurnContentPartDone: Codable, Sendab
     part: OpenAIOutputTextResource,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnContentPartDone.Kind,
+    kind: OpenAISessionEventAgentSessionTurnContentPartDone.Kind = .agentSessionTurnContentPartDone,
     obfuscation: String? = nil
   ) {
     self.contentIndex = contentIndex
@@ -55,9 +55,7 @@ public struct OpenAISessionEventAgentSessionTurnContentPartDone: Codable, Sendab
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionTurnContentPartDone = "agent.session.turn.content_part.done"
   }
 }

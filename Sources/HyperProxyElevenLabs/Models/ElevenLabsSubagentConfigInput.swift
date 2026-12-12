@@ -12,18 +12,27 @@ import HyperProxyCore
 
 public struct ElevenLabsSubagentConfigInput: Codable, Sendable {
   public var agents: [ElevenLabsSubAgentInput]?
+  public var preToolSpeech: ElevenLabsSubagentConfigInput.PreToolSpeech?
   public var selfSubagent: ElevenLabsSelfSubagent?
 
   public init(
     agents: [ElevenLabsSubAgentInput]? = nil,
+    preToolSpeech: ElevenLabsSubagentConfigInput.PreToolSpeech? = nil,
     selfSubagent: ElevenLabsSelfSubagent? = nil
   ) {
     self.agents = agents
+    self.preToolSpeech = preToolSpeech
     self.selfSubagent = selfSubagent
   }
 
   enum CodingKeys: String, CodingKey {
     case agents
+    case preToolSpeech = "pre_tool_speech"
     case selfSubagent = "self_subagent"
+  }
+
+  public enum PreToolSpeech: String, Codable, Hashable, Sendable {
+    case force = "force"
+    case off = "off"
   }
 }

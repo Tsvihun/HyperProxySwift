@@ -18,4 +18,6 @@ public enum FireworksGatewayDeploymentState: String, Codable, Hashable, Sendable
   case failed = "FAILED"
   case updating = "UPDATING"
   case deleted = "DELETED"
+  case partialReady = "PARTIAL_READY"
+  case preempted = "PREEMPTED"
 }

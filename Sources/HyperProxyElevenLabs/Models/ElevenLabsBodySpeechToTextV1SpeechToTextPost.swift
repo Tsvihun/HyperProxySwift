@@ -21,6 +21,7 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
   public var entityRedactionMode: String?
   public var file: String?
   public var fileFormat: ElevenLabsBodySpeechToTextV1SpeechToTextPost.FileFormat?
+  public var inferSpeakerNames: Bool?
   public var keyterms: [String]?
   public var languageCode: String?
   public var modelId: String
@@ -55,6 +56,7 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
     entityRedactionMode: String? = nil,
     file: String? = nil,
     fileFormat: ElevenLabsBodySpeechToTextV1SpeechToTextPost.FileFormat? = nil,
+    inferSpeakerNames: Bool? = nil,
     keyterms: [String]? = nil,
     languageCode: String? = nil,
     multichannelOutputStyle: ElevenLabsBodySpeechToTextV1SpeechToTextPost.MultichannelOutputStyle? =
@@ -86,6 +88,7 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
     self.entityRedactionMode = entityRedactionMode
     self.file = file
     self.fileFormat = fileFormat
+    self.inferSpeakerNames = inferSpeakerNames
     self.keyterms = keyterms
     self.languageCode = languageCode
     self.modelId = modelId
@@ -118,6 +121,7 @@ public struct ElevenLabsBodySpeechToTextV1SpeechToTextPost: Codable, Sendable {
     case entityRedactionMode = "entity_redaction_mode"
     case file
     case fileFormat = "file_format"
+    case inferSpeakerNames = "infer_speaker_names"
     case keyterms
     case languageCode = "language_code"
     case modelId = "model_id"

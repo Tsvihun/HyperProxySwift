@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct PerplexityFunctionCallOutputItem: Codable, Sendable {
   public var arguments: String
   public var callId: String
+  public var caller: PerplexityProgramToolCaller?
   public var id: String
   public var name: String
   public var status: PerplexityStatus
@@ -26,10 +27,12 @@ public struct PerplexityFunctionCallOutputItem: Codable, Sendable {
     name: String,
     status: PerplexityStatus,
     kind: PerplexityFunctionCallOutputItem.Kind,
+    caller: PerplexityProgramToolCaller? = nil,
     thoughtSignature: String? = nil
   ) {
     self.arguments = arguments
     self.callId = callId
+    self.caller = caller
     self.id = id
     self.name = name
     self.status = status
@@ -40,6 +43,7 @@ public struct PerplexityFunctionCallOutputItem: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case arguments
     case callId = "call_id"
+    case caller
     case id
     case name
     case status

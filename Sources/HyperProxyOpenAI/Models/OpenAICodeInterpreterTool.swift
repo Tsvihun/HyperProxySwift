@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAICodeInterpreterTool: Codable, Sendable {
   public var allowedCallers: [OpenAICallableToolAllowedCaller]?
   public var container: OpenAICodeInterpreterTool.Container
-  public var kind: OpenAICodeInterpreterTool.Kind
+  public var kind: OpenAICodeInterpreterKind
 
   public init(
     container: OpenAICodeInterpreterTool.Container,
-    kind: OpenAICodeInterpreterTool.Kind,
+    kind: OpenAICodeInterpreterKind = .codeInterpreter,
     allowedCallers: [OpenAICallableToolAllowedCaller]? = nil
   ) {
     self.allowedCallers = allowedCallers
@@ -54,10 +54,6 @@ public struct OpenAICodeInterpreterTool: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case codeInterpreter = "code_interpreter"
   }
 }
 

@@ -22,6 +22,7 @@ public struct AnthropicAnalyticsSkillActivity: Codable, Sendable {
   public var estimatedOverageSpend: String?
   public var invocationCount: Int?
   public var officeMetrics: AnthropicAnalyticsSkillOfficeMetrics
+  public var pluginId: String?
   public var product: String?
   public var rbacGroupId: String?
   public var rbacGroupName: String?
@@ -43,6 +44,7 @@ public struct AnthropicAnalyticsSkillActivity: Codable, Sendable {
     enableCount: Int? = nil,
     estimatedOverageSpend: String? = nil,
     invocationCount: Int? = nil,
+    pluginId: String? = nil,
     product: String? = nil,
     rbacGroupId: String? = nil,
     rbacGroupName: String? = nil,
@@ -61,6 +63,7 @@ public struct AnthropicAnalyticsSkillActivity: Codable, Sendable {
     self.estimatedOverageSpend = estimatedOverageSpend
     self.invocationCount = invocationCount
     self.officeMetrics = officeMetrics
+    self.pluginId = pluginId
     self.product = product
     self.rbacGroupId = rbacGroupId
     self.rbacGroupName = rbacGroupName
@@ -82,6 +85,7 @@ public struct AnthropicAnalyticsSkillActivity: Codable, Sendable {
     case estimatedOverageSpend = "estimated_overage_spend"
     case invocationCount = "invocation_count"
     case officeMetrics = "office_metrics"
+    case pluginId = "plugin_id"
     case product
     case rbacGroupId = "rbac_group_id"
     case rbacGroupName = "rbac_group_name"

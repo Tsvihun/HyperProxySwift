@@ -18,6 +18,12 @@ public enum ElevenLabsConversationInitiationSource: String, Codable, Hashable, S
   case reactSdk = "react_sdk"
   case jsSdk = "js_sdk"
   case pythonSdk = "python_sdk"
+  case dotnetSdk = "dotnet_sdk"
+  case goSdk = "go_sdk"
+  case javaSdk = "java_sdk"
+  case phpSdk = "php_sdk"
+  case rubySdk = "ruby_sdk"
+  case rustSdk = "rust_sdk"
   case widget = "widget"
   case sipTrunk = "sip_trunk"
   case twilio = "twilio"
@@ -41,4 +47,5 @@ public enum ElevenLabsConversationInitiationSource: String, Codable, Hashable, S
   case genesysBotConnector = "genesys_bot_connector"
   case subagentTool = "subagent_tool"
   case agentMessagesApi = "agent_messages_api"
+  case websocketApi = "websocket_api"
 }

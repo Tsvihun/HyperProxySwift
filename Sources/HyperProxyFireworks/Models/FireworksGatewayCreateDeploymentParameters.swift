@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayCreateDeploymentParameters: Codable, Sendable {
+  public var acceptShapelessRisk: Bool?
   public var accountId: String
   public var deploymentId: String?
   public var disableAutoDeploy: Bool?
@@ -21,6 +22,7 @@ public struct FireworksGatewayCreateDeploymentParameters: Codable, Sendable {
 
   public init(
     accountId: String,
+    acceptShapelessRisk: Bool? = nil,
     deploymentId: String? = nil,
     disableAutoDeploy: Bool? = nil,
     disableSpeculativeDecoding: Bool? = nil,
@@ -28,6 +30,7 @@ public struct FireworksGatewayCreateDeploymentParameters: Codable, Sendable {
     skipShapeValidation: Bool? = nil,
     validateOnly: Bool? = nil
   ) {
+    self.acceptShapelessRisk = acceptShapelessRisk
     self.accountId = accountId
     self.deploymentId = deploymentId
     self.disableAutoDeploy = disableAutoDeploy
@@ -38,6 +41,7 @@ public struct FireworksGatewayCreateDeploymentParameters: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case acceptShapelessRisk
     case accountId = "account_id"
     case deploymentId
     case disableAutoDeploy

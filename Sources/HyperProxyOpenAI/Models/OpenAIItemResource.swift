@@ -24,13 +24,15 @@ public enum OpenAIItemResource: Codable, Sendable {
   case additionalTools(OpenAIAdditionalTools)
   case responseConfigurationUpdate(OpenAIResponseConfigurationUpdate)
   case reasoningItem(OpenAIReasoningItem)
+  case reasoningDeadline(OpenAIReasoningDeadline)
+  case currentTimeReminder(OpenAICurrentTimeReminder)
+  case clockCall(OpenAIClockCall)
+  case clockCallOutput(OpenAIClockCallOutput)
   case program(OpenAIProgram)
   case programOutput(OpenAIProgramOutput)
   case compactionBody(OpenAICompactionBody)
   case imageGenToolCall(OpenAIImageGenToolCall)
   case codeInterpreterToolCall(OpenAICodeInterpreterToolCall)
-  case localShellToolCall(OpenAILocalShellToolCall)
-  case localShellToolCallOutput(OpenAILocalShellToolCallOutput)
   case functionShellCall(OpenAIFunctionShellCall)
   case functionShellCallOutput(OpenAIFunctionShellCallOutput)
   case applyPatchToolCall(OpenAIApplyPatchToolCall)
@@ -41,6 +43,10 @@ public enum OpenAIItemResource: Codable, Sendable {
   case mcpToolCall(OpenAIMCPToolCall)
   case customToolCallResource(OpenAICustomToolCallResource)
   case customToolCallOutputResource(OpenAICustomToolCallOutputResource)
+  case videoMetadataCall(OpenAIVideoMetadataCall)
+  case videoReadCall(OpenAIVideoReadCall)
+  case videoMetadataCallOutput(OpenAIVideoMetadataCallOutput)
+  case videoReadCallOutput(OpenAIVideoReadCallOutput)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -96,6 +102,22 @@ public enum OpenAIItemResource: Codable, Sendable {
       self = .reasoningItem(value)
       return
     }
+    if let value = try? container.decode(OpenAIReasoningDeadline.self) {
+      self = .reasoningDeadline(value)
+      return
+    }
+    if let value = try? container.decode(OpenAICurrentTimeReminder.self) {
+      self = .currentTimeReminder(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIClockCall.self) {
+      self = .clockCall(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIClockCallOutput.self) {
+      self = .clockCallOutput(value)
+      return
+    }
     if let value = try? container.decode(OpenAIProgram.self) {
       self = .program(value)
       return
@@ -114,14 +136,6 @@ public enum OpenAIItemResource: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAICodeInterpreterToolCall.self) {
       self = .codeInterpreterToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAILocalShellToolCall.self) {
-      self = .localShellToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAILocalShellToolCallOutput.self) {
-      self = .localShellToolCallOutput(value)
       return
     }
     if let value = try? container.decode(OpenAIFunctionShellCall.self) {
@@ -160,8 +174,23 @@ public enum OpenAIItemResource: Codable, Sendable {
       self = .customToolCallResource(value)
       return
     }
-    self = .customToolCallOutputResource(
-      try container.decode(OpenAICustomToolCallOutputResource.self))
+    if let value = try? container.decode(OpenAICustomToolCallOutputResource.self) {
+      self = .customToolCallOutputResource(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIVideoMetadataCall.self) {
+      self = .videoMetadataCall(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIVideoReadCall.self) {
+      self = .videoReadCall(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIVideoMetadataCallOutput.self) {
+      self = .videoMetadataCallOutput(value)
+      return
+    }
+    self = .videoReadCallOutput(try container.decode(OpenAIVideoReadCallOutput.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -193,6 +222,14 @@ public enum OpenAIItemResource: Codable, Sendable {
       try container.encode(value)
     case .reasoningItem(let value):
       try container.encode(value)
+    case .reasoningDeadline(let value):
+      try container.encode(value)
+    case .currentTimeReminder(let value):
+      try container.encode(value)
+    case .clockCall(let value):
+      try container.encode(value)
+    case .clockCallOutput(let value):
+      try container.encode(value)
     case .program(let value):
       try container.encode(value)
     case .programOutput(let value):
@@ -202,10 +239,6 @@ public enum OpenAIItemResource: Codable, Sendable {
     case .imageGenToolCall(let value):
       try container.encode(value)
     case .codeInterpreterToolCall(let value):
-      try container.encode(value)
-    case .localShellToolCall(let value):
-      try container.encode(value)
-    case .localShellToolCallOutput(let value):
       try container.encode(value)
     case .functionShellCall(let value):
       try container.encode(value)
@@ -226,6 +259,14 @@ public enum OpenAIItemResource: Codable, Sendable {
     case .customToolCallResource(let value):
       try container.encode(value)
     case .customToolCallOutputResource(let value):
+      try container.encode(value)
+    case .videoMetadataCall(let value):
+      try container.encode(value)
+    case .videoReadCall(let value):
+      try container.encode(value)
+    case .videoMetadataCallOutput(let value):
+      try container.encode(value)
+    case .videoReadCallOutput(let value):
       try container.encode(value)
     }
   }

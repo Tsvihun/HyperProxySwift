@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIBetaPromptCacheUnavailableDiagnosticsBody: Codable, Sendable {
-  public var kind: OpenAIBetaPromptCacheUnavailableDiagnosticsBody.Kind
+  public var kind: OpenAIUnavailableKind
 
   public init(
-    kind: OpenAIBetaPromptCacheUnavailableDiagnosticsBody.Kind
+    kind: OpenAIUnavailableKind = .unavailable
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case unavailable = "unavailable"
   }
 }

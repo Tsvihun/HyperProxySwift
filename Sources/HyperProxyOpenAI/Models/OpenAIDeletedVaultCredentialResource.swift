@@ -18,7 +18,7 @@ public struct OpenAIDeletedVaultCredentialResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedVaultCredentialResource.Object
+    object: OpenAIDeletedVaultCredentialResource.Object = .vaultCredentialDeleted
   ) {
     self.deleted = deleted
     self.id = id

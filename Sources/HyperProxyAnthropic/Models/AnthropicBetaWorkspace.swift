@@ -18,6 +18,7 @@ public struct AnthropicBetaWorkspace: Codable, Sendable {
   public var displayColor: String
   public var externalKeyId: String?
   public var id: String
+  public var inferenceDataPrivacy: AnthropicBetaInferenceDataPrivacy?
   public var name: String
   public var tags: [String: String]
   public var kind: AnthropicBetaWorkspace.Kind
@@ -34,6 +35,7 @@ public struct AnthropicBetaWorkspace: Codable, Sendable {
     kind: AnthropicBetaWorkspace.Kind,
     archivedAt: String? = nil,
     externalKeyId: String? = nil,
+    inferenceDataPrivacy: AnthropicBetaInferenceDataPrivacy? = nil,
     userProfileId: String? = nil
   ) {
     self.archivedAt = archivedAt
@@ -43,6 +45,7 @@ public struct AnthropicBetaWorkspace: Codable, Sendable {
     self.displayColor = displayColor
     self.externalKeyId = externalKeyId
     self.id = id
+    self.inferenceDataPrivacy = inferenceDataPrivacy
     self.name = name
     self.tags = tags
     self.kind = kind
@@ -57,6 +60,7 @@ public struct AnthropicBetaWorkspace: Codable, Sendable {
     case displayColor = "display_color"
     case externalKeyId = "external_key_id"
     case id
+    case inferenceDataPrivacy = "inference_data_privacy"
     case name
     case tags
     case kind = "type"

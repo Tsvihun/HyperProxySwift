@@ -17,14 +17,14 @@ public struct OpenAIBetaResponseShellCallCommandDeltaStreamingEvent: Codable, Se
   public var obfuscation: String?
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseShellCallCommandDeltaStreamingEventKind
+  public var kind: OpenAIResponseShellCallCommandDeltaKind
 
   public init(
     commandIndex: Int,
     delta: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseShellCallCommandDeltaStreamingEventKind,
+    kind: OpenAIResponseShellCallCommandDeltaKind = .responseShellCallCommandDelta,
     agent: OpenAIBetaAgentTag? = nil,
     obfuscation: String? = nil
   ) {

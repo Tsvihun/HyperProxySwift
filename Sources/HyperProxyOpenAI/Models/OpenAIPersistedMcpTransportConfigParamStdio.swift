@@ -15,12 +15,12 @@ public struct OpenAIPersistedMcpTransportConfigParamStdio: Codable, Sendable {
   public var command: String
   public var cwd: String
   public var envVars: [String]?
-  public var kind: OpenAIPersistedMcpTransportConfigParamStdio.Kind
+  public var kind: OpenAIStdioKind
 
   public init(
     command: String,
     cwd: String,
-    kind: OpenAIPersistedMcpTransportConfigParamStdio.Kind,
+    kind: OpenAIStdioKind = .stdio,
     args: [String]? = nil,
     envVars: [String]? = nil
   ) {
@@ -37,9 +37,5 @@ public struct OpenAIPersistedMcpTransportConfigParamStdio: Codable, Sendable {
     case cwd
     case envVars = "env_vars"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case stdio = "stdio"
   }
 }

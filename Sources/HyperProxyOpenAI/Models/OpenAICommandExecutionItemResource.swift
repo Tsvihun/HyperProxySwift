@@ -30,7 +30,7 @@ public struct OpenAICommandExecutionItemResource: Codable, Sendable {
     output: String,
     status: OpenAIFunctionCallStatusResource,
     turnId: String,
-    kind: OpenAICommandExecutionItemResource.Kind
+    kind: OpenAICommandExecutionItemResource.Kind = .commandExecution
   ) {
     self.command = command
     self.cwd = cwd

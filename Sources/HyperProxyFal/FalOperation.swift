@@ -15,20 +15,56 @@ public enum FalOperation: String, HyperProxyCatalogOperation {
   public static var providerDefinition: HyperProxyProviderDefinition { HyperProxyProviders.fal }
   /// `GET v1/account/billing`
   case getAccountBilling = "getAccountBilling"
+  /// `GET v1/account/model-access-controls`
+  case getModelAccessControls = "getModelAccessControls"
+  /// `GET v1/account/spending-alerts`
+  case listSpendingAlerts = "listSpendingAlerts"
+  /// `POST v1/account/spending-alerts`
+  case createSpendingAlert = "createSpendingAlert"
+  /// `DELETE v1/account/spending-alerts/{alert_id}`
+  case deleteSpendingAlert = "deleteSpendingAlert"
+  /// `GET v1/account/spending-alerts/{alert_id}`
+  case getSpendingAlert = "getSpendingAlert"
+  /// `PATCH v1/account/spending-alerts/{alert_id}`
+  case updateSpendingAlert = "updateSpendingAlert"
+  /// `GET v1/account/spending-locks`
+  case listSpendingLocks = "listSpendingLocks"
+  /// `POST v1/account/spending-locks`
+  case createSpendingLock = "createSpendingLock"
+  /// `DELETE v1/account/spending-locks/{lock_id}`
+  case deleteSpendingLock = "deleteSpendingLock"
+  /// `GET v1/account/spending-locks/{lock_id}`
+  case getSpendingLock = "getSpendingLock"
+  /// `PATCH v1/account/spending-locks/{lock_id}`
+  case updateSpendingLock = "updateSpendingLock"
   /// `GET v1/models/billing-events`
   case getBillingEvents = "getBillingEvents"
   /// `GET v1/organization/billing-events`
   case getOrganizationBillingEvents = "getOrganizationBillingEvents"
   /// `GET v1/organization/focus`
   case getOrganizationFocusReport = "getOrganizationFocusReport"
+  /// `GET v1/organization/spending-alerts`
+  case listOrganizationSpendingAlerts = "listOrganizationSpendingAlerts"
+  /// `POST v1/organization/spending-alerts`
+  case createOrganizationSpendingAlert = "createOrganizationSpendingAlert"
+  /// `DELETE v1/organization/spending-alerts/{alert_id}`
+  case deleteOrganizationSpendingAlert = "deleteOrganizationSpendingAlert"
+  /// `PATCH v1/organization/spending-alerts/{alert_id}`
+  case updateOrganizationSpendingAlert = "updateOrganizationSpendingAlert"
+  /// `GET v1/organization/spending-locks`
+  case listOrganizationSpendingLocks = "listOrganizationSpendingLocks"
+  /// `POST v1/organization/spending-locks`
+  case createOrganizationSpendingLock = "createOrganizationSpendingLock"
+  /// `DELETE v1/organization/spending-locks/{lock_id}`
+  case deleteOrganizationSpendingLock = "deleteOrganizationSpendingLock"
+  /// `PATCH v1/organization/spending-locks/{lock_id}`
+  case updateOrganizationSpendingLock = "updateOrganizationSpendingLock"
   /// `GET v1/organization/teams`
   case getOrganizationTeams = "getOrganizationTeams"
   /// `GET v1/organization/usage`
   case getOrganizationUsage = "getOrganizationUsage"
   /// `GET v1/account/focus`
   case getFocusReport = "getFocusReport"
-  /// `GET v1/account/model-access-controls`
-  case getModelAccessControls = "getModelAccessControls"
   /// `GET v1/assets`
   case listAssets = "listAssets"
   /// `GET v1/assets/characters`

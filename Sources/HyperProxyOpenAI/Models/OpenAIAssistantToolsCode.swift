@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIAssistantToolsCode: Codable, Sendable {
-  public var kind: OpenAIAssistantToolsCode.Kind
+  public var kind: OpenAICodeInterpreterKind
 
   public init(
-    kind: OpenAIAssistantToolsCode.Kind
+    kind: OpenAICodeInterpreterKind = .codeInterpreter
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case codeInterpreter = "code_interpreter"
   }
 }

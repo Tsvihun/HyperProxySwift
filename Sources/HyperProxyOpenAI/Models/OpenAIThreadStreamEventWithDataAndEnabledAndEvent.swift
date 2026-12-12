@@ -17,7 +17,7 @@ public struct OpenAIThreadStreamEventWithDataAndEnabledAndEvent: Codable, Sendab
 
   public init(
     data: OpenAIThreadObject,
-    event: OpenAIThreadStreamEventWithDataAndEnabledAndEvent.Event,
+    event: OpenAIThreadStreamEventWithDataAndEnabledAndEvent.Event = .threadCreated,
     enabled: Bool? = nil
   ) {
     self.data = data

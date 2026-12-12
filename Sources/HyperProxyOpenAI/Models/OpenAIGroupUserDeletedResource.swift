@@ -16,7 +16,7 @@ public struct OpenAIGroupUserDeletedResource: Codable, Sendable {
 
   public init(
     deleted: Bool,
-    object: OpenAIGroupUserDeletedResource.Object
+    object: OpenAIGroupUserDeletedResource.Object = .groupUserDeleted
   ) {
     self.deleted = deleted
     self.object = object

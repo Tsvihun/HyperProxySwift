@@ -22,6 +22,10 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
   case betaComputerToolCall(OpenAIBetaComputerToolCall)
   case betaComputerToolCallOutputResource(OpenAIBetaComputerToolCallOutputResource)
   case betaReasoningItem(OpenAIBetaReasoningItem)
+  case betaReasoningDeadline(OpenAIBetaReasoningDeadline)
+  case betaCurrentTimeReminder(OpenAIBetaCurrentTimeReminder)
+  case betaClockCall(OpenAIBetaClockCall)
+  case betaClockCallOutput(OpenAIBetaClockCallOutput)
   case betaProgram(OpenAIBetaProgram)
   case betaProgramOutput(OpenAIBetaProgramOutput)
   case betaToolSearchCall(OpenAIBetaToolSearchCall)
@@ -30,8 +34,6 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
   case betaCompactionBody(OpenAIBetaCompactionBody)
   case betaImageGenToolCall(OpenAIBetaImageGenToolCall)
   case betaCodeInterpreterToolCall(OpenAIBetaCodeInterpreterToolCall)
-  case betaLocalShellToolCall(OpenAIBetaLocalShellToolCall)
-  case betaLocalShellToolCallOutput(OpenAIBetaLocalShellToolCallOutput)
   case betaFunctionShellCall(OpenAIBetaFunctionShellCall)
   case betaFunctionShellCallOutput(OpenAIBetaFunctionShellCallOutput)
   case betaApplyPatchToolCall(OpenAIBetaApplyPatchToolCall)
@@ -42,6 +44,10 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
   case betaMCPApprovalResponseResource(OpenAIBetaMCPApprovalResponseResource)
   case betaCustomToolCall(OpenAIBetaCustomToolCall)
   case betaCustomToolCallOutputResource(OpenAIBetaCustomToolCallOutputResource)
+  case betaVideoMetadataCall(OpenAIBetaVideoMetadataCall)
+  case betaVideoMetadataCallOutput(OpenAIBetaVideoMetadataCallOutput)
+  case betaVideoReadCall(OpenAIBetaVideoReadCall)
+  case betaVideoReadCallOutput(OpenAIBetaVideoReadCallOutput)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -89,6 +95,22 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
       self = .betaReasoningItem(value)
       return
     }
+    if let value = try? container.decode(OpenAIBetaReasoningDeadline.self) {
+      self = .betaReasoningDeadline(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaCurrentTimeReminder.self) {
+      self = .betaCurrentTimeReminder(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaClockCall.self) {
+      self = .betaClockCall(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaClockCallOutput.self) {
+      self = .betaClockCallOutput(value)
+      return
+    }
     if let value = try? container.decode(OpenAIBetaProgram.self) {
       self = .betaProgram(value)
       return
@@ -119,14 +141,6 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAIBetaCodeInterpreterToolCall.self) {
       self = .betaCodeInterpreterToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolCall.self) {
-      self = .betaLocalShellToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolCallOutput.self) {
-      self = .betaLocalShellToolCallOutput(value)
       return
     }
     if let value = try? container.decode(OpenAIBetaFunctionShellCall.self) {
@@ -165,8 +179,23 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
       self = .betaCustomToolCall(value)
       return
     }
-    self = .betaCustomToolCallOutputResource(
-      try container.decode(OpenAIBetaCustomToolCallOutputResource.self))
+    if let value = try? container.decode(OpenAIBetaCustomToolCallOutputResource.self) {
+      self = .betaCustomToolCallOutputResource(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaVideoMetadataCall.self) {
+      self = .betaVideoMetadataCall(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaVideoMetadataCallOutput.self) {
+      self = .betaVideoMetadataCallOutput(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaVideoReadCall.self) {
+      self = .betaVideoReadCall(value)
+      return
+    }
+    self = .betaVideoReadCallOutput(try container.decode(OpenAIBetaVideoReadCallOutput.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -194,6 +223,14 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
       try container.encode(value)
     case .betaReasoningItem(let value):
       try container.encode(value)
+    case .betaReasoningDeadline(let value):
+      try container.encode(value)
+    case .betaCurrentTimeReminder(let value):
+      try container.encode(value)
+    case .betaClockCall(let value):
+      try container.encode(value)
+    case .betaClockCallOutput(let value):
+      try container.encode(value)
     case .betaProgram(let value):
       try container.encode(value)
     case .betaProgramOutput(let value):
@@ -209,10 +246,6 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
     case .betaImageGenToolCall(let value):
       try container.encode(value)
     case .betaCodeInterpreterToolCall(let value):
-      try container.encode(value)
-    case .betaLocalShellToolCall(let value):
-      try container.encode(value)
-    case .betaLocalShellToolCallOutput(let value):
       try container.encode(value)
     case .betaFunctionShellCall(let value):
       try container.encode(value)
@@ -233,6 +266,14 @@ public enum OpenAIBetaOutputItem: Codable, Sendable {
     case .betaCustomToolCall(let value):
       try container.encode(value)
     case .betaCustomToolCallOutputResource(let value):
+      try container.encode(value)
+    case .betaVideoMetadataCall(let value):
+      try container.encode(value)
+    case .betaVideoMetadataCallOutput(let value):
+      try container.encode(value)
+    case .betaVideoReadCall(let value):
+      try container.encode(value)
+    case .betaVideoReadCallOutput(let value):
       try container.encode(value)
     }
   }

@@ -14,12 +14,12 @@ public struct OpenAIQuestionParamScore: Codable, Sendable {
   public var instructions: OpenAIQuestionParamScore.Instructions
   public var levels: [OpenAIScoreLevelParam]
   public var name: String?
-  public var kind: OpenAIQuestionParamScore.Kind
+  public var kind: OpenAIScoreKind
 
   public init(
     instructions: OpenAIQuestionParamScore.Instructions,
     levels: [OpenAIScoreLevelParam],
-    kind: OpenAIQuestionParamScore.Kind,
+    kind: OpenAIScoreKind = .score,
     name: String? = nil
   ) {
     self.instructions = instructions
@@ -58,10 +58,6 @@ public struct OpenAIQuestionParamScore: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case score = "score"
   }
 }
 

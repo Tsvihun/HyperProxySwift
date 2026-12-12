@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIPersistedAgentToolResourceToolSearch: Codable, Sendable {
-  public var kind: OpenAIPersistedAgentToolResourceToolSearch.Kind
+  public var kind: OpenAIToolSearchKind
 
   public init(
-    kind: OpenAIPersistedAgentToolResourceToolSearch.Kind
+    kind: OpenAIToolSearchKind = .toolSearch
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case toolSearch = "tool_search"
   }
 }

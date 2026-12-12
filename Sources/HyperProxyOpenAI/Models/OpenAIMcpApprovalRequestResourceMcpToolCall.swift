@@ -15,14 +15,14 @@ public struct OpenAIMcpApprovalRequestResourceMcpToolCall: Codable, Sendable {
   public var message: String
   public var name: String
   public var serverLabel: String
-  public var kind: OpenAIMcpApprovalRequestResourceMcpToolCall.Kind
+  public var kind: OpenAIMcpToolCallKind
 
   public init(
     arguments: HyperProxyJSONValue?,
     message: String,
     name: String,
     serverLabel: String,
-    kind: OpenAIMcpApprovalRequestResourceMcpToolCall.Kind
+    kind: OpenAIMcpToolCallKind = .mcpToolCall
   ) {
     self.arguments = arguments
     self.message = message
@@ -37,9 +37,5 @@ public struct OpenAIMcpApprovalRequestResourceMcpToolCall: Codable, Sendable {
     case name
     case serverLabel = "server_label"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpToolCall = "mcp_tool_call"
   }
 }

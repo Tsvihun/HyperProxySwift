@@ -18,7 +18,8 @@ public struct OpenAISessionInputParamAgentSessionInputMcpApprovalRequestResult: 
   public init(
     requestId: String,
     response: OpenAIMcpApprovalResponseParam,
-    kind: OpenAISessionInputParamAgentSessionInputMcpApprovalRequestResult.Kind
+    kind: OpenAISessionInputParamAgentSessionInputMcpApprovalRequestResult.Kind =
+      .agentSessionInputMcpApprovalRequestResult
   ) {
     self.requestId = requestId
     self.response = response
@@ -31,9 +32,7 @@ public struct OpenAISessionInputParamAgentSessionInputMcpApprovalRequestResult: 
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionInputMcpApprovalRequestResult =
       "agent.session.input.mcp_approval_request_result"
   }

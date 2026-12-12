@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsResellerTierEconomics: Codable, Sendable {
   public var annualPriceUsd: Double?
   public var assistantDailyMessages: Int
+  public var channelPools: [ElevenLabsChannelPool]?
   public var concurrentCalls: Int
   public var includedMinutesPerMonth: Double
   public var maxActiveLocations: Int
@@ -32,10 +33,12 @@ public struct ElevenLabsResellerTierEconomics: Codable, Sendable {
     maxPhoneNumbers: Int,
     maxTeamMembers: Int,
     monthlyPriceUsd: Double,
-    overagePricePerMinuteUsd: Double?
+    overagePricePerMinuteUsd: Double?,
+    channelPools: [ElevenLabsChannelPool]? = nil
   ) {
     self.annualPriceUsd = annualPriceUsd
     self.assistantDailyMessages = assistantDailyMessages
+    self.channelPools = channelPools
     self.concurrentCalls = concurrentCalls
     self.includedMinutesPerMonth = includedMinutesPerMonth
     self.maxActiveLocations = maxActiveLocations
@@ -49,6 +52,7 @@ public struct ElevenLabsResellerTierEconomics: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case annualPriceUsd = "annual_price_usd"
     case assistantDailyMessages = "assistant_daily_messages"
+    case channelPools = "channel_pools"
     case concurrentCalls = "concurrent_calls"
     case includedMinutesPerMonth = "included_minutes_per_month"
     case maxActiveLocations = "max_active_locations"

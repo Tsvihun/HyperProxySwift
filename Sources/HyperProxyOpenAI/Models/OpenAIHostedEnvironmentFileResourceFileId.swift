@@ -15,14 +15,14 @@ public struct OpenAIHostedEnvironmentFileResourceFileId: Codable, Sendable {
   public var id: String
   public var path: String
   public var sizeBytes: Int64
-  public var kind: OpenAIHostedEnvironmentFileResourceFileId.Kind
+  public var kind: OpenAIFileIdKind
 
   public init(
     fileId: String,
     id: String,
     path: String,
     sizeBytes: Int64,
-    kind: OpenAIHostedEnvironmentFileResourceFileId.Kind
+    kind: OpenAIFileIdKind = .fileId
   ) {
     self.fileId = fileId
     self.id = id
@@ -37,9 +37,5 @@ public struct OpenAIHostedEnvironmentFileResourceFileId: Codable, Sendable {
     case path
     case sizeBytes = "size_bytes"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileId = "file_id"
   }
 }

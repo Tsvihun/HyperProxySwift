@@ -14,6 +14,7 @@ public struct AnthropicBetaWorkspaceCreateParams: Codable, Sendable {
   public var dataResidency: AnthropicBetaDataResidencyCreateConfigParam?
   public var displayColor: String?
   public var externalKeyId: String?
+  public var inferenceDataPrivacy: AnthropicBetaInferenceDataPrivacyCreateParam?
   public var name: String
   public var tags: [String: String]?
   public var userProfileId: String?
@@ -23,12 +24,14 @@ public struct AnthropicBetaWorkspaceCreateParams: Codable, Sendable {
     dataResidency: AnthropicBetaDataResidencyCreateConfigParam? = nil,
     displayColor: String? = nil,
     externalKeyId: String? = nil,
+    inferenceDataPrivacy: AnthropicBetaInferenceDataPrivacyCreateParam? = nil,
     tags: [String: String]? = nil,
     userProfileId: String? = nil
   ) {
     self.dataResidency = dataResidency
     self.displayColor = displayColor
     self.externalKeyId = externalKeyId
+    self.inferenceDataPrivacy = inferenceDataPrivacy
     self.name = name
     self.tags = tags
     self.userProfileId = userProfileId
@@ -38,6 +41,7 @@ public struct AnthropicBetaWorkspaceCreateParams: Codable, Sendable {
     case dataResidency = "data_residency"
     case displayColor = "display_color"
     case externalKeyId = "external_key_id"
+    case inferenceDataPrivacy = "inference_data_privacy"
     case name
     case tags
     case userProfileId = "user_profile_id"

@@ -18,11 +18,11 @@ public struct OpenAIFunctionCallOutputItemParam: Codable, Sendable {
   public var namespace: String?
   public var output: OpenAIFunctionCallOutputItemParam.Output
   public var status: OpenAIFunctionCallItemStatus?
-  public var kind: OpenAIFunctionCallOutputItemParam.Kind
+  public var kind: OpenAIFunctionCallOutputKind
 
   public init(
     output: OpenAIFunctionCallOutputItemParam.Output,
-    kind: OpenAIFunctionCallOutputItemParam.Kind,
+    kind: OpenAIFunctionCallOutputKind = .functionCallOutput,
     callId: String? = nil,
     caller: OpenAIToolCallCallerParam? = nil,
     id: String? = nil,
@@ -49,10 +49,6 @@ public struct OpenAIFunctionCallOutputItemParam: Codable, Sendable {
     case output
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case functionCallOutput = "function_call_output"
   }
 
   public enum Output: Codable, Sendable {

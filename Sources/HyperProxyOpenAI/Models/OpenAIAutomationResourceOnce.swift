@@ -16,12 +16,12 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
   public var id: String
   public var metadata: [String: String]
   public var name: String
-  public var object: OpenAIAutomationResourceOnce.Object
+  public var object: OpenAIAgentAutomationObject
   public var pauseReason: OpenAIAutomationResourceOnce.PauseReason?
   public var runAt: Int64
   public var status: OpenAIOnceAutomationStatusResource
   public var target: OpenAIAutomationTargetResource
-  public var kind: OpenAIAutomationResourceOnce.Kind
+  public var kind: OpenAIOnceKind
 
   public init(
     createdAt: Int64,
@@ -29,11 +29,11 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
     id: String,
     metadata: [String: String],
     name: String,
-    object: OpenAIAutomationResourceOnce.Object,
     runAt: Int64,
     status: OpenAIOnceAutomationStatusResource,
     target: OpenAIAutomationTargetResource,
-    kind: OpenAIAutomationResourceOnce.Kind,
+    object: OpenAIAgentAutomationObject = .agentAutomation,
+    kind: OpenAIOnceKind = .once,
     pauseReason: OpenAIAutomationResourceOnce.PauseReason? = nil
   ) {
     self.createdAt = createdAt
@@ -61,14 +61,6 @@ public struct OpenAIAutomationResourceOnce: Codable, Sendable {
     case status
     case target
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case once = "once"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case agentAutomation = "agent.automation"
   }
 
   public enum PauseReason: String, Codable, Hashable, Sendable {

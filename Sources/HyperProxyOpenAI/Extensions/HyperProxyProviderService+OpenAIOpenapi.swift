@@ -320,6 +320,226 @@ extension HyperProxyProviderService where Operation == OpenAIOperation {
     return try await prepared.decoded(OpenAIEnvironmentFileResource.self)
   }
 
+  public func listHistoryStores(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHistoryStoreList {
+    let call = self.call(.listHistoryStores)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHistoryStoreList.self)
+  }
+
+  public func createHistoryStore(
+    _ body: OpenAIStoreParams,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHistoryStoreResource {
+    let call = self.call(.createHistoryStore)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIHistoryStoreResource.self)
+  }
+
+  public func retrieveHistoryStore(
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHistoryStoreResource {
+    let call = self.call(.retrieveHistoryStore)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHistoryStoreResource.self)
+  }
+
+  public func updateHistoryStore(
+    _ body: OpenAIStoreParams,
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHistoryStoreResource {
+    let call = self.call(.updateHistoryStore)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIHistoryStoreResource.self)
+  }
+
+  public func deleteHistoryStore(
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIDeletedHistoryStoreResource {
+    let call = self.call(.deleteHistoryStore)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIDeletedHistoryStoreResource.self)
+  }
+
+  public func listHistoryStoreSessions(
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHistoryStoreSessionList {
+    let call = self.call(.listHistoryStoreSessions)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHistoryStoreSessionList.self)
+  }
+
+  public func listMemoryStores(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryStoreList {
+    let call = self.call(.listMemoryStores)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIMemoryStoreList.self)
+  }
+
+  public func createMemoryStore(
+    _ body: OpenAIStoreParams,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryStoreResource {
+    let call = self.call(.createMemoryStore)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIMemoryStoreResource.self)
+  }
+
+  public func retrieveMemoryStore(
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryStoreResource {
+    let call = self.call(.retrieveMemoryStore)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIMemoryStoreResource.self)
+  }
+
+  public func updateMemoryStore(
+    _ body: OpenAIStoreParams,
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryStoreResource {
+    let call = self.call(.updateMemoryStore)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIMemoryStoreResource.self)
+  }
+
+  public func listMemoryNotes(
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryNoteList {
+    let call = self.call(.listMemoryNotes)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIMemoryNoteList.self)
+  }
+
+  public func createMemoryNote(
+    _ body: OpenAICreateNoteParams,
+    storeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryNoteResource {
+    let call = self.call(.createMemoryNote)
+      .path("store_id", storeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIMemoryNoteResource.self)
+  }
+
+  public func retrieveMemoryNote(
+    storeId: String,
+    noteId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryNoteResource {
+    let call = self.call(.retrieveMemoryNote)
+      .path("store_id", storeId)
+      .path("note_id", noteId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIMemoryNoteResource.self)
+  }
+
+  public func updateMemoryNote(
+    _ body: OpenAIUpdateNoteParams,
+    storeId: String,
+    noteId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIMemoryNoteResource {
+    let call = self.call(.updateMemoryNote)
+      .path("store_id", storeId)
+      .path("note_id", noteId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIMemoryNoteResource.self)
+  }
+
+  public func deleteMemoryNote(
+    storeId: String,
+    noteId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIDeletedMemoryResource {
+    let call = self.call(.deleteMemoryNote)
+      .path("store_id", storeId)
+      .path("note_id", noteId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIDeletedMemoryResource.self)
+  }
+
   public func listAgentSessions(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

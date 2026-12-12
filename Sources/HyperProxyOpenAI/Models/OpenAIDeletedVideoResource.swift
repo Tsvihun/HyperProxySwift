@@ -18,7 +18,7 @@ public struct OpenAIDeletedVideoResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedVideoResource.Object
+    object: OpenAIDeletedVideoResource.Object = .videoDeleted
   ) {
     self.deleted = deleted
     self.id = id

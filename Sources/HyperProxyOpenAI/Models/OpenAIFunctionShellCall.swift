@@ -18,7 +18,7 @@ public struct OpenAIFunctionShellCall: Codable, Sendable {
   public var environment: OpenAIFunctionShellCallEnvironmentVariant?
   public var id: String
   public var status: OpenAIFunctionShellCallStatus
-  public var kind: OpenAIFunctionShellCall.Kind
+  public var kind: OpenAIShellCallKind
 
   public init(
     action: OpenAIFunctionShellAction,
@@ -26,7 +26,7 @@ public struct OpenAIFunctionShellCall: Codable, Sendable {
     environment: OpenAIFunctionShellCallEnvironmentVariant?,
     id: String,
     status: OpenAIFunctionShellCallStatus,
-    kind: OpenAIFunctionShellCall.Kind,
+    kind: OpenAIShellCallKind = .shellCall,
     caller: OpenAIToolCallCaller? = nil,
     createdBy: String? = nil
   ) {
@@ -49,9 +49,5 @@ public struct OpenAIFunctionShellCall: Codable, Sendable {
     case id
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shellCall = "shell_call"
   }
 }

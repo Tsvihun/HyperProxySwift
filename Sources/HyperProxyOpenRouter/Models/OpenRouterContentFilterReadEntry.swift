@@ -14,17 +14,20 @@ public struct OpenRouterContentFilterReadEntry: Codable, Sendable {
   public var action: OpenRouterContentFilterAction
   public var isEnforced: Bool
   public var label: String?
+  public var name: String?
   public var pattern: String
 
   public init(
     action: OpenRouterContentFilterAction,
     isEnforced: Bool,
     pattern: String,
-    label: String? = nil
+    label: String? = nil,
+    name: String? = nil
   ) {
     self.action = action
     self.isEnforced = isEnforced
     self.label = label
+    self.name = name
     self.pattern = pattern
   }
 
@@ -32,6 +35,7 @@ public struct OpenRouterContentFilterReadEntry: Codable, Sendable {
     case action
     case isEnforced = "is_enforced"
     case label
+    case name
     case pattern
   }
 

@@ -16,11 +16,11 @@ public struct OpenAIMessageDeltaContentTextAnnotationsFilePathObject: Codable, S
   public var index: Int
   public var startIndex: Int?
   public var text: String?
-  public var kind: OpenAIMessageDeltaContentTextAnnotationsFilePathObject.Kind
+  public var kind: OpenAIFilePathKind
 
   public init(
     index: Int,
-    kind: OpenAIMessageDeltaContentTextAnnotationsFilePathObject.Kind,
+    kind: OpenAIFilePathKind = .filePath,
     endIndex: Int? = nil,
     filePath: OpenAIMessageDeltaContentTextAnnotationsFilePathObject.FilePath? = nil,
     startIndex: Int? = nil,
@@ -55,11 +55,5 @@ public struct OpenAIMessageDeltaContentTextAnnotationsFilePathObject: Codable, S
     enum CodingKeys: String, CodingKey {
       case fileId = "file_id"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case filePath = "file_path"
   }
 }

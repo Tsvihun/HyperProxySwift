@@ -18,9 +18,9 @@ public struct OpenAIUsageTimeBucket: Codable, Sendable {
 
   public init(
     endTime: Int,
-    object: OpenAIUsageTimeBucket.Object,
     results: [OpenAIUsageTimeBucket.ResultsElement],
-    startTime: Int
+    startTime: Int,
+    object: OpenAIUsageTimeBucket.Object = .bucket
   ) {
     self.endTime = endTime
     self.object = object

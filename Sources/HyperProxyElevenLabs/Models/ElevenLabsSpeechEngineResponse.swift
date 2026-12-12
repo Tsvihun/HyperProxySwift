@@ -27,6 +27,7 @@ public struct ElevenLabsSpeechEngineResponse: Codable, Sendable {
   public var tags: [String]
   public var tts: ElevenLabsTTSConversationalConfigOutput
   public var turn: ElevenLabsBaseTurnConfig
+  public var upstreamAuth: ElevenLabsSpeechEngineUpstreamAuthConfig?
   public var vad: ElevenLabsVADConfig
 
   public init(
@@ -46,7 +47,8 @@ public struct ElevenLabsSpeechEngineResponse: Codable, Sendable {
     tts: ElevenLabsTTSConversationalConfigOutput,
     turn: ElevenLabsBaseTurnConfig,
     vad: ElevenLabsVADConfig,
-    accessInfo: ElevenLabsResourceAccessInfo? = nil
+    accessInfo: ElevenLabsResourceAccessInfo? = nil,
+    upstreamAuth: ElevenLabsSpeechEngineUpstreamAuthConfig? = nil
   ) {
     self.accessInfo = accessInfo
     self.asr = asr
@@ -64,6 +66,7 @@ public struct ElevenLabsSpeechEngineResponse: Codable, Sendable {
     self.tags = tags
     self.tts = tts
     self.turn = turn
+    self.upstreamAuth = upstreamAuth
     self.vad = vad
   }
 
@@ -84,6 +87,7 @@ public struct ElevenLabsSpeechEngineResponse: Codable, Sendable {
     case tags
     case tts
     case turn
+    case upstreamAuth = "upstream_auth"
     case vad
   }
 }

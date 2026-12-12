@@ -31,6 +31,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
   public var initiatorId: String?
   public var mainLanguage: String?
   public var phoneCall: ElevenLabsConversationHistoryMetadataCommonModelPhoneCallVariant?
+  public var postCallWebhooks: [String: ElevenLabsPostCallWebhookDelivery]?
   public var queueWaitSecs: Double?
   public var ragUsage: ElevenLabsConversationHistoryRagUsageCommonModel?
   public var sms: ElevenLabsSMSConversationInfo?
@@ -64,6 +65,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     initiatorId: String? = nil,
     mainLanguage: String? = nil,
     phoneCall: ElevenLabsConversationHistoryMetadataCommonModelPhoneCallVariant? = nil,
+    postCallWebhooks: [String: ElevenLabsPostCallWebhookDelivery]? = nil,
     queueWaitSecs: Double? = nil,
     ragUsage: ElevenLabsConversationHistoryRagUsageCommonModel? = nil,
     sms: ElevenLabsSMSConversationInfo? = nil,
@@ -94,6 +96,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     self.initiatorId = initiatorId
     self.mainLanguage = mainLanguage
     self.phoneCall = phoneCall
+    self.postCallWebhooks = postCallWebhooks
     self.queueWaitSecs = queueWaitSecs
     self.ragUsage = ragUsage
     self.sms = sms
@@ -127,6 +130,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     case initiatorId = "initiator_id"
     case mainLanguage = "main_language"
     case phoneCall = "phone_call"
+    case postCallWebhooks = "post_call_webhooks"
     case queueWaitSecs = "queue_wait_secs"
     case ragUsage = "rag_usage"
     case sms

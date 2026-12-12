@@ -14,6 +14,7 @@ public enum MistralNearestNeighbourRetrieverFilterVariant: Codable, Sendable {
   case and(MistralAnd)
   case or(MistralOr)
   case not(MistralNot)
+  case contains(MistralContains)
   case equal(MistralEqual)
   case range(MistralRange)
   case inValue(MistralIn)
@@ -30,6 +31,10 @@ public enum MistralNearestNeighbourRetrieverFilterVariant: Codable, Sendable {
     }
     if let value = try? container.decode(MistralNot.self) {
       self = .not(value)
+      return
+    }
+    if let value = try? container.decode(MistralContains.self) {
+      self = .contains(value)
       return
     }
     if let value = try? container.decode(MistralEqual.self) {
@@ -51,6 +56,8 @@ public enum MistralNearestNeighbourRetrieverFilterVariant: Codable, Sendable {
     case .or(let value):
       try container.encode(value)
     case .not(let value):
+      try container.encode(value)
+    case .contains(let value):
       try container.encode(value)
     case .equal(let value):
       try container.encode(value)

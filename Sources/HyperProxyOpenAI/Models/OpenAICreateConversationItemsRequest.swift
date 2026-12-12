@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAICreateConversationItemsRequest: Codable, Sendable {
-  public var items: [OpenAIInputItem]
+  public var items: [OpenAIConversationInputItem]
 
   public init(
-    items: [OpenAIInputItem]
+    items: [OpenAIConversationInputItem]
   ) {
     self.items = items
   }

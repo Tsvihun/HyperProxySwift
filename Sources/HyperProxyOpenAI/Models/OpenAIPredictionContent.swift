@@ -16,7 +16,7 @@ public struct OpenAIPredictionContent: Codable, Sendable {
 
   public init(
     content: OpenAIPredictionContent.Content,
-    kind: OpenAIPredictionContent.Kind
+    kind: OpenAIPredictionContent.Kind = .content
   ) {
     self.content = content
     self.kind = kind
@@ -25,6 +25,10 @@ public struct OpenAIPredictionContent: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case content
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case content = "content"
   }
 
   public enum Content: Codable, Sendable {
@@ -51,10 +55,6 @@ public struct OpenAIPredictionContent: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case content = "content"
   }
 }
 

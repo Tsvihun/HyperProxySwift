@@ -137,10 +137,15 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
     case deleteTransferRuleParams(ElevenLabsDeleteTransferRuleParams)
     case listAgentProceduresParams(ElevenLabsListAgentProceduresParams)
     case listAgentReferencesParams(ElevenLabsListAgentReferencesParams)
+    case getConversationDetailsParams(ElevenLabsGetConversationDetailsParams)
     case createAgentProcedureParams(ElevenLabsCreateAgentProcedureParams)
     case updateAgentProcedureParams(ElevenLabsUpdateAgentProcedureParams)
     case deleteAgentProcedureParams(ElevenLabsDeleteAgentProcedureParams)
     case listHolidaysParams(ElevenLabsListHolidaysParams)
+    case listKnowledgeGapsParams(ElevenLabsListKnowledgeGapsParams)
+    case answerKnowledgeGapParams(ElevenLabsAnswerKnowledgeGapParams)
+    case listNewActivityParams(ElevenLabsListNewActivityParams)
+    case markActivityReadParams(ElevenLabsMarkActivityReadParams)
     case createHolidayParams(ElevenLabsCreateHolidayParams)
     case updateHolidayParams(ElevenLabsUpdateHolidayParams)
     case deleteHolidayParams(ElevenLabsDeleteHolidayParams)
@@ -405,6 +410,10 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
         self = .listAgentReferencesParams(value)
         return
       }
+      if let value = try? container.decode(ElevenLabsGetConversationDetailsParams.self) {
+        self = .getConversationDetailsParams(value)
+        return
+      }
       if let value = try? container.decode(ElevenLabsCreateAgentProcedureParams.self) {
         self = .createAgentProcedureParams(value)
         return
@@ -419,6 +428,22 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
       }
       if let value = try? container.decode(ElevenLabsListHolidaysParams.self) {
         self = .listHolidaysParams(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsListKnowledgeGapsParams.self) {
+        self = .listKnowledgeGapsParams(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsAnswerKnowledgeGapParams.self) {
+        self = .answerKnowledgeGapParams(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsListNewActivityParams.self) {
+        self = .listNewActivityParams(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsMarkActivityReadParams.self) {
+        self = .markActivityReadParams(value)
         return
       }
       if let value = try? container.decode(ElevenLabsCreateHolidayParams.self) {
@@ -680,6 +705,8 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
         try container.encode(value)
       case .listAgentReferencesParams(let value):
         try container.encode(value)
+      case .getConversationDetailsParams(let value):
+        try container.encode(value)
       case .createAgentProcedureParams(let value):
         try container.encode(value)
       case .updateAgentProcedureParams(let value):
@@ -687,6 +714,14 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
       case .deleteAgentProcedureParams(let value):
         try container.encode(value)
       case .listHolidaysParams(let value):
+        try container.encode(value)
+      case .listKnowledgeGapsParams(let value):
+        try container.encode(value)
+      case .answerKnowledgeGapParams(let value):
+        try container.encode(value)
+      case .listNewActivityParams(let value):
+        try container.encode(value)
+      case .markActivityReadParams(let value):
         try container.encode(value)
       case .createHolidayParams(let value):
         try container.encode(value)

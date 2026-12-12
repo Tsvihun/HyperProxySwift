@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputLogsObject: Codable, Sendable {
   public var index: Int
   public var logs: String?
-  public var kind: OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.Kind
+  public var kind: OpenAILogsKind
 
   public init(
     index: Int,
-    kind: OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.Kind,
+    kind: OpenAILogsKind = .logs,
     logs: String? = nil
   ) {
     self.index = index
@@ -29,11 +29,5 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputLogsObject: Codabl
     case index
     case logs
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case logs = "logs"
   }
 }

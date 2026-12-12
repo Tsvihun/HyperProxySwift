@@ -14,6 +14,7 @@ public enum MistralEvaluatorV2StatisticsItem: Codable, Sendable {
   case simpleNumericStatisticSpec(MistralSimpleNumericStatisticSpec)
   case percentileStatisticSpec(MistralPercentileStatisticSpec)
   case classificationStatisticSpec(MistralClassificationStatisticSpec)
+  case passStatisticSpec(MistralPassStatisticSpec)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,8 +26,11 @@ public enum MistralEvaluatorV2StatisticsItem: Codable, Sendable {
       self = .percentileStatisticSpec(value)
       return
     }
-    self = .classificationStatisticSpec(
-      try container.decode(MistralClassificationStatisticSpec.self))
+    if let value = try? container.decode(MistralClassificationStatisticSpec.self) {
+      self = .classificationStatisticSpec(value)
+      return
+    }
+    self = .passStatisticSpec(try container.decode(MistralPassStatisticSpec.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -37,6 +41,8 @@ public enum MistralEvaluatorV2StatisticsItem: Codable, Sendable {
     case .percentileStatisticSpec(let value):
       try container.encode(value)
     case .classificationStatisticSpec(let value):
+      try container.encode(value)
+    case .passStatisticSpec(let value):
       try container.encode(value)
     }
   }

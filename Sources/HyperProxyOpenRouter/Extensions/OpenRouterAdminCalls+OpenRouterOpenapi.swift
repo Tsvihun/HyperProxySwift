@@ -252,6 +252,62 @@ extension OpenRouterAdminCalls {
     return try await call.decoded(OpenRouterListMemberAssignmentsResponse.self)
   }
 
+  public func listAccountPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListAccountGuardrailPoliciesResponse {
+    let call = self.service.call(.listAccountPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListAccountGuardrailPoliciesResponse.self)
+  }
+
+  public func createAccountPolicy(
+    _ body: OpenRouterAccountGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterAccountGuardrailPolicyResponse {
+    let call = self.service.call(.createAccountPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterAccountGuardrailPolicyResponse.self)
+  }
+
+  public func updateAccountPolicy(
+    _ body: OpenRouterAccountGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterAccountGuardrailPolicyResponse {
+    let call = self.service.call(.updateAccountPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterAccountGuardrailPolicyResponse.self)
+  }
+
+  public func deleteAccountPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.service.call(.deleteAccountPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
   public func getApiKeyPolicyAssignment(
     hash: String,
     query: [URLQueryItem] = [],
@@ -280,6 +336,386 @@ extension OpenRouterAdminCalls {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(OpenRouterChangeGuardrailPolicyAssignmentResponse.self)
+  }
+
+  public func getMemberPolicyAssignment(
+    memberId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterGuardrailPolicyAssignmentResponse {
+    let call = self.service.call(.getMemberPolicyAssignment)
+      .path("member_id", memberId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterGuardrailPolicyAssignmentResponse.self)
+  }
+
+  public func changeMemberPolicyAssignment(
+    _ body: OpenRouterChangeGuardrailPolicyAssignmentRequest,
+    memberId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterChangeGuardrailPolicyAssignmentResponse {
+    let call = self.service.call(.changeMemberPolicyAssignment)
+      .path("member_id", memberId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterChangeGuardrailPolicyAssignmentResponse.self)
+  }
+
+  public func listScimGroupPolicyAssignments(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListScimGroupPolicyAssignmentsResponse {
+    let call = self.service.call(.listScimGroupPolicyAssignments)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListScimGroupPolicyAssignmentsResponse.self)
+  }
+
+  public func getScimGroupPolicyAssignment(
+    mappingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterScimGroupPolicyAssignmentResponse {
+    let call = self.service.call(.getScimGroupPolicyAssignment)
+      .path("mapping_id", mappingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterScimGroupPolicyAssignmentResponse.self)
+  }
+
+  public func updateScimGroupPolicyAssignment(
+    _ body: OpenRouterUpdateScimGroupPolicyAssignmentRequest,
+    mappingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterScimGroupPolicyAssignmentResponse {
+    let call = self.service.call(.updateScimGroupPolicyAssignment)
+      .path("mapping_id", mappingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterScimGroupPolicyAssignmentResponse.self)
+  }
+
+  public func listScimGroupPolicyOptOuts(
+    mappingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListScimGroupOptOutsResponse {
+    let call = self.service.call(.listScimGroupPolicyOptOuts)
+      .path("mapping_id", mappingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListScimGroupOptOutsResponse.self)
+  }
+
+  public func deleteScimGroupPolicyOptOut(
+    mappingId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteScimGroupOptOutResponse {
+    let call = self.service.call(.deleteScimGroupPolicyOptOut)
+      .path("mapping_id", mappingId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteScimGroupOptOutResponse.self)
+  }
+
+  public func listBudgetPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListBudgetGuardrailPoliciesResponse {
+    let call = self.service.call(.listBudgetPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListBudgetGuardrailPoliciesResponse.self)
+  }
+
+  public func createBudgetPolicy(
+    _ body: OpenRouterCreateBudgetGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterBudgetGuardrailPolicyResponse {
+    let call = self.service.call(.createBudgetPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterBudgetGuardrailPolicyResponse.self)
+  }
+
+  public func getBudgetPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterBudgetGuardrailPolicyDetailResponse {
+    let call = self.service.call(.getBudgetPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterBudgetGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateBudgetPolicy(
+    _ body: OpenRouterUpdateBudgetGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterBudgetGuardrailPolicyResponse {
+    let call = self.service.call(.updateBudgetPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterBudgetGuardrailPolicyResponse.self)
+  }
+
+  public func deleteBudgetPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.service.call(.deleteBudgetPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
+  public func listCapacityPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListCapacityGuardrailPoliciesResponse {
+    let call = self.service.call(.listCapacityPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListCapacityGuardrailPoliciesResponse.self)
+  }
+
+  public func createCapacityPolicy(
+    _ body: OpenRouterCreateCapacityGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterCapacityGuardrailPolicyResponse {
+    let call = self.service.call(.createCapacityPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterCapacityGuardrailPolicyResponse.self)
+  }
+
+  public func getCapacityPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterCapacityGuardrailPolicyDetailResponse {
+    let call = self.service.call(.getCapacityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterCapacityGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateCapacityPolicy(
+    _ body: OpenRouterUpdateCapacityGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterCapacityGuardrailPolicyResponse {
+    let call = self.service.call(.updateCapacityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterCapacityGuardrailPolicyResponse.self)
+  }
+
+  public func deleteCapacityPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.service.call(.deleteCapacityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
+  public func listModelAvailabilityPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListModelAvailabilityGuardrailPoliciesResponse {
+    let call = self.service.call(.listModelAvailabilityPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListModelAvailabilityGuardrailPoliciesResponse.self)
+  }
+
+  public func createModelAvailabilityPolicy(
+    _ body: OpenRouterCreateModelAvailabilityGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModelAvailabilityGuardrailPolicyResponse {
+    let call = self.service.call(.createModelAvailabilityPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModelAvailabilityGuardrailPolicyResponse.self)
+  }
+
+  public func getModelAvailabilityPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModelAvailabilityGuardrailPolicyDetailResponse {
+    let call = self.service.call(.getModelAvailabilityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterModelAvailabilityGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateModelAvailabilityPolicy(
+    _ body: OpenRouterUpdateModelAvailabilityGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModelAvailabilityGuardrailPolicyResponse {
+    let call = self.service.call(.updateModelAvailabilityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModelAvailabilityGuardrailPolicyResponse.self)
+  }
+
+  public func deleteModelAvailabilityPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.service.call(.deleteModelAvailabilityPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
+  }
+
+  public func listModerationPolicies(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListModerationGuardrailPoliciesResponse {
+    let call = self.service.call(.listModerationPolicies)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListModerationGuardrailPoliciesResponse.self)
+  }
+
+  public func createModerationPolicy(
+    _ body: OpenRouterCreateModerationGuardrailPolicyRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModerationGuardrailPolicyResponse {
+    let call = self.service.call(.createModerationPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModerationGuardrailPolicyResponse.self)
+  }
+
+  public func getModerationPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModerationGuardrailPolicyDetailResponse {
+    let call = self.service.call(.getModerationPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterModerationGuardrailPolicyDetailResponse.self)
+  }
+
+  public func updateModerationPolicy(
+    _ body: OpenRouterUpdateModerationGuardrailPolicyRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterModerationGuardrailPolicyResponse {
+    let call = self.service.call(.updateModerationPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterModerationGuardrailPolicyResponse.self)
+  }
+
+  public func deleteModerationPolicy(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteGuardrailPolicyResponse {
+    let call = self.service.call(.deleteModerationPolicy)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteGuardrailPolicyResponse.self)
   }
 
   public func getGuardrail(
@@ -806,6 +1242,62 @@ extension OpenRouterAdminCalls {
     return try await call.decoded(OpenRouterDeletePrivateProviderResponse.self)
   }
 
+  public func listProviderRoutingConfigs(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListProviderRoutingConfigsResponse {
+    let call = self.service.call(.listProviderRoutingConfigs)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListProviderRoutingConfigsResponse.self)
+  }
+
+  public func getProviderRoutingConfig(
+    workspaceId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterProviderRoutingConfigResponse {
+    let call = self.service.call(.getProviderRoutingConfig)
+      .path("workspace_id", workspaceId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterProviderRoutingConfigResponse.self)
+  }
+
+  public func updateProviderRoutingConfig(
+    _ body: OpenRouterUpdateProviderRoutingConfigRequest,
+    workspaceId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterProviderRoutingConfigResponse {
+    let call = self.service.call(.updateProviderRoutingConfig)
+      .path("workspace_id", workspaceId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterProviderRoutingConfigResponse.self)
+  }
+
+  public func deleteProviderRoutingConfig(
+    workspaceId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteProviderRoutingConfigResponse {
+    let call = self.service.call(.deleteProviderRoutingConfig)
+      .path("workspace_id", workspaceId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteProviderRoutingConfigResponse.self)
+  }
+
   public func listScimGroupMappings(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -886,6 +1378,46 @@ extension OpenRouterAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenRouterListScimGroupsResponse.self)
+  }
+
+  public func listScimOrganizationRoleMappings(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListScimOrganizationRoleMappingsResponse {
+    let call = self.service.call(.listScimOrganizationRoleMappings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListScimOrganizationRoleMappingsResponse.self)
+  }
+
+  public func createScimOrganizationRoleMapping(
+    _ body: OpenRouterCreateScimOrganizationRoleMappingRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterCreateScimOrganizationRoleMappingResponse {
+    let call = self.service.call(.createScimOrganizationRoleMapping)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterCreateScimOrganizationRoleMappingResponse.self)
+  }
+
+  public func deleteScimOrganizationRoleMapping(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteScimOrganizationRoleMappingResponse {
+    let call = self.service.call(.deleteScimOrganizationRoleMapping)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteScimOrganizationRoleMappingResponse.self)
   }
 
   public func createScimSyncJob(

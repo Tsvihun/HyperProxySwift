@@ -18,15 +18,16 @@ public enum OpenAITool: Codable, Sendable {
   case webSearchTool(OpenAIWebSearchTool)
   case mcpTool(OpenAIMCPTool)
   case codeInterpreterTool(OpenAICodeInterpreterTool)
+  case clockToolParam(OpenAIClockToolParam)
   case programmaticToolCallingParam(OpenAIProgrammaticToolCallingParam)
   case imageGenTool(OpenAIImageGenTool)
-  case localShellToolParam(OpenAILocalShellToolParam)
   case functionShellToolParam(OpenAIFunctionShellToolParam)
   case customToolParam(OpenAICustomToolParam)
   case namespaceToolParam(OpenAINamespaceToolParam)
   case toolSearchToolParam(OpenAIToolSearchToolParam)
   case webSearchPreviewTool(OpenAIWebSearchPreviewTool)
   case applyPatchToolParam(OpenAIApplyPatchToolParam)
+  case responseVideoReadTool(OpenAIResponseVideoReadTool)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -58,16 +59,16 @@ public enum OpenAITool: Codable, Sendable {
       self = .codeInterpreterTool(value)
       return
     }
+    if let value = try? container.decode(OpenAIClockToolParam.self) {
+      self = .clockToolParam(value)
+      return
+    }
     if let value = try? container.decode(OpenAIProgrammaticToolCallingParam.self) {
       self = .programmaticToolCallingParam(value)
       return
     }
     if let value = try? container.decode(OpenAIImageGenTool.self) {
       self = .imageGenTool(value)
-      return
-    }
-    if let value = try? container.decode(OpenAILocalShellToolParam.self) {
-      self = .localShellToolParam(value)
       return
     }
     if let value = try? container.decode(OpenAIFunctionShellToolParam.self) {
@@ -90,7 +91,11 @@ public enum OpenAITool: Codable, Sendable {
       self = .webSearchPreviewTool(value)
       return
     }
-    self = .applyPatchToolParam(try container.decode(OpenAIApplyPatchToolParam.self))
+    if let value = try? container.decode(OpenAIApplyPatchToolParam.self) {
+      self = .applyPatchToolParam(value)
+      return
+    }
+    self = .responseVideoReadTool(try container.decode(OpenAIResponseVideoReadTool.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -110,11 +115,11 @@ public enum OpenAITool: Codable, Sendable {
       try container.encode(value)
     case .codeInterpreterTool(let value):
       try container.encode(value)
+    case .clockToolParam(let value):
+      try container.encode(value)
     case .programmaticToolCallingParam(let value):
       try container.encode(value)
     case .imageGenTool(let value):
-      try container.encode(value)
-    case .localShellToolParam(let value):
       try container.encode(value)
     case .functionShellToolParam(let value):
       try container.encode(value)
@@ -127,6 +132,8 @@ public enum OpenAITool: Codable, Sendable {
     case .webSearchPreviewTool(let value):
       try container.encode(value)
     case .applyPatchToolParam(let value):
+      try container.encode(value)
+    case .responseVideoReadTool(let value):
       try container.encode(value)
     }
   }

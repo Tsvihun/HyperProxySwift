@@ -15,14 +15,14 @@ public struct OpenAIGraderTextSimilarity: Codable, Sendable {
   public var input: String
   public var name: String
   public var reference: String
-  public var kind: OpenAIGraderTextSimilarityKind
+  public var kind: OpenAITextSimilarityKind
 
   public init(
     evaluationMetric: OpenAIGraderTextSimilarityEvaluationMetric,
     input: String,
     name: String,
     reference: String,
-    kind: OpenAIGraderTextSimilarityKind
+    kind: OpenAITextSimilarityKind = .textSimilarity
   ) {
     self.evaluationMetric = evaluationMetric
     self.input = input

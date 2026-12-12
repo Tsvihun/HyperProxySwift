@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAISpecificApplyPatchParam: Codable, Sendable {
-  public var kind: OpenAISpecificApplyPatchParam.Kind
+  public var kind: OpenAIApplyPatchKind
 
   public init(
-    kind: OpenAISpecificApplyPatchParam.Kind
+    kind: OpenAIApplyPatchKind = .applyPatch
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case applyPatch = "apply_patch"
   }
 }

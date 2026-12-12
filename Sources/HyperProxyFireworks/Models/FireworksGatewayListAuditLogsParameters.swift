@@ -20,6 +20,7 @@ public struct FireworksGatewayListAuditLogsParameters: Codable, Sendable {
   public var pageToken: String?
   public var readMask: String?
   public var startTime: String?
+  public var version: FireworksGatewayListAuditLogsParameters.Version?
 
   public init(
     accountId: String,
@@ -30,7 +31,8 @@ public struct FireworksGatewayListAuditLogsParameters: Codable, Sendable {
     pageSize: Int? = nil,
     pageToken: String? = nil,
     readMask: String? = nil,
-    startTime: String? = nil
+    startTime: String? = nil,
+    version: FireworksGatewayListAuditLogsParameters.Version? = nil
   ) {
     self.accountId = accountId
     self.email = email
@@ -41,6 +43,7 @@ public struct FireworksGatewayListAuditLogsParameters: Codable, Sendable {
     self.pageToken = pageToken
     self.readMask = readMask
     self.startTime = startTime
+    self.version = version
   }
 
   enum CodingKeys: String, CodingKey {
@@ -53,5 +56,12 @@ public struct FireworksGatewayListAuditLogsParameters: Codable, Sendable {
     case pageToken
     case readMask
     case startTime
+    case version
+  }
+
+  public enum Version: String, Codable, Hashable, Sendable {
+    case versionUnspecified = "VERSION_UNSPECIFIED"
+    case v1 = "V1"
+    case v2 = "V2"
   }
 }

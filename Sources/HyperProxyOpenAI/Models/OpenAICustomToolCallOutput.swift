@@ -15,12 +15,12 @@ public struct OpenAICustomToolCallOutput: Codable, Sendable {
   public var caller: OpenAIToolCallCallerParam?
   public var id: String?
   public var output: OpenAICustomToolCallOutputOutput
-  public var kind: OpenAICustomToolCallOutputKind560e3396
+  public var kind: OpenAICustomToolCallOutputKind
 
   public init(
     callId: String,
     output: OpenAICustomToolCallOutputOutput,
-    kind: OpenAICustomToolCallOutputKind560e3396,
+    kind: OpenAICustomToolCallOutputKind = .customToolCallOutput,
     caller: OpenAIToolCallCallerParam? = nil,
     id: String? = nil
   ) {

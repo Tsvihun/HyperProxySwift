@@ -41,6 +41,7 @@ public struct OpenRouterListResponse: Codable, Sendable {
     public var limitRemaining: Double
     public var limitReset: String
     public var name: String
+    public var tags: [OpenRouterListResponse.DataElement.TagsElement]
     public var updatedAt: String
     public var usage: Double
     public var usageDaily: Double
@@ -65,6 +66,7 @@ public struct OpenRouterListResponse: Codable, Sendable {
       limitRemaining: Double,
       limitReset: String,
       name: String,
+      tags: [OpenRouterListResponse.DataElement.TagsElement],
       updatedAt: String,
       usage: Double,
       usageDaily: Double,
@@ -90,6 +92,7 @@ public struct OpenRouterListResponse: Codable, Sendable {
       self.limitRemaining = limitRemaining
       self.limitReset = limitReset
       self.name = name
+      self.tags = tags
       self.updatedAt = updatedAt
       self.usage = usage
       self.usageDaily = usageDaily
@@ -116,12 +119,31 @@ public struct OpenRouterListResponse: Codable, Sendable {
       case limitRemaining = "limit_remaining"
       case limitReset = "limit_reset"
       case name
+      case tags
       case updatedAt = "updated_at"
       case usage
       case usageDaily = "usage_daily"
       case usageMonthly = "usage_monthly"
       case usageWeekly = "usage_weekly"
       case workspaceId = "workspace_id"
+    }
+
+    public struct TagsElement: Codable, Sendable {
+      public var key: String
+      public var value: String
+
+      public init(
+        key: String,
+        value: String
+      ) {
+        self.key = key
+        self.value = value
+      }
+
+      enum CodingKeys: String, CodingKey {
+        case key
+        case value
+      }
     }
   }
 }

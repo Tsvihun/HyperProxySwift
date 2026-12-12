@@ -13,18 +13,22 @@ import HyperProxyCore
 public struct MistralSimpleNumericStatisticSpec: Codable, Sendable {
   public var goal: MistralGoalSpec?
   public var kind: MistralSimpleNumericStatisticSpec.Kind
+  public var weightKey: String?
 
   public init(
     kind: MistralSimpleNumericStatisticSpec.Kind,
-    goal: MistralGoalSpec? = nil
+    goal: MistralGoalSpec? = nil,
+    weightKey: String? = nil
   ) {
     self.goal = goal
     self.kind = kind
+    self.weightKey = weightKey
   }
 
   enum CodingKeys: String, CodingKey {
     case goal
     case kind
+    case weightKey = "weight_key"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

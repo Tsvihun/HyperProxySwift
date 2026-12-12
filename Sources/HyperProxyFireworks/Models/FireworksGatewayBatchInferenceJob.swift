@@ -16,6 +16,7 @@ public struct FireworksGatewayBatchInferenceJob: Codable, Sendable {
   public var createdBy: String?
   public var displayName: String?
   public var expireTime: String?
+  public var inferenceEndpoint: FireworksBatchInferenceJobInferenceEndpoint?
   public var inferenceParameters: FireworksGatewayBatchInferenceJobInferenceParameters?
   public var inputDatasetId: String?
   public var jobProgress: FireworksGatewayJobProgress?
@@ -38,6 +39,7 @@ public struct FireworksGatewayBatchInferenceJob: Codable, Sendable {
     createdBy: String? = nil,
     displayName: String? = nil,
     expireTime: String? = nil,
+    inferenceEndpoint: FireworksBatchInferenceJobInferenceEndpoint? = nil,
     inferenceParameters: FireworksGatewayBatchInferenceJobInferenceParameters? = nil,
     inputDatasetId: String? = nil,
     jobProgress: FireworksGatewayJobProgress? = nil,
@@ -59,6 +61,7 @@ public struct FireworksGatewayBatchInferenceJob: Codable, Sendable {
     self.createdBy = createdBy
     self.displayName = displayName
     self.expireTime = expireTime
+    self.inferenceEndpoint = inferenceEndpoint
     self.inferenceParameters = inferenceParameters
     self.inputDatasetId = inputDatasetId
     self.jobProgress = jobProgress
@@ -82,6 +85,7 @@ public struct FireworksGatewayBatchInferenceJob: Codable, Sendable {
     case createdBy
     case displayName
     case expireTime
+    case inferenceEndpoint
     case inferenceParameters
     case inputDatasetId
     case jobProgress

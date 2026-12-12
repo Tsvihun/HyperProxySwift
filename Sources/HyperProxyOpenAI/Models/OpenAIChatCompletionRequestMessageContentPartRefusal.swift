@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIChatCompletionRequestMessageContentPartRefusal: Codable, Sendable {
   public var refusal: String
-  public var kind: OpenAIChatCompletionRequestMessageContentPartRefusal.Kind
+  public var kind: OpenAIRefusalKind
 
   public init(
     refusal: String,
-    kind: OpenAIChatCompletionRequestMessageContentPartRefusal.Kind = .refusal
+    kind: OpenAIRefusalKind = .refusal
   ) {
     self.refusal = refusal
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIChatCompletionRequestMessageContentPartRefusal: Codable, Sen
   enum CodingKeys: String, CodingKey {
     case refusal
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case refusal = "refusal"
   }
 }

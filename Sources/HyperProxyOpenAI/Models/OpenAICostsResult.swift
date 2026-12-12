@@ -22,7 +22,7 @@ public struct OpenAICostsResult: Codable, Sendable {
   public var userId: String?
 
   public init(
-    object: OpenAICostsResult.Object,
+    object: OpenAICostsResult.Object = .organizationCostsResult,
     amount: OpenAICostsResult.Amount? = nil,
     apiKeyId: String? = nil,
     apiSource: OpenAICostsResult.ApiSource? = nil,
@@ -76,10 +76,6 @@ public struct OpenAICostsResult: Codable, Sendable {
   public enum ApiSource: String, Codable, Hashable, Sendable {
     case agentsApi = "agents_api"
     case unlabeled = "unlabeled"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationCostsResult = "organization.costs.result"
   }
 
   public enum QuantityUnit: RawRepresentable, Codable, Hashable, Sendable {
@@ -159,5 +155,9 @@ public struct OpenAICostsResult: Codable, Sendable {
       case images = "images"
       case characters = "characters"
     }
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case organizationCostsResult = "organization.costs.result"
   }
 }

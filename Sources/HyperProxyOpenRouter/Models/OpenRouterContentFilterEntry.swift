@@ -13,21 +13,25 @@ import HyperProxyCore
 public struct OpenRouterContentFilterEntry: Codable, Sendable {
   public var action: OpenRouterContentFilterAction
   public var label: String?
+  public var name: String?
   public var pattern: String
 
   public init(
     action: OpenRouterContentFilterAction,
     pattern: String,
-    label: String? = nil
+    label: String? = nil,
+    name: String? = nil
   ) {
     self.action = action
     self.label = label
+    self.name = name
     self.pattern = pattern
   }
 
   enum CodingKeys: String, CodingKey {
     case action
     case label
+    case name
     case pattern
   }
 }

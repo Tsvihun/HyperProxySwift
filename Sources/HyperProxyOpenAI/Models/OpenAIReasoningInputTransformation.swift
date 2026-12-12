@@ -11,16 +11,16 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIReasoningInputTransformation: Codable, Sendable {
-  public var action: OpenAIReasoningInputTransformation.Action
+  public var action: OpenAIRemovedAction
   public var id: String
   public var reason: OpenAIInputRemovalReason
-  public var kind: OpenAIReasoningInputTransformation.Kind
+  public var kind: OpenAIReasoningKind
 
   public init(
-    action: OpenAIReasoningInputTransformation.Action,
     id: String,
     reason: OpenAIInputRemovalReason,
-    kind: OpenAIReasoningInputTransformation.Kind
+    action: OpenAIRemovedAction = .removed,
+    kind: OpenAIReasoningKind = .reasoning
   ) {
     self.action = action
     self.id = id
@@ -33,13 +33,5 @@ public struct OpenAIReasoningInputTransformation: Codable, Sendable {
     case id
     case reason
     case kind = "type"
-  }
-
-  public enum Action: String, Codable, Hashable, Sendable {
-    case removed = "removed"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case reasoning = "reasoning"
   }
 }

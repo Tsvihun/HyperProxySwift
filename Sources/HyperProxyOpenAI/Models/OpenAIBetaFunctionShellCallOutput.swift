@@ -19,7 +19,7 @@ public struct OpenAIBetaFunctionShellCallOutput: Codable, Sendable {
   public var maxOutputLength: Int?
   public var output: [OpenAIBetaFunctionShellCallOutputContent]
   public var status: OpenAIBetaFunctionShellCallOutputStatusEnum
-  public var kind: OpenAIBetaFunctionShellCallOutput.Kind
+  public var kind: OpenAIShellCallOutputKind
 
   public init(
     callId: String,
@@ -27,7 +27,7 @@ public struct OpenAIBetaFunctionShellCallOutput: Codable, Sendable {
     maxOutputLength: Int?,
     output: [OpenAIBetaFunctionShellCallOutputContent],
     status: OpenAIBetaFunctionShellCallOutputStatusEnum,
-    kind: OpenAIBetaFunctionShellCallOutput.Kind,
+    kind: OpenAIShellCallOutputKind = .shellCallOutput,
     agent: OpenAIBetaAgentTag? = nil,
     caller: OpenAIBetaToolCallCaller? = nil,
     createdBy: String? = nil
@@ -53,9 +53,5 @@ public struct OpenAIBetaFunctionShellCallOutput: Codable, Sendable {
     case output
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shellCallOutput = "shell_call_output"
   }
 }

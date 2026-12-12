@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsGetSecretsRouteParameters: Codable, Sendable {
   public var cursor: String?
   public var dependencyLimit: Int?
+  public var includeDependencies: Bool?
   public var pageSize: Int?
   public var search: String?
   public var xiApiKey: String?
@@ -20,12 +21,14 @@ public struct ElevenLabsGetSecretsRouteParameters: Codable, Sendable {
   public init(
     cursor: String? = nil,
     dependencyLimit: Int? = nil,
+    includeDependencies: Bool? = nil,
     pageSize: Int? = nil,
     search: String? = nil,
     xiApiKey: String? = nil
   ) {
     self.cursor = cursor
     self.dependencyLimit = dependencyLimit
+    self.includeDependencies = includeDependencies
     self.pageSize = pageSize
     self.search = search
     self.xiApiKey = xiApiKey
@@ -34,6 +37,7 @@ public struct ElevenLabsGetSecretsRouteParameters: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case cursor
     case dependencyLimit = "dependency_limit"
+    case includeDependencies = "include_dependencies"
     case pageSize = "page_size"
     case search
     case xiApiKey = "xi-api-key"

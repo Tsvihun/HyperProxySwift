@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIAutomationTargetParamExistingSession: Codable, Sendable {
   public var instructions: String
   public var sessionId: String
-  public var kind: OpenAIAutomationTargetParamExistingSession.Kind
+  public var kind: OpenAIExistingSessionKind
 
   public init(
     instructions: String,
     sessionId: String,
-    kind: OpenAIAutomationTargetParamExistingSession.Kind
+    kind: OpenAIExistingSessionKind = .existingSession
   ) {
     self.instructions = instructions
     self.sessionId = sessionId
@@ -29,9 +29,5 @@ public struct OpenAIAutomationTargetParamExistingSession: Codable, Sendable {
     case instructions
     case sessionId = "session_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case existingSession = "existing_session"
   }
 }

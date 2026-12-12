@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct EachAIAPIListExecutionsV2Parameters: Codable, Sendable {
+  public var apiKeyId: [String]?
   public var cursor: String?
   public var errorClassification: [EachAIAPIListExecutionsV2Parameters.ErrorClassificationElement]?
   public var from: String?
@@ -22,6 +23,7 @@ public struct EachAIAPIListExecutionsV2Parameters: Codable, Sendable {
   public var workflowId: String?
 
   public init(
+    apiKeyId: [String]? = nil,
     cursor: String? = nil,
     errorClassification: [EachAIAPIListExecutionsV2Parameters.ErrorClassificationElement]? = nil,
     from: String? = nil,
@@ -32,6 +34,7 @@ public struct EachAIAPIListExecutionsV2Parameters: Codable, Sendable {
     workflowExecutionId: String? = nil,
     workflowId: String? = nil
   ) {
+    self.apiKeyId = apiKeyId
     self.cursor = cursor
     self.errorClassification = errorClassification
     self.from = from
@@ -44,6 +47,7 @@ public struct EachAIAPIListExecutionsV2Parameters: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case apiKeyId = "api_key_id"
     case cursor
     case errorClassification = "error_classification"
     case from

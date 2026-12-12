@@ -22,11 +22,11 @@ public struct OpenAIPublicEnvironmentResource: Codable, Sendable {
   public init(
     files: [OpenAIHostedEnvironmentFileResource],
     id: String,
-    object: OpenAIPublicEnvironmentResource.Object,
     plugins: [OpenAIHostedPluginResource],
     skills: [OpenAIHostedSkillResource],
     status: OpenAIEnvironmentStatusResource,
-    kind: OpenAIEnvironmentTypeResource
+    kind: OpenAIEnvironmentTypeResource,
+    object: OpenAIPublicEnvironmentResource.Object = .agentEnvironment
   ) {
     self.files = files
     self.id = id

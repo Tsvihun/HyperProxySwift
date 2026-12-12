@@ -31,10 +31,10 @@ public struct OpenAIGcpExternalKeyParams: Codable, Sendable {
     kmsKeyRingName: String,
     kmsProjectId: String,
     name: String,
-    kind: OpenAIGcpExternalKeyParams.Kind,
     workloadIdentityPoolId: String,
     workloadIdentityProjectNumber: String,
     workloadIdentityProviderId: String,
+    kind: OpenAIGcpExternalKeyParams.Kind = .gcp,
     kmsKeyVersion: String? = nil,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {

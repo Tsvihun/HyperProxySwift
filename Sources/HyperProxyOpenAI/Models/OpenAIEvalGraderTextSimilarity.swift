@@ -16,7 +16,7 @@ public struct OpenAIEvalGraderTextSimilarity: Codable, Sendable {
   public var name: String
   public var passThreshold: Double
   public var reference: String
-  public var kind: OpenAIGraderTextSimilarityKind
+  public var kind: OpenAITextSimilarityKind
 
   public init(
     evaluationMetric: OpenAIGraderTextSimilarityEvaluationMetric,
@@ -24,7 +24,7 @@ public struct OpenAIEvalGraderTextSimilarity: Codable, Sendable {
     name: String,
     passThreshold: Double,
     reference: String,
-    kind: OpenAIGraderTextSimilarityKind
+    kind: OpenAITextSimilarityKind = .textSimilarity
   ) {
     self.evaluationMetric = evaluationMetric
     self.input = input

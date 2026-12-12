@@ -27,7 +27,8 @@ public struct OpenAISessionEventAgentOutputCommandExecutionOutputDelta: Codable,
     outputIndex: Int64,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentOutputCommandExecutionOutputDelta.Kind,
+    kind: OpenAISessionEventAgentOutputCommandExecutionOutputDelta.Kind =
+      .agentOutputCommandExecutionOutputDelta,
     obfuscation: String? = nil
   ) {
     self.delta = delta
@@ -51,9 +52,7 @@ public struct OpenAISessionEventAgentOutputCommandExecutionOutputDelta: Codable,
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentOutputCommandExecutionOutputDelta = "agent.output.command_execution_output.delta"
   }
 }

@@ -12,15 +12,19 @@ import HyperProxyCore
 
 public struct OpenRouterDeleteKeysResponse: Codable, Sendable {
   public var deleted: OpenRouterDeleteKeysResponse.Deleted
+  public var propagationSeconds: OpenRouterDeleteKeysResponse.PropagationSeconds
 
   public init(
+    propagationSeconds: OpenRouterDeleteKeysResponse.PropagationSeconds,
     deleted: OpenRouterDeleteKeysResponse.Deleted = .booleanTrue
   ) {
     self.deleted = deleted
+    self.propagationSeconds = propagationSeconds
   }
 
   enum CodingKeys: String, CodingKey {
     case deleted
+    case propagationSeconds = "propagation_seconds"
   }
 
   public enum Deleted: Codable, Sendable {
@@ -50,5 +54,9 @@ public struct OpenRouterDeleteKeysResponse: Codable, Sendable {
         try container.encode(true)
       }
     }
+  }
+
+  public enum PropagationSeconds: Int, Codable, Hashable, Sendable {
+    case value300 = 300
   }
 }

@@ -18,12 +18,12 @@ public struct OpenAIBetaFunctionShellCallItemParam: Codable, Sendable {
   public var environment: OpenAIBetaFunctionShellCallItemParamEnvironmentVariant?
   public var id: String?
   public var status: OpenAIBetaFunctionShellCallItemStatus?
-  public var kind: OpenAIBetaFunctionShellCallItemParam.Kind
+  public var kind: OpenAIShellCallKind
 
   public init(
     action: OpenAIBetaFunctionShellActionParam,
     callId: String,
-    kind: OpenAIBetaFunctionShellCallItemParam.Kind,
+    kind: OpenAIShellCallKind = .shellCall,
     agent: OpenAIBetaAgentTagParam? = nil,
     caller: OpenAIBetaToolCallCallerParam? = nil,
     environment: OpenAIBetaFunctionShellCallItemParamEnvironmentVariant? = nil,
@@ -49,9 +49,5 @@ public struct OpenAIBetaFunctionShellCallItemParam: Codable, Sendable {
     case id
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shellCall = "shell_call"
   }
 }

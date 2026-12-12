@@ -53,10 +53,6 @@ extension HyperProxyProviderService where Operation == EachAIOperation {
   public var predictionsCreate: HyperProxyProviderCall<EachAIOperation> {
     self.call(.predictionsCreate)
   }
-  /// `POST v1/prediction/run`
-  public var predictionsRun: HyperProxyProviderCall<EachAIOperation> {
-    self.call(.predictionsRun)
-  }
   /// `POST v1/prediction/{id}/cancel`
   public var predictionsCancel: HyperProxyProviderCall<EachAIOperation> {
     self.call(.predictionsCancel)

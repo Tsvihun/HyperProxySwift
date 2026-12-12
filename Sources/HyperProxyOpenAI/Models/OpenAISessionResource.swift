@@ -11,10 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAISessionResource: Codable, Sendable {
+  public var accessPrograms: OpenAIAccessProgramsResource?
   public var agent: OpenAISessionAgentResource
   public var createdAt: Int64
   public var environment: OpenAIEnvironmentResource
   public var error: String
+  public var expiresAfter: OpenAISessionExpirationResource?
   public var id: String
   public var lastActiveAt: Int64
   public var metadata: [String: String]
@@ -35,19 +37,23 @@ public struct OpenAISessionResource: Codable, Sendable {
     id: String,
     lastActiveAt: Int64,
     metadata: [String: String],
-    object: OpenAISessionResource.Object,
     requiredActions: [OpenAISessionRequiredActionResource],
     spendControl: OpenAISessionBudgetControlResource,
     status: OpenAISessionStatusResource,
     usage: OpenAITokenUsageResource?,
     vaultIds: [String],
+    object: OpenAISessionResource.Object = .agentSession,
+    accessPrograms: OpenAIAccessProgramsResource? = nil,
+    expiresAfter: OpenAISessionExpirationResource? = nil,
     promptCacheOptions: OpenAIPromptCacheOptionsResource? = nil,
     review: OpenAISessionReviewResource? = nil
   ) {
+    self.accessPrograms = accessPrograms
     self.agent = agent
     self.createdAt = createdAt
     self.environment = environment
     self.error = error
+    self.expiresAfter = expiresAfter
     self.id = id
     self.lastActiveAt = lastActiveAt
     self.metadata = metadata
@@ -62,10 +68,12 @@ public struct OpenAISessionResource: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case accessPrograms = "access_programs"
     case agent
     case createdAt = "created_at"
     case environment
     case error
+    case expiresAfter = "expires_after"
     case id
     case lastActiveAt = "last_active_at"
     case metadata

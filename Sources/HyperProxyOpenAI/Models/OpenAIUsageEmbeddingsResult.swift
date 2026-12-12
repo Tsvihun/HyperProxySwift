@@ -22,7 +22,7 @@ public struct OpenAIUsageEmbeddingsResult: Codable, Sendable {
   public init(
     inputTokens: Int,
     numModelRequests: Int,
-    object: OpenAIUsageEmbeddingsResult.Object,
+    object: OpenAIUsageEmbeddingsResult.Object = .organizationUsageEmbeddingsResult,
     apiKeyId: String? = nil,
     model: String? = nil,
     projectId: String? = nil,

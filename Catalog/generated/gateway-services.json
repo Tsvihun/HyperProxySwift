@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "providerCatalogSHA256": "8619836b140c007f51c9bfa4e5e0b2dc42a7070677d1d01521bd7080704a6d13",
+  "providerCatalogSHA256": "ba5e594592e839558a1ffe13f4da3162d6890e07c2247e5a02624789479f6a6d",
   "providers": [
     {
       "id": "openai",
@@ -21,7 +21,7 @@
         "v1/embeddings",
         "v1/moderations"
       ],
-      "routeCount": 384
+      "routeCount": 421
     },
     {
       "id": "anthropic",
@@ -40,7 +40,7 @@
       "defaultAllowedPaths": [
         "v1/messages"
       ],
-      "routeCount": 284
+      "routeCount": 327
     },
     {
       "id": "gemini",
@@ -58,7 +58,7 @@
         "v1beta/models/",
         "v1/models/"
       ],
-      "routeCount": 93
+      "routeCount": 91
     },
     {
       "id": "deepseek",
@@ -93,7 +93,7 @@
         "v1/embeddings",
         "v1/fim/completions"
       ],
-      "routeCount": 351
+      "routeCount": 360
     },
     {
       "id": "openrouter",
@@ -109,7 +109,7 @@
       "defaultAllowedPaths": [
         "api/v1/"
       ],
-      "routeCount": 178
+      "routeCount": 204
     },
     {
       "id": "perplexity",
@@ -159,7 +159,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 201
+      "routeCount": 203
     },
     {
       "id": "fireworks",
@@ -176,7 +176,7 @@
         "inference/v1/",
         "v1/"
       ],
-      "routeCount": 233
+      "routeCount": 327
     },
     {
       "id": "stability",
@@ -232,7 +232,7 @@
         "workflows/",
         "v1/"
       ],
-      "routeCount": 100
+      "routeCount": 118
     },
     {
       "id": "bfl",
@@ -252,7 +252,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 37
+      "routeCount": 39
     },
     {
       "id": "elevenlabs",
@@ -269,7 +269,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 549
+      "routeCount": 605
     },
     {
       "id": "eachai",
@@ -287,7 +287,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 39
+      "routeCount": 38
     },
     {
       "id": "brave",
@@ -324,7 +324,7 @@
         "v1/",
         "v2/"
       ],
-      "routeCount": 68
+      "routeCount": 73
     }
   ]
 }

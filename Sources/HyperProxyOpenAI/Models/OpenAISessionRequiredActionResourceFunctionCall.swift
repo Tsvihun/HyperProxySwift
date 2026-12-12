@@ -15,14 +15,14 @@ public struct OpenAISessionRequiredActionResourceFunctionCall: Codable, Sendable
   public var callId: String
   public var name: String
   public var turnId: String
-  public var kind: OpenAISessionRequiredActionResourceFunctionCall.Kind
+  public var kind: OpenAIFunctionCallKind
 
   public init(
     arguments: HyperProxyJSONValue,
     callId: String,
     name: String,
     turnId: String,
-    kind: OpenAISessionRequiredActionResourceFunctionCall.Kind
+    kind: OpenAIFunctionCallKind = .functionCall
   ) {
     self.arguments = arguments
     self.callId = callId
@@ -37,9 +37,5 @@ public struct OpenAISessionRequiredActionResourceFunctionCall: Codable, Sendable
     case name
     case turnId = "turn_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case functionCall = "function_call"
   }
 }

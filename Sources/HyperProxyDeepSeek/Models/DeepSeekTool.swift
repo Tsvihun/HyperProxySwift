@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct DeepSeekTool: Codable, Sendable {
   public var description: String?
+  public var execution: DeepSeekTool.Execution?
   public var name: String?
   public var parameters: [String: HyperProxyJSONValue]?
   public var kind: DeepSeekToolType
@@ -19,10 +20,12 @@ public struct DeepSeekTool: Codable, Sendable {
   public init(
     kind: DeepSeekToolType,
     description: String? = nil,
+    execution: DeepSeekTool.Execution? = nil,
     name: String? = nil,
     parameters: [String: HyperProxyJSONValue]? = nil
   ) {
     self.description = description
+    self.execution = execution
     self.name = name
     self.parameters = parameters
     self.kind = kind
@@ -30,8 +33,13 @@ public struct DeepSeekTool: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case description
+    case execution
     case name
     case parameters
     case kind = "type"
+  }
+
+  public enum Execution: String, Codable, Hashable, Sendable {
+    case client = "client"
   }
 }

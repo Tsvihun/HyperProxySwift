@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIMessageDeltaContentImageUrlObject: Codable, Sendable {
   public var imageUrl: OpenAIMessageDeltaContentImageUrlObject.ImageUrl?
   public var index: Int
-  public var kind: OpenAIMessageDeltaContentImageUrlObject.Kind
+  public var kind: OpenAIImageUrlKind
 
   public init(
     index: Int,
-    kind: OpenAIMessageDeltaContentImageUrlObject.Kind,
+    kind: OpenAIImageUrlKind = .imageUrl,
     imageUrl: OpenAIMessageDeltaContentImageUrlObject.ImageUrl? = nil
   ) {
     self.imageUrl = imageUrl
@@ -55,9 +55,5 @@ public struct OpenAIMessageDeltaContentImageUrlObject: Codable, Sendable {
       case low = "low"
       case high = "high"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageUrl = "image_url"
   }
 }

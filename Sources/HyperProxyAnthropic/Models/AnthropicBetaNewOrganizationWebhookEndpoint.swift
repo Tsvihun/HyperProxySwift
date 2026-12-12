@@ -64,6 +64,8 @@ public struct AnthropicBetaNewOrganizationWebhookEndpoint: Codable, Sendable {
   {
     case externalKeyFailed = "external_key.failed"
     case externalKeyRecovered = "external_key.recovered"
+    case externalStorageFailed = "external_storage.failed"
+    case externalStorageRecovered = "external_storage.recovered"
     case userProfileEnforcementActionOpened = "user_profile.enforcement_action_opened"
     case userProfileEnforcementActionResolved = "user_profile.enforcement_action_resolved"
     case userProfileProgramStatusUpdated = "user_profile.program_status_updated"

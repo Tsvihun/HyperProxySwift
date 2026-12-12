@@ -23,7 +23,7 @@ public struct OpenAIAwsExternalKeyParams: Codable, Sendable {
     kmsArn: String,
     name: String,
     roleArn: String,
-    kind: OpenAIAwsExternalKeyParams.Kind,
+    kind: OpenAIAwsExternalKeyParams.Kind = .aws,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {
     self.externalId = externalId

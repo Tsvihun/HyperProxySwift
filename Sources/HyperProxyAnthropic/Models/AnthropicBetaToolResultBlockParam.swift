@@ -14,6 +14,7 @@ public struct AnthropicBetaToolResultBlockParam: Codable, Sendable {
   public var cacheControl: AnthropicBetaCacheControlEphemeralParam?
   public var content: AnthropicBetaToolResultBlockParam.Content?
   public var isError: Bool?
+  public var status: AnthropicBetaToolResultBlockParam.Status?
   public var toolUseId: String
   public var toolsetName: String?
   public var kind: AnthropicBetaToolResultBlockParam.Kind
@@ -24,11 +25,13 @@ public struct AnthropicBetaToolResultBlockParam: Codable, Sendable {
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,
     content: AnthropicBetaToolResultBlockParam.Content? = nil,
     isError: Bool? = nil,
+    status: AnthropicBetaToolResultBlockParam.Status? = nil,
     toolsetName: String? = nil
   ) {
     self.cacheControl = cacheControl
     self.content = content
     self.isError = isError
+    self.status = status
     self.toolUseId = toolUseId
     self.toolsetName = toolsetName
     self.kind = kind
@@ -38,6 +41,7 @@ public struct AnthropicBetaToolResultBlockParam: Codable, Sendable {
     case cacheControl = "cache_control"
     case content
     case isError = "is_error"
+    case status
     case toolUseId = "tool_use_id"
     case toolsetName = "toolset_name"
     case kind = "type"
@@ -70,6 +74,12 @@ public struct AnthropicBetaToolResultBlockParam: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case toolResult = "tool_result"
+  }
+
+  public enum Status: String, Codable, Hashable, Sendable {
+    case running = "running"
+    case completed = "completed"
+    case failed = "failed"
   }
 }
 

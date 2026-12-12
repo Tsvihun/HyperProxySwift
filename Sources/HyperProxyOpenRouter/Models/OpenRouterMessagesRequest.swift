@@ -16,6 +16,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
   public var deferredTools: OpenRouterDeferredToolsControl?
   public var fallbacks: [OpenRouterMessagesFallbackParam]?
   public var maxTokens: Int?
+  public var mcpServers: [OpenRouterMessagesMcpServer]?
   public var messages: [OpenRouterMessagesMessageParam]
   public var metadata: OpenRouterMessagesRequest.Metadata?
   public var model: String
@@ -49,6 +50,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
     deferredTools: OpenRouterDeferredToolsControl? = nil,
     fallbacks: [OpenRouterMessagesFallbackParam]? = nil,
     maxTokens: Int? = nil,
+    mcpServers: [OpenRouterMessagesMcpServer]? = nil,
     metadata: OpenRouterMessagesRequest.Metadata? = nil,
     models: [String]? = nil,
     outputConfig: OpenRouterMessagesOutputConfig? = nil,
@@ -77,6 +79,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
     self.deferredTools = deferredTools
     self.fallbacks = fallbacks
     self.maxTokens = maxTokens
+    self.mcpServers = mcpServers
     self.messages = messages
     self.metadata = metadata
     self.model = model
@@ -109,6 +112,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
     case deferredTools = "deferred_tools"
     case fallbacks
     case maxTokens = "max_tokens"
+    case mcpServers = "mcp_servers"
     case messages
     case metadata
     case model

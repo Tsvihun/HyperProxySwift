@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct GeminiGenerateContentRequest: Codable, Sendable {
+  public var cacheControl: GeminiRequestCacheControl?
   public var cachedContent: String?
   public var contents: [GeminiContent]?
   public var continuationToken: String?
@@ -25,6 +26,7 @@ public struct GeminiGenerateContentRequest: Codable, Sendable {
   public var tools: [GeminiTool]?
 
   public init(
+    cacheControl: GeminiRequestCacheControl? = nil,
     cachedContent: String? = nil,
     contents: [GeminiContent]? = nil,
     continuationToken: String? = nil,
@@ -38,6 +40,7 @@ public struct GeminiGenerateContentRequest: Codable, Sendable {
     toolConfig: GeminiToolConfig? = nil,
     tools: [GeminiTool]? = nil
   ) {
+    self.cacheControl = cacheControl
     self.cachedContent = cachedContent
     self.contents = contents
     self.continuationToken = continuationToken
@@ -53,6 +56,7 @@ public struct GeminiGenerateContentRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case cacheControl
     case cachedContent
     case contents
     case continuationToken

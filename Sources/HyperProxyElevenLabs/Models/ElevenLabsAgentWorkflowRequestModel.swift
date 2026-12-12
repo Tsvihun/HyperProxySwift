@@ -37,7 +37,9 @@ public struct ElevenLabsAgentWorkflowRequestModel: Codable, Sendable {
     case workflowPhoneNumberNodeModelInput(ElevenLabsWorkflowPhoneNumberNodeModelInput)
     case workflowOverrideAgentNodeModelInput(ElevenLabsWorkflowOverrideAgentNodeModelInput)
     case workflowStandaloneAgentNodeModelInput(ElevenLabsWorkflowStandaloneAgentNodeModelInput)
+    case workflowSayNodeModelInput(ElevenLabsWorkflowSayNodeModelInput)
     case workflowToolNodeModelInput(ElevenLabsWorkflowToolNodeModelInput)
+    case workflowUpdateStateNodeModelInput(ElevenLabsWorkflowUpdateStateNodeModelInput)
     case workflowStartProcedureNodeModelInput(ElevenLabsWorkflowStartProcedureNodeModelInput)
 
     public init(from decoder: any Decoder) throws {
@@ -62,8 +64,16 @@ public struct ElevenLabsAgentWorkflowRequestModel: Codable, Sendable {
         self = .workflowStandaloneAgentNodeModelInput(value)
         return
       }
+      if let value = try? container.decode(ElevenLabsWorkflowSayNodeModelInput.self) {
+        self = .workflowSayNodeModelInput(value)
+        return
+      }
       if let value = try? container.decode(ElevenLabsWorkflowToolNodeModelInput.self) {
         self = .workflowToolNodeModelInput(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsWorkflowUpdateStateNodeModelInput.self) {
+        self = .workflowUpdateStateNodeModelInput(value)
         return
       }
       self = .workflowStartProcedureNodeModelInput(
@@ -83,7 +93,11 @@ public struct ElevenLabsAgentWorkflowRequestModel: Codable, Sendable {
         try container.encode(value)
       case .workflowStandaloneAgentNodeModelInput(let value):
         try container.encode(value)
+      case .workflowSayNodeModelInput(let value):
+        try container.encode(value)
       case .workflowToolNodeModelInput(let value):
+        try container.encode(value)
+      case .workflowUpdateStateNodeModelInput(let value):
         try container.encode(value)
       case .workflowStartProcedureNodeModelInput(let value):
         try container.encode(value)

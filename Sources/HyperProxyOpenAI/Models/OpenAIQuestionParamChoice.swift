@@ -14,12 +14,12 @@ public struct OpenAIQuestionParamChoice: Codable, Sendable {
   public var choices: [OpenAIChoiceOptionParam]
   public var instructions: OpenAIQuestionParamChoice.Instructions
   public var name: String?
-  public var kind: OpenAIQuestionParamChoice.Kind
+  public var kind: OpenAIChoiceKind
 
   public init(
     choices: [OpenAIChoiceOptionParam],
     instructions: OpenAIQuestionParamChoice.Instructions,
-    kind: OpenAIQuestionParamChoice.Kind,
+    kind: OpenAIChoiceKind = .choice,
     name: String? = nil
   ) {
     self.choices = choices
@@ -58,10 +58,6 @@ public struct OpenAIQuestionParamChoice: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case choice = "choice"
   }
 }
 

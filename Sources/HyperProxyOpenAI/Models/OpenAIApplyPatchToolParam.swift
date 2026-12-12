@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIApplyPatchToolParam: Codable, Sendable {
   public var allowedCallers: [OpenAICallableToolAllowedCaller]?
-  public var kind: OpenAIApplyPatchToolParam.Kind
+  public var kind: OpenAIApplyPatchKind
 
   public init(
-    kind: OpenAIApplyPatchToolParam.Kind,
+    kind: OpenAIApplyPatchKind = .applyPatch,
     allowedCallers: [OpenAICallableToolAllowedCaller]? = nil
   ) {
     self.allowedCallers = allowedCallers
@@ -25,9 +25,5 @@ public struct OpenAIApplyPatchToolParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case allowedCallers = "allowed_callers"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case applyPatch = "apply_patch"
   }
 }

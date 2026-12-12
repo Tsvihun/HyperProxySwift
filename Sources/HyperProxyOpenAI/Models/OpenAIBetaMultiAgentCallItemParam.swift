@@ -16,13 +16,13 @@ public struct OpenAIBetaMultiAgentCallItemParam: Codable, Sendable {
   public var arguments: String
   public var callId: String
   public var id: String?
-  public var kind: OpenAIBetaMultiAgentCallItemParam.Kind
+  public var kind: OpenAIMultiAgentCallKind
 
   public init(
     action: OpenAIBetaMultiAgentAction1,
     arguments: String,
     callId: String,
-    kind: OpenAIBetaMultiAgentCallItemParam.Kind,
+    kind: OpenAIMultiAgentCallKind = .multiAgentCall,
     agent: OpenAIBetaAgentTagParam? = nil,
     id: String? = nil
   ) {
@@ -41,9 +41,5 @@ public struct OpenAIBetaMultiAgentCallItemParam: Codable, Sendable {
     case callId = "call_id"
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case multiAgentCall = "multi_agent_call"
   }
 }

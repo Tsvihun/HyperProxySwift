@@ -806,22 +806,6 @@ extension HyperProxyProviderService where Operation == GeminiOperation {
     return try await prepared.decoded(GeminiOperationModel.self)
   }
 
-  public func generativelanguageModelsCountMessageTokens(
-    _ body: GeminiCountMessageTokensRequest,
-    modelsId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> GeminiCountMessageTokensResponse {
-    let call = self.call(.generativelanguageModelsCountMessageTokens)
-      .path("modelsId", modelsId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(GeminiCountMessageTokensResponse.self)
-  }
-
   public func generativelanguageModelsCountTextTokens(
     _ body: GeminiCountTextTokensRequest,
     modelsId: String,
@@ -916,22 +900,6 @@ extension HyperProxyProviderService where Operation == GeminiOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(GeminiGenerateContentResponse.self)
-  }
-
-  public func generativelanguageModelsGenerateMessage(
-    _ body: GeminiGenerateMessageRequest,
-    modelsId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> GeminiGenerateMessageResponse {
-    let call = self.call(.generativelanguageModelsGenerateMessage)
-      .path("modelsId", modelsId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(GeminiGenerateMessageResponse.self)
   }
 
   public func generativelanguageModelsGenerateText(

@@ -14,11 +14,11 @@ public struct OpenAIDecisionInputImage: Codable, Sendable {
   public var detail: OpenAIImageDetailParam?
   public var imageUrl: String
   public var promptCacheBreakpoint: OpenAIDecisionInputImage.PromptCacheBreakpoint?
-  public var kind: OpenAIDecisionInputImage.Kind
+  public var kind: OpenAIInputImageKind
 
   public init(
     imageUrl: String,
-    kind: OpenAIDecisionInputImage.Kind,
+    kind: OpenAIInputImageKind = .inputImage,
     detail: OpenAIImageDetailParam? = nil,
     promptCacheBreakpoint: OpenAIDecisionInputImage.PromptCacheBreakpoint? = nil
   ) {
@@ -35,25 +35,17 @@ public struct OpenAIDecisionInputImage: Codable, Sendable {
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputImage = "input_image"
-  }
-
   public struct PromptCacheBreakpoint: Codable, Sendable {
-    public var mode: OpenAIDecisionInputImage.PromptCacheBreakpoint.Mode
+    public var mode: OpenAIExplicitMode
 
     public init(
-      mode: OpenAIDecisionInputImage.PromptCacheBreakpoint.Mode
+      mode: OpenAIExplicitMode = .explicit
     ) {
       self.mode = mode
     }
 
     enum CodingKeys: String, CodingKey {
       case mode
-    }
-
-    public enum Mode: String, Codable, Hashable, Sendable {
-      case explicit = "explicit"
     }
   }
 }

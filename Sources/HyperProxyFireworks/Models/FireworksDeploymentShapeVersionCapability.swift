@@ -13,4 +13,5 @@ import HyperProxyCore
 public enum FireworksDeploymentShapeVersionCapability: String, Codable, Hashable, Sendable {
   case capabilityUnspecified = "CAPABILITY_UNSPECIFIED"
   case multiLora = "MULTI_LORA"
+  case batchInference = "BATCH_INFERENCE"
 }

@@ -17,6 +17,7 @@ public struct ElevenLabsBuiltInToolsWorkflowOverrideInput: Codable, Sendable {
   public var skipTurn: ElevenLabsSystemToolConfigInput?
   public var transferToAgent: ElevenLabsSystemToolConfigInput?
   public var transferToNumber: ElevenLabsSystemToolConfigInput?
+  public var updateState: ElevenLabsSystemToolConfigInput?
   public var voicemailDetection: ElevenLabsSystemToolConfigInput?
 
   public init(
@@ -26,6 +27,7 @@ public struct ElevenLabsBuiltInToolsWorkflowOverrideInput: Codable, Sendable {
     skipTurn: ElevenLabsSystemToolConfigInput? = nil,
     transferToAgent: ElevenLabsSystemToolConfigInput? = nil,
     transferToNumber: ElevenLabsSystemToolConfigInput? = nil,
+    updateState: ElevenLabsSystemToolConfigInput? = nil,
     voicemailDetection: ElevenLabsSystemToolConfigInput? = nil
   ) {
     self.endCall = endCall
@@ -34,6 +36,7 @@ public struct ElevenLabsBuiltInToolsWorkflowOverrideInput: Codable, Sendable {
     self.skipTurn = skipTurn
     self.transferToAgent = transferToAgent
     self.transferToNumber = transferToNumber
+    self.updateState = updateState
     self.voicemailDetection = voicemailDetection
   }
 
@@ -44,6 +47,7 @@ public struct ElevenLabsBuiltInToolsWorkflowOverrideInput: Codable, Sendable {
     case skipTurn = "skip_turn"
     case transferToAgent = "transfer_to_agent"
     case transferToNumber = "transfer_to_number"
+    case updateState = "update_state"
     case voicemailDetection = "voicemail_detection"
   }
 }

@@ -14,13 +14,13 @@ public struct OpenAIHostedEnvironmentFileResourceInline: Codable, Sendable {
   public var id: String
   public var path: String
   public var sizeBytes: Int64
-  public var kind: OpenAIHostedEnvironmentFileResourceInline.Kind
+  public var kind: OpenAIInlineKind
 
   public init(
     id: String,
     path: String,
     sizeBytes: Int64,
-    kind: OpenAIHostedEnvironmentFileResourceInline.Kind
+    kind: OpenAIInlineKind = .inline
   ) {
     self.id = id
     self.path = path
@@ -33,9 +33,5 @@ public struct OpenAIHostedEnvironmentFileResourceInline: Codable, Sendable {
     case path
     case sizeBytes = "size_bytes"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inline = "inline"
   }
 }

@@ -20,6 +20,7 @@ public struct OpenRouterBYOKKey: Codable, Sendable {
   public var disabled: Bool
   public var id: String
   public var isByokOnly: Bool
+  public var isExclusive: Bool
   public var isFallback: Bool
   public var isRequired: Bool
   public var label: String
@@ -38,6 +39,7 @@ public struct OpenRouterBYOKKey: Codable, Sendable {
     disabled: Bool,
     id: String,
     isByokOnly: Bool,
+    isExclusive: Bool,
     isFallback: Bool,
     isRequired: Bool,
     label: String,
@@ -55,6 +57,7 @@ public struct OpenRouterBYOKKey: Codable, Sendable {
     self.disabled = disabled
     self.id = id
     self.isByokOnly = isByokOnly
+    self.isExclusive = isExclusive
     self.isFallback = isFallback
     self.isRequired = isRequired
     self.label = label
@@ -74,6 +77,7 @@ public struct OpenRouterBYOKKey: Codable, Sendable {
     case disabled
     case id
     case isByokOnly = "is_byok_only"
+    case isExclusive = "is_exclusive"
     case isFallback = "is_fallback"
     case isRequired = "is_required"
     case label

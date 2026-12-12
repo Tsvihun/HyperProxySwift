@@ -33,6 +33,7 @@ public struct AnthropicBetaFallbackRefusalTrigger: Codable, Sendable {
     case frontierLlm = "frontier_llm"
     case reasoningExtraction = "reasoning_extraction"
     case generalHarms = "general_harms"
+    case cryptanalysis = "cryptanalysis"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

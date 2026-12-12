@@ -14,14 +14,14 @@ public struct OpenAIBetaAdditionalTools: Codable, Sendable {
   public var agent: OpenAIBetaAgentTag?
   public var id: String
   public var role: OpenAIBetaMessageRole
-  public var tools: [OpenAIBetaTool]
-  public var kind: OpenAIBetaAdditionalTools.Kind
+  public var tools: [OpenAIBetaReplayTool]
+  public var kind: OpenAIAdditionalToolsKind
 
   public init(
     id: String,
     role: OpenAIBetaMessageRole,
-    tools: [OpenAIBetaTool],
-    kind: OpenAIBetaAdditionalTools.Kind,
+    tools: [OpenAIBetaReplayTool],
+    kind: OpenAIAdditionalToolsKind = .additionalTools,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent
@@ -37,9 +37,5 @@ public struct OpenAIBetaAdditionalTools: Codable, Sendable {
     case role
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case additionalTools = "additional_tools"
   }
 }

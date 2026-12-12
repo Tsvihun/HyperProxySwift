@@ -18,6 +18,7 @@ public struct ElevenLabsGetSpeechHistoryParameters: Codable, Sendable {
   public var search: String?
   public var sortDirection: ElevenLabsGetSpeechHistoryParameters.SortDirection?
   public var source: ElevenLabsGetSpeechHistoryParameters.Source?
+  public var sources: [ElevenLabsGetSpeechHistoryParametersSourcesItem]?
   public var startAfterHistoryItemId: String?
   public var voiceId: String?
   public var xiApiKey: String?
@@ -30,6 +31,7 @@ public struct ElevenLabsGetSpeechHistoryParameters: Codable, Sendable {
     search: String? = nil,
     sortDirection: ElevenLabsGetSpeechHistoryParameters.SortDirection? = nil,
     source: ElevenLabsGetSpeechHistoryParameters.Source? = nil,
+    sources: [ElevenLabsGetSpeechHistoryParametersSourcesItem]? = nil,
     startAfterHistoryItemId: String? = nil,
     voiceId: String? = nil,
     xiApiKey: String? = nil
@@ -41,6 +43,7 @@ public struct ElevenLabsGetSpeechHistoryParameters: Codable, Sendable {
     self.search = search
     self.sortDirection = sortDirection
     self.source = source
+    self.sources = sources
     self.startAfterHistoryItemId = startAfterHistoryItemId
     self.voiceId = voiceId
     self.xiApiKey = xiApiKey
@@ -54,6 +57,7 @@ public struct ElevenLabsGetSpeechHistoryParameters: Codable, Sendable {
     case search
     case sortDirection = "sort_direction"
     case source
+    case sources
     case startAfterHistoryItemId = "start_after_history_item_id"
     case voiceId = "voice_id"
     case xiApiKey = "xi-api-key"

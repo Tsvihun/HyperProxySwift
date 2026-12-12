@@ -126,20 +126,6 @@ extension HyperProxyProviderService where Operation == EachAIOperation {
     return try await prepared.decoded(EachAIAPICreatePredictionResponse.self)
   }
 
-  public func predictionsRun(
-    _ body: EachAIAPICreatePredictionRequest,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> EachAIAPIRunPredictionResponse {
-    let call = self.call(.predictionsRun)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(EachAIAPIRunPredictionResponse.self)
-  }
-
   public func predictionsRetrieve(
     predictionId: String,
     query: [URLQueryItem] = [],

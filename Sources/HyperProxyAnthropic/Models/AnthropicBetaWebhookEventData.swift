@@ -73,6 +73,9 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
     AnthropicBetaWebhookUserProfileProgramStatusUpdatedEventData)
   case betaWebhookExternalKeyFailedEventData(AnthropicBetaWebhookExternalKeyFailedEventData)
   case betaWebhookExternalKeyRecoveredEventData(AnthropicBetaWebhookExternalKeyRecoveredEventData)
+  case betaWebhookExternalStorageFailedEventData(AnthropicBetaWebhookExternalStorageFailedEventData)
+  case betaWebhookExternalStorageRecoveredEventData(
+    AnthropicBetaWebhookExternalStorageRecoveredEventData)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -283,8 +286,16 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       self = .betaWebhookExternalKeyFailedEventData(value)
       return
     }
-    self = .betaWebhookExternalKeyRecoveredEventData(
-      try container.decode(AnthropicBetaWebhookExternalKeyRecoveredEventData.self))
+    if let value = try? container.decode(AnthropicBetaWebhookExternalKeyRecoveredEventData.self) {
+      self = .betaWebhookExternalKeyRecoveredEventData(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicBetaWebhookExternalStorageFailedEventData.self) {
+      self = .betaWebhookExternalStorageFailedEventData(value)
+      return
+    }
+    self = .betaWebhookExternalStorageRecoveredEventData(
+      try container.decode(AnthropicBetaWebhookExternalStorageRecoveredEventData.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -387,6 +398,10 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
     case .betaWebhookExternalKeyFailedEventData(let value):
       try container.encode(value)
     case .betaWebhookExternalKeyRecoveredEventData(let value):
+      try container.encode(value)
+    case .betaWebhookExternalStorageFailedEventData(let value):
+      try container.encode(value)
+    case .betaWebhookExternalStorageRecoveredEventData(let value):
       try container.encode(value)
     }
   }

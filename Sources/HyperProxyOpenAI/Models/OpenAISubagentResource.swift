@@ -20,17 +20,19 @@ public struct OpenAISubagentResource: Codable, Sendable {
   public var parentAgentId: String
   public var sessionId: String
   public var status: OpenAISubagentStatusResource
+  public var usage: OpenAITokenUsageResource?
 
   public init(
     closedAt: Int64,
     id: String,
     instructions: [OpenAIAgentContentResource],
     name: String,
-    object: OpenAISubagentObjectResource,
     openedAt: Int64,
     parentAgentId: String,
     sessionId: String,
-    status: OpenAISubagentStatusResource
+    status: OpenAISubagentStatusResource,
+    object: OpenAISubagentObjectResource = .agentSessionSubagent,
+    usage: OpenAITokenUsageResource? = nil
   ) {
     self.closedAt = closedAt
     self.id = id
@@ -41,6 +43,7 @@ public struct OpenAISubagentResource: Codable, Sendable {
     self.parentAgentId = parentAgentId
     self.sessionId = sessionId
     self.status = status
+    self.usage = usage
   }
 
   enum CodingKeys: String, CodingKey {
@@ -53,5 +56,6 @@ public struct OpenAISubagentResource: Codable, Sendable {
     case parentAgentId = "parent_agent_id"
     case sessionId = "session_id"
     case status
+    case usage
   }
 }

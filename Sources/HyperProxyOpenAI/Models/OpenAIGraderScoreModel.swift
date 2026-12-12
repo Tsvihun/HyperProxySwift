@@ -16,13 +16,13 @@ public struct OpenAIGraderScoreModel: Codable, Sendable {
   public var name: String
   public var range: [Double]?
   public var samplingParams: OpenAIGraderScoreModelSamplingParams?
-  public var kind: OpenAIGraderScoreModelKind
+  public var kind: OpenAIScoreModelKind
 
   public init(
     input: [OpenAIEvalItem],
     model: String,
     name: String,
-    kind: OpenAIGraderScoreModelKind,
+    kind: OpenAIScoreModelKind = .scoreModel,
     range: [Double]? = nil,
     samplingParams: OpenAIGraderScoreModelSamplingParams? = nil
   ) {

@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityWebSearchTool: Codable, Sendable {
+  public var allowedCallers: PerplexityAllowedToolCallers?
   public var filters: PerplexityWebSearchFilters?
   public var maxResults: Int?
   public var maxTokens: Int?
@@ -21,6 +22,7 @@ public struct PerplexityWebSearchTool: Codable, Sendable {
 
   public init(
     kind: PerplexityWebSearchTool.Kind,
+    allowedCallers: PerplexityAllowedToolCallers? = nil,
     filters: PerplexityWebSearchFilters? = nil,
     maxResults: Int? = nil,
     maxTokens: Int? = nil,
@@ -28,6 +30,7 @@ public struct PerplexityWebSearchTool: Codable, Sendable {
     searchType: PerplexityWebSearchTool.SearchType? = nil,
     userLocation: PerplexityToolUserLocation? = nil
   ) {
+    self.allowedCallers = allowedCallers
     self.filters = filters
     self.maxResults = maxResults
     self.maxTokens = maxTokens
@@ -38,6 +41,7 @@ public struct PerplexityWebSearchTool: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowedCallers = "allowed_callers"
     case filters
     case maxResults = "max_results"
     case maxTokens = "max_tokens"

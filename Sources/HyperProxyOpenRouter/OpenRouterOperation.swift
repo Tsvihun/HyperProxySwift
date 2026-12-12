@@ -53,10 +53,72 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case listKeyAssignments = "listKeyAssignments"
   /// `GET api/v1/guardrails/assignments/members`
   case listMemberAssignments = "listMemberAssignments"
+  /// `GET api/v1/guardrails/policies/account`
+  case listAccountPolicies = "listAccountPolicies"
+  /// `POST api/v1/guardrails/policies/account`
+  case createAccountPolicy = "createAccountPolicy"
+  /// `DELETE api/v1/guardrails/policies/account/{id}`
+  case deleteAccountPolicy = "deleteAccountPolicy"
+  /// `PUT api/v1/guardrails/policies/account/{id}`
+  case updateAccountPolicy = "updateAccountPolicy"
   /// `GET api/v1/guardrails/policies/assignments/api-keys/{hash}`
   case getApiKeyPolicyAssignment = "getApiKeyPolicyAssignment"
   /// `PUT api/v1/guardrails/policies/assignments/api-keys/{hash}`
   case changeApiKeyPolicyAssignment = "changeApiKeyPolicyAssignment"
+  /// `GET api/v1/guardrails/policies/assignments/members/{member_id}`
+  case getMemberPolicyAssignment = "getMemberPolicyAssignment"
+  /// `PUT api/v1/guardrails/policies/assignments/members/{member_id}`
+  case changeMemberPolicyAssignment = "changeMemberPolicyAssignment"
+  /// `GET api/v1/guardrails/policies/assignments/scim-groups`
+  case listScimGroupPolicyAssignments = "listScimGroupPolicyAssignments"
+  /// `GET api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}`
+  case getScimGroupPolicyAssignment = "getScimGroupPolicyAssignment"
+  /// `PATCH api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}`
+  case updateScimGroupPolicyAssignment = "updateScimGroupPolicyAssignment"
+  /// `DELETE api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs`
+  case deleteScimGroupPolicyOptOut = "deleteScimGroupPolicyOptOut"
+  /// `GET api/v1/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs`
+  case listScimGroupPolicyOptOuts = "listScimGroupPolicyOptOuts"
+  /// `GET api/v1/guardrails/policies/budget`
+  case listBudgetPolicies = "listBudgetPolicies"
+  /// `POST api/v1/guardrails/policies/budget`
+  case createBudgetPolicy = "createBudgetPolicy"
+  /// `DELETE api/v1/guardrails/policies/budget/{id}`
+  case deleteBudgetPolicy = "deleteBudgetPolicy"
+  /// `GET api/v1/guardrails/policies/budget/{id}`
+  case getBudgetPolicy = "getBudgetPolicy"
+  /// `PUT api/v1/guardrails/policies/budget/{id}`
+  case updateBudgetPolicy = "updateBudgetPolicy"
+  /// `GET api/v1/guardrails/policies/capacity`
+  case listCapacityPolicies = "listCapacityPolicies"
+  /// `POST api/v1/guardrails/policies/capacity`
+  case createCapacityPolicy = "createCapacityPolicy"
+  /// `DELETE api/v1/guardrails/policies/capacity/{id}`
+  case deleteCapacityPolicy = "deleteCapacityPolicy"
+  /// `GET api/v1/guardrails/policies/capacity/{id}`
+  case getCapacityPolicy = "getCapacityPolicy"
+  /// `PUT api/v1/guardrails/policies/capacity/{id}`
+  case updateCapacityPolicy = "updateCapacityPolicy"
+  /// `GET api/v1/guardrails/policies/model-availability`
+  case listModelAvailabilityPolicies = "listModelAvailabilityPolicies"
+  /// `POST api/v1/guardrails/policies/model-availability`
+  case createModelAvailabilityPolicy = "createModelAvailabilityPolicy"
+  /// `DELETE api/v1/guardrails/policies/model-availability/{id}`
+  case deleteModelAvailabilityPolicy = "deleteModelAvailabilityPolicy"
+  /// `GET api/v1/guardrails/policies/model-availability/{id}`
+  case getModelAvailabilityPolicy = "getModelAvailabilityPolicy"
+  /// `PUT api/v1/guardrails/policies/model-availability/{id}`
+  case updateModelAvailabilityPolicy = "updateModelAvailabilityPolicy"
+  /// `GET api/v1/guardrails/policies/moderation`
+  case listModerationPolicies = "listModerationPolicies"
+  /// `POST api/v1/guardrails/policies/moderation`
+  case createModerationPolicy = "createModerationPolicy"
+  /// `DELETE api/v1/guardrails/policies/moderation/{id}`
+  case deleteModerationPolicy = "deleteModerationPolicy"
+  /// `GET api/v1/guardrails/policies/moderation/{id}`
+  case getModerationPolicy = "getModerationPolicy"
+  /// `PUT api/v1/guardrails/policies/moderation/{id}`
+  case updateModerationPolicy = "updateModerationPolicy"
   /// `DELETE api/v1/guardrails/{id}`
   case deleteGuardrail = "deleteGuardrail"
   /// `GET api/v1/guardrails/{id}`
@@ -131,6 +193,14 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case getPrivateProvider = "getPrivateProvider"
   /// `PATCH api/v1/private-providers/{slug}`
   case updatePrivateProvider = "updatePrivateProvider"
+  /// `GET api/v1/routing/provider-configs`
+  case listProviderRoutingConfigs = "listProviderRoutingConfigs"
+  /// `DELETE api/v1/routing/provider-configs/{workspace_id}`
+  case deleteProviderRoutingConfig = "deleteProviderRoutingConfig"
+  /// `GET api/v1/routing/provider-configs/{workspace_id}`
+  case getProviderRoutingConfig = "getProviderRoutingConfig"
+  /// `PATCH api/v1/routing/provider-configs/{workspace_id}`
+  case updateProviderRoutingConfig = "updateProviderRoutingConfig"
   /// `GET api/v1/scim/group-mappings`
   case listScimGroupMappings = "listScimGroupMappings"
   /// `POST api/v1/scim/group-mappings`
@@ -143,6 +213,12 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case updateScimGroupMapping = "updateScimGroupMapping"
   /// `GET api/v1/scim/groups`
   case listScimGroups = "listScimGroups"
+  /// `GET api/v1/scim/organization-role-mappings`
+  case listScimOrganizationRoleMappings = "listScimOrganizationRoleMappings"
+  /// `POST api/v1/scim/organization-role-mappings`
+  case createScimOrganizationRoleMapping = "createScimOrganizationRoleMapping"
+  /// `DELETE api/v1/scim/organization-role-mappings/{id}`
+  case deleteScimOrganizationRoleMapping = "deleteScimOrganizationRoleMapping"
   /// `POST api/v1/scim/sync-jobs`
   case createScimSyncJob = "createScimSyncJob"
   /// `GET api/v1/scim/sync-jobs/{id}`
@@ -179,12 +255,20 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case listEndpointsZdr = "listEndpointsZdr"
   /// `POST api/v1/audio/speech`
   case createAudioSpeech = "createAudioSpeech"
+  /// `POST api/v1/audio/speech/jobs`
+  case createAudioSpeechJobs = "createAudioSpeechJobs"
+  /// `GET api/v1/audio/speech/jobs/{jobId}`
+  case listAudioSpeechJobs = "listAudioSpeechJobs"
   /// `GET api/v1/audio/speech/models`
   case listSpeechModels = "listSpeechModels"
   /// `GET api/v1/audio/speech/models/{author}/{slug}`
   case getSpeechModel = "getSpeechModel"
   /// `POST api/v1/audio/transcriptions`
   case createAudioTranscriptions = "createAudioTranscriptions"
+  /// `GET api/v1/audio/transcriptions/models`
+  case listTranscriptionModels = "listTranscriptionModels"
+  /// `GET api/v1/audio/transcriptions/models/{author}/{slug}`
+  case getTranscriptionModel = "getTranscriptionModel"
   /// `POST api/v1/auth/keys`
   case exchangeAuthCodeForAPIKey = "exchangeAuthCodeForAPIKey"
   /// `POST api/v1/auth/keys/code`
@@ -197,6 +281,10 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case deleteBatch = "deleteBatch"
   /// `GET api/v1/batches/{id}`
   case getBatches = "getBatches"
+  /// `POST api/v1/batches/{id}/cancel`
+  case cancelBatch = "cancelBatch"
+  /// `GET api/v1/batches/{id}/results`
+  case getBatchResults = "getBatchResults"
   /// `GET api/v1/benchmarks`
   case getBenchmarks = "getBenchmarks"
   /// `POST api/v1/chat/completions`
@@ -249,50 +337,12 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case generationRetrieve = "generation.retrieve"
   /// `GET api/v1/generation/content`
   case listGenerationContent = "listGenerationContent"
-  /// `GET api/v1/guardrails/policies/account`
-  case listAccountPolicies = "listAccountPolicies"
-  /// `POST api/v1/guardrails/policies/account`
-  case createAccountPolicy = "createAccountPolicy"
-  /// `DELETE api/v1/guardrails/policies/account/{id}`
-  case deleteAccountPolicy = "deleteAccountPolicy"
-  /// `PUT api/v1/guardrails/policies/account/{id}`
-  case updateAccountPolicy = "updateAccountPolicy"
-  /// `GET api/v1/guardrails/policies/assignments/members/{member_id}`
-  case getMemberPolicyAssignment = "getMemberPolicyAssignment"
-  /// `PUT api/v1/guardrails/policies/assignments/members/{member_id}`
-  case changeMemberPolicyAssignment = "changeMemberPolicyAssignment"
-  /// `GET api/v1/guardrails/policies/budget`
-  case listBudgetPolicies = "listBudgetPolicies"
-  /// `POST api/v1/guardrails/policies/budget`
-  case createBudgetPolicy = "createBudgetPolicy"
-  /// `DELETE api/v1/guardrails/policies/budget/{id}`
-  case deleteBudgetPolicy = "deleteBudgetPolicy"
-  /// `GET api/v1/guardrails/policies/budget/{id}`
-  case getBudgetPolicy = "getBudgetPolicy"
-  /// `PUT api/v1/guardrails/policies/budget/{id}`
-  case updateBudgetPolicy = "updateBudgetPolicy"
-  /// `GET api/v1/guardrails/policies/model-availability`
-  case listModelAvailabilityPolicies = "listModelAvailabilityPolicies"
-  /// `POST api/v1/guardrails/policies/model-availability`
-  case createModelAvailabilityPolicy = "createModelAvailabilityPolicy"
-  /// `DELETE api/v1/guardrails/policies/model-availability/{id}`
-  case deleteModelAvailabilityPolicy = "deleteModelAvailabilityPolicy"
-  /// `GET api/v1/guardrails/policies/model-availability/{id}`
-  case getModelAvailabilityPolicy = "getModelAvailabilityPolicy"
-  /// `PUT api/v1/guardrails/policies/model-availability/{id}`
-  case updateModelAvailabilityPolicy = "updateModelAvailabilityPolicy"
-  /// `GET api/v1/guardrails/policies/moderation`
-  case listModerationPolicies = "listModerationPolicies"
-  /// `POST api/v1/guardrails/policies/moderation`
-  case createModerationPolicy = "createModerationPolicy"
-  /// `DELETE api/v1/guardrails/policies/moderation/{id}`
-  case deleteModerationPolicy = "deleteModerationPolicy"
-  /// `GET api/v1/guardrails/policies/moderation/{id}`
-  case getModerationPolicy = "getModerationPolicy"
-  /// `PUT api/v1/guardrails/policies/moderation/{id}`
-  case updateModerationPolicy = "updateModerationPolicy"
   /// `POST api/v1/images`
   case createImages = "createImages"
+  /// `POST api/v1/images/jobs`
+  case createImagesJobs = "createImagesJobs"
+  /// `GET api/v1/images/jobs/{jobId}`
+  case listImagesJobs = "listImagesJobs"
   /// `GET api/v1/images/models`
   case listImageModels = "listImageModels"
   /// `GET api/v1/images/models/{author}/{slug}/endpoints`
@@ -337,6 +387,8 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case listProviders = "listProviders"
   /// `POST api/v1/rerank`
   case createRerank = "createRerank"
+  /// `GET api/v1/rerank/models`
+  case listRerankModels = "listRerankModels"
   /// `POST api/v1/responses`
   case responsesCreate = "responses.create"
   /// `POST api/v1/systemone`

@@ -14,13 +14,13 @@ public struct OpenAIHostedSkillParamInline: Codable, Sendable {
   public var description: String
   public var name: String
   public var source: OpenAIInlineCapabilitySourceParam
-  public var kind: OpenAIHostedSkillParamInline.Kind
+  public var kind: OpenAIInlineKind
 
   public init(
     description: String,
     name: String,
     source: OpenAIInlineCapabilitySourceParam,
-    kind: OpenAIHostedSkillParamInline.Kind
+    kind: OpenAIInlineKind = .inline
   ) {
     self.description = description
     self.name = name
@@ -33,9 +33,5 @@ public struct OpenAIHostedSkillParamInline: Codable, Sendable {
     case name
     case source
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inline = "inline"
   }
 }

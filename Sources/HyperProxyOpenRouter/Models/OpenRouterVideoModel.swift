@@ -15,18 +15,24 @@ public struct OpenRouterVideoModel: Codable, Sendable {
   public var canonicalSlug: String
   public var created: Int
   public var creativity: [Int]
+  public var defaultResolution: OpenRouterVideoModel.DefaultResolution?
   public var description: String?
   public var generateAudio: Bool
   public var huggingFaceId: String?
   public var id: String
+  public var inputModalities: [OpenRouterModelInputModalityV2]?
   public var name: String
+  public var outputModalities: [OpenRouterModelOutputModalityV2]?
   public var pricingSkus: [String: String]?
+  public var requiredInputModalities: [OpenRouterVideoModel.RequiredInputModalitiesElement]
   public var seed: Bool
   public var supportedAspectRatios: [OpenRouterVideoModel.SupportedAspectRatiosElement]
   public var supportedDurations: [Int]
   public var supportedFrameImages: [OpenRouterVideoModel.SupportedFrameImagesElement]
+  public var supportedQualities: [OpenRouterVideoModel.SupportedQualitiesElement]
   public var supportedResolutions: [OpenRouterVideoModel.SupportedResolutionsElement]
   public var supportedSizes: [OpenRouterVideoModel.SupportedSizesElement]
+  public var supportedTasks: [OpenRouterVideoModel.SupportedTasksElement]
   public var upscaleFactor: OpenRouterVideoModel.UpscaleFactor?
 
   public init(
@@ -37,33 +43,45 @@ public struct OpenRouterVideoModel: Codable, Sendable {
     generateAudio: Bool,
     id: String,
     name: String,
+    requiredInputModalities: [OpenRouterVideoModel.RequiredInputModalitiesElement],
     seed: Bool,
     supportedAspectRatios: [OpenRouterVideoModel.SupportedAspectRatiosElement],
     supportedDurations: [Int],
     supportedFrameImages: [OpenRouterVideoModel.SupportedFrameImagesElement],
+    supportedQualities: [OpenRouterVideoModel.SupportedQualitiesElement],
     supportedResolutions: [OpenRouterVideoModel.SupportedResolutionsElement],
     supportedSizes: [OpenRouterVideoModel.SupportedSizesElement],
+    supportedTasks: [OpenRouterVideoModel.SupportedTasksElement],
     upscaleFactor: OpenRouterVideoModel.UpscaleFactor?,
+    defaultResolution: OpenRouterVideoModel.DefaultResolution? = nil,
     description: String? = nil,
     huggingFaceId: String? = nil,
+    inputModalities: [OpenRouterModelInputModalityV2]? = nil,
+    outputModalities: [OpenRouterModelOutputModalityV2]? = nil,
     pricingSkus: [String: String]? = nil
   ) {
     self.allowedPassthroughParameters = allowedPassthroughParameters
     self.canonicalSlug = canonicalSlug
     self.created = created
     self.creativity = creativity
+    self.defaultResolution = defaultResolution
     self.description = description
     self.generateAudio = generateAudio
     self.huggingFaceId = huggingFaceId
     self.id = id
+    self.inputModalities = inputModalities
     self.name = name
+    self.outputModalities = outputModalities
     self.pricingSkus = pricingSkus
+    self.requiredInputModalities = requiredInputModalities
     self.seed = seed
     self.supportedAspectRatios = supportedAspectRatios
     self.supportedDurations = supportedDurations
     self.supportedFrameImages = supportedFrameImages
+    self.supportedQualities = supportedQualities
     self.supportedResolutions = supportedResolutions
     self.supportedSizes = supportedSizes
+    self.supportedTasks = supportedTasks
     self.upscaleFactor = upscaleFactor
   }
 
@@ -72,19 +90,43 @@ public struct OpenRouterVideoModel: Codable, Sendable {
     case canonicalSlug = "canonical_slug"
     case created
     case creativity
+    case defaultResolution = "default_resolution"
     case description
     case generateAudio = "generate_audio"
     case huggingFaceId = "hugging_face_id"
     case id
+    case inputModalities = "input_modalities"
     case name
+    case outputModalities = "output_modalities"
     case pricingSkus = "pricing_skus"
+    case requiredInputModalities = "required_input_modalities"
     case seed
     case supportedAspectRatios = "supported_aspect_ratios"
     case supportedDurations = "supported_durations"
     case supportedFrameImages = "supported_frame_images"
+    case supportedQualities = "supported_qualities"
     case supportedResolutions = "supported_resolutions"
     case supportedSizes = "supported_sizes"
+    case supportedTasks = "supported_tasks"
     case upscaleFactor = "upscale_factor"
+  }
+
+  public enum DefaultResolution: String, Codable, Hashable, Sendable {
+    case value360p = "360p"
+    case value480p = "480p"
+    case value720p = "720p"
+    case value768p = "768p"
+    case value1080p = "1080p"
+    case value1k = "1K"
+    case value2k = "2K"
+    case value4k = "4K"
+  }
+
+  public enum RequiredInputModalitiesElement: String, Codable, Hashable, Sendable {
+    case text = "text"
+    case image = "image"
+    case audio = "audio"
+    case video = "video"
   }
 
   public enum SupportedAspectRatiosElement: String, Codable, Hashable, Sendable {
@@ -104,6 +146,11 @@ public struct OpenRouterVideoModel: Codable, Sendable {
   public enum SupportedFrameImagesElement: String, Codable, Hashable, Sendable {
     case firstFrame = "first_frame"
     case lastFrame = "last_frame"
+  }
+
+  public enum SupportedQualitiesElement: String, Codable, Hashable, Sendable {
+    case low = "low"
+    case high = "high"
   }
 
   public enum SupportedResolutionsElement: String, Codable, Hashable, Sendable {
@@ -205,6 +252,12 @@ public struct OpenRouterVideoModel: Codable, Sendable {
     case value4320x2160 = "4320x2160"
     case value5040x2160 = "5040x2160"
     case value5400x2160 = "5400x2160"
+  }
+
+  public enum SupportedTasksElement: String, Codable, Hashable, Sendable {
+    case generate = "generate"
+    case edit = "edit"
+    case extend = "extend"
   }
 
   public struct UpscaleFactor: Codable, Sendable {

@@ -29,7 +29,8 @@ public struct OpenAISessionEventAgentSessionTurnReasoningSummaryPartAdded: Codab
     sessionId: String,
     summaryIndex: Int64,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnReasoningSummaryPartAdded.Kind,
+    kind: OpenAISessionEventAgentSessionTurnReasoningSummaryPartAdded.Kind =
+      .agentSessionTurnReasoningSummaryPartAdded,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId
@@ -55,9 +56,7 @@ public struct OpenAISessionEventAgentSessionTurnReasoningSummaryPartAdded: Codab
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionTurnReasoningSummaryPartAdded =
       "agent.session.turn.reasoning_summary_part.added"
   }

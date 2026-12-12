@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public enum OpenAICreateSessionInputParam: Codable, Sendable {
   case string(String)
-  case inputMessageParamArray([OpenAIInputMessageParam])
+  case createSessionItemParamArray([OpenAICreateSessionItemParam])
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,7 +20,7 @@ public enum OpenAICreateSessionInputParam: Codable, Sendable {
       self = .string(value)
       return
     }
-    self = .inputMessageParamArray(try container.decode([OpenAIInputMessageParam].self))
+    self = .createSessionItemParamArray(try container.decode([OpenAICreateSessionItemParam].self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -28,7 +28,7 @@ public enum OpenAICreateSessionInputParam: Codable, Sendable {
     switch self {
     case .string(let value):
       try container.encode(value)
-    case .inputMessageParamArray(let value):
+    case .createSessionItemParamArray(let value):
       try container.encode(value)
     }
   }
@@ -41,7 +41,7 @@ extension OpenAICreateSessionInputParam: ExpressibleByStringLiteral {
 }
 
 extension OpenAICreateSessionInputParam: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: OpenAIInputMessageParam...) {
-    self = .inputMessageParamArray(elements)
+  public init(arrayLiteral elements: OpenAICreateSessionItemParam...) {
+    self = .createSessionItemParamArray(elements)
   }
 }

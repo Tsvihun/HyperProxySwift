@@ -65,5 +65,6 @@ public struct OpenAIUsageCostsParameters: Codable, Sendable {
     case lineItem = "line_item"
     case apiKeyId = "api_key_id"
     case apiSource = "api_source"
+    case completionWindow = "completion_window"
   }
 }

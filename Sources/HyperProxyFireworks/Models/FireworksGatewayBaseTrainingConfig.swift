@@ -25,8 +25,11 @@ public struct FireworksGatewayBaseTrainingConfig: Codable, Sendable {
   public var loraTargetModules: [String]?
   public var lrScheduler: FireworksGatewayLearningRateScheduler?
   public var maxContextLength: Int?
+  public var optimizer: String?
   public var optimizerWeightDecay: Double?
   public var outputModel: String?
+  public var projectionHeadDim: Int?
+  public var samplerCheckpointSaveIntervalSteps: Int?
   public var trainerShardingScheme: FireworksGatewayTrainerShardingScheme?
   public var warmStartFrom: String?
 
@@ -45,8 +48,11 @@ public struct FireworksGatewayBaseTrainingConfig: Codable, Sendable {
     loraTargetModules: [String]? = nil,
     lrScheduler: FireworksGatewayLearningRateScheduler? = nil,
     maxContextLength: Int? = nil,
+    optimizer: String? = nil,
     optimizerWeightDecay: Double? = nil,
     outputModel: String? = nil,
+    projectionHeadDim: Int? = nil,
+    samplerCheckpointSaveIntervalSteps: Int? = nil,
     trainerShardingScheme: FireworksGatewayTrainerShardingScheme? = nil,
     warmStartFrom: String? = nil
   ) {
@@ -64,8 +70,11 @@ public struct FireworksGatewayBaseTrainingConfig: Codable, Sendable {
     self.loraTargetModules = loraTargetModules
     self.lrScheduler = lrScheduler
     self.maxContextLength = maxContextLength
+    self.optimizer = optimizer
     self.optimizerWeightDecay = optimizerWeightDecay
     self.outputModel = outputModel
+    self.projectionHeadDim = projectionHeadDim
+    self.samplerCheckpointSaveIntervalSteps = samplerCheckpointSaveIntervalSteps
     self.trainerShardingScheme = trainerShardingScheme
     self.warmStartFrom = warmStartFrom
   }
@@ -85,8 +94,11 @@ public struct FireworksGatewayBaseTrainingConfig: Codable, Sendable {
     case loraTargetModules
     case lrScheduler
     case maxContextLength
+    case optimizer
     case optimizerWeightDecay
     case outputModel
+    case projectionHeadDim
+    case samplerCheckpointSaveIntervalSteps
     case trainerShardingScheme
     case warmStartFrom
   }

@@ -14,10 +14,10 @@ public struct OpenAIBetaToolSearchToolParam: Codable, Sendable {
   public var description: String?
   public var execution: OpenAIBetaToolSearchExecutionType?
   public var parameters: OpenAIBetaEmptyModelParam?
-  public var kind: OpenAIBetaToolSearchToolParam.Kind
+  public var kind: OpenAIToolSearchKind
 
   public init(
-    kind: OpenAIBetaToolSearchToolParam.Kind,
+    kind: OpenAIToolSearchKind = .toolSearch,
     description: String? = nil,
     execution: OpenAIBetaToolSearchExecutionType? = nil,
     parameters: OpenAIBetaEmptyModelParam? = nil
@@ -33,9 +33,5 @@ public struct OpenAIBetaToolSearchToolParam: Codable, Sendable {
     case execution
     case parameters
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case toolSearch = "tool_search"
   }
 }

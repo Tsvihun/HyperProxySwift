@@ -20,7 +20,7 @@ public struct OpenAIGraderMulti: Codable, Sendable {
     calculateOutput: String,
     graders: [String: OpenAIGraderMulti.GradersValue],
     name: String,
-    kind: OpenAIGraderMulti.Kind
+    kind: OpenAIGraderMulti.Kind = .multi
   ) {
     self.calculateOutput = calculateOutput
     self.graders = graders

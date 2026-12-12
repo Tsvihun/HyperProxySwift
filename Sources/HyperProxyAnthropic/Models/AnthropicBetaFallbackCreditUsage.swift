@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaFallbackCreditUsage: Codable, Sendable {
-  public var status: AnthropicBetaStatus
+  public var status: AnthropicBetaFallbackCreditUsageStatus
 
   public init(
-    status: AnthropicBetaStatus
+    status: AnthropicBetaFallbackCreditUsageStatus
   ) {
     self.status = status
   }

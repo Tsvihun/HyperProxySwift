@@ -18,6 +18,7 @@ public struct OpenRouterCreateBYOKKeyRequest: Codable, Sendable {
   public var declaredZdr: Bool?
   public var disabled: Bool?
   public var isByokOnly: Bool?
+  public var isExclusive: Bool?
   public var isFallback: Bool?
   public var isRequired: Bool?
   public var key: String
@@ -35,6 +36,7 @@ public struct OpenRouterCreateBYOKKeyRequest: Codable, Sendable {
     declaredZdr: Bool? = nil,
     disabled: Bool? = nil,
     isByokOnly: Bool? = nil,
+    isExclusive: Bool? = nil,
     isFallback: Bool? = nil,
     isRequired: Bool? = nil,
     name: String? = nil,
@@ -47,6 +49,7 @@ public struct OpenRouterCreateBYOKKeyRequest: Codable, Sendable {
     self.declaredZdr = declaredZdr
     self.disabled = disabled
     self.isByokOnly = isByokOnly
+    self.isExclusive = isExclusive
     self.isFallback = isFallback
     self.isRequired = isRequired
     self.key = key
@@ -63,6 +66,7 @@ public struct OpenRouterCreateBYOKKeyRequest: Codable, Sendable {
     case declaredZdr = "declared_zdr"
     case disabled
     case isByokOnly = "is_byok_only"
+    case isExclusive = "is_exclusive"
     case isFallback = "is_fallback"
     case isRequired = "is_required"
     case key

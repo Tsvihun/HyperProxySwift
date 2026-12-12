@@ -11,19 +11,23 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAICreateConversationBody: Codable, Sendable {
-  public var items: [OpenAIInputItem]?
+  public var items: [OpenAIConversationInputItem]?
   public var metadata: OpenAIMetadata?
+  public var safetyIdentifier: String?
 
   public init(
-    items: [OpenAIInputItem]? = nil,
-    metadata: OpenAIMetadata? = nil
+    items: [OpenAIConversationInputItem]? = nil,
+    metadata: OpenAIMetadata? = nil,
+    safetyIdentifier: String? = nil
   ) {
     self.items = items
     self.metadata = metadata
+    self.safetyIdentifier = safetyIdentifier
   }
 
   enum CodingKeys: String, CodingKey {
     case items
     case metadata
+    case safetyIdentifier = "safety_identifier"
   }
 }

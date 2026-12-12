@@ -33,8 +33,6 @@ public enum EachAIOperation: String, HyperProxyCatalogOperation {
   case getModelBySlug = "getModelBySlug"
   /// `POST v1/prediction`
   case predictionsCreate = "predictions.create"
-  /// `POST v1/prediction/run`
-  case predictionsRun = "predictions.run"
   /// `POST v1/prediction/{id}/cancel`
   case predictionsCancel = "predictions.cancel"
   /// `GET v1/prediction/{prediction_id}`

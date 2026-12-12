@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIBetaContent: Codable, Sendable {
-  case betaInputContent(OpenAIBetaInputContent)
+  case betaReturnedInputContent(OpenAIBetaReturnedInputContent)
   case betaOutputContent(OpenAIBetaOutputContent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(OpenAIBetaInputContent.self) {
-      self = .betaInputContent(value)
+    if let value = try? container.decode(OpenAIBetaReturnedInputContent.self) {
+      self = .betaReturnedInputContent(value)
       return
     }
     self = .betaOutputContent(try container.decode(OpenAIBetaOutputContent.self))
@@ -26,7 +26,7 @@ public enum OpenAIBetaContent: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaInputContent(let value):
+    case .betaReturnedInputContent(let value):
       try container.encode(value)
     case .betaOutputContent(let value):
       try container.encode(value)

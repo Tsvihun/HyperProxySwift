@@ -53,6 +53,14 @@ extension HyperProxyProviderService where Operation == BFLOperation {
   public var flux3ImageKleinV1Flux3ImageKleinPost: HyperProxyProviderCall<BFLOperation> {
     self.call(.flux3ImageKleinV1Flux3ImageKleinPost)
   }
+  /// `POST v1/flux-3.1-image`
+  public var flux31ImageV1Flux31ImagePost: HyperProxyProviderCall<BFLOperation> {
+    self.call(.flux31ImageV1Flux31ImagePost)
+  }
+  /// `POST v1/flux-3.1-video`
+  public var flux31VideoV1Flux31VideoPost: HyperProxyProviderCall<BFLOperation> {
+    self.call(.flux31VideoV1Flux31VideoPost)
+  }
   /// `POST v1/flux-dev`
   public var imagesFlux1Dev: HyperProxyProviderCall<BFLOperation> {
     self.call(.imagesFlux1Dev)

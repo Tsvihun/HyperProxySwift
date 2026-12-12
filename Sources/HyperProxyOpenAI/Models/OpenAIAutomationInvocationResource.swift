@@ -27,12 +27,12 @@ public struct OpenAIAutomationInvocationResource: Codable, Sendable {
     createdAt: Int64,
     error: OpenAIAutomationInvocationErrorResource?,
     id: String,
-    object: OpenAIAutomationInvocationResource.Object,
     scheduledAt: Int64,
     sessionId: String,
-    skipReason: OpenAIAutomationInvocationResource.SkipReason?,
     source: OpenAIAutomationInvocationSourceResource,
-    status: OpenAIAutomationInvocationStatusResource
+    status: OpenAIAutomationInvocationStatusResource,
+    object: OpenAIAutomationInvocationResource.Object = .agentAutomationInvocation,
+    skipReason: OpenAIAutomationInvocationResource.SkipReason? = .pendingDelivery
   ) {
     self.automationId = automationId
     self.createdAt = createdAt

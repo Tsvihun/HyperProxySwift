@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct FireworksGatewayAccountRateLimit: Codable, Sendable {
   public var deployment: String
   public var effectiveLimit: Double
-  public var metric: FireworksAccountRateLimitMetric
+  public var metric: FireworksGatewayAccountRateLimitMetric
 
   public init(
     deployment: String,
     effectiveLimit: Double,
-    metric: FireworksAccountRateLimitMetric
+    metric: FireworksGatewayAccountRateLimitMetric
   ) {
     self.deployment = deployment
     self.effectiveLimit = effectiveLimit

@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct TogetherDEModelConfig: Codable, Sendable {
   public var certifications: [TogetherDECertification]
+  public var channels: [TogetherDEModelConfig.ChannelsElement]?
   public var draftModel: String?
   public var id: String
   public var projectId: String
@@ -26,9 +27,11 @@ public struct TogetherDEModelConfig: Codable, Sendable {
     referenceModel: String,
     referenceModelId: String,
     selectors: [TogetherDESelector],
+    channels: [TogetherDEModelConfig.ChannelsElement]? = nil,
     draftModel: String? = nil
   ) {
     self.certifications = certifications
+    self.channels = channels
     self.draftModel = draftModel
     self.id = id
     self.projectId = projectId
@@ -39,11 +42,17 @@ public struct TogetherDEModelConfig: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case certifications
+    case channels
     case draftModel
     case id
     case projectId
     case referenceModel
     case referenceModelId
     case selectors
+  }
+
+  public enum ChannelsElement: String, Codable, Hashable, Sendable {
+    case configChannelStable = "CONFIG_CHANNEL_STABLE"
+    case configChannelRc = "CONFIG_CHANNEL_RC"
   }
 }

@@ -25,8 +25,8 @@ public struct OpenAIEval: Codable, Sendable {
     id: String,
     metadata: OpenAIMetadata?,
     name: String,
-    object: OpenAIEval.Object,
-    testingCriteria: [OpenAIEval.TestingCriteriaElement]
+    testingCriteria: [OpenAIEval.TestingCriteriaElement],
+    object: OpenAIEval.Object = .eval
   ) {
     self.createdAt = createdAt
     self.dataSourceConfig = dataSourceConfig

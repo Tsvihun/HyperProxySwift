@@ -16,6 +16,26 @@ import Foundation
 public struct AnthropicAdminCalls: Sendable {
   let service: AnthropicService
 
+  /// `GET v1/compliance/review/cases`
+  public var betaComplianceReviewCasesList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaComplianceReviewCasesList)
+  }
+  /// `GET v1/compliance/review/cases/{case_id}`
+  public var betaComplianceReviewCasesRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaComplianceReviewCasesRetrieve)
+  }
+  /// `POST v1/compliance/review/cases/{case_id}/respond`
+  public var betaComplianceReviewCasesRespond: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaComplianceReviewCasesRespond)
+  }
+  /// `GET v1/compliance/review/items/{item_id}`
+  public var betaComplianceReviewItemsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaComplianceReviewItemsRetrieve)
+  }
+  /// `GET v1/compliance/review/notices`
+  public var betaComplianceReviewNoticesList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaComplianceReviewNoticesList)
+  }
   /// `GET v1/organizations/analytics/apps/chat/projects`
   public var organizationAnalyticsAppsChatProjectsList: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationAnalyticsAppsChatProjectsList)
@@ -39,6 +59,10 @@ public struct AnthropicAdminCalls: Sendable {
   /// `GET v1/organizations/analytics/plugins`
   public var organizationAnalyticsPluginsList: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationAnalyticsPluginsList)
+  }
+  /// `GET v1/organizations/analytics/projects`
+  public var betaOrganizationAnalyticsProjectsList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationAnalyticsProjectsList)
   }
   /// `GET v1/organizations/analytics/skills`
   public var organizationAnalyticsSkillsList: HyperProxyProviderCall<AnthropicOperation> {
@@ -82,6 +106,35 @@ public struct AnthropicAdminCalls: Sendable {
   /// `POST v1/organizations/api_keys/{api_key_id}`
   public var organizationApiKeysUpdate: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationApiKeysUpdate)
+  }
+  /// `GET v1/organizations/apps/project_tag_keys`
+  public var betaOrganizationAppsProjectTagKeysList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationAppsProjectTagKeysList)
+  }
+  /// `GET v1/organizations/apps/project_tag_keys/{project_tag_key_id}`
+  public var betaOrganizationAppsProjectTagKeysRetrieve: HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationAppsProjectTagKeysRetrieve)
+  }
+  /// `GET v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values`
+  public var betaOrganizationAppsProjectTagKeysValuesList:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationAppsProjectTagKeysValuesList)
+  }
+  /// `POST v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values`
+  public var betaOrganizationAppsProjectTagKeysValuesCreate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationAppsProjectTagKeysValuesCreate)
+  }
+  /// `GET v1/organizations/apps/projects/{claude_project_id}/tags`
+  public var betaOrganizationAppsProjectsTagsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationAppsProjectsTagsRetrieve)
+  }
+  /// `POST v1/organizations/apps/projects/{claude_project_id}/tags`
+  public var betaOrganizationAppsProjectsTagsUpdate: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationAppsProjectsTagsUpdate)
   }
   /// `GET v1/organizations/claude_code/managed_settings/configuration`
   public var betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve:
@@ -142,6 +195,30 @@ public struct AnthropicAdminCalls: Sendable {
   /// `POST v1/organizations/claude_tag/bundles/{bundle_id}`
   public var betaOrganizationClaudeTagBundlesUpdate: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.betaOrganizationClaudeTagBundlesUpdate)
+  }
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+  public var betaOrganizationClaudeTagBundlesPluginsRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeTagBundlesPluginsRetrieve)
+  }
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+  public var betaOrganizationClaudeTagBundlesPluginsUpdate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeTagBundlesPluginsUpdate)
+  }
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+  public var betaOrganizationClaudeTagBundlesRepositoriesRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeTagBundlesRepositoriesRetrieve)
+  }
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+  public var betaOrganizationClaudeTagBundlesRepositoriesUpdate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationClaudeTagBundlesRepositoriesUpdate)
   }
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/targets`
   public var betaOrganizationClaudeTagBundlesTargetsList: HyperProxyProviderCall<AnthropicOperation>
@@ -221,6 +298,61 @@ public struct AnthropicAdminCalls: Sendable {
   public var organizationComplianceSettingsUpdate: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationComplianceSettingsUpdate)
   }
+  /// `GET v1/organizations/connector_request_blocks`
+  public var betaOrganizationConnectorRequestBlocksList: HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationConnectorRequestBlocksList)
+  }
+  /// `DELETE v1/organizations/connector_request_blocks/{directory_connector_id}`
+  public var betaOrganizationConnectorRequestBlocksDelete:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationConnectorRequestBlocksDelete)
+  }
+  /// `GET v1/organizations/connector_request_blocks/{directory_connector_id}`
+  public var betaOrganizationConnectorRequestBlocksRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationConnectorRequestBlocksRetrieve)
+  }
+  /// `POST v1/organizations/connector_request_blocks/{directory_connector_id}`
+  public var betaOrganizationConnectorRequestBlocksSet: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorRequestBlocksSet)
+  }
+  /// `GET v1/organizations/connector_requests`
+  public var betaOrganizationConnectorRequestsList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorRequestsList)
+  }
+  /// `GET v1/organizations/connector_requests/{directory_connector_id}`
+  public var betaOrganizationConnectorRequestsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorRequestsRetrieve)
+  }
+  /// `POST v1/organizations/connector_requests/{directory_connector_id}/approve`
+  public var betaOrganizationConnectorRequestsApprove: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorRequestsApprove)
+  }
+  /// `POST v1/organizations/connector_requests/{directory_connector_id}/deny`
+  public var betaOrganizationConnectorRequestsDeny: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorRequestsDeny)
+  }
+  /// `GET v1/organizations/connector_requests/{directory_connector_id}/requesters`
+  public var betaOrganizationConnectorRequestsRequestersList:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationConnectorRequestsRequestersList)
+  }
+  /// `GET v1/organizations/connectors`
+  public var betaOrganizationConnectorsList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorsList)
+  }
+  /// `GET v1/organizations/connectors/{connector_id}`
+  public var betaOrganizationConnectorsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorsRetrieve)
+  }
+  /// `GET v1/organizations/connectors/{connector_id}/rbac_roles`
+  public var betaOrganizationConnectorsRbacRolesList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationConnectorsRbacRolesList)
+  }
   /// `GET v1/organizations/cost_report`
   public var betaGetCostReport: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.betaGetCostReport)
@@ -248,6 +380,30 @@ public struct AnthropicAdminCalls: Sendable {
   /// `POST v1/organizations/external_keys/{external_key_id}/validate`
   public var organizationExternalKeysValidate: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationExternalKeysValidate)
+  }
+  /// `GET v1/organizations/external_storage`
+  public var betaOrganizationExternalStorageList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationExternalStorageList)
+  }
+  /// `POST v1/organizations/external_storage`
+  public var betaOrganizationExternalStorageCreate: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationExternalStorageCreate)
+  }
+  /// `DELETE v1/organizations/external_storage/{external_storage_id}`
+  public var betaOrganizationExternalStorageDelete: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationExternalStorageDelete)
+  }
+  /// `GET v1/organizations/external_storage/{external_storage_id}`
+  public var betaOrganizationExternalStorageRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationExternalStorageRetrieve)
+  }
+  /// `POST v1/organizations/external_storage/{external_storage_id}`
+  public var betaOrganizationExternalStorageUpdate: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationExternalStorageUpdate)
+  }
+  /// `POST v1/organizations/external_storage/{external_storage_id}/activate`
+  public var betaOrganizationExternalStorageActivate: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationExternalStorageActivate)
   }
   /// `GET v1/organizations/federation_issuers`
   public var organizationFederationIssuersList: HyperProxyProviderCall<AnthropicOperation> {
@@ -317,6 +473,14 @@ public struct AnthropicAdminCalls: Sendable {
   /// `GET v1/organizations/invites/{invite_id}`
   public var organizationInvitesRetrieve: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.organizationInvitesRetrieve)
+  }
+  /// `GET v1/organizations/ip_allowlist`
+  public var betaOrganizationIpAllowlistRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationIpAllowlistRetrieve)
+  }
+  /// `POST v1/organizations/ip_allowlist`
+  public var betaOrganizationIpAllowlistUpdate: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaOrganizationIpAllowlistUpdate)
   }
   /// `GET v1/organizations/me`
   public var organizationRetrieve: HyperProxyProviderCall<AnthropicOperation> {
@@ -404,6 +568,18 @@ public struct AnthropicAdminCalls: Sendable {
   /// `GET v1/organizations/plugins/{plugin_id}/versions/{version}/content`
   public var betaOrganizationPluginsVersionsDownload: HyperProxyProviderCall<AnthropicOperation> {
     self.service.call(.betaOrganizationPluginsVersionsDownload)
+  }
+  /// `GET v1/organizations/providers/google/projects/{project_number}/data_controls`
+  public var betaOrganizationProvidersGoogleProjectsDataControlsRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationProvidersGoogleProjectsDataControlsRetrieve)
+  }
+  /// `POST v1/organizations/providers/google/projects/{project_number}/data_controls`
+  public var betaOrganizationProvidersGoogleProjectsDataControlsUpdate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaOrganizationProvidersGoogleProjectsDataControlsUpdate)
   }
   /// `GET v1/organizations/rate_limits`
   public var organizationRateLimitsList: HyperProxyProviderCall<AnthropicOperation> {
@@ -736,5 +912,29 @@ public struct AnthropicAdminCalls: Sendable {
   public var organizationWorkspacesServiceAccountsUpdate: HyperProxyProviderCall<AnthropicOperation>
   {
     self.service.call(.organizationWorkspacesServiceAccountsUpdate)
+  }
+  /// `GET v1/user_profiles/eligibility_lists`
+  public var betaUserProfilesEligibilityListsList: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaUserProfilesEligibilityListsList)
+  }
+  /// `GET v1/user_profiles/eligibility_lists/{eligibility_list_id}`
+  public var betaUserProfilesEligibilityListsRetrieve: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaUserProfilesEligibilityListsRetrieve)
+  }
+  /// `GET v1/user_profiles/eligibility_lists/{eligibility_list_id}/content`
+  public var betaUserProfilesEligibilityListsDownload: HyperProxyProviderCall<AnthropicOperation> {
+    self.service.call(.betaUserProfilesEligibilityListsDownload)
+  }
+  /// `GET v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+  public var betaUserProfilesProvidersGoogleDataControlsRetrieve:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaUserProfilesProvidersGoogleDataControlsRetrieve)
+  }
+  /// `POST v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+  public var betaUserProfilesProvidersGoogleDataControlsUpdate:
+    HyperProxyProviderCall<AnthropicOperation>
+  {
+    self.service.call(.betaUserProfilesProvidersGoogleDataControlsUpdate)
   }
 }

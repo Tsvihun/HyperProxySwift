@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIBetaTokenCountsBody: Codable, Sendable {
+  public var accessPrograms: OpenAIBetaTokenCountAccessProgramsParam?
   public var conversation: OpenAIBetaConversationParam?
   public var input: OpenAIBetaTokenCountsBodyInputVariant?
   public var instructions: String?
@@ -21,10 +22,11 @@ public struct OpenAIBetaTokenCountsBody: Codable, Sendable {
   public var reasoning: OpenAIBetaReasoning?
   public var text: OpenAIBetaResponseTextParam?
   public var toolChoice: OpenAIBetaToolChoiceParam?
-  public var tools: [OpenAIBetaTool]?
+  public var tools: [OpenAIBetaResponseContextTool]?
   public var truncation: OpenAIBetaTruncationEnum?
 
   public init(
+    accessPrograms: OpenAIBetaTokenCountAccessProgramsParam? = nil,
     conversation: OpenAIBetaConversationParam? = nil,
     input: OpenAIBetaTokenCountsBodyInputVariant? = nil,
     instructions: String? = nil,
@@ -35,9 +37,10 @@ public struct OpenAIBetaTokenCountsBody: Codable, Sendable {
     reasoning: OpenAIBetaReasoning? = nil,
     text: OpenAIBetaResponseTextParam? = nil,
     toolChoice: OpenAIBetaToolChoiceParam? = nil,
-    tools: [OpenAIBetaTool]? = nil,
+    tools: [OpenAIBetaResponseContextTool]? = nil,
     truncation: OpenAIBetaTruncationEnum? = nil
   ) {
+    self.accessPrograms = accessPrograms
     self.conversation = conversation
     self.input = input
     self.instructions = instructions
@@ -53,6 +56,7 @@ public struct OpenAIBetaTokenCountsBody: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case accessPrograms = "access_programs"
     case conversation
     case input
     case instructions

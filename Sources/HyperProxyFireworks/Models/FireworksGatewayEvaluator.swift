@@ -22,7 +22,7 @@ public struct FireworksGatewayEvaluator: Codable, Sendable {
   public var entryPoint: String?
   public var name: String?
   public var requirements: String?
-  public var source: FireworksEvaluatorSource?
+  public var source: FireworksGatewayEvaluatorSource?
   public var state: FireworksGatewayEvaluatorState?
   public var status: FireworksGatewayStatus?
   public var updateTime: String?
@@ -39,7 +39,7 @@ public struct FireworksGatewayEvaluator: Codable, Sendable {
     entryPoint: String? = nil,
     name: String? = nil,
     requirements: String? = nil,
-    source: FireworksEvaluatorSource? = nil,
+    source: FireworksGatewayEvaluatorSource? = nil,
     state: FireworksGatewayEvaluatorState? = nil,
     status: FireworksGatewayStatus? = nil,
     updateTime: String? = nil

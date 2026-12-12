@@ -16,7 +16,7 @@ public struct OpenAIAutomationInvocationSourceResourceAutomation: Codable, Senda
 
   public init(
     automation: OpenAIAutomationResource,
-    kind: OpenAIAutomationInvocationSourceResourceAutomation.Kind
+    kind: OpenAIAutomationInvocationSourceResourceAutomation.Kind = .automation
   ) {
     self.automation = automation
     self.kind = kind
@@ -27,9 +27,7 @@ public struct OpenAIAutomationInvocationSourceResourceAutomation: Codable, Senda
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case automation = "automation"
   }
 }

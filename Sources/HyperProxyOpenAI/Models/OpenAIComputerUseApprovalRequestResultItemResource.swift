@@ -22,7 +22,8 @@ public struct OpenAIComputerUseApprovalRequestResultItemResource: Codable, Senda
     requestId: String,
     response: OpenAIComputerUseApprovalResponseKindResource,
     turnId: String,
-    kind: OpenAIComputerUseApprovalRequestResultItemResource.Kind
+    kind: OpenAIComputerUseApprovalRequestResultItemResource.Kind =
+      .computerUseApprovalRequestResult
   ) {
     self.id = id
     self.requestId = requestId
@@ -39,9 +40,7 @@ public struct OpenAIComputerUseApprovalRequestResultItemResource: Codable, Senda
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case computerUseApprovalRequestResult = "computer_use_approval_request_result"
   }
 }

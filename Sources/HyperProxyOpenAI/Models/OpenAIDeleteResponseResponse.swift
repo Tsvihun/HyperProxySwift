@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIDeleteResponseResponse: Codable, Sendable {
   public var deleted: Bool
   public var id: String
-  public var object: OpenAIDeleteResponseResponse.Object
+  public var object: OpenAIResponseDeletedObject
 
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeleteResponseResponse.Object
+    object: OpenAIResponseDeletedObject = .responseDeleted
   ) {
     self.deleted = deleted
     self.id = id
@@ -29,9 +29,5 @@ public struct OpenAIDeleteResponseResponse: Codable, Sendable {
     case deleted
     case id
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case responseDeleted = "response.deleted"
   }
 }

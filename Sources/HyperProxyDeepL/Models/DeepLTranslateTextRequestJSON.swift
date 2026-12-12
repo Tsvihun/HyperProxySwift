@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
   public var context: String?
   public var customInstructions: [String]?
+  public var customizations: DeepLTranslateTextRequestJSON.Customizations?
   public var enableBetaLanguages: Bool?
   public var formality: DeepLFormality?
   public var glossaryId: String?
@@ -23,6 +24,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
   public var outlineDetection: Bool?
   public var preserveFormatting: Bool?
   public var showBilledCharacters: Bool?
+  public var showTranslationMemoryMatches: Bool?
   public var sourceLang: String?
   public var splitSentences: DeepLSplitSentencesOption?
   public var splittingTags: [String]?
@@ -40,6 +42,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
     text: [String],
     context: String? = nil,
     customInstructions: [String]? = nil,
+    customizations: DeepLTranslateTextRequestJSON.Customizations? = nil,
     enableBetaLanguages: Bool? = nil,
     formality: DeepLFormality? = nil,
     glossaryId: String? = nil,
@@ -50,6 +53,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
     outlineDetection: Bool? = nil,
     preserveFormatting: Bool? = nil,
     showBilledCharacters: Bool? = nil,
+    showTranslationMemoryMatches: Bool? = nil,
     sourceLang: String? = nil,
     splitSentences: DeepLSplitSentencesOption? = nil,
     splittingTags: [String]? = nil,
@@ -62,6 +66,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
   ) {
     self.context = context
     self.customInstructions = customInstructions
+    self.customizations = customizations
     self.enableBetaLanguages = enableBetaLanguages
     self.formality = formality
     self.glossaryId = glossaryId
@@ -72,6 +77,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
     self.outlineDetection = outlineDetection
     self.preserveFormatting = preserveFormatting
     self.showBilledCharacters = showBilledCharacters
+    self.showTranslationMemoryMatches = showTranslationMemoryMatches
     self.sourceLang = sourceLang
     self.splitSentences = splitSentences
     self.splittingTags = splittingTags
@@ -88,6 +94,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case context
     case customInstructions = "custom_instructions"
+    case customizations
     case enableBetaLanguages = "enable_beta_languages"
     case formality
     case glossaryId = "glossary_id"
@@ -98,6 +105,7 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
     case outlineDetection = "outline_detection"
     case preserveFormatting = "preserve_formatting"
     case showBilledCharacters = "show_billed_characters"
+    case showTranslationMemoryMatches = "show_translation_memory_matches"
     case sourceLang = "source_lang"
     case splitSentences = "split_sentences"
     case splittingTags = "splitting_tags"
@@ -109,5 +117,66 @@ public struct DeepLTranslateTextRequestJSON: Codable, Sendable {
     case text
     case translationMemoryId = "translation_memory_id"
     case translationMemoryThreshold = "translation_memory_threshold"
+  }
+
+  public struct Customizations: Codable, Sendable {
+    public var customInstructions: [String]?
+    public var exampleDocumentIds: [String]?
+    public var glossaryIds: [String]?
+    public var onNoMatch: DeepLTranslateTextRequestJSON.Customizations.OnNoMatch?
+    public var styleRuleId: String?
+    public var translationMemories:
+      [DeepLTranslateTextRequestJSON.Customizations.TranslationMemoriesElement]?
+
+    public init(
+      customInstructions: [String]? = nil,
+      exampleDocumentIds: [String]? = nil,
+      glossaryIds: [String]? = nil,
+      onNoMatch: DeepLTranslateTextRequestJSON.Customizations.OnNoMatch? = nil,
+      styleRuleId: String? = nil,
+      translationMemories: [DeepLTranslateTextRequestJSON.Customizations
+        .TranslationMemoriesElement]? = nil
+    ) {
+      self.customInstructions = customInstructions
+      self.exampleDocumentIds = exampleDocumentIds
+      self.glossaryIds = glossaryIds
+      self.onNoMatch = onNoMatch
+      self.styleRuleId = styleRuleId
+      self.translationMemories = translationMemories
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case customInstructions = "custom_instructions"
+      case exampleDocumentIds = "example_document_ids"
+      case glossaryIds = "glossary_ids"
+      case onNoMatch = "on_no_match"
+      case styleRuleId = "style_rule_id"
+      case translationMemories = "translation_memories"
+    }
+
+    public enum OnNoMatch: String, Codable, Hashable,
+      Sendable
+    {
+      case fail = "fail"
+      case skip = "skip"
+    }
+
+    public struct TranslationMemoriesElement: Codable, Sendable {
+      public var id: DeepLTranslationMemoryId
+      public var threshold: Int?
+
+      public init(
+        id: DeepLTranslationMemoryId,
+        threshold: Int? = nil
+      ) {
+        self.id = id
+        self.threshold = threshold
+      }
+
+      enum CodingKeys: String, CodingKey {
+        case id
+        case threshold
+      }
+    }
   }
 }

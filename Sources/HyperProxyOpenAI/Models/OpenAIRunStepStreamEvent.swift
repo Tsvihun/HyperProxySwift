@@ -11,71 +11,71 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIRunStepStreamEvent: Codable, Sendable {
-  case withDataAndEventlebndkjp(OpenAIRunStepStreamEvent.WithDataAndEventlebndkjp)
-  case withDataAndEventkamijbon(OpenAIRunStepStreamEvent.WithDataAndEventkamijbon)
-  case withDataAndEventagijedjn(OpenAIRunStepStreamEvent.WithDataAndEventagijedjn)
-  case withDataAndEventfdpkgpjb(OpenAIRunStepStreamEvent.WithDataAndEventfdpkgpjb)
-  case withDataAndEventagbepefb(OpenAIRunStepStreamEvent.WithDataAndEventagbepefb)
-  case withDataAndEventbajealgd(OpenAIRunStepStreamEvent.WithDataAndEventbajealgd)
-  case withDataAndEventjobbkelc(OpenAIRunStepStreamEvent.WithDataAndEventjobbkelc)
+  case withDataAndEventofbpmhdi(OpenAIRunStepStreamEvent.WithDataAndEventofbpmhdi)
+  case withDataAndEventpgkghdnd(OpenAIRunStepStreamEvent.WithDataAndEventpgkghdnd)
+  case withDataAndEventalpbkjpb(OpenAIRunStepStreamEvent.WithDataAndEventalpbkjpb)
+  case withDataAndEventlmemkkad(OpenAIRunStepStreamEvent.WithDataAndEventlmemkkad)
+  case withDataAndEventpaknefen(OpenAIRunStepStreamEvent.WithDataAndEventpaknefen)
+  case withDataAndEventpoaomeen(OpenAIRunStepStreamEvent.WithDataAndEventpoaomeen)
+  case withDataAndEventlccbelle(OpenAIRunStepStreamEvent.WithDataAndEventlccbelle)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventlebndkjp.self) {
-      self = .withDataAndEventlebndkjp(value)
+    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventofbpmhdi.self) {
+      self = .withDataAndEventofbpmhdi(value)
       return
     }
-    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventkamijbon.self) {
-      self = .withDataAndEventkamijbon(value)
+    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventpgkghdnd.self) {
+      self = .withDataAndEventpgkghdnd(value)
       return
     }
-    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventagijedjn.self) {
-      self = .withDataAndEventagijedjn(value)
+    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventalpbkjpb.self) {
+      self = .withDataAndEventalpbkjpb(value)
       return
     }
-    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventfdpkgpjb.self) {
-      self = .withDataAndEventfdpkgpjb(value)
+    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventlmemkkad.self) {
+      self = .withDataAndEventlmemkkad(value)
       return
     }
-    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventagbepefb.self) {
-      self = .withDataAndEventagbepefb(value)
+    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventpaknefen.self) {
+      self = .withDataAndEventpaknefen(value)
       return
     }
-    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventbajealgd.self) {
-      self = .withDataAndEventbajealgd(value)
+    if let value = try? container.decode(OpenAIRunStepStreamEvent.WithDataAndEventpoaomeen.self) {
+      self = .withDataAndEventpoaomeen(value)
       return
     }
-    self = .withDataAndEventjobbkelc(
-      try container.decode(OpenAIRunStepStreamEvent.WithDataAndEventjobbkelc.self))
+    self = .withDataAndEventlccbelle(
+      try container.decode(OpenAIRunStepStreamEvent.WithDataAndEventlccbelle.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .withDataAndEventlebndkjp(let value):
+    case .withDataAndEventofbpmhdi(let value):
       try container.encode(value)
-    case .withDataAndEventkamijbon(let value):
+    case .withDataAndEventpgkghdnd(let value):
       try container.encode(value)
-    case .withDataAndEventagijedjn(let value):
+    case .withDataAndEventalpbkjpb(let value):
       try container.encode(value)
-    case .withDataAndEventfdpkgpjb(let value):
+    case .withDataAndEventlmemkkad(let value):
       try container.encode(value)
-    case .withDataAndEventagbepefb(let value):
+    case .withDataAndEventpaknefen(let value):
       try container.encode(value)
-    case .withDataAndEventbajealgd(let value):
+    case .withDataAndEventpoaomeen(let value):
       try container.encode(value)
-    case .withDataAndEventjobbkelc(let value):
+    case .withDataAndEventlccbelle(let value):
       try container.encode(value)
     }
   }
 
-  public struct WithDataAndEventlebndkjp: Codable, Sendable {
+  public struct WithDataAndEventofbpmhdi: Codable, Sendable {
     public var data: OpenAIRunStepObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventlebndkjp.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventofbpmhdi.Event
 
     public init(
       data: OpenAIRunStepObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventlebndkjp.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventofbpmhdi.Event = .threadRunStepCreated
     ) {
       self.data = data
       self.event = event
@@ -91,13 +91,13 @@ public enum OpenAIRunStepStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventkamijbon: Codable, Sendable {
+  public struct WithDataAndEventpgkghdnd: Codable, Sendable {
     public var data: OpenAIRunStepObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventkamijbon.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventpgkghdnd.Event
 
     public init(
       data: OpenAIRunStepObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventkamijbon.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventpgkghdnd.Event = .threadRunStepInProgress
     ) {
       self.data = data
       self.event = event
@@ -113,13 +113,13 @@ public enum OpenAIRunStepStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventagijedjn: Codable, Sendable {
+  public struct WithDataAndEventalpbkjpb: Codable, Sendable {
     public var data: OpenAIRunStepDeltaObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventagijedjn.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventalpbkjpb.Event
 
     public init(
       data: OpenAIRunStepDeltaObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventagijedjn.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventalpbkjpb.Event = .threadRunStepDelta
     ) {
       self.data = data
       self.event = event
@@ -135,13 +135,13 @@ public enum OpenAIRunStepStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventfdpkgpjb: Codable, Sendable {
+  public struct WithDataAndEventlmemkkad: Codable, Sendable {
     public var data: OpenAIRunStepObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventfdpkgpjb.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventlmemkkad.Event
 
     public init(
       data: OpenAIRunStepObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventfdpkgpjb.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventlmemkkad.Event = .threadRunStepCompleted
     ) {
       self.data = data
       self.event = event
@@ -157,13 +157,13 @@ public enum OpenAIRunStepStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventagbepefb: Codable, Sendable {
+  public struct WithDataAndEventpaknefen: Codable, Sendable {
     public var data: OpenAIRunStepObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventagbepefb.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventpaknefen.Event
 
     public init(
       data: OpenAIRunStepObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventagbepefb.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventpaknefen.Event = .threadRunStepFailed
     ) {
       self.data = data
       self.event = event
@@ -179,13 +179,13 @@ public enum OpenAIRunStepStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventbajealgd: Codable, Sendable {
+  public struct WithDataAndEventpoaomeen: Codable, Sendable {
     public var data: OpenAIRunStepObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventbajealgd.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventpoaomeen.Event
 
     public init(
       data: OpenAIRunStepObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventbajealgd.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventpoaomeen.Event = .threadRunStepCancelled
     ) {
       self.data = data
       self.event = event
@@ -201,13 +201,13 @@ public enum OpenAIRunStepStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventjobbkelc: Codable, Sendable {
+  public struct WithDataAndEventlccbelle: Codable, Sendable {
     public var data: OpenAIRunStepObject
-    public var event: OpenAIRunStepStreamEvent.WithDataAndEventjobbkelc.Event
+    public var event: OpenAIRunStepStreamEvent.WithDataAndEventlccbelle.Event
 
     public init(
       data: OpenAIRunStepObject,
-      event: OpenAIRunStepStreamEvent.WithDataAndEventjobbkelc.Event
+      event: OpenAIRunStepStreamEvent.WithDataAndEventlccbelle.Event = .threadRunStepExpired
     ) {
       self.data = data
       self.event = event

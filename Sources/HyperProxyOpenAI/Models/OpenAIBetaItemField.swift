@@ -30,8 +30,6 @@ public enum OpenAIBetaItemField: Codable, Sendable {
   case betaReasoningItem(OpenAIBetaReasoningItem)
   case betaCompactionBody(OpenAIBetaCompactionBody)
   case betaCodeInterpreterToolCall(OpenAIBetaCodeInterpreterToolCall)
-  case betaLocalShellToolCall(OpenAIBetaLocalShellToolCall)
-  case betaLocalShellToolCallOutput(OpenAIBetaLocalShellToolCallOutput)
   case betaFunctionShellCall(OpenAIBetaFunctionShellCall)
   case betaFunctionShellCallOutput(OpenAIBetaFunctionShellCallOutput)
   case betaApplyPatchToolCall(OpenAIBetaApplyPatchToolCall)
@@ -121,14 +119,6 @@ public enum OpenAIBetaItemField: Codable, Sendable {
       self = .betaCodeInterpreterToolCall(value)
       return
     }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolCall.self) {
-      self = .betaLocalShellToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolCallOutput.self) {
-      self = .betaLocalShellToolCallOutput(value)
-      return
-    }
     if let value = try? container.decode(OpenAIBetaFunctionShellCall.self) {
       self = .betaFunctionShellCall(value)
       return
@@ -208,10 +198,6 @@ public enum OpenAIBetaItemField: Codable, Sendable {
     case .betaCompactionBody(let value):
       try container.encode(value)
     case .betaCodeInterpreterToolCall(let value):
-      try container.encode(value)
-    case .betaLocalShellToolCall(let value):
-      try container.encode(value)
-    case .betaLocalShellToolCallOutput(let value):
       try container.encode(value)
     case .betaFunctionShellCall(let value):
       try container.encode(value)

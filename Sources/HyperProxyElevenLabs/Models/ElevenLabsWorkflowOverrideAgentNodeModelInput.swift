@@ -18,12 +18,11 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelInput: Codable, Sendable {
   public var conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideInput?
   public var edgeOrder: [String]?
   public var entryBehavior: ElevenLabsEntryBehavior?
-  public var label: String
+  public var label: String?
   public var position: ElevenLabsPositionInput?
   public var kind: ElevenLabsOverrideAgentKind?
 
   public init(
-    label: String,
     additionalKnowledgeBase: [ElevenLabsKnowledgeBaseLocator]? = nil,
     additionalPrompt: String? = nil,
     additionalToolIds: [String]? = nil,
@@ -31,6 +30,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelInput: Codable, Sendable {
     conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideInput? = nil,
     edgeOrder: [String]? = nil,
     entryBehavior: ElevenLabsEntryBehavior? = nil,
+    label: String? = nil,
     position: ElevenLabsPositionInput? = nil,
     kind: ElevenLabsOverrideAgentKind? = nil
   ) {

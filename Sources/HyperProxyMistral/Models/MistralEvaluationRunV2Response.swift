@@ -15,6 +15,7 @@ public struct MistralEvaluationRunV2Response: Codable, Sendable {
   public var creatorId: String
   public var creatorType: MistralPrincipalType?
   public var datasetId: String?
+  public var datasetQuery: MistralDatasetQuery?
   public var deletedAt: String?
   public var description: String?
   public var evaluationId: String
@@ -30,7 +31,7 @@ public struct MistralEvaluationRunV2Response: Codable, Sendable {
   public var recordCount: Int?
   public var runEvaluators: [MistralEvaluatorV2]?
   public var runInfo: [String: MistralJsonValue]?
-  public var runScores: [String: MistralEvaluationRunScoreV2]?
+  public var runScores: [String: MistralEvaluationRunRunScoreV2]?
   public var statistics: [String: MistralEvaluatorStatistics]?
   public var status: String?
   public var system: MistralSystemV2?
@@ -52,6 +53,7 @@ public struct MistralEvaluationRunV2Response: Codable, Sendable {
     updatedAt: String,
     creatorType: MistralPrincipalType? = nil,
     datasetId: String? = nil,
+    datasetQuery: MistralDatasetQuery? = nil,
     failedRecordCount: Int? = nil,
     goalResults: [String: MistralGoalResult]? = nil,
     optimization: MistralRunOptimizationRef? = nil,
@@ -59,7 +61,7 @@ public struct MistralEvaluationRunV2Response: Codable, Sendable {
     recordCount: Int? = nil,
     runEvaluators: [MistralEvaluatorV2]? = nil,
     runInfo: [String: MistralJsonValue]? = nil,
-    runScores: [String: MistralEvaluationRunScoreV2]? = nil,
+    runScores: [String: MistralEvaluationRunRunScoreV2]? = nil,
     statistics: [String: MistralEvaluatorStatistics]? = nil,
     status: String? = nil,
     system: MistralSystemV2? = nil
@@ -68,6 +70,7 @@ public struct MistralEvaluationRunV2Response: Codable, Sendable {
     self.creatorId = creatorId
     self.creatorType = creatorType
     self.datasetId = datasetId
+    self.datasetQuery = datasetQuery
     self.deletedAt = deletedAt
     self.description = description
     self.evaluationId = evaluationId
@@ -96,6 +99,7 @@ public struct MistralEvaluationRunV2Response: Codable, Sendable {
     case creatorId = "creator_id"
     case creatorType = "creator_type"
     case datasetId = "dataset_id"
+    case datasetQuery = "dataset_query"
     case deletedAt = "deleted_at"
     case description
     case evaluationId = "evaluation_id"

@@ -35,12 +35,12 @@ public struct OpenAIEvalRun: Codable, Sendable {
     metadata: OpenAIMetadata?,
     model: String,
     name: String,
-    object: OpenAIEvalRun.Object,
     perModelUsage: [OpenAIEvalRun.PerModelUsageElement],
     perTestingCriteriaResults: [OpenAIEvalRun.PerTestingCriteriaResultsElement],
     reportUrl: String,
     resultCounts: OpenAIEvalRun.ResultCounts,
-    status: String
+    status: String,
+    object: OpenAIEvalRun.Object = .evalRun
   ) {
     self.createdAt = createdAt
     self.dataSource = dataSource

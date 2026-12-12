@@ -23,6 +23,7 @@ public struct OpenRouterModel: Codable, Sendable {
   public var expirationDate: String?
   public var huggingFaceId: String?
   public var id: String
+  public var isOpenWeight: Bool?
   public var knowledgeCutoff: String?
   public var links: OpenRouterModelLinks
   public var name: String
@@ -53,6 +54,7 @@ public struct OpenRouterModel: Codable, Sendable {
     description: String? = nil,
     expirationDate: String? = nil,
     huggingFaceId: String? = nil,
+    isOpenWeight: Bool? = nil,
     knowledgeCutoff: String? = nil,
     reasoning: OpenRouterModelReasoning? = nil
   ) {
@@ -68,6 +70,7 @@ public struct OpenRouterModel: Codable, Sendable {
     self.expirationDate = expirationDate
     self.huggingFaceId = huggingFaceId
     self.id = id
+    self.isOpenWeight = isOpenWeight
     self.knowledgeCutoff = knowledgeCutoff
     self.links = links
     self.name = name
@@ -92,6 +95,7 @@ public struct OpenRouterModel: Codable, Sendable {
     case expirationDate = "expiration_date"
     case huggingFaceId = "hugging_face_id"
     case id
+    case isOpenWeight = "is_open_weight"
     case knowledgeCutoff = "knowledge_cutoff"
     case links
     case name

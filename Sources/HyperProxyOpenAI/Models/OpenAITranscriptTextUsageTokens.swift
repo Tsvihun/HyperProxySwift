@@ -21,7 +21,7 @@ public struct OpenAITranscriptTextUsageTokens: Codable, Sendable {
     inputTokens: Int,
     outputTokens: Int,
     totalTokens: Int,
-    kind: OpenAITranscriptTextUsageTokens.Kind,
+    kind: OpenAITranscriptTextUsageTokens.Kind = .tokens,
     inputTokenDetails: OpenAITranscriptTextUsageTokens.InputTokenDetails? = nil
   ) {
     self.inputTokenDetails = inputTokenDetails
@@ -37,6 +37,10 @@ public struct OpenAITranscriptTextUsageTokens: Codable, Sendable {
     case outputTokens = "output_tokens"
     case totalTokens = "total_tokens"
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case tokens = "tokens"
   }
 
   public struct InputTokenDetails: Codable, Sendable {
@@ -55,9 +59,5 @@ public struct OpenAITranscriptTextUsageTokens: Codable, Sendable {
       case audioTokens = "audio_tokens"
       case textTokens = "text_tokens"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case tokens = "tokens"
   }
 }

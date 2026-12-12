@@ -14,6 +14,7 @@ public enum DeepSeekToolType: String, Codable, Hashable, Sendable {
   case function = "function"
   case custom = "custom"
   case webSearch = "web_search"
+  case toolSearch = "tool_search"
   case deepseekWebSearch = "deepseek_web_search"
   case deepseekReadUrl = "deepseek_read_url"
 }

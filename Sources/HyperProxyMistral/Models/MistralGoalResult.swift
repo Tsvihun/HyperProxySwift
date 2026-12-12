@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralGoalResult: Codable, Sendable {
+  public var missing: [MistralMissingGoalItem]?
   public var passed: Bool?
   public var results: [MistralGoalResultItem]
 
   public init(
     passed: Bool?,
-    results: [MistralGoalResultItem]
+    results: [MistralGoalResultItem],
+    missing: [MistralMissingGoalItem]? = nil
   ) {
+    self.missing = missing
     self.passed = passed
     self.results = results
   }
 
   enum CodingKeys: String, CodingKey {
+    case missing
     case passed
     case results
   }

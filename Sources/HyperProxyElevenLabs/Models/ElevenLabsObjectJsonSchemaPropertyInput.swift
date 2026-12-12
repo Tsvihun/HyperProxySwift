@@ -10,7 +10,9 @@
 import Foundation
 import HyperProxyCore
 
-public struct ElevenLabsObjectJsonSchemaPropertyInput: Codable, Sendable {
+public final class ElevenLabsObjectJsonSchemaPropertyInput: Codable, @unchecked Sendable {
+  public var additionalProperties:
+    ElevenLabsObjectJsonSchemaPropertyInputAdditionalPropertiesVariant?
   public var constantValue: [String: HyperProxyJSONValue]?
   public var description: String?
   public var dynamicVariable: String?
@@ -22,6 +24,7 @@ public struct ElevenLabsObjectJsonSchemaPropertyInput: Codable, Sendable {
   public var kind: ElevenLabsObjectKind?
 
   public init(
+    additionalProperties: ElevenLabsObjectJsonSchemaPropertyInputAdditionalPropertiesVariant? = nil,
     constantValue: [String: HyperProxyJSONValue]? = nil,
     description: String? = nil,
     dynamicVariable: String? = nil,
@@ -32,6 +35,7 @@ public struct ElevenLabsObjectJsonSchemaPropertyInput: Codable, Sendable {
     requiredConstraints: ElevenLabsRequiredConstraints? = nil,
     kind: ElevenLabsObjectKind? = nil
   ) {
+    self.additionalProperties = additionalProperties
     self.constantValue = constantValue
     self.description = description
     self.dynamicVariable = dynamicVariable
@@ -44,6 +48,7 @@ public struct ElevenLabsObjectJsonSchemaPropertyInput: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case additionalProperties = "additional_properties"
     case constantValue = "constant_value"
     case description
     case dynamicVariable = "dynamic_variable"

@@ -15,13 +15,13 @@ public struct OpenAIFileSearchToolCall: Codable, Sendable {
   public var queries: [String]
   public var results: [OpenAIFileSearchToolCallResultsItem]?
   public var status: OpenAIFileSearchToolCall.Status
-  public var kind: OpenAIFileSearchToolCall.Kind
+  public var kind: OpenAIFileSearchCallKind
 
   public init(
     id: String,
     queries: [String],
     status: OpenAIFileSearchToolCall.Status,
-    kind: OpenAIFileSearchToolCall.Kind,
+    kind: OpenAIFileSearchCallKind = .fileSearchCall,
     results: [OpenAIFileSearchToolCallResultsItem]? = nil
   ) {
     self.id = id
@@ -37,10 +37,6 @@ public struct OpenAIFileSearchToolCall: Codable, Sendable {
     case results
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileSearchCall = "file_search_call"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

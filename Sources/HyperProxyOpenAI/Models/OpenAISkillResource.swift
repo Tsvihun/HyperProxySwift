@@ -26,7 +26,7 @@ public struct OpenAISkillResource: Codable, Sendable {
     id: String,
     latestVersion: String,
     name: String,
-    object: OpenAISkillResource.Object
+    object: OpenAISkillResource.Object = .skill
   ) {
     self.createdAt = createdAt
     self.defaultVersion = defaultVersion

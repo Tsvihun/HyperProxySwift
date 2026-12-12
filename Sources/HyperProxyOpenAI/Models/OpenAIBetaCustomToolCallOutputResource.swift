@@ -18,14 +18,14 @@ public struct OpenAIBetaCustomToolCallOutputResource: Codable, Sendable {
   public var id: String
   public var output: OpenAIBetaCustomToolCallOutputOutput
   public var status: OpenAIBetaFunctionCallOutputStatusEnum
-  public var kind: OpenAIBetaCustomToolCallOutputKind
+  public var kind: OpenAICustomToolCallOutputKind
 
   public init(
     callId: String,
     id: String,
     output: OpenAIBetaCustomToolCallOutputOutput,
     status: OpenAIBetaFunctionCallOutputStatusEnum,
-    kind: OpenAIBetaCustomToolCallOutputKind,
+    kind: OpenAICustomToolCallOutputKind = .customToolCallOutput,
     agent: OpenAIBetaAgentTag? = nil,
     caller: OpenAIBetaToolCallCallerParam? = nil,
     createdBy: String? = nil

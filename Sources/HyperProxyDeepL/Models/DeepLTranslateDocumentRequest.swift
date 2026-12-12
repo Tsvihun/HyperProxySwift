@@ -27,6 +27,7 @@ public struct DeepLTranslateDocumentRequest: Codable, Sendable {
   public var styleProfileId: String?
   public var targetLang: String
   public var translationMemoryId: DeepLTranslationMemoryId?
+  public var translationMemoryIds: [String]?
   public var translationMemoryThreshold: Int?
 
   public init(
@@ -46,6 +47,7 @@ public struct DeepLTranslateDocumentRequest: Codable, Sendable {
     styleId: String? = nil,
     styleProfileId: String? = nil,
     translationMemoryId: DeepLTranslationMemoryId? = nil,
+    translationMemoryIds: [String]? = nil,
     translationMemoryThreshold: Int? = nil
   ) {
     self.customInstructions = customInstructions
@@ -64,6 +66,7 @@ public struct DeepLTranslateDocumentRequest: Codable, Sendable {
     self.styleProfileId = styleProfileId
     self.targetLang = targetLang
     self.translationMemoryId = translationMemoryId
+    self.translationMemoryIds = translationMemoryIds
     self.translationMemoryThreshold = translationMemoryThreshold
   }
 
@@ -84,6 +87,7 @@ public struct DeepLTranslateDocumentRequest: Codable, Sendable {
     case styleProfileId = "style_profile_id"
     case targetLang = "target_lang"
     case translationMemoryId = "translation_memory_id"
+    case translationMemoryIds = "translation_memory_ids"
     case translationMemoryThreshold = "translation_memory_threshold"
   }
 }

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIToolChoiceCustom: Codable, Sendable {
   public var name: String
-  public var kind: OpenAIToolChoiceCustom.Kind
+  public var kind: OpenAICustomKind
 
   public init(
     name: String,
-    kind: OpenAIToolChoiceCustom.Kind
+    kind: OpenAICustomKind = .custom
   ) {
     self.name = name
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIToolChoiceCustom: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case name
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case custom = "custom"
   }
 }

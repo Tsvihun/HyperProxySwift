@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct FireworksGatewaySchedulingEntitlement: Codable, Sendable {
   public var acceleratorCount: Int
   public var acceleratorType: FireworksGatewayAcceleratorType
+  public var allowedRegion: FireworksGatewayRegion
   public var createTime: String?
   public var createdBy: String?
   public var name: String?
@@ -24,6 +25,7 @@ public struct FireworksGatewaySchedulingEntitlement: Codable, Sendable {
   public init(
     acceleratorCount: Int,
     acceleratorType: FireworksGatewayAcceleratorType,
+    allowedRegion: FireworksGatewayRegion,
     timeToFulfill: String,
     timeout: String,
     createTime: String? = nil,
@@ -34,6 +36,7 @@ public struct FireworksGatewaySchedulingEntitlement: Codable, Sendable {
   ) {
     self.acceleratorCount = acceleratorCount
     self.acceleratorType = acceleratorType
+    self.allowedRegion = allowedRegion
     self.createTime = createTime
     self.createdBy = createdBy
     self.name = name
@@ -46,6 +49,7 @@ public struct FireworksGatewaySchedulingEntitlement: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case acceleratorCount
     case acceleratorType
+    case allowedRegion
     case createTime
     case createdBy
     case name

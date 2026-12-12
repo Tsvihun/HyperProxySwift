@@ -15,17 +15,20 @@ public struct PerplexityComputerUsageV2Response: Codable, Sendable {
   public var data: [PerplexityComputerUsageV2Bucket]
   public var hasMore: Bool
   public var nextPage: String?
+  public var projectNames: [String: String]?
 
   public init(
     categories: [String],
     data: [PerplexityComputerUsageV2Bucket],
     hasMore: Bool,
-    nextPage: String? = nil
+    nextPage: String? = nil,
+    projectNames: [String: String]? = nil
   ) {
     self.categories = categories
     self.data = data
     self.hasMore = hasMore
     self.nextPage = nextPage
+    self.projectNames = projectNames
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,5 +36,6 @@ public struct PerplexityComputerUsageV2Response: Codable, Sendable {
     case data
     case hasMore = "has_more"
     case nextPage = "next_page"
+    case projectNames = "project_names"
   }
 }

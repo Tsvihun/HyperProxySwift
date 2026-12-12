@@ -15,6 +15,7 @@ public struct ElevenLabsConversationHistorySIPTrunkingPhoneCallModel: Codable, S
   public var callId: String?
   public var callResult: ElevenLabsCallResult?
   public var callSid: String
+  public var conferenceTransferSipCallId: String?
   public var direction: ElevenLabsTelephonyDirection
   public var externalNumber: String
   public var phoneNumberId: String
@@ -30,12 +31,14 @@ public struct ElevenLabsConversationHistorySIPTrunkingPhoneCallModel: Codable, S
     kind: ElevenLabsConversationHistorySIPTrunkingPhoneCallModel.Kind = .sipTrunking,
     callId: String? = nil,
     callResult: ElevenLabsCallResult? = nil,
+    conferenceTransferSipCallId: String? = nil,
     sipHeaderDynamicVariables: [String: String]? = nil
   ) {
     self.agentNumber = agentNumber
     self.callId = callId
     self.callResult = callResult
     self.callSid = callSid
+    self.conferenceTransferSipCallId = conferenceTransferSipCallId
     self.direction = direction
     self.externalNumber = externalNumber
     self.phoneNumberId = phoneNumberId
@@ -48,6 +51,7 @@ public struct ElevenLabsConversationHistorySIPTrunkingPhoneCallModel: Codable, S
     case callId = "call_id"
     case callResult = "call_result"
     case callSid = "call_sid"
+    case conferenceTransferSipCallId = "conference_transfer_sip_call_id"
     case direction
     case externalNumber = "external_number"
     case phoneNumberId = "phone_number_id"

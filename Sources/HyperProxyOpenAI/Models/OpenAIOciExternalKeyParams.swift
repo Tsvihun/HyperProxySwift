@@ -23,8 +23,8 @@ public struct OpenAIOciExternalKeyParams: Codable, Sendable {
     keyOcid: String,
     name: String,
     region: String,
-    kind: OpenAIOciExternalKeyParams.Kind,
     vaultOcid: String,
+    kind: OpenAIOciExternalKeyParams.Kind = .oci,
     keyVersionOcid: String? = nil,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {

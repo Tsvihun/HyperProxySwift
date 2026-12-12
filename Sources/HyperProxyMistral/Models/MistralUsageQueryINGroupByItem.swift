@@ -28,4 +28,6 @@ public enum MistralUsageQueryINGroupByItem: String, Codable, Hashable, Sendable 
   case callType = "call_type"
   case userAgent = "user_agent"
   case customerTier = "customer_tier"
+  case resourceId = "resource_id"
+  case resourceVersion = "resource_version"
 }

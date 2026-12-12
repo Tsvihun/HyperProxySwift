@@ -18,6 +18,7 @@ public struct OpenRouterCreateKeysRequest: Codable, Sendable {
   public var limit: Double?
   public var limitReset: OpenRouterCreateKeysRequest.LimitReset?
   public var name: String
+  public var tags: [OpenRouterCreateKeysRequest.TagsElement]?
   public var workspaceId: String?
 
   public init(
@@ -28,6 +29,7 @@ public struct OpenRouterCreateKeysRequest: Codable, Sendable {
     includeByokInLimit: Bool? = nil,
     limit: Double? = nil,
     limitReset: OpenRouterCreateKeysRequest.LimitReset? = nil,
+    tags: [OpenRouterCreateKeysRequest.TagsElement]? = nil,
     workspaceId: String? = nil
   ) {
     self.creatorUserId = creatorUserId
@@ -37,6 +39,7 @@ public struct OpenRouterCreateKeysRequest: Codable, Sendable {
     self.limit = limit
     self.limitReset = limitReset
     self.name = name
+    self.tags = tags
     self.workspaceId = workspaceId
   }
 
@@ -48,23 +51,20 @@ public struct OpenRouterCreateKeysRequest: Codable, Sendable {
     case limit
     case limitReset = "limit_reset"
     case name
+    case tags
     case workspaceId = "workspace_id"
   }
 
   public struct External: Codable, Sendable {
-    public var apiKey: String?
     public var user: String
 
     public init(
-      user: String,
-      apiKey: String? = nil
+      user: String
     ) {
-      self.apiKey = apiKey
       self.user = user
     }
 
     enum CodingKeys: String, CodingKey {
-      case apiKey = "api_key"
       case user
     }
   }
@@ -73,5 +73,23 @@ public struct OpenRouterCreateKeysRequest: Codable, Sendable {
     case daily = "daily"
     case weekly = "weekly"
     case monthly = "monthly"
+  }
+
+  public struct TagsElement: Codable, Sendable {
+    public var key: String
+    public var value: String?
+
+    public init(
+      key: String,
+      value: String? = nil
+    ) {
+      self.key = key
+      self.value = value
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case key
+      case value
+    }
   }
 }

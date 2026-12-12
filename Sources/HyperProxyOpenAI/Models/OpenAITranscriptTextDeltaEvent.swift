@@ -18,7 +18,7 @@ public struct OpenAITranscriptTextDeltaEvent: Codable, Sendable {
 
   public init(
     delta: String,
-    kind: OpenAITranscriptTextDeltaEvent.Kind,
+    kind: OpenAITranscriptTextDeltaEvent.Kind = .transcriptTextDelta,
     logprobs: [OpenAITranscriptTextDeltaEvent.LogprobsElement]? = nil,
     segmentId: String? = nil
   ) {
@@ -33,10 +33,6 @@ public struct OpenAITranscriptTextDeltaEvent: Codable, Sendable {
     case logprobs
     case segmentId = "segment_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case transcriptTextDelta = "transcript.text.delta"
   }
 
   public struct LogprobsElement: Codable, Sendable {
@@ -59,5 +55,9 @@ public struct OpenAITranscriptTextDeltaEvent: Codable, Sendable {
       case logprob
       case token
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case transcriptTextDelta = "transcript.text.delta"
   }
 }

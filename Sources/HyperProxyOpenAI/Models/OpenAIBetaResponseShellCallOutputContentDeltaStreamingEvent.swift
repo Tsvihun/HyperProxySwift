@@ -17,7 +17,7 @@ public struct OpenAIBetaResponseShellCallOutputContentDeltaStreamingEvent: Codab
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseShellCallOutputContentDeltaStreamingEventKind
+  public var kind: OpenAIResponseShellCallOutputContentDeltaKind
 
   public init(
     commandIndex: Int,
@@ -25,7 +25,7 @@ public struct OpenAIBetaResponseShellCallOutputContentDeltaStreamingEvent: Codab
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseShellCallOutputContentDeltaStreamingEventKind,
+    kind: OpenAIResponseShellCallOutputContentDeltaKind = .responseShellCallOutputContentDelta,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIScreenshotParam: Codable, Sendable {
-  public var kind: OpenAIScreenshotParam.Kind
+  public var kind: OpenAIScreenshotKind
 
   public init(
-    kind: OpenAIScreenshotParam.Kind
+    kind: OpenAIScreenshotKind = .screenshot
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case screenshot = "screenshot"
   }
 }

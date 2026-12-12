@@ -18,9 +18,9 @@ public struct OpenAIEnvironmentFileResource: Codable, Sendable {
 
   public init(
     environmentId: String,
-    object: OpenAIEnvironmentFileResource.Object,
     path: String,
-    sizeBytes: Int64
+    sizeBytes: Int64,
+    object: OpenAIEnvironmentFileResource.Object = .agentEnvironmentFile
   ) {
     self.environmentId = environmentId
     self.object = object

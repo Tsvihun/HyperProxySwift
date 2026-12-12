@@ -32,6 +32,7 @@ public enum AnthropicToolUnionParam: Codable, Sendable {
   case webFetchTool20260318Param(AnthropicWebFetchTool20260318Param)
   case toolSearchToolBm2520251119Param(AnthropicToolSearchToolBm2520251119Param)
   case toolSearchToolRegex20251119Param(AnthropicToolSearchToolRegex20251119Param)
+  case waitTool20261101Param(AnthropicWaitTool20261101Param)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -115,8 +116,11 @@ public enum AnthropicToolUnionParam: Codable, Sendable {
       self = .toolSearchToolBm2520251119Param(value)
       return
     }
-    self = .toolSearchToolRegex20251119Param(
-      try container.decode(AnthropicToolSearchToolRegex20251119Param.self))
+    if let value = try? container.decode(AnthropicToolSearchToolRegex20251119Param.self) {
+      self = .toolSearchToolRegex20251119Param(value)
+      return
+    }
+    self = .waitTool20261101Param(try container.decode(AnthropicWaitTool20261101Param.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -163,6 +167,8 @@ public enum AnthropicToolUnionParam: Codable, Sendable {
     case .toolSearchToolBm2520251119Param(let value):
       try container.encode(value)
     case .toolSearchToolRegex20251119Param(let value):
+      try container.encode(value)
+    case .waitTool20261101Param(let value):
       try container.encode(value)
     }
   }

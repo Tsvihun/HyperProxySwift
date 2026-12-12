@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct OpenAIHostedTemplateSkillResourceSkillReference: Codable, Sendable {
   public var skillId: String
-  public var kind: OpenAIHostedTemplateSkillResourceSkillReference.Kind
+  public var kind: OpenAISkillReferenceKind
   public var version: String
 
   public init(
     skillId: String,
-    kind: OpenAIHostedTemplateSkillResourceSkillReference.Kind,
-    version: String
+    version: String,
+    kind: OpenAISkillReferenceKind = .skillReference
   ) {
     self.skillId = skillId
     self.kind = kind
@@ -29,9 +29,5 @@ public struct OpenAIHostedTemplateSkillResourceSkillReference: Codable, Sendable
     case skillId = "skill_id"
     case kind = "type"
     case version
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case skillReference = "skill_reference"
   }
 }

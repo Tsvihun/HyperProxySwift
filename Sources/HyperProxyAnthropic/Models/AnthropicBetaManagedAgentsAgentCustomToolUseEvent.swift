@@ -11,6 +11,8 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaManagedAgentsAgentCustomToolUseEvent: Codable, Sendable {
+  public var evaluatedPermission: AnthropicBetaManagedAgentsAgentEvaluatedPermission?
+  public var evaluation: AnthropicBetaManagedAgentsAgentToolEvaluation?
   public var id: String
   public var input: [String: HyperProxyJSONValue]
   public var name: String
@@ -24,8 +26,12 @@ public struct AnthropicBetaManagedAgentsAgentCustomToolUseEvent: Codable, Sendab
     name: String,
     processedAt: String,
     kind: AnthropicBetaManagedAgentsAgentCustomToolUseEvent.Kind,
+    evaluatedPermission: AnthropicBetaManagedAgentsAgentEvaluatedPermission? = nil,
+    evaluation: AnthropicBetaManagedAgentsAgentToolEvaluation? = nil,
     sessionThreadId: String? = nil
   ) {
+    self.evaluatedPermission = evaluatedPermission
+    self.evaluation = evaluation
     self.id = id
     self.input = input
     self.name = name
@@ -35,6 +41,8 @@ public struct AnthropicBetaManagedAgentsAgentCustomToolUseEvent: Codable, Sendab
   }
 
   enum CodingKeys: String, CodingKey {
+    case evaluatedPermission = "evaluated_permission"
+    case evaluation
     case id
     case input
     case name

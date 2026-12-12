@@ -23,6 +23,8 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
   public var customerTier: String?
   public var nbApiCalls: Int?
   public var organizationId: String?
+  public var resourceId: String?
+  public var resourceVersion: String?
   public var serviceAccountId: String?
   public var serviceTier: String?
   public var timeBucket: String?
@@ -47,6 +49,8 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
     customerTier: String? = nil,
     nbApiCalls: Int? = nil,
     organizationId: String? = nil,
+    resourceId: String? = nil,
+    resourceVersion: String? = nil,
     serviceAccountId: String? = nil,
     serviceTier: String? = nil,
     timeBucket: String? = nil,
@@ -70,6 +74,8 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
     self.customerTier = customerTier
     self.nbApiCalls = nbApiCalls
     self.organizationId = organizationId
+    self.resourceId = resourceId
+    self.resourceVersion = resourceVersion
     self.serviceAccountId = serviceAccountId
     self.serviceTier = serviceTier
     self.timeBucket = timeBucket
@@ -95,6 +101,8 @@ public struct MistralUsageQueryRowOUT: Codable, Sendable {
     case customerTier = "customer_tier"
     case nbApiCalls = "nb_api_calls"
     case organizationId = "organization_id"
+    case resourceId = "resource_id"
+    case resourceVersion = "resource_version"
     case serviceAccountId = "service_account_id"
     case serviceTier = "service_tier"
     case timeBucket = "time_bucket"

@@ -16,12 +16,12 @@ public struct OpenAIReasoningItem: Codable, Sendable {
   public var id: String
   public var status: OpenAIReasoningItem.Status?
   public var summary: [OpenAISummaryTextContent]
-  public var kind: OpenAIReasoningItem.Kind
+  public var kind: OpenAIReasoningKind
 
   public init(
     id: String,
     summary: [OpenAISummaryTextContent],
-    kind: OpenAIReasoningItem.Kind,
+    kind: OpenAIReasoningKind = .reasoning,
     content: [OpenAIReasoningTextContent]? = nil,
     encryptedContent: String? = nil,
     status: OpenAIReasoningItem.Status? = nil
@@ -41,10 +41,6 @@ public struct OpenAIReasoningItem: Codable, Sendable {
     case status
     case summary
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case reasoning = "reasoning"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

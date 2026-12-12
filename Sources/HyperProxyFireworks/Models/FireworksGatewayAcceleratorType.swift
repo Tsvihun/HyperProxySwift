@@ -25,4 +25,7 @@ public enum FireworksGatewayAcceleratorType: String, Codable, Hashable, Sendable
   case nvidiaB300_288gb = "NVIDIA_B300_288GB"
   case nvidiaGb200 = "NVIDIA_GB200"
   case nvidiaGb300 = "NVIDIA_GB300"
+  case nvidiaVr200 = "NVIDIA_VR200"
+  case amdMi355x = "AMD_MI355X"
+  case amdMi455x = "AMD_MI455X"
 }

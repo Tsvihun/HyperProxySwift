@@ -43,6 +43,11 @@ public struct ElevenLabsStreamEnvelope: Codable, Sendable {
     case agentToolRequestStreamedEvent(ElevenLabsAgentToolRequestStreamedEvent)
     case agentToolResponseStreamedEvent(ElevenLabsAgentToolResponseStreamedEvent)
     case clientToolCallEvent(ElevenLabsClientToolCallEvent)
+    case contextUsageClientEvent(ElevenLabsContextUsageClientEvent)
+    case mcpToolCallClientEvent(ElevenLabsMCPToolCallClientEvent)
+    case agentToolResponseFullPayloadStreamedEvent(
+      ElevenLabsAgentToolResponseFullPayloadStreamedEvent)
+    case agentResponseMetadataStreamedEvent(ElevenLabsAgentResponseMetadataStreamedEvent)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -70,7 +75,25 @@ public struct ElevenLabsStreamEnvelope: Codable, Sendable {
         self = .agentToolResponseStreamedEvent(value)
         return
       }
-      self = .clientToolCallEvent(try container.decode(ElevenLabsClientToolCallEvent.self))
+      if let value = try? container.decode(ElevenLabsClientToolCallEvent.self) {
+        self = .clientToolCallEvent(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsContextUsageClientEvent.self) {
+        self = .contextUsageClientEvent(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsMCPToolCallClientEvent.self) {
+        self = .mcpToolCallClientEvent(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsAgentToolResponseFullPayloadStreamedEvent.self)
+      {
+        self = .agentToolResponseFullPayloadStreamedEvent(value)
+        return
+      }
+      self = .agentResponseMetadataStreamedEvent(
+        try container.decode(ElevenLabsAgentResponseMetadataStreamedEvent.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -89,6 +112,14 @@ public struct ElevenLabsStreamEnvelope: Codable, Sendable {
       case .agentToolResponseStreamedEvent(let value):
         try container.encode(value)
       case .clientToolCallEvent(let value):
+        try container.encode(value)
+      case .contextUsageClientEvent(let value):
+        try container.encode(value)
+      case .mcpToolCallClientEvent(let value):
+        try container.encode(value)
+      case .agentToolResponseFullPayloadStreamedEvent(let value):
+        try container.encode(value)
+      case .agentResponseMetadataStreamedEvent(let value):
         try container.encode(value)
       }
     }

@@ -13,23 +13,35 @@ import HyperProxyCore
 public struct FireworksGatewayUpdatePolicySettingsRequest: Codable, Sendable {
   public var cmekRequired: Bool?
   public var defaultPermissions: FireworksPolicySettingsModelPermissions?
+  public var ipAllowlist: [String]?
   public var residency: FireworksGatewayMultiRegion?
   public var rules: [FireworksPolicySettingsModelAccessRule]?
+  public var thirdPartyModelRules: [FireworksPolicySettingsThirdPartyModelAccessRule]?
+  public var thirdPartyModelsDisabledByDefault: Bool?
+  public var traceContentRetention: String?
   public var updateTime: String?
   public var zeroDataRetention: FireworksPolicySettingsZeroDataRetentionPolicy?
 
   public init(
     cmekRequired: Bool? = nil,
     defaultPermissions: FireworksPolicySettingsModelPermissions? = nil,
+    ipAllowlist: [String]? = nil,
     residency: FireworksGatewayMultiRegion? = nil,
     rules: [FireworksPolicySettingsModelAccessRule]? = nil,
+    thirdPartyModelRules: [FireworksPolicySettingsThirdPartyModelAccessRule]? = nil,
+    thirdPartyModelsDisabledByDefault: Bool? = nil,
+    traceContentRetention: String? = nil,
     updateTime: String? = nil,
     zeroDataRetention: FireworksPolicySettingsZeroDataRetentionPolicy? = nil
   ) {
     self.cmekRequired = cmekRequired
     self.defaultPermissions = defaultPermissions
+    self.ipAllowlist = ipAllowlist
     self.residency = residency
     self.rules = rules
+    self.thirdPartyModelRules = thirdPartyModelRules
+    self.thirdPartyModelsDisabledByDefault = thirdPartyModelsDisabledByDefault
+    self.traceContentRetention = traceContentRetention
     self.updateTime = updateTime
     self.zeroDataRetention = zeroDataRetention
   }
@@ -37,8 +49,12 @@ public struct FireworksGatewayUpdatePolicySettingsRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case cmekRequired
     case defaultPermissions
+    case ipAllowlist
     case residency
     case rules
+    case thirdPartyModelRules
+    case thirdPartyModelsDisabledByDefault
+    case traceContentRetention
     case updateTime
     case zeroDataRetention
   }

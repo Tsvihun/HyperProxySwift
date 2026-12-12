@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIBetaApplyPatchCreateFileOperation: Codable, Sendable {
   public var diff: String
   public var path: String
-  public var kind: OpenAIBetaApplyPatchCreateFileOperation.Kind
+  public var kind: OpenAICreateFileKind
 
   public init(
     diff: String,
     path: String,
-    kind: OpenAIBetaApplyPatchCreateFileOperation.Kind
+    kind: OpenAICreateFileKind = .createFile
   ) {
     self.diff = diff
     self.path = path
@@ -29,9 +29,5 @@ public struct OpenAIBetaApplyPatchCreateFileOperation: Codable, Sendable {
     case diff
     case path
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case createFile = "create_file"
   }
 }

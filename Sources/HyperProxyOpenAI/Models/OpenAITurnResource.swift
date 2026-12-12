@@ -30,12 +30,12 @@ public struct OpenAITurnResource: Codable, Sendable {
     createdAt: Int64,
     error: OpenAISessionTurnErrorResource?,
     id: String,
-    object: OpenAITurnObjectResource,
     sessionId: String,
     startedAt: Int64,
     status: OpenAITurnStatusResource,
     subagentId: String,
     usage: OpenAITokenUsageResource?,
+    object: OpenAITurnObjectResource = .agentSessionTurn,
     promptCacheOptions: OpenAIPromptCacheOptionsResource? = nil
   ) {
     self.agentId = agentId

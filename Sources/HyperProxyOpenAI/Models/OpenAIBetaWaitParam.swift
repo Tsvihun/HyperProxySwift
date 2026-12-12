@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIBetaWaitParam: Codable, Sendable {
-  public var kind: OpenAIBetaWaitParam.Kind
+  public var kind: OpenAIWaitKind
 
   public init(
-    kind: OpenAIBetaWaitParam.Kind
+    kind: OpenAIWaitKind = .wait
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case wait = "wait"
   }
 }

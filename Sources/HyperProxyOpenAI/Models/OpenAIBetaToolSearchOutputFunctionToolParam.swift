@@ -19,11 +19,11 @@ public struct OpenAIBetaToolSearchOutputFunctionToolParam: Codable, Sendable {
   public var outputSchema: [String: HyperProxyJSONValue]?
   public var parameters: OpenAIBetaEmptyModelParam?
   public var strict: Bool?
-  public var kind: OpenAIBetaToolSearchOutputFunctionToolParam.Kind
+  public var kind: OpenAIFunctionKind
 
   public init(
     name: String,
-    kind: OpenAIBetaToolSearchOutputFunctionToolParam.Kind,
+    kind: OpenAIFunctionKind = .function,
     allowedCallers: [OpenAIBetaCallableToolAllowedCaller]? = nil,
     async: Bool? = nil,
     deferLoading: Bool? = nil,
@@ -53,9 +53,5 @@ public struct OpenAIBetaToolSearchOutputFunctionToolParam: Codable, Sendable {
     case parameters
     case strict
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case function = "function"
   }
 }

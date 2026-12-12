@@ -389,6 +389,7 @@ public struct FireworksChatCompletionRequest: Codable, Sendable {
     case defaultValue = "default"
     case flex = "flex"
     case priority = "priority"
+    case spot = "spot"
   }
 
   public enum Speculation: Codable, Sendable {

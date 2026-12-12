@@ -14,6 +14,7 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
   public var accessPrograms: OpenRouterResponsesRequest.AccessPrograms?
   public var background: Bool?
   public var cacheControl: OpenRouterAnthropicCacheControlDirective?
+  public var contextManagement: [OpenRouterResponsesContextManagement]?
   public var debug: OpenRouterChatDebugOptions?
   public var deferredTools: OpenRouterDeferredToolsControl?
   public var frequencyPenalty: Double?
@@ -59,6 +60,7 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
     accessPrograms: OpenRouterResponsesRequest.AccessPrograms? = nil,
     background: Bool? = nil,
     cacheControl: OpenRouterAnthropicCacheControlDirective? = nil,
+    contextManagement: [OpenRouterResponsesContextManagement]? = nil,
     debug: OpenRouterChatDebugOptions? = nil,
     deferredTools: OpenRouterDeferredToolsControl? = nil,
     frequencyPenalty: Double? = nil,
@@ -103,6 +105,7 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
     self.accessPrograms = accessPrograms
     self.background = background
     self.cacheControl = cacheControl
+    self.contextManagement = contextManagement
     self.debug = debug
     self.deferredTools = deferredTools
     self.frequencyPenalty = frequencyPenalty
@@ -149,6 +152,7 @@ public struct OpenRouterResponsesRequest: Codable, Sendable {
     case accessPrograms = "access_programs"
     case background
     case cacheControl = "cache_control"
+    case contextManagement = "context_management"
     case debug
     case deferredTools = "deferred_tools"
     case frequencyPenalty = "frequency_penalty"

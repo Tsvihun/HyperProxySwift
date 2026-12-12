@@ -23,7 +23,8 @@ public struct OpenAISessionEventAgentSessionEnvironmentDisconnected: Codable, Se
     eventId: String,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentDisconnected.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentDisconnected.Kind =
+      .agentSessionEnvironmentDisconnected,
     obfuscation: String? = nil
   ) {
     self.environment = environment
@@ -43,9 +44,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentDisconnected: Codable, Se
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionEnvironmentDisconnected = "agent.session.environment.disconnected"
   }
 }

@@ -14,6 +14,7 @@ public struct ElevenLabsBodyCreateDubbingProjectV1DubbingProjectPost: Codable, S
   public var file: String?
   public var keyterms: [String]?
   public var modelId: ElevenLabsBodyCreateDubbingProjectV1DubbingProjectPost.ModelId?
+  public var priority: Int?
   public var reference: String?
   public var sourceLanguage: String?
   public var sourceUrl: String?
@@ -25,6 +26,7 @@ public struct ElevenLabsBodyCreateDubbingProjectV1DubbingProjectPost: Codable, S
     file: String? = nil,
     keyterms: [String]? = nil,
     modelId: ElevenLabsBodyCreateDubbingProjectV1DubbingProjectPost.ModelId? = nil,
+    priority: Int? = nil,
     reference: String? = nil,
     sourceLanguage: String? = nil,
     sourceUrl: String? = nil,
@@ -35,6 +37,7 @@ public struct ElevenLabsBodyCreateDubbingProjectV1DubbingProjectPost: Codable, S
     self.file = file
     self.keyterms = keyterms
     self.modelId = modelId
+    self.priority = priority
     self.reference = reference
     self.sourceLanguage = sourceLanguage
     self.sourceUrl = sourceUrl
@@ -47,6 +50,7 @@ public struct ElevenLabsBodyCreateDubbingProjectV1DubbingProjectPost: Codable, S
     case file
     case keyterms
     case modelId = "model_id"
+    case priority
     case reference
     case sourceLanguage = "source_language"
     case sourceUrl = "source_url"

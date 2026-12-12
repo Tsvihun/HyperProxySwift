@@ -21,7 +21,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   public var n: Int?
   public var outputCompression: Int?
   public var outputFormat: OpenRouterImageGenerationRequest.OutputFormat?
-  public var prompt: String
+  public var prompt: String?
   public var provider: OpenRouterImageGenerationProviderPreferences?
   public var quality: OpenRouterImageGenerationRequest.Quality?
   public var resolution: OpenRouterImageGenerationRequest.Resolution?
@@ -35,7 +35,6 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
 
   public init(
     model: String,
-    prompt: String,
     aspectRatio: OpenRouterImageGenerationRequest.AspectRatio? = nil,
     background: OpenRouterImageGenerationRequest.Background? = nil,
     frameCount: Int? = nil,
@@ -45,6 +44,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     n: Int? = nil,
     outputCompression: Int? = nil,
     outputFormat: OpenRouterImageGenerationRequest.OutputFormat? = nil,
+    prompt: String? = nil,
     provider: OpenRouterImageGenerationProviderPreferences? = nil,
     quality: OpenRouterImageGenerationRequest.Quality? = nil,
     resolution: OpenRouterImageGenerationRequest.Resolution? = nil,
@@ -181,7 +181,10 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     case value1k = "1K"
     case value1_5k = "1.5K"
     case value2k = "2K"
+    case value2_5k = "2.5K"
+    case value3_5k = "3.5K"
     case value4k = "4K"
+    case value8k = "8K"
   }
 
   public enum ResponseFormat: String, Codable, Hashable, Sendable {

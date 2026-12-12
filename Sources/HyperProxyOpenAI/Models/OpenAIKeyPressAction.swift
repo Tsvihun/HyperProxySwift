@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIKeyPressAction: Codable, Sendable {
   public var keys: [String]
-  public var kind: OpenAIKeyPressAction.Kind
+  public var kind: OpenAIKeypressKind
 
   public init(
     keys: [String],
-    kind: OpenAIKeyPressAction.Kind
+    kind: OpenAIKeypressKind = .keypress
   ) {
     self.keys = keys
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIKeyPressAction: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case keys
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case keypress = "keypress"
   }
 }

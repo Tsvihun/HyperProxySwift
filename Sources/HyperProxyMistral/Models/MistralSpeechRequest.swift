@@ -22,6 +22,7 @@ public struct MistralSpeechRequest: Codable, Sendable {
   public var responseFormat: MistralSpeechOutputFormat?
   public var stream: Bool?
   public var voiceId: String?
+  public var watermarking: Bool?
 
   public init(
     input: String,
@@ -34,7 +35,8 @@ public struct MistralSpeechRequest: Codable, Sendable {
     refAudio: String? = nil,
     responseFormat: MistralSpeechOutputFormat? = nil,
     stream: Bool? = nil,
-    voiceId: String? = nil
+    voiceId: String? = nil,
+    watermarking: Bool? = nil
   ) {
     self.conversationHistory = conversationHistory
     self.expressiveness = expressiveness
@@ -47,6 +49,7 @@ public struct MistralSpeechRequest: Codable, Sendable {
     self.responseFormat = responseFormat
     self.stream = stream
     self.voiceId = voiceId
+    self.watermarking = watermarking
   }
 
   enum CodingKeys: String, CodingKey {
@@ -61,5 +64,6 @@ public struct MistralSpeechRequest: Codable, Sendable {
     case responseFormat = "response_format"
     case stream
     case voiceId = "voice_id"
+    case watermarking
   }
 }

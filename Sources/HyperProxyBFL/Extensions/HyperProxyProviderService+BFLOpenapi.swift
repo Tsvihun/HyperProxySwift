@@ -191,6 +191,34 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     return try await prepared.decoded(BFLFlux3VideoV1Flux3VideoPostResponse.self)
   }
 
+  public func flux31ImageV1Flux31ImagePost(
+    _ body: BFLFlux31ImageInputs,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> BFLFlux31ImageV1Flux31ImagePostResponse {
+    let call = self.call(.flux31ImageV1Flux31ImagePost)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(BFLFlux31ImageV1Flux31ImagePostResponse.self)
+  }
+
+  public func flux31VideoV1Flux31VideoPost(
+    _ body: BFLFlux31VideoInputs,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> BFLFlux31VideoV1Flux31VideoPostResponse {
+    let call = self.call(.flux31VideoV1Flux31VideoPost)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(BFLFlux31VideoV1Flux31VideoPostResponse.self)
+  }
+
   public func imagesFlux1Dev(
     _ body: BFLFluxDevInputs,
     query: [URLQueryItem] = [],

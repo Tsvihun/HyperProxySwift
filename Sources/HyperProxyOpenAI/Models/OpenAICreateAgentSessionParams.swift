@@ -11,9 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAICreateAgentSessionParams: Codable, Sendable {
+  public var accessPrograms: OpenAIAccessProgramsParam2?
   public var agent: OpenAISessionAgentConfigParam?
   public var agentId: String?
   public var environment: OpenAIEnvironmentParam
+  public var expiresAfter: OpenAISessionExpirationParam?
   public var input: OpenAICreateSessionInputParam?
   public var metadata: [String: String]?
   public var promptCacheOptions: OpenAIPromptCacheOptionsParam2?
@@ -25,8 +27,10 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
 
   public init(
     environment: OpenAIEnvironmentParam,
+    accessPrograms: OpenAIAccessProgramsParam2? = nil,
     agent: OpenAISessionAgentConfigParam? = nil,
     agentId: String? = nil,
+    expiresAfter: OpenAISessionExpirationParam? = nil,
     input: OpenAICreateSessionInputParam? = nil,
     metadata: [String: String]? = nil,
     promptCacheOptions: OpenAIPromptCacheOptionsParam2? = nil,
@@ -36,9 +40,11 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
     streamOptions: OpenAISessionStreamOptionsParam? = nil,
     vaultIds: [String]? = nil
   ) {
+    self.accessPrograms = accessPrograms
     self.agent = agent
     self.agentId = agentId
     self.environment = environment
+    self.expiresAfter = expiresAfter
     self.input = input
     self.metadata = metadata
     self.promptCacheOptions = promptCacheOptions
@@ -50,9 +56,11 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case accessPrograms = "access_programs"
     case agent
     case agentId = "agent_id"
     case environment
+    case expiresAfter = "expires_after"
     case input
     case metadata
     case promptCacheOptions = "prompt_cache_options"

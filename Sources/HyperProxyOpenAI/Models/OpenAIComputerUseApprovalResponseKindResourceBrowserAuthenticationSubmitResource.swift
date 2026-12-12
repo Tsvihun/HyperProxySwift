@@ -13,16 +13,14 @@ import HyperProxyCore
 public struct OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource:
   Codable, Sendable
 {
-  public var action:
-    OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action
+  public var action: OpenAISubmitAction
   public var selectedOption: String
-  public var kind:
-    OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Kind
+  public var kind: OpenAIBrowserAuthenticationKind
 
   public init(
-    action: OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action,
     selectedOption: String,
-    kind: OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Kind
+    action: OpenAISubmitAction = .submit,
+    kind: OpenAIBrowserAuthenticationKind = .browserAuthentication
   ) {
     self.action = action
     self.selectedOption = selectedOption
@@ -33,17 +31,5 @@ public struct OpenAIComputerUseApprovalResponseKindResourceBrowserAuthentication
     case action
     case selectedOption = "selected_option"
     case kind = "type"
-  }
-
-  public enum Action:
-    String, Codable, Hashable, Sendable
-  {
-    case submit = "submit"
-  }
-
-  public enum Kind:
-    String, Codable, Hashable, Sendable
-  {
-    case browserAuthentication = "browser_authentication"
   }
 }

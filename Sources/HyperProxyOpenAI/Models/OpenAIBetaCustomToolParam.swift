@@ -17,11 +17,11 @@ public struct OpenAIBetaCustomToolParam: Codable, Sendable {
   public var description: String?
   public var format: OpenAIBetaCustomToolParam.Format?
   public var name: String
-  public var kind: OpenAIBetaCustomToolParam.Kind
+  public var kind: OpenAICustomKind
 
   public init(
     name: String,
-    kind: OpenAIBetaCustomToolParam.Kind,
+    kind: OpenAICustomKind = .custom,
     allowedCallers: [OpenAIBetaCallableToolAllowedCaller]? = nil,
     async: Bool? = nil,
     deferLoading: Bool? = nil,
@@ -70,9 +70,5 @@ public struct OpenAIBetaCustomToolParam: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case custom = "custom"
   }
 }

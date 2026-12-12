@@ -17,10 +17,10 @@ public struct OpenAIBetaInputFileContentParam: Codable, Sendable {
   public var fileUrl: String?
   public var filename: String?
   public var promptCacheBreakpoint: OpenAIBetaPromptCacheBreakpointParam?
-  public var kind: OpenAIBetaInputFileContentParam.Kind
+  public var kind: OpenAIInputFileKind
 
   public init(
-    kind: OpenAIBetaInputFileContentParam.Kind,
+    kind: OpenAIInputFileKind = .inputFile,
     detail: OpenAIBetaFileDetailEnum? = nil,
     fileData: String? = nil,
     fileId: String? = nil,
@@ -45,9 +45,5 @@ public struct OpenAIBetaInputFileContentParam: Codable, Sendable {
     case filename
     case promptCacheBreakpoint = "prompt_cache_breakpoint"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputFile = "input_file"
   }
 }

@@ -19,11 +19,13 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
   public var oidId: String?
   public var rawRole: MistralStaticOrganizationRoles
   public var rawRoles: [MistralStaticOrganizationRoles]
+  public var role: String
+  public var roles: [String]
   public var status: MistralMemberStatus?
   public var subscriptionTypes: [MistralAdminOrganizationMemberOUTSubscriptionTypesItem]?
   public var subscriptions: [MistralMemberSubscriptionOUT]?
   public var uuid: String
-  public var workspaces: [MistralMemberWorkspaceInfo]?
+  public var workspaces: [MistralAdminMemberWorkspaceInfo]?
   public var workspacesTotal: Int?
 
   public init(
@@ -33,13 +35,15 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
     oidId: String?,
     rawRole: MistralStaticOrganizationRoles,
     rawRoles: [MistralStaticOrganizationRoles],
+    role: String,
+    roles: [String],
     uuid: String,
     isSsoOutsider: Bool? = nil,
     lastLoginAt: String? = nil,
     status: MistralMemberStatus? = nil,
     subscriptionTypes: [MistralAdminOrganizationMemberOUTSubscriptionTypesItem]? = nil,
     subscriptions: [MistralMemberSubscriptionOUT]? = nil,
-    workspaces: [MistralMemberWorkspaceInfo]? = nil,
+    workspaces: [MistralAdminMemberWorkspaceInfo]? = nil,
     workspacesTotal: Int? = nil
   ) {
     self.createdAt = createdAt
@@ -50,6 +54,8 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
     self.oidId = oidId
     self.rawRole = rawRole
     self.rawRoles = rawRoles
+    self.role = role
+    self.roles = roles
     self.status = status
     self.subscriptionTypes = subscriptionTypes
     self.subscriptions = subscriptions
@@ -67,6 +73,8 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
     case oidId = "oid_id"
     case rawRole = "raw_role"
     case rawRoles = "raw_roles"
+    case role
+    case roles
     case status
     case subscriptionTypes = "subscription_types"
     case subscriptions

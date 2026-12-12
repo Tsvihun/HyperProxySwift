@@ -12,21 +12,25 @@ import HyperProxyCore
 
 public struct MistralAudioSessionUpdateRequest: Codable, Sendable {
   public var instructions: String?
+  public var stt: MistralAudioSessionSTTUpdate?
   public var tools: [MistralAudioSessionUpdateRequestToolsItem]?
   public var turn: MistralAudioSessionTurnUpdate?
 
   public init(
     instructions: String? = nil,
+    stt: MistralAudioSessionSTTUpdate? = nil,
     tools: [MistralAudioSessionUpdateRequestToolsItem]? = nil,
     turn: MistralAudioSessionTurnUpdate? = nil
   ) {
     self.instructions = instructions
+    self.stt = stt
     self.tools = tools
     self.turn = turn
   }
 
   enum CodingKeys: String, CodingKey {
     case instructions
+    case stt
     case tools
     case turn
   }

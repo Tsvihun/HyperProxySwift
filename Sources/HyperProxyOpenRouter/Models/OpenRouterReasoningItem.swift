@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct OpenRouterReasoningItem: Codable, Sendable {
   public var content: [OpenRouterReasoningTextContent]?
   public var encryptedContent: String?
-  public var format: OpenRouterReasoningFormat?
+  public var format: String?
   public var id: String
   public var signature: String?
   public var status: OpenRouterOutputItemReasoningStatus?
@@ -26,7 +26,7 @@ public struct OpenRouterReasoningItem: Codable, Sendable {
     kind: OpenRouterOutputItemReasoningKind,
     content: [OpenRouterReasoningTextContent]? = nil,
     encryptedContent: String? = nil,
-    format: OpenRouterReasoningFormat? = nil,
+    format: String? = nil,
     signature: String? = nil,
     status: OpenRouterOutputItemReasoningStatus? = nil
   ) {
@@ -53,12 +53,12 @@ public struct OpenRouterReasoningItem: Codable, Sendable {
 
   public struct WithContentAndFormatAndSignature: Codable, Sendable {
     public var content: [OpenRouterReasoningTextContent]?
-    public var format: OpenRouterReasoningFormat?
+    public var format: String?
     public var signature: String?
 
     public init(
       content: [OpenRouterReasoningTextContent]? = nil,
-      format: OpenRouterReasoningFormat? = nil,
+      format: String? = nil,
       signature: String? = nil
     ) {
       self.content = content

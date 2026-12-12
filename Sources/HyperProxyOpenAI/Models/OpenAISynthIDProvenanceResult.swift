@@ -20,7 +20,7 @@ public struct OpenAISynthIDProvenanceResult: Codable, Sendable {
     generatedAt: String?,
     model: String?,
     outcome: OpenAIProvenanceDetectionResultApi,
-    kind: OpenAISynthIDProvenanceResult.Kind
+    kind: OpenAISynthIDProvenanceResult.Kind = .synthid
   ) {
     self.generatedAt = generatedAt
     self.model = model

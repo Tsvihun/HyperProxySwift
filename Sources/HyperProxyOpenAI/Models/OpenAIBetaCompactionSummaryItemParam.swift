@@ -14,11 +14,11 @@ public struct OpenAIBetaCompactionSummaryItemParam: Codable, Sendable {
   public var agent: OpenAIBetaAgentTagParam?
   public var encryptedContent: String
   public var id: String?
-  public var kind: OpenAIBetaCompactionSummaryItemParam.Kind
+  public var kind: OpenAICompactionKind
 
   public init(
     encryptedContent: String,
-    kind: OpenAIBetaCompactionSummaryItemParam.Kind,
+    kind: OpenAICompactionKind = .compaction,
     agent: OpenAIBetaAgentTagParam? = nil,
     id: String? = nil
   ) {
@@ -33,9 +33,5 @@ public struct OpenAIBetaCompactionSummaryItemParam: Codable, Sendable {
     case encryptedContent = "encrypted_content"
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case compaction = "compaction"
   }
 }

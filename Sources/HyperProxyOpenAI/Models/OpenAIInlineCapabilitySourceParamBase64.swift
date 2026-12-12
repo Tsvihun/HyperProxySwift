@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct OpenAIInlineCapabilitySourceParamBase64: Codable, Sendable {
   public var data: String
-  public var mediaType: OpenAIInlineCapabilitySourceParamBase64.MediaType
-  public var kind: OpenAIInlineCapabilitySourceParamBase64.Kind
+  public var mediaType: OpenAIApplicationZipMediaType
+  public var kind: OpenAIBase64Kind
 
   public init(
     data: String,
-    mediaType: OpenAIInlineCapabilitySourceParamBase64.MediaType,
-    kind: OpenAIInlineCapabilitySourceParamBase64.Kind
+    mediaType: OpenAIApplicationZipMediaType = .applicationZip,
+    kind: OpenAIBase64Kind = .base64
   ) {
     self.data = data
     self.mediaType = mediaType
@@ -29,13 +29,5 @@ public struct OpenAIInlineCapabilitySourceParamBase64: Codable, Sendable {
     case data
     case mediaType = "media_type"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case base64 = "base64"
-  }
-
-  public enum MediaType: String, Codable, Hashable, Sendable {
-    case applicationZip = "application/zip"
   }
 }

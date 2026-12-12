@@ -11,15 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsBranchSyncStatus: Codable, Sendable {
+  public var branchId: String
   public var lastAttempt: ElevenLabsAutoRebaseAttempt?
 
   public init(
+    branchId: String,
     lastAttempt: ElevenLabsAutoRebaseAttempt? = nil
   ) {
+    self.branchId = branchId
     self.lastAttempt = lastAttempt
   }
 
   enum CodingKeys: String, CodingKey {
+    case branchId = "branch_id"
     case lastAttempt = "last_attempt"
   }
 }

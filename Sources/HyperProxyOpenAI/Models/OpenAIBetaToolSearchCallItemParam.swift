@@ -17,11 +17,11 @@ public struct OpenAIBetaToolSearchCallItemParam: Codable, Sendable {
   public var execution: OpenAIBetaToolSearchExecutionType?
   public var id: String?
   public var status: OpenAIBetaFunctionCallItemStatus?
-  public var kind: OpenAIBetaToolSearchCallItemParam.Kind
+  public var kind: OpenAIToolSearchCallKind
 
   public init(
     arguments: OpenAIBetaEmptyModelParam,
-    kind: OpenAIBetaToolSearchCallItemParam.Kind,
+    kind: OpenAIToolSearchCallKind = .toolSearchCall,
     agent: OpenAIBetaAgentTagParam? = nil,
     callId: String? = nil,
     execution: OpenAIBetaToolSearchExecutionType? = nil,
@@ -45,9 +45,5 @@ public struct OpenAIBetaToolSearchCallItemParam: Codable, Sendable {
     case id
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case toolSearchCall = "tool_search_call"
   }
 }

@@ -14,6 +14,7 @@ public enum OpenRouterSpeechInputReference: Codable, Sendable {
   case speechInputReferenceAudio(OpenRouterSpeechInputReferenceAudio)
   case speechInputReferenceText(OpenRouterSpeechInputReferenceText)
   case speechInputReferenceImage(OpenRouterSpeechInputReferenceImage)
+  case speechInputReferenceVideo(OpenRouterSpeechInputReferenceVideo)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,8 +26,12 @@ public enum OpenRouterSpeechInputReference: Codable, Sendable {
       self = .speechInputReferenceText(value)
       return
     }
-    self = .speechInputReferenceImage(
-      try container.decode(OpenRouterSpeechInputReferenceImage.self))
+    if let value = try? container.decode(OpenRouterSpeechInputReferenceImage.self) {
+      self = .speechInputReferenceImage(value)
+      return
+    }
+    self = .speechInputReferenceVideo(
+      try container.decode(OpenRouterSpeechInputReferenceVideo.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -37,6 +42,8 @@ public enum OpenRouterSpeechInputReference: Codable, Sendable {
     case .speechInputReferenceText(let value):
       try container.encode(value)
     case .speechInputReferenceImage(let value):
+      try container.encode(value)
+    case .speechInputReferenceVideo(let value):
       try container.encode(value)
     }
   }

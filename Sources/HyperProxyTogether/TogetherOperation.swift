@@ -17,6 +17,8 @@ public enum TogetherOperation: String, HyperProxyCatalogOperation {
   }
   /// `GET v1/billing/usage`
   case getBillingUsage = "getBillingUsage"
+  /// `GET v1/org/billing/usage`
+  case getOrganizationBillingUsage = "getOrganizationBillingUsage"
   /// `GET v2/organizations/{organizationId}/endpoints`
   case endpointServiceListOrganizationEndpoints = "EndpointService.ListOrganizationEndpoints"
   /// `GET v2/organizations/{organizationId}/models`
@@ -140,15 +142,15 @@ public enum TogetherOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/embeddings`
   case embeddingsCreate = "embeddings.create"
   /// `GET v1/evaluation`
-  case getAllEvaluationJobs = "getAllEvaluationJobs"
+  case v1EvaluationGet = "v1.evaluation.get"
   /// `POST v1/evaluation`
-  case createEvaluationJob = "createEvaluationJob"
+  case v1EvaluationPost = "v1.evaluation.post"
   /// `GET v1/evaluation/model-list`
-  case getModelList = "getModelList"
+  case v1EvaluationModelListGet = "v1.evaluation.model-list.get"
   /// `GET v1/evaluation/{id}`
-  case getEvaluationJobDetails = "getEvaluationJobDetails"
+  case v1EvaluationIdGet = "v1.evaluation._id_.get"
   /// `GET v1/evaluation/{id}/status`
-  case getEvaluationJobStatusAndResults = "getEvaluationJobStatusAndResults"
+  case v1EvaluationIdStatusGet = "v1.evaluation._id_.status.get"
   /// `GET v1/files`
   case filesList = "files.list"
   /// `POST v1/files`
@@ -212,6 +214,8 @@ public enum TogetherOperation: String, HyperProxyCatalogOperation {
   case realtimeTranscription = "realtime.transcription"
   /// `POST v1/rerank`
   case rerankCreate = "rerank.create"
+  /// `POST v1/responses`
+  case responses = "responses"
   /// `GET v1/rl/checkpoints`
   case listCheckpoints = "listCheckpoints"
   /// `GET v1/rl/checkpoints/{id}`

@@ -17,6 +17,7 @@ public struct ElevenLabsPrivacyConfigInput: Codable, Sendable {
   public var deleteTranscriptAndPii: Bool?
   public var recordVoice: Bool?
   public var retentionDays: Int?
+  public var userMemory: ElevenLabsUserMemorySettingsInput?
   public var zeroRetentionMode: Bool?
 
   public init(
@@ -26,6 +27,7 @@ public struct ElevenLabsPrivacyConfigInput: Codable, Sendable {
     deleteTranscriptAndPii: Bool? = nil,
     recordVoice: Bool? = nil,
     retentionDays: Int? = nil,
+    userMemory: ElevenLabsUserMemorySettingsInput? = nil,
     zeroRetentionMode: Bool? = nil
   ) {
     self.applyToExistingConversations = applyToExistingConversations
@@ -34,6 +36,7 @@ public struct ElevenLabsPrivacyConfigInput: Codable, Sendable {
     self.deleteTranscriptAndPii = deleteTranscriptAndPii
     self.recordVoice = recordVoice
     self.retentionDays = retentionDays
+    self.userMemory = userMemory
     self.zeroRetentionMode = zeroRetentionMode
   }
 
@@ -44,6 +47,7 @@ public struct ElevenLabsPrivacyConfigInput: Codable, Sendable {
     case deleteTranscriptAndPii = "delete_transcript_and_pii"
     case recordVoice = "record_voice"
     case retentionDays = "retention_days"
+    case userMemory = "user_memory"
     case zeroRetentionMode = "zero_retention_mode"
   }
 }

@@ -20,9 +20,9 @@ public struct OpenAISessionTurnTraceResource: Codable, Sendable {
   public init(
     createdAt: Int64,
     id: String,
-    object: OpenAISessionTurnTraceResource.Object,
     otlp: [String: HyperProxyJSONValue],
-    sessionId: String
+    sessionId: String,
+    object: OpenAISessionTurnTraceResource.Object = .agentSessionTrace
   ) {
     self.createdAt = createdAt
     self.id = id

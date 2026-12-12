@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsTransferToNumberResultSipSuccessModel: Codable, Sendable {
+  public var conferenceTransferSipCallId: String?
   public var note: String?
   public var reason: String?
   public var resultType: ElevenLabsTransferToNumberResultSipSuccessModel.ResultType?
@@ -19,11 +20,13 @@ public struct ElevenLabsTransferToNumberResultSipSuccessModel: Codable, Sendable
 
   public init(
     transferNumber: String,
+    conferenceTransferSipCallId: String? = nil,
     note: String? = nil,
     reason: String? = nil,
     resultType: ElevenLabsTransferToNumberResultSipSuccessModel.ResultType? = nil,
     status: ElevenLabsSuccessStatus? = nil
   ) {
+    self.conferenceTransferSipCallId = conferenceTransferSipCallId
     self.note = note
     self.reason = reason
     self.resultType = resultType
@@ -32,6 +35,7 @@ public struct ElevenLabsTransferToNumberResultSipSuccessModel: Codable, Sendable
   }
 
   enum CodingKeys: String, CodingKey {
+    case conferenceTransferSipCallId = "conference_transfer_sip_call_id"
     case note
     case reason
     case resultType = "result_type"

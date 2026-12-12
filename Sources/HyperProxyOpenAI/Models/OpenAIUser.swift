@@ -31,7 +31,7 @@ public struct OpenAIUser: Codable, Sendable {
   public init(
     addedAt: Int,
     id: String,
-    object: OpenAIUser.Object,
+    object: OpenAIUser.Object = .organizationUser,
     apiKeyLastUsedAt: Int? = nil,
     created: Int? = nil,
     developerPersona: String? = nil,
@@ -99,7 +99,7 @@ public struct OpenAIUser: Codable, Sendable {
 
     public init(
       id: String,
-      object: OpenAIUser.User.Object,
+      object: OpenAIUser.User.Object = .user,
       banned: Bool? = nil,
       bannedAt: Int? = nil,
       email: String? = nil,

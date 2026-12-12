@@ -23,7 +23,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentReady: Codable, Sendable 
     eventId: String,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentReady.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentReady.Kind = .agentSessionEnvironmentReady,
     obfuscation: String? = nil
   ) {
     self.environment = environment

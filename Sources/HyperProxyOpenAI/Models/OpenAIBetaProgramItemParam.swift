@@ -16,14 +16,14 @@ public struct OpenAIBetaProgramItemParam: Codable, Sendable {
   public var code: String
   public var fingerprint: String
   public var id: String
-  public var kind: OpenAIBetaProgramItemParam.Kind
+  public var kind: OpenAIProgramKind
 
   public init(
     callId: String,
     code: String,
     fingerprint: String,
     id: String,
-    kind: OpenAIBetaProgramItemParam.Kind,
+    kind: OpenAIProgramKind = .program,
     agent: OpenAIBetaAgentTagParam? = nil
   ) {
     self.agent = agent
@@ -41,9 +41,5 @@ public struct OpenAIBetaProgramItemParam: Codable, Sendable {
     case fingerprint
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case program = "program"
   }
 }

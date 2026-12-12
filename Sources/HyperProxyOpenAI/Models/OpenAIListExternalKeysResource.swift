@@ -15,14 +15,14 @@ public struct OpenAIListExternalKeysResource: Codable, Sendable {
   public var firstId: String?
   public var hasMore: Bool
   public var lastId: String?
-  public var object: OpenAIListExternalKeysResource.Object
+  public var object: OpenAIListObject
 
   public init(
     data: [OpenAIExternalKeyResource],
     firstId: String?,
     hasMore: Bool,
     lastId: String?,
-    object: OpenAIListExternalKeysResource.Object
+    object: OpenAIListObject = .list
   ) {
     self.data = data
     self.firstId = firstId
@@ -37,9 +37,5 @@ public struct OpenAIListExternalKeysResource: Codable, Sendable {
     case hasMore = "has_more"
     case lastId = "last_id"
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case list = "list"
   }
 }

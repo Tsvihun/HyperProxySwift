@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIPromptCacheHitDiagnosticsBody: Codable, Sendable {
-  public var kind: OpenAIPromptCacheHitDiagnosticsBody.Kind
+  public var kind: OpenAICacheHitKind
 
   public init(
-    kind: OpenAIPromptCacheHitDiagnosticsBody.Kind
+    kind: OpenAICacheHitKind = .cacheHit
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case cacheHit = "cache_hit"
   }
 }

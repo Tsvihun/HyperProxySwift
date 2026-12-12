@@ -109,10 +109,10 @@ public struct EachAIAPIPrediction: Codable, Sendable {
   }
 
   public enum Status: String, Codable, Hashable, Sendable {
-    case starting = "starting"
+    case created = "created"
     case processing = "processing"
     case success = "success"
-    case failed = "failed"
+    case error = "error"
     case cancelled = "cancelled"
   }
 

@@ -18,15 +18,16 @@ public enum OpenAIBetaTool: Codable, Sendable {
   case betaWebSearchTool(OpenAIBetaWebSearchTool)
   case betaMCPTool(OpenAIBetaMCPTool)
   case betaCodeInterpreterTool(OpenAIBetaCodeInterpreterTool)
+  case betaClockToolParam(OpenAIBetaClockToolParam)
   case betaProgrammaticToolCallingParam(OpenAIBetaProgrammaticToolCallingParam)
   case betaImageGenTool(OpenAIBetaImageGenTool)
-  case betaLocalShellToolParam(OpenAIBetaLocalShellToolParam)
   case betaFunctionShellToolParam(OpenAIBetaFunctionShellToolParam)
   case betaCustomToolParam(OpenAIBetaCustomToolParam)
   case betaNamespaceToolParam(OpenAIBetaNamespaceToolParam)
   case betaToolSearchToolParam(OpenAIBetaToolSearchToolParam)
   case betaWebSearchPreviewTool(OpenAIBetaWebSearchPreviewTool)
   case betaApplyPatchToolParam(OpenAIBetaApplyPatchToolParam)
+  case betaResponseVideoReadTool(OpenAIBetaResponseVideoReadTool)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -58,16 +59,16 @@ public enum OpenAIBetaTool: Codable, Sendable {
       self = .betaCodeInterpreterTool(value)
       return
     }
+    if let value = try? container.decode(OpenAIBetaClockToolParam.self) {
+      self = .betaClockToolParam(value)
+      return
+    }
     if let value = try? container.decode(OpenAIBetaProgrammaticToolCallingParam.self) {
       self = .betaProgrammaticToolCallingParam(value)
       return
     }
     if let value = try? container.decode(OpenAIBetaImageGenTool.self) {
       self = .betaImageGenTool(value)
-      return
-    }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolParam.self) {
-      self = .betaLocalShellToolParam(value)
       return
     }
     if let value = try? container.decode(OpenAIBetaFunctionShellToolParam.self) {
@@ -90,7 +91,11 @@ public enum OpenAIBetaTool: Codable, Sendable {
       self = .betaWebSearchPreviewTool(value)
       return
     }
-    self = .betaApplyPatchToolParam(try container.decode(OpenAIBetaApplyPatchToolParam.self))
+    if let value = try? container.decode(OpenAIBetaApplyPatchToolParam.self) {
+      self = .betaApplyPatchToolParam(value)
+      return
+    }
+    self = .betaResponseVideoReadTool(try container.decode(OpenAIBetaResponseVideoReadTool.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -110,11 +115,11 @@ public enum OpenAIBetaTool: Codable, Sendable {
       try container.encode(value)
     case .betaCodeInterpreterTool(let value):
       try container.encode(value)
+    case .betaClockToolParam(let value):
+      try container.encode(value)
     case .betaProgrammaticToolCallingParam(let value):
       try container.encode(value)
     case .betaImageGenTool(let value):
-      try container.encode(value)
-    case .betaLocalShellToolParam(let value):
       try container.encode(value)
     case .betaFunctionShellToolParam(let value):
       try container.encode(value)
@@ -127,6 +132,8 @@ public enum OpenAIBetaTool: Codable, Sendable {
     case .betaWebSearchPreviewTool(let value):
       try container.encode(value)
     case .betaApplyPatchToolParam(let value):
+      try container.encode(value)
+    case .betaResponseVideoReadTool(let value):
       try container.encode(value)
     }
   }

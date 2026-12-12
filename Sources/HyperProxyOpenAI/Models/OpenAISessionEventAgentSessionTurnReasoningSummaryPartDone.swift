@@ -28,10 +28,11 @@ public struct OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone: Codabl
     outputIndex: Int64,
     part: OpenAISummaryTextResource,
     sessionId: String,
-    status: OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone.Status?,
     summaryIndex: Int64,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone.Kind,
+    status: OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone.Status? = .incomplete,
+    kind: OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone.Kind =
+      .agentSessionTurnReasoningSummaryPartDone,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId
@@ -59,9 +60,7 @@ public struct OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone: Codabl
     case kind = "type"
   }
 
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionTurnReasoningSummaryPartDone = "agent.session.turn.reasoning_summary_part.done"
   }
 

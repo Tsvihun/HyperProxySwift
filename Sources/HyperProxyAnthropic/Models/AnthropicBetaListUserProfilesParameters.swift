@@ -14,6 +14,7 @@ public struct AnthropicBetaListUserProfilesParameters: Codable, Sendable {
   public var anthropicBeta: String?
   public var anthropicVersion: String?
   public var anthropicWorkspaceId: String?
+  public var enforcementStatus: [AnthropicBetaUserProfileEnforcementStatus]?
   public var limit: Int?
   public var order: AnthropicBetaListUserProfilesParameters.Order?
   public var orderBy: AnthropicBetaListUserProfilesParameters.OrderBy?
@@ -24,6 +25,7 @@ public struct AnthropicBetaListUserProfilesParameters: Codable, Sendable {
     anthropicBeta: String? = nil,
     anthropicVersion: String? = nil,
     anthropicWorkspaceId: String? = nil,
+    enforcementStatus: [AnthropicBetaUserProfileEnforcementStatus]? = nil,
     limit: Int? = nil,
     order: AnthropicBetaListUserProfilesParameters.Order? = nil,
     orderBy: AnthropicBetaListUserProfilesParameters.OrderBy? = nil,
@@ -33,6 +35,7 @@ public struct AnthropicBetaListUserProfilesParameters: Codable, Sendable {
     self.anthropicBeta = anthropicBeta
     self.anthropicVersion = anthropicVersion
     self.anthropicWorkspaceId = anthropicWorkspaceId
+    self.enforcementStatus = enforcementStatus
     self.limit = limit
     self.order = order
     self.orderBy = orderBy
@@ -44,6 +47,7 @@ public struct AnthropicBetaListUserProfilesParameters: Codable, Sendable {
     case anthropicBeta = "anthropic-beta"
     case anthropicVersion = "anthropic-version"
     case anthropicWorkspaceId = "anthropic-workspace-id"
+    case enforcementStatus = "enforcement_status"
     case limit
     case order
     case orderBy = "order_by"

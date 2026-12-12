@@ -13,6 +13,10 @@ import Foundation
 
 public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   public static var providerDefinition: HyperProxyProviderDefinition { HyperProxyProviders.openAI }
+  /// `GET v1/organization`
+  case getOrganizationProfile = "GetOrganizationProfile"
+  /// `POST v1/organization`
+  case updateOrganizationProfile = "UpdateOrganizationProfile"
   /// `GET v1/organization/admin_api_keys`
   case adminApiKeysList = "admin.api.keys.list"
   /// `POST v1/organization/admin_api_keys`
@@ -21,6 +25,10 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case adminApiKeysDelete = "admin.api.keys.delete"
   /// `GET v1/organization/admin_api_keys/{key_id}`
   case adminApiKeysGet = "admin.api.keys.get"
+  /// `GET v1/organization/api_key_settings`
+  case retrieveorganizationApIkeysettings = "RetrieveorganizationAPIkeysettings"
+  /// `POST v1/organization/api_key_settings`
+  case updateorganizationApIkeysettings = "UpdateorganizationAPIkeysettings"
   /// `GET v1/organization/audit_logs`
   case listAuditLogs = "list.audit.logs"
   /// `GET v1/organization/certificates`
@@ -92,6 +100,18 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case removeGroupUser = "remove.group.user"
   /// `GET v1/organization/groups/{group_id}/users/{user_id}`
   case retrieveGroupUser = "retrieve.group.user"
+  /// `GET v1/organization/health/alert_rules`
+  case listhealthalertrules = "Listhealthalertrules"
+  /// `POST v1/organization/health/alert_rules`
+  case createahealthalertrule = "Createahealthalertrule"
+  /// `DELETE v1/organization/health/alert_rules/{alert_rule_id}`
+  case deleteahealthalertrule = "Deleteahealthalertrule"
+  /// `GET v1/organization/health/alert_rules/{alert_rule_id}`
+  case retrieveahealthalertrule = "Retrieveahealthalertrule"
+  /// `POST v1/organization/health/alert_rules/{alert_rule_id}`
+  case updateahealthalertrule = "Updateahealthalertrule"
+  /// `GET v1/organization/health/alerts/{alert_id}`
+  case retrieveahealthalert = "Retrieveahealthalert"
   /// `GET v1/organization/invites`
   case listInvites = "list.invites"
   /// `POST v1/organization/invites`
@@ -136,6 +156,18 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case removeProjectGroup = "remove.project.group"
   /// `GET v1/organization/projects/{project_id}/groups/{group_id}`
   case retrieveProjectGroup = "retrieve.project.group"
+  /// `GET v1/organization/projects/{project_id}/health/alert_rules`
+  case listprojecthealthalertrules = "Listprojecthealthalertrules"
+  /// `POST v1/organization/projects/{project_id}/health/alert_rules`
+  case createaprojecthealthalertrule = "Createaprojecthealthalertrule"
+  /// `DELETE v1/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`
+  case deleteaprojecthealthalertrule = "Deleteaprojecthealthalertrule"
+  /// `GET v1/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`
+  case retrieveaprojecthealthalertrule = "Retrieveaprojecthealthalertrule"
+  /// `POST v1/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`
+  case updateaprojecthealthalertrule = "Updateaprojecthealthalertrule"
+  /// `GET v1/organization/projects/{project_id}/health/alerts/{alert_id}`
+  case retrieveaprojecthealthalert = "Retrieveaprojecthealthalert"
   /// `GET v1/organization/projects/{project_id}/hosted_tool_permissions`
   case retrieveProjectHostedToolPermissions = "retrieve.project.hosted.tool.permissions"
   /// `POST v1/organization/projects/{project_id}/hosted_tool_permissions`
@@ -182,6 +214,10 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case getprojectspendlimit = "Getprojectspendlimit"
   /// `POST v1/organization/projects/{project_id}/spend_limit`
   case updateprojectspendlimit = "Updateprojectspendlimit"
+  /// `GET v1/organization/projects/{project_id}/text_watermarking`
+  case getprojecttextwatermarkingsettings = "Getprojecttextwatermarkingsettings"
+  /// `POST v1/organization/projects/{project_id}/text_watermarking`
+  case updateprojecttextwatermarkingsettings = "Updateprojecttextwatermarkingsettings"
   /// `GET v1/organization/projects/{project_id}/users`
   case listProjectUsers = "list.project.users"
   /// `POST v1/organization/projects/{project_id}/users`
@@ -202,6 +238,10 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case retrieveRole = "retrieve.role"
   /// `POST v1/organization/roles/{role_id}`
   case updateRole = "update.role"
+  /// `GET v1/organization/service_tier_settings`
+  case retrieveorganizationservicetiersettings = "Retrieveorganizationservicetiersettings"
+  /// `POST v1/organization/service_tier_settings`
+  case updateorganizationservicetiersettings = "Updateorganizationservicetiersettings"
   /// `GET v1/organization/spend_alerts`
   case listOrganizationSpendAlerts = "list.organization.spend.alerts"
   /// `POST v1/organization/spend_alerts`
@@ -218,6 +258,10 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case getorganizationspendlimit = "Getorganizationspendlimit"
   /// `POST v1/organization/spend_limit`
   case updateorganizationspendlimit = "Updateorganizationspendlimit"
+  /// `GET v1/organization/text_watermarking`
+  case getorganizationtextwatermarkingsettings = "Getorganizationtextwatermarkingsettings"
+  /// `POST v1/organization/text_watermarking`
+  case updateorganizationtextwatermarkingsettings = "Updateorganizationtextwatermarkingsettings"
   /// `GET v1/organization/usage/audio_speeches`
   case usageAudioSpeeches = "usage.audio.speeches"
   /// `GET v1/organization/usage/audio_transcriptions`
@@ -339,6 +383,36 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case listAgentEnvironmentFiles = "listAgentEnvironmentFiles"
   /// `POST v1/agents/environments/{environment_id}/files`
   case createAgentEnvironmentFile = "createAgentEnvironmentFile"
+  /// `GET v1/agents/history_stores`
+  case listHistoryStores = "listHistoryStores"
+  /// `POST v1/agents/history_stores`
+  case createHistoryStore = "createHistoryStore"
+  /// `DELETE v1/agents/history_stores/{store_id}`
+  case deleteHistoryStore = "deleteHistoryStore"
+  /// `GET v1/agents/history_stores/{store_id}`
+  case retrieveHistoryStore = "retrieveHistoryStore"
+  /// `POST v1/agents/history_stores/{store_id}`
+  case updateHistoryStore = "updateHistoryStore"
+  /// `GET v1/agents/history_stores/{store_id}/sessions`
+  case listHistoryStoreSessions = "listHistoryStoreSessions"
+  /// `GET v1/agents/memory_stores`
+  case listMemoryStores = "listMemoryStores"
+  /// `POST v1/agents/memory_stores`
+  case createMemoryStore = "createMemoryStore"
+  /// `GET v1/agents/memory_stores/{store_id}`
+  case retrieveMemoryStore = "retrieveMemoryStore"
+  /// `POST v1/agents/memory_stores/{store_id}`
+  case updateMemoryStore = "updateMemoryStore"
+  /// `GET v1/agents/memory_stores/{store_id}/notes`
+  case listMemoryNotes = "listMemoryNotes"
+  /// `POST v1/agents/memory_stores/{store_id}/notes`
+  case createMemoryNote = "createMemoryNote"
+  /// `DELETE v1/agents/memory_stores/{store_id}/notes/{note_id}`
+  case deleteMemoryNote = "deleteMemoryNote"
+  /// `GET v1/agents/memory_stores/{store_id}/notes/{note_id}`
+  case retrieveMemoryNote = "retrieveMemoryNote"
+  /// `POST v1/agents/memory_stores/{store_id}/notes/{note_id}`
+  case updateMemoryNote = "updateMemoryNote"
   /// `GET v1/agents/sessions`
   case listAgentSessions = "listAgentSessions"
   /// `POST v1/agents/sessions`

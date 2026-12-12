@@ -12,25 +12,31 @@ import HyperProxyCore
 
 public struct OpenAICompactResponseMethodPublicBody: Codable, Sendable {
   public var image: OpenAIImageOptionsParam?
-  public var input: OpenAICompactResponseMethodPublicBodyInputVariant?
+  public var input: OpenAIInputParam?
   public var instructions: String?
   public var model: OpenAIModelIdsCompaction?
   public var previousResponseId: String?
   public var promptCacheKey: String?
   public var promptCacheOptions: OpenAIPromptCacheOptionsParam?
   public var promptCacheRetention: OpenAIPromptCacheRetentionEnum?
+  public var reasoning: OpenAIReasoning?
+  public var safetyIdentifier: String?
   public var serviceTier: OpenAIServiceTierEnum?
+  public var tools: [OpenAITool]?
 
   public init(
     model: OpenAIModelIdsCompaction?,
     image: OpenAIImageOptionsParam? = nil,
-    input: OpenAICompactResponseMethodPublicBodyInputVariant? = nil,
+    input: OpenAIInputParam? = nil,
     instructions: String? = nil,
     previousResponseId: String? = nil,
     promptCacheKey: String? = nil,
     promptCacheOptions: OpenAIPromptCacheOptionsParam? = nil,
     promptCacheRetention: OpenAIPromptCacheRetentionEnum? = nil,
-    serviceTier: OpenAIServiceTierEnum? = nil
+    reasoning: OpenAIReasoning? = nil,
+    safetyIdentifier: String? = nil,
+    serviceTier: OpenAIServiceTierEnum? = nil,
+    tools: [OpenAITool]? = nil
   ) {
     self.image = image
     self.input = input
@@ -40,7 +46,10 @@ public struct OpenAICompactResponseMethodPublicBody: Codable, Sendable {
     self.promptCacheKey = promptCacheKey
     self.promptCacheOptions = promptCacheOptions
     self.promptCacheRetention = promptCacheRetention
+    self.reasoning = reasoning
+    self.safetyIdentifier = safetyIdentifier
     self.serviceTier = serviceTier
+    self.tools = tools
   }
 
   enum CodingKeys: String, CodingKey {
@@ -52,6 +61,9 @@ public struct OpenAICompactResponseMethodPublicBody: Codable, Sendable {
     case promptCacheKey = "prompt_cache_key"
     case promptCacheOptions = "prompt_cache_options"
     case promptCacheRetention = "prompt_cache_retention"
+    case reasoning
+    case safetyIdentifier = "safety_identifier"
     case serviceTier = "service_tier"
+    case tools
   }
 }

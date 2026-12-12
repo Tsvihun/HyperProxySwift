@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct MistralWebhook: Codable, Sendable {
   public var createdAt: String
   public var creatorId: String
+  public var description: String?
   public var eventIdPattern: String?
   public var eventTypePath: String?
   public var eventTypePattern: String?
@@ -30,6 +31,7 @@ public struct MistralWebhook: Codable, Sendable {
   public var signaturePayloadPattern: String?
   public var successStatusCode: Int?
   public var timestampExtractorRegex: String?
+  public var timestampPattern: String?
   public var updatedAt: String
   public var url: String
   public var urlVerificationToken: String?
@@ -59,13 +61,16 @@ public struct MistralWebhook: Codable, Sendable {
     urlVerified: Bool?,
     validityPeriodSecond: Int?,
     workspaceId: String,
+    description: String? = nil,
     eventIdPattern: String? = nil,
     eventTypePath: String? = nil,
     eventTypePattern: String? = nil,
+    timestampPattern: String? = nil,
     urlVerificationToken: String? = nil
   ) {
     self.createdAt = createdAt
     self.creatorId = creatorId
+    self.description = description
     self.eventIdPattern = eventIdPattern
     self.eventTypePath = eventTypePath
     self.eventTypePattern = eventTypePattern
@@ -83,6 +88,7 @@ public struct MistralWebhook: Codable, Sendable {
     self.signaturePayloadPattern = signaturePayloadPattern
     self.successStatusCode = successStatusCode
     self.timestampExtractorRegex = timestampExtractorRegex
+    self.timestampPattern = timestampPattern
     self.updatedAt = updatedAt
     self.url = url
     self.urlVerificationToken = urlVerificationToken
@@ -94,6 +100,7 @@ public struct MistralWebhook: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case createdAt = "created_at"
     case creatorId = "creator_id"
+    case description
     case eventIdPattern = "event_id_pattern"
     case eventTypePath = "event_type_path"
     case eventTypePattern = "event_type_pattern"
@@ -111,6 +118,7 @@ public struct MistralWebhook: Codable, Sendable {
     case signaturePayloadPattern = "signature_payload_pattern"
     case successStatusCode = "success_status_code"
     case timestampExtractorRegex = "timestamp_extractor_regex"
+    case timestampPattern = "timestamp_pattern"
     case updatedAt = "updated_at"
     case url
     case urlVerificationToken = "url_verification_token"

@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIQuestionParamPredicate: Codable, Sendable {
   public var instructions: OpenAIQuestionParamPredicate.Instructions
   public var name: String?
-  public var kind: OpenAIQuestionParamPredicate.Kind
+  public var kind: OpenAIPredicateKind
 
   public init(
     instructions: OpenAIQuestionParamPredicate.Instructions,
-    kind: OpenAIQuestionParamPredicate.Kind,
+    kind: OpenAIPredicateKind = .predicate,
     name: String? = nil
   ) {
     self.instructions = instructions
@@ -54,10 +54,6 @@ public struct OpenAIQuestionParamPredicate: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case predicate = "predicate"
   }
 }
 

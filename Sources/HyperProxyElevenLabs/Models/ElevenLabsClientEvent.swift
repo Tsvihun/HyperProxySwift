@@ -34,6 +34,7 @@ public enum ElevenLabsClientEvent: String, Codable, Hashable, Sendable {
   case dtmfRequest = "dtmf_request"
   case agentResponseComplete = "agent_response_complete"
   case contextUsage = "context_usage"
+  case agentSpeaker = "agent_speaker"
   case internalTurnProbability = "internal_turn_probability"
   case internalTentativeAgentResponse = "internal_tentative_agent_response"
 }

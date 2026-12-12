@@ -16,8 +16,8 @@ public struct OpenAIUsageVectorStoresResult: Codable, Sendable {
   public var usageBytes: Int
 
   public init(
-    object: OpenAIUsageVectorStoresResult.Object,
     usageBytes: Int,
+    object: OpenAIUsageVectorStoresResult.Object = .organizationUsageVectorStoresResult,
     projectId: String? = nil
   ) {
     self.object = object

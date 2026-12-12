@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIHostedSkillResourceInline: Codable, Sendable {
   public var description: String
   public var name: String
-  public var kind: OpenAIHostedSkillResourceInline.Kind
+  public var kind: OpenAIInlineKind
 
   public init(
     description: String,
     name: String,
-    kind: OpenAIHostedSkillResourceInline.Kind
+    kind: OpenAIInlineKind = .inline
   ) {
     self.description = description
     self.name = name
@@ -29,9 +29,5 @@ public struct OpenAIHostedSkillResourceInline: Codable, Sendable {
     case description
     case name
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inline = "inline"
   }
 }

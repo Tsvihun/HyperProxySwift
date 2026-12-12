@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIRotateVaultCredentialAuthParamStaticBearer: Codable, Sendable {
   public var token: String
-  public var kind: OpenAIRotateVaultCredentialAuthParamStaticBearer.Kind
+  public var kind: OpenAIStaticBearerKind
 
   public init(
     token: String,
-    kind: OpenAIRotateVaultCredentialAuthParamStaticBearer.Kind
+    kind: OpenAIStaticBearerKind = .staticBearer
   ) {
     self.token = token
     self.kind = kind
@@ -25,11 +25,5 @@ public struct OpenAIRotateVaultCredentialAuthParamStaticBearer: Codable, Sendabl
   enum CodingKeys: String, CodingKey {
     case token
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case staticBearer = "static_bearer"
   }
 }

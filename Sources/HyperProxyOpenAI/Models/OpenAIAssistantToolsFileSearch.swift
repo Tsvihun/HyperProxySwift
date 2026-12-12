@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIAssistantToolsFileSearch: Codable, Sendable {
   public var fileSearch: OpenAIAssistantToolsFileSearch.FileSearch?
-  public var kind: OpenAIAssistantToolsFileSearch.Kind
+  public var kind: OpenAIFileSearchKind
 
   public init(
-    kind: OpenAIAssistantToolsFileSearch.Kind,
+    kind: OpenAIFileSearchKind = .fileSearch,
     fileSearch: OpenAIAssistantToolsFileSearch.FileSearch? = nil
   ) {
     self.fileSearch = fileSearch
@@ -43,9 +43,5 @@ public struct OpenAIAssistantToolsFileSearch: Codable, Sendable {
       case maxNumResults = "max_num_results"
       case rankingOptions = "ranking_options"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileSearch = "file_search"
   }
 }

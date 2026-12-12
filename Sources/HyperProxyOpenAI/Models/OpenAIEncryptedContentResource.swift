@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIEncryptedContentResource: Codable, Sendable {
   public var encryptedContent: String
-  public var kind: OpenAIEncryptedContentResource.Kind
+  public var kind: OpenAIEncryptedContentKind
 
   public init(
     encryptedContent: String,
-    kind: OpenAIEncryptedContentResource.Kind
+    kind: OpenAIEncryptedContentKind = .encryptedContent
   ) {
     self.encryptedContent = encryptedContent
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIEncryptedContentResource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case encryptedContent = "encrypted_content"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case encryptedContent = "encrypted_content"
   }
 }

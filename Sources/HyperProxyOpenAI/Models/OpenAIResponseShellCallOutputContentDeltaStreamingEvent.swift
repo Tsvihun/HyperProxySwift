@@ -16,7 +16,7 @@ public struct OpenAIResponseShellCallOutputContentDeltaStreamingEvent: Codable, 
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseShellCallOutputContentDeltaStreamingEventKind
+  public var kind: OpenAIResponseShellCallOutputContentDeltaKind
 
   public init(
     commandIndex: Int,
@@ -24,7 +24,7 @@ public struct OpenAIResponseShellCallOutputContentDeltaStreamingEvent: Codable, 
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseShellCallOutputContentDeltaStreamingEventKind
+    kind: OpenAIResponseShellCallOutputContentDeltaKind = .responseShellCallOutputContentDelta
   ) {
     self.commandIndex = commandIndex
     self.delta = delta

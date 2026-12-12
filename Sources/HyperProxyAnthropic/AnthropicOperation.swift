@@ -15,6 +15,16 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   public static var providerDefinition: HyperProxyProviderDefinition {
     HyperProxyProviders.anthropic
   }
+  /// `GET v1/compliance/review/cases`
+  case betaComplianceReviewCasesList = "beta.compliance.review.cases.list"
+  /// `GET v1/compliance/review/cases/{case_id}`
+  case betaComplianceReviewCasesRetrieve = "beta.compliance.review.cases.retrieve"
+  /// `POST v1/compliance/review/cases/{case_id}/respond`
+  case betaComplianceReviewCasesRespond = "beta.compliance.review.cases.respond"
+  /// `GET v1/compliance/review/items/{item_id}`
+  case betaComplianceReviewItemsRetrieve = "beta.compliance.review.items.retrieve"
+  /// `GET v1/compliance/review/notices`
+  case betaComplianceReviewNoticesList = "beta.compliance.review.notices.list"
   /// `GET v1/organizations/analytics/apps/chat/projects`
   case organizationAnalyticsAppsChatProjectsList = "organization.analytics.apps.chat.projects.list"
   /// `GET v1/organizations/analytics/artifacts`
@@ -27,6 +37,8 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case betaOrganizationAnalyticsCostReportList = "beta.organization.analytics.cost.report.list"
   /// `GET v1/organizations/analytics/plugins`
   case organizationAnalyticsPluginsList = "organization.analytics.plugins.list"
+  /// `GET v1/organizations/analytics/projects`
+  case betaOrganizationAnalyticsProjectsList = "beta.organization.analytics.projects.list"
   /// `GET v1/organizations/analytics/skills`
   case organizationAnalyticsSkillsList = "organization.analytics.skills.list"
   /// `GET v1/organizations/analytics/summaries`
@@ -49,6 +61,21 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case organizationApiKeysRetrieve = "organization.api.keys.retrieve"
   /// `POST v1/organizations/api_keys/{api_key_id}`
   case organizationApiKeysUpdate = "organization.api.keys.update"
+  /// `GET v1/organizations/apps/project_tag_keys`
+  case betaOrganizationAppsProjectTagKeysList = "beta.organization.apps.project.tag.keys.list"
+  /// `GET v1/organizations/apps/project_tag_keys/{project_tag_key_id}`
+  case betaOrganizationAppsProjectTagKeysRetrieve =
+    "beta.organization.apps.project.tag.keys.retrieve"
+  /// `GET v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values`
+  case betaOrganizationAppsProjectTagKeysValuesList =
+    "beta.organization.apps.project.tag.keys.values.list"
+  /// `POST v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values`
+  case betaOrganizationAppsProjectTagKeysValuesCreate =
+    "beta.organization.apps.project.tag.keys.values.create"
+  /// `GET v1/organizations/apps/projects/{claude_project_id}/tags`
+  case betaOrganizationAppsProjectsTagsRetrieve = "beta.organization.apps.projects.tags.retrieve"
+  /// `POST v1/organizations/apps/projects/{claude_project_id}/tags`
+  case betaOrganizationAppsProjectsTagsUpdate = "beta.organization.apps.projects.tags.update"
   /// `GET v1/organizations/claude_code/managed_settings/configuration`
   case betaOrganizationClaudeCodeManagedSettingsConfigurationRetrieve =
     "beta.organization.claude.code.managed.settings.configuration.retrieve"
@@ -79,6 +106,18 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case betaOrganizationClaudeTagBundlesRetrieve = "beta.organization.claude.tag.bundles.retrieve"
   /// `POST v1/organizations/claude_tag/bundles/{bundle_id}`
   case betaOrganizationClaudeTagBundlesUpdate = "beta.organization.claude.tag.bundles.update"
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+  case betaOrganizationClaudeTagBundlesPluginsRetrieve =
+    "beta.organization.claude.tag.bundles.plugins.retrieve"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+  case betaOrganizationClaudeTagBundlesPluginsUpdate =
+    "beta.organization.claude.tag.bundles.plugins.update"
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+  case betaOrganizationClaudeTagBundlesRepositoriesRetrieve =
+    "beta.organization.claude.tag.bundles.repositories.retrieve"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+  case betaOrganizationClaudeTagBundlesRepositoriesUpdate =
+    "beta.organization.claude.tag.bundles.repositories.update"
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/targets`
   case betaOrganizationClaudeTagBundlesTargetsList =
     "beta.organization.claude.tag.bundles.targets.list"
@@ -119,6 +158,34 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case organizationComplianceSettingsRetrieve = "organization.compliance.settings.retrieve"
   /// `POST v1/organizations/compliance_settings`
   case organizationComplianceSettingsUpdate = "organization.compliance.settings.update"
+  /// `GET v1/organizations/connector_request_blocks`
+  case betaOrganizationConnectorRequestBlocksList =
+    "beta.organization.connector.request.blocks.list"
+  /// `DELETE v1/organizations/connector_request_blocks/{directory_connector_id}`
+  case betaOrganizationConnectorRequestBlocksDelete =
+    "beta.organization.connector.request.blocks.delete"
+  /// `GET v1/organizations/connector_request_blocks/{directory_connector_id}`
+  case betaOrganizationConnectorRequestBlocksRetrieve =
+    "beta.organization.connector.request.blocks.retrieve"
+  /// `POST v1/organizations/connector_request_blocks/{directory_connector_id}`
+  case betaOrganizationConnectorRequestBlocksSet = "beta.organization.connector.request.blocks.set"
+  /// `GET v1/organizations/connector_requests`
+  case betaOrganizationConnectorRequestsList = "beta.organization.connector.requests.list"
+  /// `GET v1/organizations/connector_requests/{directory_connector_id}`
+  case betaOrganizationConnectorRequestsRetrieve = "beta.organization.connector.requests.retrieve"
+  /// `POST v1/organizations/connector_requests/{directory_connector_id}/approve`
+  case betaOrganizationConnectorRequestsApprove = "beta.organization.connector.requests.approve"
+  /// `POST v1/organizations/connector_requests/{directory_connector_id}/deny`
+  case betaOrganizationConnectorRequestsDeny = "beta.organization.connector.requests.deny"
+  /// `GET v1/organizations/connector_requests/{directory_connector_id}/requesters`
+  case betaOrganizationConnectorRequestsRequestersList =
+    "beta.organization.connector.requests.requesters.list"
+  /// `GET v1/organizations/connectors`
+  case betaOrganizationConnectorsList = "beta.organization.connectors.list"
+  /// `GET v1/organizations/connectors/{connector_id}`
+  case betaOrganizationConnectorsRetrieve = "beta.organization.connectors.retrieve"
+  /// `GET v1/organizations/connectors/{connector_id}/rbac_roles`
+  case betaOrganizationConnectorsRbacRolesList = "beta.organization.connectors.rbac.roles.list"
   /// `GET v1/organizations/cost_report`
   case betaGetCostReport = "beta.get.cost.report.v1.organizations.cost.report.get"
   /// `GET v1/organizations/external_keys`
@@ -133,6 +200,18 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case organizationExternalKeysUpdate = "organization.external.keys.update"
   /// `POST v1/organizations/external_keys/{external_key_id}/validate`
   case organizationExternalKeysValidate = "organization.external.keys.validate"
+  /// `GET v1/organizations/external_storage`
+  case betaOrganizationExternalStorageList = "beta.organization.external.storage.list"
+  /// `POST v1/organizations/external_storage`
+  case betaOrganizationExternalStorageCreate = "beta.organization.external.storage.create"
+  /// `DELETE v1/organizations/external_storage/{external_storage_id}`
+  case betaOrganizationExternalStorageDelete = "beta.organization.external.storage.delete"
+  /// `GET v1/organizations/external_storage/{external_storage_id}`
+  case betaOrganizationExternalStorageRetrieve = "beta.organization.external.storage.retrieve"
+  /// `POST v1/organizations/external_storage/{external_storage_id}`
+  case betaOrganizationExternalStorageUpdate = "beta.organization.external.storage.update"
+  /// `POST v1/organizations/external_storage/{external_storage_id}/activate`
+  case betaOrganizationExternalStorageActivate = "beta.organization.external.storage.activate"
   /// `GET v1/organizations/federation_issuers`
   case organizationFederationIssuersList = "organization.federation.issuers.list"
   /// `POST v1/organizations/federation_issuers`
@@ -168,6 +247,10 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case organizationInvitesDelete = "organization.invites.delete"
   /// `GET v1/organizations/invites/{invite_id}`
   case organizationInvitesRetrieve = "organization.invites.retrieve"
+  /// `GET v1/organizations/ip_allowlist`
+  case betaOrganizationIpAllowlistRetrieve = "beta.organization.ip.allowlist.retrieve"
+  /// `POST v1/organizations/ip_allowlist`
+  case betaOrganizationIpAllowlistUpdate = "beta.organization.ip.allowlist.update"
   /// `GET v1/organizations/me`
   case organizationRetrieve = "organization.retrieve"
   /// `GET v1/organizations/plugin_marketplaces`
@@ -211,6 +294,12 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case betaOrganizationPluginsVersionsRetrieve = "beta.organization.plugins.versions.retrieve"
   /// `GET v1/organizations/plugins/{plugin_id}/versions/{version}/content`
   case betaOrganizationPluginsVersionsDownload = "beta.organization.plugins.versions.download"
+  /// `GET v1/organizations/providers/google/projects/{project_number}/data_controls`
+  case betaOrganizationProvidersGoogleProjectsDataControlsRetrieve =
+    "beta.organization.providers.google.projects.data.controls.retrieve"
+  /// `POST v1/organizations/providers/google/projects/{project_number}/data_controls`
+  case betaOrganizationProvidersGoogleProjectsDataControlsUpdate =
+    "beta.organization.providers.google.projects.data.controls.update"
   /// `GET v1/organizations/rate_limits`
   case organizationRateLimitsList = "organization.rate.limits.list"
   /// `GET v1/organizations/rbac_groups`
@@ -390,6 +479,30 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}`
   case organizationWorkspacesServiceAccountsUpdate =
     "organization.workspaces.service.accounts.update"
+  /// `GET v1/user_profiles/eligibility_lists`
+  case betaUserProfilesEligibilityListsList = "beta.user.profiles.eligibility.lists.list"
+  /// `GET v1/user_profiles/eligibility_lists/{eligibility_list_id}`
+  case betaUserProfilesEligibilityListsRetrieve = "beta.user.profiles.eligibility.lists.retrieve"
+  /// `GET v1/user_profiles/eligibility_lists/{eligibility_list_id}/content`
+  case betaUserProfilesEligibilityListsDownload = "beta.user.profiles.eligibility.lists.download"
+  /// `GET v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+  case betaUserProfilesProvidersGoogleDataControlsRetrieve =
+    "beta.user.profiles.providers.google.data.controls.retrieve"
+  /// `POST v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+  case betaUserProfilesProvidersGoogleDataControlsUpdate =
+    "beta.user.profiles.providers.google.data.controls.update"
+  /// `GET v1/agents`
+  case betaAgentsList = "beta.agents.list"
+  /// `POST v1/agents`
+  case betaAgentsCreate = "beta.agents.create"
+  /// `GET v1/agents/{agent_id}`
+  case betaAgentsRetrieve = "beta.agents.retrieve"
+  /// `POST v1/agents/{agent_id}`
+  case betaAgentsUpdate = "beta.agents.update"
+  /// `POST v1/agents/{agent_id}/archive`
+  case betaAgentsArchive = "beta.agents.archive"
+  /// `GET v1/agents/{agent_id}/versions`
+  case betaListAgentVersions = "BetaListAgentVersions"
   /// `GET v1/environments`
   case betaListEnvironments = "beta.list.environments.v1.environments.get"
   /// `POST v1/environments`
@@ -432,6 +545,34 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case filesRetrieve = "files.retrieve"
   /// `GET v1/files/{file_id}/content`
   case filesDownload = "files.download"
+  /// `GET v1/memory_stores`
+  case betaListMemoryStores = "BetaListMemoryStores"
+  /// `POST v1/memory_stores`
+  case betaCreateMemoryStore = "BetaCreateMemoryStore"
+  /// `DELETE v1/memory_stores/{memory_store_id}`
+  case betaDeleteMemoryStore = "BetaDeleteMemoryStore"
+  /// `GET v1/memory_stores/{memory_store_id}`
+  case betaGetMemoryStore = "BetaGetMemoryStore"
+  /// `POST v1/memory_stores/{memory_store_id}`
+  case betaUpdateMemoryStore = "BetaUpdateMemoryStore"
+  /// `POST v1/memory_stores/{memory_store_id}/archive`
+  case betaArchiveMemoryStore = "BetaArchiveMemoryStore"
+  /// `GET v1/memory_stores/{memory_store_id}/memories`
+  case betaListMemories = "BetaListMemories"
+  /// `POST v1/memory_stores/{memory_store_id}/memories`
+  case betaCreateMemory = "BetaCreateMemory"
+  /// `DELETE v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+  case betaDeleteMemory = "BetaDeleteMemory"
+  /// `GET v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+  case betaGetMemory = "BetaGetMemory"
+  /// `POST v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+  case betaUpdateMemory = "BetaUpdateMemory"
+  /// `GET v1/memory_stores/{memory_store_id}/memory_versions`
+  case betaListMemoryVersions = "BetaListMemoryVersions"
+  /// `GET v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`
+  case betaGetMemoryVersion = "BetaGetMemoryVersion"
+  /// `POST v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
+  case betaRedactMemoryVersion = "BetaRedactMemoryVersion"
   /// `POST v1/messages`
   case messagesCreate = "messages.create"
   /// `GET v1/messages/batches`
@@ -452,6 +593,34 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case modelsList = "models.list"
   /// `GET v1/models/{model_id}`
   case modelsRetrieve = "models.retrieve"
+  /// `GET v1/sessions`
+  case betaSessionsList = "beta.sessions.list"
+  /// `POST v1/sessions`
+  case betaSessionsCreate = "beta.sessions.create"
+  /// `DELETE v1/sessions/{session_id}`
+  case betaSessionsDelete = "beta.sessions.delete"
+  /// `GET v1/sessions/{session_id}`
+  case betaSessionsRetrieve = "beta.sessions.retrieve"
+  /// `POST v1/sessions/{session_id}`
+  case betaSessionsUpdate = "beta.sessions.update"
+  /// `POST v1/sessions/{session_id}/archive`
+  case betaSessionsArchive = "beta.sessions.archive"
+  /// `GET v1/sessions/{session_id}/events`
+  case betaListEvents = "BetaListEvents"
+  /// `POST v1/sessions/{session_id}/events`
+  case betaSendEvents = "BetaSendEvents"
+  /// `GET v1/sessions/{session_id}/events/stream`
+  case betaStreamSessionEvents = "BetaStreamSessionEvents"
+  /// `GET v1/sessions/{session_id}/threads`
+  case betaListSessionThreads = "BetaListSessionThreads"
+  /// `GET v1/sessions/{session_id}/threads/{thread_id}`
+  case betaGetSessionThread = "BetaGetSessionThread"
+  /// `POST v1/sessions/{session_id}/threads/{thread_id}/archive`
+  case betaArchiveSessionThread = "BetaArchiveSessionThread"
+  /// `GET v1/sessions/{session_id}/threads/{thread_id}/events`
+  case betaListSessionThreadEvents = "BetaListSessionThreadEvents"
+  /// `GET v1/sessions/{session_id}/threads/{thread_id}/stream`
+  case betaStreamSessionThreadEvents = "BetaStreamSessionThreadEvents"
   /// `GET v1/skills`
   case skillsList = "skills.list"
   /// `POST v1/skills`
@@ -475,18 +644,6 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case userProfilesDelete = "user.profiles.delete"
   /// `POST v1/user_profiles/{user_profile_id}/action_urls`
   case userProfilesActionUrlsCreate = "user.profiles.action.urls.create"
-  /// `GET v1/agents`
-  case betaListAgents = "BetaListAgents"
-  /// `POST v1/agents`
-  case betaCreateAgent = "BetaCreateAgent"
-  /// `GET v1/agents/{agent_id}`
-  case betaGetAgent = "BetaGetAgent"
-  /// `POST v1/agents/{agent_id}`
-  case betaUpdateAgent = "BetaUpdateAgent"
-  /// `POST v1/agents/{agent_id}/archive`
-  case betaArchiveAgent = "BetaArchiveAgent"
-  /// `GET v1/agents/{agent_id}/versions`
-  case betaListAgentVersions = "BetaListAgentVersions"
   /// `POST v1/complete`
   case completePost = "complete.post"
   /// `GET v1/deployment_runs`
@@ -519,52 +676,6 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case betaArchiveDream = "BetaArchiveDream"
   /// `POST v1/dreams/{dream_id}/cancel`
   case betaCancelDream = "BetaCancelDream"
-  /// `GET v1/memory_stores`
-  case betaListMemoryStores = "BetaListMemoryStores"
-  /// `POST v1/memory_stores`
-  case betaCreateMemoryStore = "BetaCreateMemoryStore"
-  /// `DELETE v1/memory_stores/{memory_store_id}`
-  case betaDeleteMemoryStore = "BetaDeleteMemoryStore"
-  /// `GET v1/memory_stores/{memory_store_id}`
-  case betaGetMemoryStore = "BetaGetMemoryStore"
-  /// `POST v1/memory_stores/{memory_store_id}`
-  case betaUpdateMemoryStore = "BetaUpdateMemoryStore"
-  /// `POST v1/memory_stores/{memory_store_id}/archive`
-  case betaArchiveMemoryStore = "BetaArchiveMemoryStore"
-  /// `GET v1/memory_stores/{memory_store_id}/memories`
-  case betaListMemories = "BetaListMemories"
-  /// `POST v1/memory_stores/{memory_store_id}/memories`
-  case betaCreateMemory = "BetaCreateMemory"
-  /// `DELETE v1/memory_stores/{memory_store_id}/memories/{memory_id}`
-  case betaDeleteMemory = "BetaDeleteMemory"
-  /// `GET v1/memory_stores/{memory_store_id}/memories/{memory_id}`
-  case betaGetMemory = "BetaGetMemory"
-  /// `POST v1/memory_stores/{memory_store_id}/memories/{memory_id}`
-  case betaUpdateMemory = "BetaUpdateMemory"
-  /// `GET v1/memory_stores/{memory_store_id}/memory_versions`
-  case betaListMemoryVersions = "BetaListMemoryVersions"
-  /// `GET v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`
-  case betaGetMemoryVersion = "BetaGetMemoryVersion"
-  /// `POST v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
-  case betaRedactMemoryVersion = "BetaRedactMemoryVersion"
-  /// `GET v1/sessions`
-  case betaListSessions = "BetaListSessions"
-  /// `POST v1/sessions`
-  case betaCreateSession = "BetaCreateSession"
-  /// `DELETE v1/sessions/{session_id}`
-  case betaDeleteSession = "BetaDeleteSession"
-  /// `GET v1/sessions/{session_id}`
-  case betaGetSession = "BetaGetSession"
-  /// `POST v1/sessions/{session_id}`
-  case betaUpdateSession = "BetaUpdateSession"
-  /// `POST v1/sessions/{session_id}/archive`
-  case betaArchiveSession = "BetaArchiveSession"
-  /// `GET v1/sessions/{session_id}/events`
-  case betaListEvents = "BetaListEvents"
-  /// `POST v1/sessions/{session_id}/events`
-  case betaSendEvents = "BetaSendEvents"
-  /// `GET v1/sessions/{session_id}/events/stream`
-  case betaStreamSessionEvents = "BetaStreamSessionEvents"
   /// `GET v1/sessions/{session_id}/resources`
   case betaListResources = "BetaListResources"
   /// `POST v1/sessions/{session_id}/resources`
@@ -575,16 +686,6 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case betaGetResource = "BetaGetResource"
   /// `POST v1/sessions/{session_id}/resources/{resource_id}`
   case betaUpdateResource = "BetaUpdateResource"
-  /// `GET v1/sessions/{session_id}/threads`
-  case betaListSessionThreads = "BetaListSessionThreads"
-  /// `GET v1/sessions/{session_id}/threads/{thread_id}`
-  case betaGetSessionThread = "BetaGetSessionThread"
-  /// `POST v1/sessions/{session_id}/threads/{thread_id}/archive`
-  case betaArchiveSessionThread = "BetaArchiveSessionThread"
-  /// `GET v1/sessions/{session_id}/threads/{thread_id}/events`
-  case betaListSessionThreadEvents = "BetaListSessionThreadEvents"
-  /// `GET v1/sessions/{session_id}/threads/{thread_id}/stream`
-  case betaStreamSessionThreadEvents = "BetaStreamSessionThreadEvents"
   /// `GET v1/tunnels`
   case betaListTunnels = "BetaListTunnels"
   /// `POST v1/tunnels`

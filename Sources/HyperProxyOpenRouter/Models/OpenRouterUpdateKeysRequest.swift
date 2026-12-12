@@ -16,6 +16,7 @@ public struct OpenRouterUpdateKeysRequest: Codable, Sendable {
   public var limit: Double?
   public var limitReset: OpenRouterUpdateKeysRequest.LimitReset?
   public var name: String?
+  public var tags: [OpenRouterUpdateKeysRequest.TagsElement]?
   public var workspaceId: String?
 
   public init(
@@ -24,6 +25,7 @@ public struct OpenRouterUpdateKeysRequest: Codable, Sendable {
     limit: Double? = nil,
     limitReset: OpenRouterUpdateKeysRequest.LimitReset? = nil,
     name: String? = nil,
+    tags: [OpenRouterUpdateKeysRequest.TagsElement]? = nil,
     workspaceId: String? = nil
   ) {
     self.disabled = disabled
@@ -31,6 +33,7 @@ public struct OpenRouterUpdateKeysRequest: Codable, Sendable {
     self.limit = limit
     self.limitReset = limitReset
     self.name = name
+    self.tags = tags
     self.workspaceId = workspaceId
   }
 
@@ -40,6 +43,7 @@ public struct OpenRouterUpdateKeysRequest: Codable, Sendable {
     case limit
     case limitReset = "limit_reset"
     case name
+    case tags
     case workspaceId = "workspace_id"
   }
 
@@ -47,5 +51,23 @@ public struct OpenRouterUpdateKeysRequest: Codable, Sendable {
     case daily = "daily"
     case weekly = "weekly"
     case monthly = "monthly"
+  }
+
+  public struct TagsElement: Codable, Sendable {
+    public var key: String
+    public var value: String?
+
+    public init(
+      key: String,
+      value: String? = nil
+    ) {
+      self.key = key
+      self.value = value
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case key
+      case value
+    }
   }
 }

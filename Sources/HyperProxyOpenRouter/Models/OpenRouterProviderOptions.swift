@@ -34,6 +34,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var baseten: [String: HyperProxyJSONValue]?
   public var blackForestLabs: [String: HyperProxyJSONValue]?
   public var byteplus: [String: HyperProxyJSONValue]?
+  public var celeris: [String: HyperProxyJSONValue]?
   public var centml: [String: HyperProxyJSONValue]?
   public var cerebras: [String: HyperProxyJSONValue]?
   public var chutes: [String: HyperProxyJSONValue]?
@@ -42,6 +43,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var claudeOnAws: [String: HyperProxyJSONValue]?
   public var cloudflare: [String: HyperProxyJSONValue]?
   public var cohere: [String: HyperProxyJSONValue]?
+  public var confidentialAi: [String: HyperProxyJSONValue]?
   public var coreweave: [String: HyperProxyJSONValue]?
   public var cosine: [String: HyperProxyJSONValue]?
   public var crofai: [String: HyperProxyJSONValue]?
@@ -59,6 +61,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var elevenlabs: [String: HyperProxyJSONValue]?
   public var enfer: [String: HyperProxyJSONValue]?
   public var fakeProvider: [String: HyperProxyJSONValue]?
+  public var fal: [String: HyperProxyJSONValue]?
   public var featherless: [String: HyperProxyJSONValue]?
   public var fireworks: [String: HyperProxyJSONValue]?
   public var fishAudio: [String: HyperProxyJSONValue]?
@@ -81,10 +84,12 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var inocloud: [String: HyperProxyJSONValue]?
   public var ioNet: [String: HyperProxyJSONValue]?
   public var ionstream: [String: HyperProxyJSONValue]?
+  public var juice: [String: HyperProxyJSONValue]?
   public var klusterai: [String: HyperProxyJSONValue]?
   public var krea: [String: HyperProxyJSONValue]?
   public var kt: [String: HyperProxyJSONValue]?
   public var lambda: [String: HyperProxyJSONValue]?
+  public var langchain: [String: HyperProxyJSONValue]?
   public var lepton: [String: HyperProxyJSONValue]?
   public var liquid: [String: HyperProxyJSONValue]?
   public var lynn: [String: HyperProxyJSONValue]?
@@ -108,6 +113,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var nextbit: [String: HyperProxyJSONValue]?
   public var nineteen: [String: HyperProxyJSONValue]?
   public var novita: [String: HyperProxyJSONValue]?
+  public var nscale: [String: HyperProxyJSONValue]?
   public var nvidia: [String: HyperProxyJSONValue]?
   public var octoai: [String: HyperProxyJSONValue]?
   public var ollama: [String: HyperProxyJSONValue]?
@@ -116,6 +122,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var parallel: [String: HyperProxyJSONValue]?
   public var parasail: [String: HyperProxyJSONValue]?
   public var paretoAlpha: [String: HyperProxyJSONValue]?
+  public var paretoInference: [String: HyperProxyJSONValue]?
   public var particleAi: [String: HyperProxyJSONValue]?
   public var pearlResearch: [String: HyperProxyJSONValue]?
   public var perceptron: [String: HyperProxyJSONValue]?
@@ -193,6 +200,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     baseten: [String: HyperProxyJSONValue]? = nil,
     blackForestLabs: [String: HyperProxyJSONValue]? = nil,
     byteplus: [String: HyperProxyJSONValue]? = nil,
+    celeris: [String: HyperProxyJSONValue]? = nil,
     centml: [String: HyperProxyJSONValue]? = nil,
     cerebras: [String: HyperProxyJSONValue]? = nil,
     chutes: [String: HyperProxyJSONValue]? = nil,
@@ -201,6 +209,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     claudeOnAws: [String: HyperProxyJSONValue]? = nil,
     cloudflare: [String: HyperProxyJSONValue]? = nil,
     cohere: [String: HyperProxyJSONValue]? = nil,
+    confidentialAi: [String: HyperProxyJSONValue]? = nil,
     coreweave: [String: HyperProxyJSONValue]? = nil,
     cosine: [String: HyperProxyJSONValue]? = nil,
     crofai: [String: HyperProxyJSONValue]? = nil,
@@ -218,6 +227,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     elevenlabs: [String: HyperProxyJSONValue]? = nil,
     enfer: [String: HyperProxyJSONValue]? = nil,
     fakeProvider: [String: HyperProxyJSONValue]? = nil,
+    fal: [String: HyperProxyJSONValue]? = nil,
     featherless: [String: HyperProxyJSONValue]? = nil,
     fireworks: [String: HyperProxyJSONValue]? = nil,
     fishAudio: [String: HyperProxyJSONValue]? = nil,
@@ -240,10 +250,12 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     inocloud: [String: HyperProxyJSONValue]? = nil,
     ioNet: [String: HyperProxyJSONValue]? = nil,
     ionstream: [String: HyperProxyJSONValue]? = nil,
+    juice: [String: HyperProxyJSONValue]? = nil,
     klusterai: [String: HyperProxyJSONValue]? = nil,
     krea: [String: HyperProxyJSONValue]? = nil,
     kt: [String: HyperProxyJSONValue]? = nil,
     lambda: [String: HyperProxyJSONValue]? = nil,
+    langchain: [String: HyperProxyJSONValue]? = nil,
     lepton: [String: HyperProxyJSONValue]? = nil,
     liquid: [String: HyperProxyJSONValue]? = nil,
     lynn: [String: HyperProxyJSONValue]? = nil,
@@ -267,6 +279,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     nextbit: [String: HyperProxyJSONValue]? = nil,
     nineteen: [String: HyperProxyJSONValue]? = nil,
     novita: [String: HyperProxyJSONValue]? = nil,
+    nscale: [String: HyperProxyJSONValue]? = nil,
     nvidia: [String: HyperProxyJSONValue]? = nil,
     octoai: [String: HyperProxyJSONValue]? = nil,
     ollama: [String: HyperProxyJSONValue]? = nil,
@@ -275,6 +288,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     parallel: [String: HyperProxyJSONValue]? = nil,
     parasail: [String: HyperProxyJSONValue]? = nil,
     paretoAlpha: [String: HyperProxyJSONValue]? = nil,
+    paretoInference: [String: HyperProxyJSONValue]? = nil,
     particleAi: [String: HyperProxyJSONValue]? = nil,
     pearlResearch: [String: HyperProxyJSONValue]? = nil,
     perceptron: [String: HyperProxyJSONValue]? = nil,
@@ -351,6 +365,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.baseten = baseten
     self.blackForestLabs = blackForestLabs
     self.byteplus = byteplus
+    self.celeris = celeris
     self.centml = centml
     self.cerebras = cerebras
     self.chutes = chutes
@@ -359,6 +374,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.claudeOnAws = claudeOnAws
     self.cloudflare = cloudflare
     self.cohere = cohere
+    self.confidentialAi = confidentialAi
     self.coreweave = coreweave
     self.cosine = cosine
     self.crofai = crofai
@@ -376,6 +392,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.elevenlabs = elevenlabs
     self.enfer = enfer
     self.fakeProvider = fakeProvider
+    self.fal = fal
     self.featherless = featherless
     self.fireworks = fireworks
     self.fishAudio = fishAudio
@@ -398,10 +415,12 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.inocloud = inocloud
     self.ioNet = ioNet
     self.ionstream = ionstream
+    self.juice = juice
     self.klusterai = klusterai
     self.krea = krea
     self.kt = kt
     self.lambda = lambda
+    self.langchain = langchain
     self.lepton = lepton
     self.liquid = liquid
     self.lynn = lynn
@@ -425,6 +444,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.nextbit = nextbit
     self.nineteen = nineteen
     self.novita = novita
+    self.nscale = nscale
     self.nvidia = nvidia
     self.octoai = octoai
     self.ollama = ollama
@@ -433,6 +453,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.parallel = parallel
     self.parasail = parasail
     self.paretoAlpha = paretoAlpha
+    self.paretoInference = paretoInference
     self.particleAi = particleAi
     self.pearlResearch = pearlResearch
     self.perceptron = perceptron
@@ -511,6 +532,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case baseten
     case blackForestLabs = "black-forest-labs"
     case byteplus
+    case celeris
     case centml
     case cerebras
     case chutes
@@ -519,6 +541,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case claudeOnAws = "claude-on-aws"
     case cloudflare
     case cohere
+    case confidentialAi = "confidential-ai"
     case coreweave
     case cosine
     case crofai
@@ -536,6 +559,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case elevenlabs
     case enfer
     case fakeProvider = "fake-provider"
+    case fal
     case featherless
     case fireworks
     case fishAudio = "fish-audio"
@@ -558,10 +582,12 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case inocloud
     case ioNet = "io-net"
     case ionstream
+    case juice
     case klusterai
     case krea
     case kt
     case lambda
+    case langchain
     case lepton
     case liquid
     case lynn
@@ -585,6 +611,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case nextbit
     case nineteen
     case novita
+    case nscale
     case nvidia
     case octoai
     case ollama
@@ -593,6 +620,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case parallel
     case parasail
     case paretoAlpha = "pareto-alpha"
+    case paretoInference = "pareto-inference"
     case particleAi = "particle-ai"
     case pearlResearch = "pearl-research"
     case perceptron

@@ -37,7 +37,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
   public var promptCacheKey: String?
   public var promptCacheOptions: OpenAIBetaPromptCacheOptions?
   public var promptCacheRetention: OpenAIBetaModelResponsePropertiesPromptCacheRetention?
-  public var reasoning: OpenAIBetaReasoning?
+  public var reasoning: OpenAIBetaResolvedReasoning?
   public var safetyIdentifier: String?
   public var serviceTier: OpenAIBetaServiceTierResponses?
   public var status: OpenAIBetaResponseStatus?
@@ -83,7 +83,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
     promptCacheKey: String? = nil,
     promptCacheOptions: OpenAIBetaPromptCacheOptions? = nil,
     promptCacheRetention: OpenAIBetaModelResponsePropertiesPromptCacheRetention? = nil,
-    reasoning: OpenAIBetaReasoning? = nil,
+    reasoning: OpenAIBetaResolvedReasoning? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenAIBetaServiceTierResponses? = nil,
     status: OpenAIBetaResponseStatus? = nil,
@@ -198,7 +198,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
     public var parallelToolCalls: Bool
     public var promptCacheDiagnostics: OpenAIBetaPromptCacheDiagnostics?
     public var promptCacheOptions: OpenAIBetaPromptCacheOptions?
-    public var reasoning: OpenAIBetaReasoning?
+    public var reasoning: OpenAIBetaResolvedReasoning?
     public var serviceTier: OpenAIBetaServiceTierResponses?
     public var status: OpenAIBetaResponseStatus?
     public var toolUsage: OpenAIBetaResponseToolUsage?
@@ -224,7 +224,7 @@ public struct OpenAIBetaResponse: Codable, Sendable {
       outputText: String? = nil,
       promptCacheDiagnostics: OpenAIBetaPromptCacheDiagnostics? = nil,
       promptCacheOptions: OpenAIBetaPromptCacheOptions? = nil,
-      reasoning: OpenAIBetaReasoning? = nil,
+      reasoning: OpenAIBetaResolvedReasoning? = nil,
       serviceTier: OpenAIBetaServiceTierResponses? = nil,
       status: OpenAIBetaResponseStatus? = nil,
       toolUsage: OpenAIBetaResponseToolUsage? = nil,

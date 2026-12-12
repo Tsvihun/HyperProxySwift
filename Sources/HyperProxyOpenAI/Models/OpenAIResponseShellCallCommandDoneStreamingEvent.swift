@@ -15,14 +15,14 @@ public struct OpenAIResponseShellCallCommandDoneStreamingEvent: Codable, Sendabl
   public var commandIndex: Int
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseShellCallCommandDoneStreamingEventKind
+  public var kind: OpenAIResponseShellCallCommandDoneKind
 
   public init(
     command: String,
     commandIndex: Int,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseShellCallCommandDoneStreamingEventKind
+    kind: OpenAIResponseShellCallCommandDoneKind = .responseShellCallCommandDone
   ) {
     self.command = command
     self.commandIndex = commandIndex

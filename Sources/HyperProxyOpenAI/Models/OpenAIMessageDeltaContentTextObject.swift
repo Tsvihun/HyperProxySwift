@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIMessageDeltaContentTextObject: Codable, Sendable {
   public var index: Int
   public var text: OpenAIMessageDeltaContentTextObject.Text?
-  public var kind: OpenAIMessageDeltaContentTextObject.Kind
+  public var kind: OpenAITextKind
 
   public init(
     index: Int,
-    kind: OpenAIMessageDeltaContentTextObject.Kind,
+    kind: OpenAITextKind = .text,
     text: OpenAIMessageDeltaContentTextObject.Text? = nil
   ) {
     self.index = index
@@ -29,10 +29,6 @@ public struct OpenAIMessageDeltaContentTextObject: Codable, Sendable {
     case index
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case text = "text"
   }
 
   public struct Text: Codable, Sendable {

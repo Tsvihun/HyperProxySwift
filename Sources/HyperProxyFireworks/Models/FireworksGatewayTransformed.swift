@@ -11,22 +11,18 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayTransformed: Codable, Sendable {
-  public var filter: String?
   public var originalFormat: FireworksDatasetFormat?
   public var sourceDatasetId: String
 
   public init(
     sourceDatasetId: String,
-    filter: String? = nil,
     originalFormat: FireworksDatasetFormat? = nil
   ) {
-    self.filter = filter
     self.originalFormat = originalFormat
     self.sourceDatasetId = sourceDatasetId
   }
 
   enum CodingKeys: String, CodingKey {
-    case filter
     case originalFormat
     case sourceDatasetId
   }

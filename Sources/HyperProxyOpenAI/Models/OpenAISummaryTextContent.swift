@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAISummaryTextContent: Codable, Sendable {
   public var text: String
-  public var kind: OpenAISummaryTextContent.Kind
+  public var kind: OpenAISummaryTextKind
 
   public init(
     text: String,
-    kind: OpenAISummaryTextContent.Kind
+    kind: OpenAISummaryTextKind = .summaryText
   ) {
     self.text = text
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAISummaryTextContent: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case summaryText = "summary_text"
   }
 }

@@ -12,5 +12,7 @@ import HyperProxyCore
 
 public enum MistralRequestedServiceTier: String, Codable, Hashable, Sendable {
   case auto = "auto"
+  case priority = "priority"
+  case fast = "fast"
   case standardOnly = "standard_only"
 }

@@ -34,6 +34,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
   public var focusColor: String?
   public var languagePresets: [String: ElevenLabsWidgetLanguagePreset]?
   public var languageSelector: Bool?
+  public var layout: ElevenLabsWidgetLayout?
   public var listeningText: String?
   public var markdownLinkAllowHttp: Bool?
   public var markdownLinkAllowedHosts: [ElevenLabsAllowlistItem]?
@@ -50,6 +51,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
   public var showResizeButton: Bool?
   public var speakingText: String?
   public var startCallText: String?
+  public var startCollapsed: ElevenLabsWidgetStartCollapsed?
   public var stripAudioTags: Bool?
   public var styles: ElevenLabsWidgetStyles?
   public var supportsTextOnly: Bool?
@@ -88,6 +90,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     focusColor: String? = nil,
     languagePresets: [String: ElevenLabsWidgetLanguagePreset]? = nil,
     languageSelector: Bool? = nil,
+    layout: ElevenLabsWidgetLayout? = nil,
     listeningText: String? = nil,
     markdownLinkAllowHttp: Bool? = nil,
     markdownLinkAllowedHosts: [ElevenLabsAllowlistItem]? = nil,
@@ -104,6 +107,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     showResizeButton: Bool? = nil,
     speakingText: String? = nil,
     startCallText: String? = nil,
+    startCollapsed: ElevenLabsWidgetStartCollapsed? = nil,
     stripAudioTags: Bool? = nil,
     styles: ElevenLabsWidgetStyles? = nil,
     supportsTextOnly: Bool? = nil,
@@ -141,6 +145,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     self.focusColor = focusColor
     self.languagePresets = languagePresets
     self.languageSelector = languageSelector
+    self.layout = layout
     self.listeningText = listeningText
     self.markdownLinkAllowHttp = markdownLinkAllowHttp
     self.markdownLinkAllowedHosts = markdownLinkAllowedHosts
@@ -157,6 +162,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     self.showResizeButton = showResizeButton
     self.speakingText = speakingText
     self.startCallText = startCallText
+    self.startCollapsed = startCollapsed
     self.stripAudioTags = stripAudioTags
     self.styles = styles
     self.supportsTextOnly = supportsTextOnly
@@ -196,6 +202,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     case focusColor = "focus_color"
     case languagePresets = "language_presets"
     case languageSelector = "language_selector"
+    case layout
     case listeningText = "listening_text"
     case markdownLinkAllowHttp = "markdown_link_allow_http"
     case markdownLinkAllowedHosts = "markdown_link_allowed_hosts"
@@ -212,6 +219,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     case showResizeButton = "show_resize_button"
     case speakingText = "speaking_text"
     case startCallText = "start_call_text"
+    case startCollapsed = "start_collapsed"
     case stripAudioTags = "strip_audio_tags"
     case styles
     case supportsTextOnly = "supports_text_only"

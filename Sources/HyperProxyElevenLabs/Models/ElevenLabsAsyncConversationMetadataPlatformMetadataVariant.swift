@@ -13,6 +13,7 @@ import HyperProxyCore
 public enum ElevenLabsAsyncConversationMetadataPlatformMetadataVariant: Codable, Sendable {
   case plainPlatformMetadata(ElevenLabsPlainPlatformMetadata)
   case zendeskPlatformMetadata(ElevenLabsZendeskPlatformMetadata)
+  case slackPlatformMetadata(ElevenLabsSlackPlatformMetadata)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,7 +21,11 @@ public enum ElevenLabsAsyncConversationMetadataPlatformMetadataVariant: Codable,
       self = .plainPlatformMetadata(value)
       return
     }
-    self = .zendeskPlatformMetadata(try container.decode(ElevenLabsZendeskPlatformMetadata.self))
+    if let value = try? container.decode(ElevenLabsZendeskPlatformMetadata.self) {
+      self = .zendeskPlatformMetadata(value)
+      return
+    }
+    self = .slackPlatformMetadata(try container.decode(ElevenLabsSlackPlatformMetadata.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -29,6 +34,8 @@ public enum ElevenLabsAsyncConversationMetadataPlatformMetadataVariant: Codable,
     case .plainPlatformMetadata(let value):
       try container.encode(value)
     case .zendeskPlatformMetadata(let value):
+      try container.encode(value)
+    case .slackPlatformMetadata(let value):
       try container.encode(value)
     }
   }

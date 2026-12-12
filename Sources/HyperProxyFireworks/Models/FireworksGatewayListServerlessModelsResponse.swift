@@ -14,20 +14,24 @@ public struct FireworksGatewayListServerlessModelsResponse: Codable, Sendable {
   public var models: [FireworksGatewayModel]?
   public var nextPageToken: String?
   public var totalSize: Int?
+  public var virtualTargets: [FireworksGatewayVirtualTarget]?
 
   public init(
     models: [FireworksGatewayModel]? = nil,
     nextPageToken: String? = nil,
-    totalSize: Int? = nil
+    totalSize: Int? = nil,
+    virtualTargets: [FireworksGatewayVirtualTarget]? = nil
   ) {
     self.models = models
     self.nextPageToken = nextPageToken
     self.totalSize = totalSize
+    self.virtualTargets = virtualTargets
   }
 
   enum CodingKeys: String, CodingKey {
     case models
     case nextPageToken
     case totalSize
+    case virtualTargets
   }
 }

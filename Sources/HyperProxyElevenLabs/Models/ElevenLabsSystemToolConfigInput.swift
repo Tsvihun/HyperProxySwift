@@ -79,6 +79,7 @@ public struct ElevenLabsSystemToolConfigInput: Codable, Sendable {
     case skipTurnToolConfig(ElevenLabsSkipTurnToolConfig)
     case playDtmfToolConfig(ElevenLabsPlayDTMFToolConfig)
     case voicemailDetectionToolConfig(ElevenLabsVoicemailDetectionToolConfig)
+    case updateStateToolConfigInput(ElevenLabsUpdateStateToolConfigInput)
     case knowledgeBaseRagToolConfig(ElevenLabsKnowledgeBaseRagToolConfig)
     case knowledgeBaseToolConfig(ElevenLabsKnowledgeBaseToolConfig)
     case startProcedureToolConfig(ElevenLabsStartProcedureToolConfig)
@@ -114,6 +115,10 @@ public struct ElevenLabsSystemToolConfigInput: Codable, Sendable {
         self = .voicemailDetectionToolConfig(value)
         return
       }
+      if let value = try? container.decode(ElevenLabsUpdateStateToolConfigInput.self) {
+        self = .updateStateToolConfigInput(value)
+        return
+      }
       if let value = try? container.decode(ElevenLabsKnowledgeBaseRagToolConfig.self) {
         self = .knowledgeBaseRagToolConfig(value)
         return
@@ -145,6 +150,8 @@ public struct ElevenLabsSystemToolConfigInput: Codable, Sendable {
       case .playDtmfToolConfig(let value):
         try container.encode(value)
       case .voicemailDetectionToolConfig(let value):
+        try container.encode(value)
+      case .updateStateToolConfigInput(let value):
         try container.encode(value)
       case .knowledgeBaseRagToolConfig(let value):
         try container.encode(value)

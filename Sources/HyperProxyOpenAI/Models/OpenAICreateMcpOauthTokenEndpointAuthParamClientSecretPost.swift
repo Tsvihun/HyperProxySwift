@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretPost: Codable, Sendable {
   public var clientSecret: String
-  public var kind: OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretPost.Kind
+  public var kind: OpenAIClientSecretPostKind
 
   public init(
     clientSecret: String,
-    kind: OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretPost.Kind
+    kind: OpenAIClientSecretPostKind = .clientSecretPost
   ) {
     self.clientSecret = clientSecret
     self.kind = kind
@@ -25,11 +25,5 @@ public struct OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretPost: Codabl
   enum CodingKeys: String, CodingKey {
     case clientSecret = "client_secret"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case clientSecretPost = "client_secret_post"
   }
 }

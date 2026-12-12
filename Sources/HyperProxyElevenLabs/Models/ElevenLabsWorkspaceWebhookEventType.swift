@@ -15,4 +15,5 @@ public enum ElevenLabsWorkspaceWebhookEventType: String, Codable, Hashable, Send
   case speechToText = "speech_to_text"
   case agentQa = "agent_qa"
   case flows = "flows"
+  case supportTicket = "support_ticket"
 }

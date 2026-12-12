@@ -26,10 +26,10 @@ public struct OpenAIImageGenTool: Codable, Sendable {
   public var quality: OpenAIImageGenTool.Quality?
   public var size: OpenAIImageGenTool.Size?
   public var svg: OpenAISvgParam?
-  public var kind: OpenAIImageGenTool.Kind
+  public var kind: OpenAIImageGenerationKind
 
   public init(
-    kind: OpenAIImageGenTool.Kind,
+    kind: OpenAIImageGenerationKind = .imageGeneration,
     action: OpenAIImageGenActionEnum? = nil,
     background: OpenAIImageGenTool.Background? = nil,
     complexity: OpenAIImageGenTool.Complexity? = nil,
@@ -111,10 +111,6 @@ public struct OpenAIImageGenTool: Codable, Sendable {
       case fileId = "file_id"
       case imageUrl = "image_url"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageGeneration = "image_generation"
   }
 
   public enum Model: RawRepresentable, Codable, Hashable, Sendable {

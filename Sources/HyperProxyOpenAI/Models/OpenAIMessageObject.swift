@@ -36,11 +36,11 @@ public struct OpenAIMessageObject: Codable, Sendable {
     incompleteAt: Int?,
     incompleteDetails: OpenAIMessageObjectIncompleteDetailsWithReason?,
     metadata: OpenAIMetadata?,
-    object: OpenAIMessageObject.Object,
     role: OpenAIMessageObject.Role,
     runId: String?,
     status: OpenAIMessageObject.Status,
-    threadId: String
+    threadId: String,
+    object: OpenAIMessageObject.Object = .threadMessage
   ) {
     self.assistantId = assistantId
     self.attachments = attachments
@@ -114,10 +114,6 @@ public struct OpenAIMessageObject: Codable, Sendable {
     }
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
-    case threadMessage = "thread.message"
-  }
-
   public enum Role: String, Codable, Hashable, Sendable {
     case user = "user"
     case assistant = "assistant"
@@ -127,5 +123,9 @@ public struct OpenAIMessageObject: Codable, Sendable {
     case inProgress = "in_progress"
     case incomplete = "incomplete"
     case completed = "completed"
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case threadMessage = "thread.message"
   }
 }

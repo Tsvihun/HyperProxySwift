@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAICreateMcpOauthTokenEndpointAuthParamNone: Codable, Sendable {
-  public var kind: OpenAICreateMcpOauthTokenEndpointAuthParamNone.Kind
+  public var kind: OpenAINoneKind
 
   public init(
-    kind: OpenAICreateMcpOauthTokenEndpointAuthParamNone.Kind
+    kind: OpenAINoneKind = .none
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case none = "none"
   }
 }

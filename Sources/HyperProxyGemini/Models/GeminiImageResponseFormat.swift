@@ -70,5 +70,6 @@ public struct GeminiImageResponseFormat: Codable, Sendable {
   public enum MimeType: String, Codable, Hashable, Sendable {
     case mimeTypeUnspecified = "MIME_TYPE_UNSPECIFIED"
     case imageJpeg = "IMAGE_JPEG"
+    case imagePng = "IMAGE_PNG"
   }
 }

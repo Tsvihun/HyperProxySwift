@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIEvalStoredCompletionsDataSourceConfig: Codable, Sendable {
   public var metadata: OpenAIMetadata?
   public var schema: [String: HyperProxyJSONValue]
-  public var kind: OpenAIEvalStoredCompletionsDataSourceConfig.Kind
+  public var kind: OpenAIStoredCompletionsKind
 
   public init(
     schema: [String: HyperProxyJSONValue],
-    kind: OpenAIEvalStoredCompletionsDataSourceConfig.Kind,
+    kind: OpenAIStoredCompletionsKind = .storedCompletions,
     metadata: OpenAIMetadata? = nil
   ) {
     self.metadata = metadata
@@ -29,9 +29,5 @@ public struct OpenAIEvalStoredCompletionsDataSourceConfig: Codable, Sendable {
     case metadata
     case schema
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case storedCompletions = "stored_completions"
   }
 }

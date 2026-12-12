@@ -14,12 +14,12 @@ public struct OpenAIGraderPython: Codable, Sendable {
   public var imageTag: String?
   public var name: String
   public var source: String
-  public var kind: OpenAIGraderPythonKind
+  public var kind: OpenAIPythonKind
 
   public init(
     name: String,
     source: String,
-    kind: OpenAIGraderPythonKind,
+    kind: OpenAIPythonKind = .python,
     imageTag: String? = nil
   ) {
     self.imageTag = imageTag

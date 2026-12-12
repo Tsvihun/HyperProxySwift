@@ -39,6 +39,14 @@ public enum AnthropicBetaSessionsManagedAgentsSessionErrorEventError: Codable, S
     AnthropicBetaManagedAgentsRepositoryCheckoutErrorObject)
   case betaManagedAgentsRepositoryCloneErrorObject(
     AnthropicBetaManagedAgentsRepositoryCloneErrorObject)
+  case betaManagedAgentsMediaDownloadFailedErrorObject(
+    AnthropicBetaManagedAgentsMediaDownloadFailedErrorObject)
+  case betaManagedAgentsMediaProcessingFailedErrorObject(
+    AnthropicBetaManagedAgentsMediaProcessingFailedErrorObject)
+  case betaManagedAgentsImageDimensionsTooLargeErrorObject(
+    AnthropicBetaManagedAgentsImageDimensionsTooLargeErrorObject)
+  case betaManagedAgentsFileNotFoundErrorObject(AnthropicBetaManagedAgentsFileNotFoundErrorObject)
+  case betaManagedAgentsMediaRejectedErrorObject(AnthropicBetaManagedAgentsMediaRejectedErrorObject)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -120,8 +128,35 @@ public enum AnthropicBetaSessionsManagedAgentsSessionErrorEventError: Codable, S
       self = .betaManagedAgentsRepositoryCheckoutErrorObject(value)
       return
     }
-    self = .betaManagedAgentsRepositoryCloneErrorObject(
-      try container.decode(AnthropicBetaManagedAgentsRepositoryCloneErrorObject.self))
+    if let value = try? container.decode(AnthropicBetaManagedAgentsRepositoryCloneErrorObject.self)
+    {
+      self = .betaManagedAgentsRepositoryCloneErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsMediaDownloadFailedErrorObject.self)
+    {
+      self = .betaManagedAgentsMediaDownloadFailedErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsMediaProcessingFailedErrorObject.self)
+    {
+      self = .betaManagedAgentsMediaProcessingFailedErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(
+      AnthropicBetaManagedAgentsImageDimensionsTooLargeErrorObject.self)
+    {
+      self = .betaManagedAgentsImageDimensionsTooLargeErrorObject(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicBetaManagedAgentsFileNotFoundErrorObject.self) {
+      self = .betaManagedAgentsFileNotFoundErrorObject(value)
+      return
+    }
+    self = .betaManagedAgentsMediaRejectedErrorObject(
+      try container.decode(AnthropicBetaManagedAgentsMediaRejectedErrorObject.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -156,6 +191,16 @@ public enum AnthropicBetaSessionsManagedAgentsSessionErrorEventError: Codable, S
     case .betaManagedAgentsRepositoryCheckoutErrorObject(let value):
       try container.encode(value)
     case .betaManagedAgentsRepositoryCloneErrorObject(let value):
+      try container.encode(value)
+    case .betaManagedAgentsMediaDownloadFailedErrorObject(let value):
+      try container.encode(value)
+    case .betaManagedAgentsMediaProcessingFailedErrorObject(let value):
+      try container.encode(value)
+    case .betaManagedAgentsImageDimensionsTooLargeErrorObject(let value):
+      try container.encode(value)
+    case .betaManagedAgentsFileNotFoundErrorObject(let value):
+      try container.encode(value)
+    case .betaManagedAgentsMediaRejectedErrorObject(let value):
       try container.encode(value)
     }
   }

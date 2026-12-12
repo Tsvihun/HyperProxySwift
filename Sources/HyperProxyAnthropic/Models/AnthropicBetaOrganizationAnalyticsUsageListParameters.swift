@@ -15,6 +15,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
   public var actorTypes: [AnthropicBetaAnalyticsActorType]?
   public var agentIds: [String]?
   public var apiKeyIds: [String]?
+  public var claudeProjectIds: [String]?
   public var claudeTagCategories: [AnthropicBetaAnalyticsClaudeTagCategory]?
   public var claudeTagUserIds: [String]?
   public var contextWindows: [AnthropicBetaAnalyticsContextWindow]?
@@ -22,7 +23,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
   public var endingAt: AnthropicBetaOrganizationAnalyticsUsageListParameters.EndingAt?
   public var environmentIds: [String]?
   public var excludeDeletedUsers: Bool?
-  public var groupBy: [AnthropicBetaAnalyticsUsageGroupBy]?
+  public var groupBy: [AnthropicBetaOrganizationAnalyticsUsageListParametersGroupByItem]?
   public var inferenceGeos: [AnthropicBetaAnalyticsInferenceGeoFilter]?
   public var limit: Int?
   public var models: [String]?
@@ -37,6 +38,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
   public var slackChannelIds: [String]?
   public var speeds: [AnthropicBetaAnalyticsSpeed]?
   public var startingAt: AnthropicBetaOrganizationAnalyticsUsageListParameters.StartingAt
+  public var tags: AnthropicBetaOrganizationAnalyticsUsageListParamsTags?
   public var timeBucketWidth: AnthropicBetaAnalyticsTimeBucketWidth?
   public var userProfileIds: [String]?
   public var workspaceIds: [String]?
@@ -47,6 +49,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     actorTypes: [AnthropicBetaAnalyticsActorType]? = nil,
     agentIds: [String]? = nil,
     apiKeyIds: [String]? = nil,
+    claudeProjectIds: [String]? = nil,
     claudeTagCategories: [AnthropicBetaAnalyticsClaudeTagCategory]? = nil,
     claudeTagUserIds: [String]? = nil,
     contextWindows: [AnthropicBetaAnalyticsContextWindow]? = nil,
@@ -54,7 +57,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     endingAt: AnthropicBetaOrganizationAnalyticsUsageListParameters.EndingAt? = nil,
     environmentIds: [String]? = nil,
     excludeDeletedUsers: Bool? = nil,
-    groupBy: [AnthropicBetaAnalyticsUsageGroupBy]? = nil,
+    groupBy: [AnthropicBetaOrganizationAnalyticsUsageListParametersGroupByItem]? = nil,
     inferenceGeos: [AnthropicBetaAnalyticsInferenceGeoFilter]? = nil,
     limit: Int? = nil,
     models: [String]? = nil,
@@ -68,6 +71,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     sessionIds: [String]? = nil,
     slackChannelIds: [String]? = nil,
     speeds: [AnthropicBetaAnalyticsSpeed]? = nil,
+    tags: AnthropicBetaOrganizationAnalyticsUsageListParamsTags? = nil,
     timeBucketWidth: AnthropicBetaAnalyticsTimeBucketWidth? = nil,
     userProfileIds: [String]? = nil,
     workspaceIds: [String]? = nil
@@ -76,6 +80,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     self.actorTypes = actorTypes
     self.agentIds = agentIds
     self.apiKeyIds = apiKeyIds
+    self.claudeProjectIds = claudeProjectIds
     self.claudeTagCategories = claudeTagCategories
     self.claudeTagUserIds = claudeTagUserIds
     self.contextWindows = contextWindows
@@ -98,6 +103,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     self.slackChannelIds = slackChannelIds
     self.speeds = speeds
     self.startingAt = startingAt
+    self.tags = tags
     self.timeBucketWidth = timeBucketWidth
     self.userProfileIds = userProfileIds
     self.workspaceIds = workspaceIds
@@ -108,6 +114,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     case actorTypes = "actor_types"
     case agentIds = "agent_ids"
     case apiKeyIds = "api_key_ids"
+    case claudeProjectIds = "claude_project_ids"
     case claudeTagCategories = "claude_tag_categories"
     case claudeTagUserIds = "claude_tag_user_ids"
     case contextWindows = "context_windows"
@@ -130,6 +137,7 @@ public struct AnthropicBetaOrganizationAnalyticsUsageListParameters: Codable, Se
     case slackChannelIds = "slack_channel_ids"
     case speeds
     case startingAt = "starting_at"
+    case tags
     case timeBucketWidth = "time_bucket_width"
     case userProfileIds = "user_profile_ids"
     case workspaceIds = "workspace_ids"

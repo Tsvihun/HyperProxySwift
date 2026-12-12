@@ -16,9 +16,11 @@ public struct FireworksGatewayTrainingRun: Codable, Sendable {
   public var createdBy: String?
   public var loraRank: Int?
   public var name: String?
+  public var optimizerType: String?
   public var sourceTrainingSessionId: String?
   public var state: FireworksGatewayTrainingRunState?
   public var status: FireworksGatewayStatus?
+  public var trainingTier: String?
   public var updateTime: String?
 
   public init(
@@ -27,9 +29,11 @@ public struct FireworksGatewayTrainingRun: Codable, Sendable {
     createdBy: String? = nil,
     loraRank: Int? = nil,
     name: String? = nil,
+    optimizerType: String? = nil,
     sourceTrainingSessionId: String? = nil,
     state: FireworksGatewayTrainingRunState? = nil,
     status: FireworksGatewayStatus? = nil,
+    trainingTier: String? = nil,
     updateTime: String? = nil
   ) {
     self.baseModel = baseModel
@@ -37,9 +41,11 @@ public struct FireworksGatewayTrainingRun: Codable, Sendable {
     self.createdBy = createdBy
     self.loraRank = loraRank
     self.name = name
+    self.optimizerType = optimizerType
     self.sourceTrainingSessionId = sourceTrainingSessionId
     self.state = state
     self.status = status
+    self.trainingTier = trainingTier
     self.updateTime = updateTime
   }
 
@@ -49,9 +55,11 @@ public struct FireworksGatewayTrainingRun: Codable, Sendable {
     case createdBy
     case loraRank
     case name
+    case optimizerType
     case sourceTrainingSessionId
     case state
     case status
+    case trainingTier
     case updateTime
   }
 }

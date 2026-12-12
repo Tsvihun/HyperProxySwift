@@ -16,14 +16,14 @@ public struct OpenAICreateAutomationParamsPeriodic: Codable, Sendable {
   public var name: String
   public var target: OpenAIAutomationTargetParam
   public var timezone: String
-  public var kind: OpenAICreateAutomationParamsPeriodic.Kind
+  public var kind: OpenAIPeriodicKind
 
   public init(
     expression: String,
     name: String,
     target: OpenAIAutomationTargetParam,
     timezone: String,
-    kind: OpenAICreateAutomationParamsPeriodic.Kind,
+    kind: OpenAIPeriodicKind = .periodic,
     metadata: [String: String]? = nil
   ) {
     self.expression = expression
@@ -41,9 +41,5 @@ public struct OpenAICreateAutomationParamsPeriodic: Codable, Sendable {
     case target
     case timezone
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case periodic = "periodic"
   }
 }

@@ -56,6 +56,7 @@ public struct OpenAIExternalStorageResponse: Codable, Sendable {
     case azureExternalStorageProviderResponse(OpenAIAzureExternalStorageProviderResponse)
     case gcpExternalStorageProviderResponse(OpenAIGcpExternalStorageProviderResponse)
     case ociExternalStorageProviderResponse(OpenAIOciExternalStorageProviderResponse)
+    case customEndpointProviderResponse(OpenAICustomEndpointProviderResponse)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -71,8 +72,12 @@ public struct OpenAIExternalStorageResponse: Codable, Sendable {
         self = .gcpExternalStorageProviderResponse(value)
         return
       }
-      self = .ociExternalStorageProviderResponse(
-        try container.decode(OpenAIOciExternalStorageProviderResponse.self))
+      if let value = try? container.decode(OpenAIOciExternalStorageProviderResponse.self) {
+        self = .ociExternalStorageProviderResponse(value)
+        return
+      }
+      self = .customEndpointProviderResponse(
+        try container.decode(OpenAICustomEndpointProviderResponse.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -85,6 +90,8 @@ public struct OpenAIExternalStorageResponse: Codable, Sendable {
       case .gcpExternalStorageProviderResponse(let value):
         try container.encode(value)
       case .ociExternalStorageProviderResponse(let value):
+        try container.encode(value)
+      case .customEndpointProviderResponse(let value):
         try container.encode(value)
       }
     }

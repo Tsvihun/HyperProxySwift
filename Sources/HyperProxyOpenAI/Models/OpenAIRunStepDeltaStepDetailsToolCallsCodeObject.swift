@@ -14,11 +14,11 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeObject: Codable, Sendabl
   public var codeInterpreter: OpenAIRunStepDeltaStepDetailsToolCallsCodeObject.CodeInterpreter?
   public var id: String?
   public var index: Int
-  public var kind: OpenAIRunStepDeltaStepDetailsToolCallsCodeObject.Kind
+  public var kind: OpenAICodeInterpreterKind
 
   public init(
     index: Int,
-    kind: OpenAIRunStepDeltaStepDetailsToolCallsCodeObject.Kind,
+    kind: OpenAICodeInterpreterKind = .codeInterpreter,
     codeInterpreter: OpenAIRunStepDeltaStepDetailsToolCallsCodeObject.CodeInterpreter? = nil,
     id: String? = nil
   ) {
@@ -84,11 +84,5 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeObject: Codable, Sendabl
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case codeInterpreter = "code_interpreter"
   }
 }

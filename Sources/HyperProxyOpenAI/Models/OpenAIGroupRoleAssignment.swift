@@ -17,8 +17,8 @@ public struct OpenAIGroupRoleAssignment: Codable, Sendable {
 
   public init(
     group: OpenAIGroup,
-    object: OpenAIGroupRoleAssignment.Object,
-    role: OpenAIRole
+    role: OpenAIRole,
+    object: OpenAIGroupRoleAssignment.Object = .groupRole
   ) {
     self.group = group
     self.object = object

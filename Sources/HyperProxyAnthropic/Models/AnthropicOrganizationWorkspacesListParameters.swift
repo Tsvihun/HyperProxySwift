@@ -17,6 +17,7 @@ public struct AnthropicOrganizationWorkspacesListParameters: Codable, Sendable {
   public var includeArchived: Bool?
   public var includeDefault: Bool?
   public var limit: Int?
+  public var userProfileIds: [String]?
 
   public init(
     afterId: String? = nil,
@@ -24,7 +25,8 @@ public struct AnthropicOrganizationWorkspacesListParameters: Codable, Sendable {
     ids: [String]? = nil,
     includeArchived: Bool? = nil,
     includeDefault: Bool? = nil,
-    limit: Int? = nil
+    limit: Int? = nil,
+    userProfileIds: [String]? = nil
   ) {
     self.afterId = afterId
     self.beforeId = beforeId
@@ -32,6 +34,7 @@ public struct AnthropicOrganizationWorkspacesListParameters: Codable, Sendable {
     self.includeArchived = includeArchived
     self.includeDefault = includeDefault
     self.limit = limit
+    self.userProfileIds = userProfileIds
   }
 
   enum CodingKeys: String, CodingKey {
@@ -41,5 +44,6 @@ public struct AnthropicOrganizationWorkspacesListParameters: Codable, Sendable {
     case includeArchived = "include_archived"
     case includeDefault = "include_default"
     case limit
+    case userProfileIds = "user_profile_ids"
   }
 }

@@ -34,10 +34,12 @@ public struct FireworksGatewayUpdateReinforcementFineTuningJobRequest: Codable, 
   public var outputMetrics: String?
   public var outputStats: String?
   public var purpose: FireworksGatewayPurpose?
+  public var reservationTarget: String?
   public var state: FireworksGatewayJobState?
   public var status: FireworksGatewayStatus?
   public var trainerLogsSignedUrl: String?
   public var trainingConfig: FireworksGatewayBaseTrainingConfig?
+  public var useReservation: Bool?
   public var wandbConfig: FireworksGatewayWandbConfig?
 
   public init(
@@ -64,10 +66,12 @@ public struct FireworksGatewayUpdateReinforcementFineTuningJobRequest: Codable, 
     outputMetrics: String? = nil,
     outputStats: String? = nil,
     purpose: FireworksGatewayPurpose? = nil,
+    reservationTarget: String? = nil,
     state: FireworksGatewayJobState? = nil,
     status: FireworksGatewayStatus? = nil,
     trainerLogsSignedUrl: String? = nil,
     trainingConfig: FireworksGatewayBaseTrainingConfig? = nil,
+    useReservation: Bool? = nil,
     wandbConfig: FireworksGatewayWandbConfig? = nil
   ) {
     self.acceleratorSeconds = acceleratorSeconds
@@ -93,10 +97,12 @@ public struct FireworksGatewayUpdateReinforcementFineTuningJobRequest: Codable, 
     self.outputMetrics = outputMetrics
     self.outputStats = outputStats
     self.purpose = purpose
+    self.reservationTarget = reservationTarget
     self.state = state
     self.status = status
     self.trainerLogsSignedUrl = trainerLogsSignedUrl
     self.trainingConfig = trainingConfig
+    self.useReservation = useReservation
     self.wandbConfig = wandbConfig
   }
 
@@ -124,10 +130,12 @@ public struct FireworksGatewayUpdateReinforcementFineTuningJobRequest: Codable, 
     case outputMetrics
     case outputStats
     case purpose
+    case reservationTarget
     case state
     case status
     case trainerLogsSignedUrl
     case trainingConfig
+    case useReservation
     case wandbConfig
   }
 }

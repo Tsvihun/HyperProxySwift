@@ -29,7 +29,7 @@ public struct OpenAISessionEventAgentSessionTurnOutputTextDelta: Codable, Sendab
     outputIndex: Int64,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnOutputTextDelta.Kind,
+    kind: OpenAISessionEventAgentSessionTurnOutputTextDelta.Kind = .agentSessionTurnOutputTextDelta,
     obfuscation: String? = nil
   ) {
     self.contentIndex = contentIndex
@@ -55,9 +55,7 @@ public struct OpenAISessionEventAgentSessionTurnOutputTextDelta: Codable, Sendab
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionTurnOutputTextDelta = "agent.session.turn.output_text.delta"
   }
 }

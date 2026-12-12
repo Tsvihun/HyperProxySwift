@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIBetaApplyPatchDeleteFileOperation: Codable, Sendable {
   public var path: String
-  public var kind: OpenAIBetaApplyPatchDeleteFileOperation.Kind
+  public var kind: OpenAIDeleteFileKind
 
   public init(
     path: String,
-    kind: OpenAIBetaApplyPatchDeleteFileOperation.Kind
+    kind: OpenAIDeleteFileKind = .deleteFile
   ) {
     self.path = path
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIBetaApplyPatchDeleteFileOperation: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case path
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case deleteFile = "delete_file"
   }
 }

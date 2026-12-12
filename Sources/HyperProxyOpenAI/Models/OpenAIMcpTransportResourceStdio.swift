@@ -15,14 +15,14 @@ public struct OpenAIMcpTransportResourceStdio: Codable, Sendable {
   public var command: String
   public var cwd: String
   public var envVars: [String]
-  public var kind: OpenAIMcpTransportResourceStdio.Kind
+  public var kind: OpenAIStdioKind
 
   public init(
     args: [String],
     command: String,
     cwd: String,
     envVars: [String],
-    kind: OpenAIMcpTransportResourceStdio.Kind
+    kind: OpenAIStdioKind = .stdio
   ) {
     self.args = args
     self.command = command
@@ -37,9 +37,5 @@ public struct OpenAIMcpTransportResourceStdio: Codable, Sendable {
     case cwd
     case envVars = "env_vars"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case stdio = "stdio"
   }
 }

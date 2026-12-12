@@ -24,7 +24,7 @@ public struct OpenAIResumeSubagentCallItemResource: Codable, Sendable {
     senderAgentId: String,
     status: OpenAIFunctionCallStatusResource,
     turnId: String,
-    kind: OpenAIResumeSubagentCallItemResource.Kind
+    kind: OpenAIResumeSubagentCallItemResource.Kind = .resumeSubagentCall
   ) {
     self.id = id
     self.recipientAgentId = recipientAgentId

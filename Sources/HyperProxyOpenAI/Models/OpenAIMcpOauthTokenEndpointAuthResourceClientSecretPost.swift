@@ -11,21 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIMcpOauthTokenEndpointAuthResourceClientSecretPost: Codable, Sendable {
-  public var kind: OpenAIMcpOauthTokenEndpointAuthResourceClientSecretPost.Kind
+  public var kind: OpenAIClientSecretPostKind
 
   public init(
-    kind: OpenAIMcpOauthTokenEndpointAuthResourceClientSecretPost.Kind
+    kind: OpenAIClientSecretPostKind = .clientSecretPost
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case clientSecretPost = "client_secret_post"
   }
 }

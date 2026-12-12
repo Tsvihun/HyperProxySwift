@@ -22,7 +22,7 @@ public struct OpenAIUsageModerationsResult: Codable, Sendable {
   public init(
     inputTokens: Int,
     numModelRequests: Int,
-    object: OpenAIUsageModerationsResult.Object,
+    object: OpenAIUsageModerationsResult.Object = .organizationUsageModerationsResult,
     apiKeyId: String? = nil,
     model: String? = nil,
     projectId: String? = nil,

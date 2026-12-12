@@ -77,10 +77,10 @@ public struct OpenAICustomToolChatCompletions: Codable, Sendable {
       }
 
       public struct TextFormat: Codable, Sendable {
-        public var kind: OpenAICustomToolChatCompletions.Custom.Format.TextFormat.Kind
+        public var kind: OpenAITextKind
 
         public init(
-          kind: OpenAICustomToolChatCompletions.Custom.Format.TextFormat.Kind
+          kind: OpenAITextKind = .text
         ) {
           self.kind = kind
         }
@@ -88,21 +88,15 @@ public struct OpenAICustomToolChatCompletions: Codable, Sendable {
         enum CodingKeys: String, CodingKey {
           case kind = "type"
         }
-
-        public enum Kind: String, Codable, Hashable,
-          Sendable
-        {
-          case text = "text"
-        }
       }
 
       public struct GrammarFormat: Codable, Sendable {
         public var grammar: OpenAICustomToolChatCompletions.Custom.Format.GrammarFormat.Grammar
-        public var kind: OpenAICustomToolChatCompletions.Custom.Format.GrammarFormat.Kind
+        public var kind: OpenAIGrammarKind
 
         public init(
           grammar: OpenAICustomToolChatCompletions.Custom.Format.GrammarFormat.Grammar,
-          kind: OpenAICustomToolChatCompletions.Custom.Format.GrammarFormat.Kind
+          kind: OpenAIGrammarKind = .grammar
         ) {
           self.grammar = grammar
           self.kind = kind
@@ -137,12 +131,6 @@ public struct OpenAICustomToolChatCompletions: Codable, Sendable {
             case lark = "lark"
             case regex = "regex"
           }
-        }
-
-        public enum Kind: String, Codable, Hashable,
-          Sendable
-        {
-          case grammar = "grammar"
         }
       }
     }

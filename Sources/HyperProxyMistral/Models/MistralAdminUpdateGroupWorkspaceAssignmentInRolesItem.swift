@@ -40,18 +40,8 @@ public enum MistralAdminUpdateGroupWorkspaceAssignmentInRolesItem: Codable, Send
   public static var m: Self { .workspaceRole(.m) }
 
   /// Provider-native value without the schema union wrapper.
-  public static var d7ea77c5_9260_41d0Ab26_52b5add3ee56: Self {
-    .staticWorkspaceRoles(.d7ea77c5_9260_41d0Ab26_52b5add3ee56)
-  }
-
-  /// Provider-native value without the schema union wrapper.
   public static var value48436751Ee56_44bd8a2d712233977821: Self {
     .staticWorkspaceRoles(.value48436751Ee56_44bd8a2d712233977821)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var value375cd0db3bbe4b79_80f3_954ccf04f3d1: Self {
-    .staticWorkspaceRoles(.value375cd0db3bbe4b79_80f3_954ccf04f3d1)
   }
 
   /// Provider-native value without the schema union wrapper.
@@ -60,28 +50,13 @@ public enum MistralAdminUpdateGroupWorkspaceAssignmentInRolesItem: Codable, Send
   }
 
   /// Provider-native value without the schema union wrapper.
-  public static var d79b3027_4eb2_4521_8722_825acfee7d8b: Self {
-    .staticWorkspaceRoles(.d79b3027_4eb2_4521_8722_825acfee7d8b)
-  }
-
-  /// Provider-native value without the schema union wrapper.
   public static var value252a0825_40b9_4b98Be80_7658956f13e9: Self {
     .staticWorkspaceRoles(.value252a0825_40b9_4b98Be80_7658956f13e9)
   }
 
   /// Provider-native value without the schema union wrapper.
-  public static var value50023ca6_3db1_41bc8c10F0ae6f460fba: Self {
-    .staticWorkspaceRoles(.value50023ca6_3db1_41bc8c10F0ae6f460fba)
-  }
-
-  /// Provider-native value without the schema union wrapper.
   public static var value17aa61c5_1c61_477eA40aE52c8ccd74b9: Self {
     .staticWorkspaceRoles(.value17aa61c5_1c61_477eA40aE52c8ccd74b9)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var value348fc8daF6da4464Ad3eAf7bc137e221: Self {
-    .staticWorkspaceRoles(.value348fc8daF6da4464Ad3eAf7bc137e221)
   }
 
   /// Provider-native value without the schema union wrapper.
@@ -92,30 +67,5 @@ public enum MistralAdminUpdateGroupWorkspaceAssignmentInRolesItem: Codable, Send
   /// Provider-native value without the schema union wrapper.
   public static var value731eb2beA74f4070B797_35bf7009e553: Self {
     .staticWorkspaceRoles(.value731eb2beA74f4070B797_35bf7009e553)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var ff86d432_7f27_47f8B02fB5c102ef6a55: Self {
-    .staticWorkspaceRoles(.ff86d432_7f27_47f8B02fB5c102ef6a55)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var value0f9acbf6_93b5_42c7A227Fc7652755f65: Self {
-    .staticWorkspaceRoles(.value0f9acbf6_93b5_42c7A227Fc7652755f65)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var value94ef59cf56bf4383_9dd6_1fee77d370af: Self {
-    .staticWorkspaceRoles(.value94ef59cf56bf4383_9dd6_1fee77d370af)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var value24b51cb8_72fe411c8652C719c7270ca2: Self {
-    .staticWorkspaceRoles(.value24b51cb8_72fe411c8652C719c7270ca2)
-  }
-
-  /// Provider-native value without the schema union wrapper.
-  public static var value7e69e493Caf6_4671Af60_84951754d9fc: Self {
-    .staticWorkspaceRoles(.value7e69e493Caf6_4671Af60_84951754d9fc)
   }
 }

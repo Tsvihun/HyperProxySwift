@@ -16,14 +16,14 @@ public struct OpenAIMessage: Codable, Sendable {
   public var phase: OpenAIMessagePhase2?
   public var role: OpenAIMessageRole
   public var status: OpenAIMessageStatus
-  public var kind: OpenAIMessage.Kind
+  public var kind: OpenAIMessageKind
 
   public init(
     content: [OpenAIMessage.ContentElement],
     id: String,
     role: OpenAIMessageRole,
     status: OpenAIMessageStatus,
-    kind: OpenAIMessage.Kind,
+    kind: OpenAIMessageKind = .message,
     phase: OpenAIMessagePhase2? = nil
   ) {
     self.content = content
@@ -114,9 +114,5 @@ public struct OpenAIMessage: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
   }
 }

@@ -20,6 +20,7 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
   public var baseModel: String
   public var cluster: String?
   public var createTime: String?
+  public var createdBy: String?
   public var deleteTime: String?
   public var deploymentShape: String?
   public var deploymentTemplate: String?
@@ -36,7 +37,8 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
   public var enableHotLoad: Bool?
   public var enableHotReloadLatestAddon: Bool?
   public var enableSessionAffinity: Bool?
-  public var expireTime: String?
+  public var hideAcceleratorCount: Bool?
+  public var hideReplicaCount: Bool?
   public var hotLoadBucketType: FireworksDeploymentHotLoadBucketType?
   public var hotLoadBucketUrl: String?
   public var hotLoadTrainerJob: String?
@@ -54,12 +56,16 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
   public var preemptible: Bool?
   public var pricingPlanId: String?
   public var purgeTime: String?
+  public var rateLimitLoadTargets: [String: Double]?
   public var region: FireworksGatewayRegion?
   public var replicaCount: Int?
   public var replicaStats: FireworksGatewayReplicaStats?
+  public var reservationTarget: String?
   public var state: FireworksGatewayDeploymentState?
   public var status: FireworksGatewayStatus?
+  public var supportsAutoscaling: Bool?
   public var targetModelVersion: String?
+  public var tenantId: String?
   public var updateTime: String?
 
   public init(
@@ -72,6 +78,7 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     autoscalingPolicy: FireworksGatewayAutoscalingPolicy? = nil,
     cluster: String? = nil,
     createTime: String? = nil,
+    createdBy: String? = nil,
     deleteTime: String? = nil,
     deploymentShape: String? = nil,
     deploymentTemplate: String? = nil,
@@ -88,7 +95,8 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     enableHotLoad: Bool? = nil,
     enableHotReloadLatestAddon: Bool? = nil,
     enableSessionAffinity: Bool? = nil,
-    expireTime: String? = nil,
+    hideAcceleratorCount: Bool? = nil,
+    hideReplicaCount: Bool? = nil,
     hotLoadBucketType: FireworksDeploymentHotLoadBucketType? = nil,
     hotLoadBucketUrl: String? = nil,
     hotLoadTrainerJob: String? = nil,
@@ -106,12 +114,16 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     preemptible: Bool? = nil,
     pricingPlanId: String? = nil,
     purgeTime: String? = nil,
+    rateLimitLoadTargets: [String: Double]? = nil,
     region: FireworksGatewayRegion? = nil,
     replicaCount: Int? = nil,
     replicaStats: FireworksGatewayReplicaStats? = nil,
+    reservationTarget: String? = nil,
     state: FireworksGatewayDeploymentState? = nil,
     status: FireworksGatewayStatus? = nil,
+    supportsAutoscaling: Bool? = nil,
     targetModelVersion: String? = nil,
+    tenantId: String? = nil,
     updateTime: String? = nil
   ) {
     self.acceleratorCount = acceleratorCount
@@ -123,6 +135,7 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     self.baseModel = baseModel
     self.cluster = cluster
     self.createTime = createTime
+    self.createdBy = createdBy
     self.deleteTime = deleteTime
     self.deploymentShape = deploymentShape
     self.deploymentTemplate = deploymentTemplate
@@ -139,7 +152,8 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     self.enableHotLoad = enableHotLoad
     self.enableHotReloadLatestAddon = enableHotReloadLatestAddon
     self.enableSessionAffinity = enableSessionAffinity
-    self.expireTime = expireTime
+    self.hideAcceleratorCount = hideAcceleratorCount
+    self.hideReplicaCount = hideReplicaCount
     self.hotLoadBucketType = hotLoadBucketType
     self.hotLoadBucketUrl = hotLoadBucketUrl
     self.hotLoadTrainerJob = hotLoadTrainerJob
@@ -157,12 +171,16 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     self.preemptible = preemptible
     self.pricingPlanId = pricingPlanId
     self.purgeTime = purgeTime
+    self.rateLimitLoadTargets = rateLimitLoadTargets
     self.region = region
     self.replicaCount = replicaCount
     self.replicaStats = replicaStats
+    self.reservationTarget = reservationTarget
     self.state = state
     self.status = status
+    self.supportsAutoscaling = supportsAutoscaling
     self.targetModelVersion = targetModelVersion
+    self.tenantId = tenantId
     self.updateTime = updateTime
   }
 
@@ -176,6 +194,7 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     case baseModel
     case cluster
     case createTime
+    case createdBy
     case deleteTime
     case deploymentShape
     case deploymentTemplate
@@ -192,7 +211,8 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     case enableHotLoad
     case enableHotReloadLatestAddon
     case enableSessionAffinity
-    case expireTime
+    case hideAcceleratorCount
+    case hideReplicaCount
     case hotLoadBucketType
     case hotLoadBucketUrl
     case hotLoadTrainerJob
@@ -210,12 +230,16 @@ public struct FireworksGatewayDeployment: Codable, Sendable {
     case preemptible
     case pricingPlanId
     case purgeTime
+    case rateLimitLoadTargets
     case region
     case replicaCount
     case replicaStats
+    case reservationTarget
     case state
     case status
+    case supportsAutoscaling
     case targetModelVersion
+    case tenantId
     case updateTime
   }
 }

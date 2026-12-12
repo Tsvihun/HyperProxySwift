@@ -19,6 +19,7 @@ public struct GeminiPart: Codable, Sendable {
   public var fileData: GeminiFileData?
   public var functionCall: GeminiFunctionCall?
   public var functionResponse: GeminiFunctionResponse?
+  public var imageMetadata: GeminiImageMetadata?
   public var inlineData: GeminiBlob?
   public var mediaProcessing: GeminiPart.MediaProcessing?
   public var mediaResolution: GeminiV1mainMediaResolution?
@@ -41,6 +42,7 @@ public struct GeminiPart: Codable, Sendable {
     fileData: GeminiFileData? = nil,
     functionCall: GeminiFunctionCall? = nil,
     functionResponse: GeminiFunctionResponse? = nil,
+    imageMetadata: GeminiImageMetadata? = nil,
     inlineData: GeminiBlob? = nil,
     mediaProcessing: GeminiPart.MediaProcessing? = nil,
     mediaResolution: GeminiV1mainMediaResolution? = nil,
@@ -62,6 +64,7 @@ public struct GeminiPart: Codable, Sendable {
     self.fileData = fileData
     self.functionCall = functionCall
     self.functionResponse = functionResponse
+    self.imageMetadata = imageMetadata
     self.inlineData = inlineData
     self.mediaProcessing = mediaProcessing
     self.mediaResolution = mediaResolution
@@ -85,6 +88,7 @@ public struct GeminiPart: Codable, Sendable {
     case fileData
     case functionCall
     case functionResponse
+    case imageMetadata
     case inlineData
     case mediaProcessing
     case mediaResolution

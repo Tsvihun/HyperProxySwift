@@ -16,9 +16,9 @@ public struct OpenAIUserRoleAssignment: Codable, Sendable {
   public var user: OpenAIUser
 
   public init(
-    object: OpenAIUserRoleAssignment.Object,
     role: OpenAIRole,
-    user: OpenAIUser
+    user: OpenAIUser,
+    object: OpenAIUserRoleAssignment.Object = .userRole
   ) {
     self.object = object
     self.role = role

@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIWebSearchToolCall: Codable, Sendable {
   public var action: OpenAIWebSearchToolCall.Action?
   public var id: String
+  public var results: OpenAIResults?
   public var status: OpenAIWebSearchCallStatus
   public var kind: OpenAIWebSearchCallKind
 
@@ -20,10 +21,12 @@ public struct OpenAIWebSearchToolCall: Codable, Sendable {
     id: String,
     status: OpenAIWebSearchCallStatus,
     kind: OpenAIWebSearchCallKind = .webSearchCall,
-    action: OpenAIWebSearchToolCall.Action? = nil
+    action: OpenAIWebSearchToolCall.Action? = nil,
+    results: OpenAIResults? = nil
   ) {
     self.action = action
     self.id = id
+    self.results = results
     self.status = status
     self.kind = kind
   }
@@ -31,6 +34,7 @@ public struct OpenAIWebSearchToolCall: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case action
     case id
+    case results
     case status
     case kind = "type"
   }

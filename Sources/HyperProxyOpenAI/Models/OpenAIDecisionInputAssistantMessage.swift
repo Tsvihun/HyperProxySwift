@@ -13,14 +13,14 @@ import HyperProxyCore
 public struct OpenAIDecisionInputAssistantMessage: Codable, Sendable {
   public var content: OpenAIDecisionInputAssistantContent
   public var phase: OpenAIMessagePhaseParam?
-  public var role: OpenAIDecisionInputAssistantMessage.Role
-  public var kind: OpenAIDecisionInputAssistantMessage.Kind?
+  public var role: OpenAIAssistantRole
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIDecisionInputAssistantContent,
-    role: OpenAIDecisionInputAssistantMessage.Role,
+    role: OpenAIAssistantRole = .assistant,
     phase: OpenAIMessagePhaseParam? = nil,
-    kind: OpenAIDecisionInputAssistantMessage.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.phase = phase
@@ -33,13 +33,5 @@ public struct OpenAIDecisionInputAssistantMessage: Codable, Sendable {
     case phase
     case role
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case assistant = "assistant"
   }
 }

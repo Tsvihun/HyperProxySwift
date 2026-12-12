@@ -27,11 +27,13 @@ public enum OpenAIBetaItem: Codable, Sendable {
   case betaAdditionalToolsItemParam(OpenAIBetaAdditionalToolsItemParam)
   case betaResponseConfigurationUpdateItemParam(OpenAIBetaResponseConfigurationUpdateItemParam)
   case betaReasoningItem(OpenAIBetaReasoningItem)
+  case betaReasoningDeadlineItemParam(OpenAIBetaReasoningDeadlineItemParam)
+  case betaCurrentTimeReminderItemParam(OpenAIBetaCurrentTimeReminderItemParam)
+  case betaClockCallItemParam(OpenAIBetaClockCallItemParam)
+  case betaClockCallOutputItemParam(OpenAIBetaClockCallOutputItemParam)
   case betaCompactionSummaryItemParam(OpenAIBetaCompactionSummaryItemParam)
   case betaImageGenToolCall(OpenAIBetaImageGenToolCall)
   case betaCodeInterpreterToolCall(OpenAIBetaCodeInterpreterToolCall)
-  case betaLocalShellToolCall(OpenAIBetaLocalShellToolCall)
-  case betaLocalShellToolCallOutput(OpenAIBetaLocalShellToolCallOutput)
   case betaFunctionShellCallItemParam(OpenAIBetaFunctionShellCallItemParam)
   case betaFunctionShellCallOutputItemParam(OpenAIBetaFunctionShellCallOutputItemParam)
   case betaApplyPatchToolCallItemParam(OpenAIBetaApplyPatchToolCallItemParam)
@@ -109,6 +111,22 @@ public enum OpenAIBetaItem: Codable, Sendable {
       self = .betaReasoningItem(value)
       return
     }
+    if let value = try? container.decode(OpenAIBetaReasoningDeadlineItemParam.self) {
+      self = .betaReasoningDeadlineItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaCurrentTimeReminderItemParam.self) {
+      self = .betaCurrentTimeReminderItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaClockCallItemParam.self) {
+      self = .betaClockCallItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaClockCallOutputItemParam.self) {
+      self = .betaClockCallOutputItemParam(value)
+      return
+    }
     if let value = try? container.decode(OpenAIBetaCompactionSummaryItemParam.self) {
       self = .betaCompactionSummaryItemParam(value)
       return
@@ -119,14 +137,6 @@ public enum OpenAIBetaItem: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAIBetaCodeInterpreterToolCall.self) {
       self = .betaCodeInterpreterToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolCall.self) {
-      self = .betaLocalShellToolCall(value)
-      return
-    }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolCallOutput.self) {
-      self = .betaLocalShellToolCallOutput(value)
       return
     }
     if let value = try? container.decode(OpenAIBetaFunctionShellCallItemParam.self) {
@@ -203,15 +213,19 @@ public enum OpenAIBetaItem: Codable, Sendable {
       try container.encode(value)
     case .betaReasoningItem(let value):
       try container.encode(value)
+    case .betaReasoningDeadlineItemParam(let value):
+      try container.encode(value)
+    case .betaCurrentTimeReminderItemParam(let value):
+      try container.encode(value)
+    case .betaClockCallItemParam(let value):
+      try container.encode(value)
+    case .betaClockCallOutputItemParam(let value):
+      try container.encode(value)
     case .betaCompactionSummaryItemParam(let value):
       try container.encode(value)
     case .betaImageGenToolCall(let value):
       try container.encode(value)
     case .betaCodeInterpreterToolCall(let value):
-      try container.encode(value)
-    case .betaLocalShellToolCall(let value):
-      try container.encode(value)
-    case .betaLocalShellToolCallOutput(let value):
       try container.encode(value)
     case .betaFunctionShellCallItemParam(let value):
       try container.encode(value)

@@ -15,4 +15,5 @@ public enum MistralTriggerStatusValue: String, Codable, Hashable, Sendable {
   case submissionFailed = "SUBMISSION_FAILED"
   case triggered = "TRIGGERED"
   case triggerFailed = "TRIGGER_FAILED"
+  case skipped = "SKIPPED"
 }

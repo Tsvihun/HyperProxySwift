@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayCreateDeploymentRequest: Codable, Sendable {
+  public var acceptShapelessRisk: Bool?
   public var deployment: FireworksGatewayDeployment
   public var deploymentId: String?
   public var disableAutoDeploy: Bool?
@@ -23,6 +24,7 @@ public struct FireworksGatewayCreateDeploymentRequest: Codable, Sendable {
   public init(
     deployment: FireworksGatewayDeployment,
     parent: String,
+    acceptShapelessRisk: Bool? = nil,
     deploymentId: String? = nil,
     disableAutoDeploy: Bool? = nil,
     disableSpeculativeDecoding: Bool? = nil,
@@ -30,6 +32,7 @@ public struct FireworksGatewayCreateDeploymentRequest: Codable, Sendable {
     skipShapeValidation: Bool? = nil,
     validateOnly: Bool? = nil
   ) {
+    self.acceptShapelessRisk = acceptShapelessRisk
     self.deployment = deployment
     self.deploymentId = deploymentId
     self.disableAutoDeploy = disableAutoDeploy
@@ -41,6 +44,7 @@ public struct FireworksGatewayCreateDeploymentRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case acceptShapelessRisk
     case deployment
     case deploymentId
     case disableAutoDeploy

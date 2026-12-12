@@ -17,6 +17,7 @@ public struct PerplexityWebSearchFilters: Codable, Sendable {
   public var searchBeforeDateFilter: String?
   public var searchDomainFilter: [String]?
   public var searchRecencyFilter: PerplexitySearchRecencyFilter?
+  public var snapshotAsOf: String?
 
   public init(
     lastUpdatedAfterFilter: String? = nil,
@@ -24,7 +25,8 @@ public struct PerplexityWebSearchFilters: Codable, Sendable {
     searchAfterDateFilter: String? = nil,
     searchBeforeDateFilter: String? = nil,
     searchDomainFilter: [String]? = nil,
-    searchRecencyFilter: PerplexitySearchRecencyFilter? = nil
+    searchRecencyFilter: PerplexitySearchRecencyFilter? = nil,
+    snapshotAsOf: String? = nil
   ) {
     self.lastUpdatedAfterFilter = lastUpdatedAfterFilter
     self.lastUpdatedBeforeFilter = lastUpdatedBeforeFilter
@@ -32,6 +34,7 @@ public struct PerplexityWebSearchFilters: Codable, Sendable {
     self.searchBeforeDateFilter = searchBeforeDateFilter
     self.searchDomainFilter = searchDomainFilter
     self.searchRecencyFilter = searchRecencyFilter
+    self.snapshotAsOf = snapshotAsOf
   }
 
   enum CodingKeys: String, CodingKey {
@@ -41,5 +44,20 @@ public struct PerplexityWebSearchFilters: Codable, Sendable {
     case searchBeforeDateFilter = "search_before_date_filter"
     case searchDomainFilter = "search_domain_filter"
     case searchRecencyFilter = "search_recency_filter"
+    case snapshotAsOf = "snapshot_as_of"
+  }
+
+  public struct WithSnapshotAsOf: Codable, Sendable {
+    public var snapshotAsOf: String?
+
+    public init(
+      snapshotAsOf: String? = nil
+    ) {
+      self.snapshotAsOf = snapshotAsOf
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case snapshotAsOf = "snapshot_as_of"
+    }
   }
 }

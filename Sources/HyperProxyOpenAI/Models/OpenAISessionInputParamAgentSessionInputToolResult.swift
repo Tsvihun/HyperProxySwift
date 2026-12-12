@@ -22,7 +22,7 @@ public struct OpenAISessionInputParamAgentSessionInputToolResult: Codable, Senda
     callId: String,
     success: Bool,
     turnId: String,
-    kind: OpenAISessionInputParamAgentSessionInputToolResult.Kind,
+    kind: OpenAISessionInputParamAgentSessionInputToolResult.Kind = .agentSessionInputToolResult,
     error: String? = nil,
     output: OpenAIFunctionCallOutputParam? = nil
   ) {
@@ -43,9 +43,7 @@ public struct OpenAISessionInputParamAgentSessionInputToolResult: Codable, Senda
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionInputToolResult = "agent.session.input.tool_result"
   }
 }

@@ -17,7 +17,7 @@ public struct OpenAIBetaResponseShellCallOutputContentDoneStreamingEvent: Codabl
   public var output: [OpenAIBetaFunctionShellCallOutputContent]
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIBetaResponseShellCallOutputContentDoneStreamingEventKind
+  public var kind: OpenAIResponseShellCallOutputContentDoneKind
 
   public init(
     commandIndex: Int,
@@ -25,7 +25,7 @@ public struct OpenAIBetaResponseShellCallOutputContentDoneStreamingEvent: Codabl
     output: [OpenAIBetaFunctionShellCallOutputContent],
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIBetaResponseShellCallOutputContentDoneStreamingEventKind,
+    kind: OpenAIResponseShellCallOutputContentDoneKind = .responseShellCallOutputContentDone,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent

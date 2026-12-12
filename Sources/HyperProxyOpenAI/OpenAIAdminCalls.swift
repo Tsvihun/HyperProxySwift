@@ -16,6 +16,14 @@ import Foundation
 public struct OpenAIAdminCalls: Sendable {
   let service: OpenAIService
 
+  /// `GET v1/organization`
+  public var getOrganizationProfile: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.getOrganizationProfile)
+  }
+  /// `POST v1/organization`
+  public var updateOrganizationProfile: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateOrganizationProfile)
+  }
   /// `GET v1/organization/admin_api_keys`
   public var adminApiKeysList: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.adminApiKeysList)
@@ -31,6 +39,14 @@ public struct OpenAIAdminCalls: Sendable {
   /// `GET v1/organization/admin_api_keys/{key_id}`
   public var adminApiKeysGet: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.adminApiKeysGet)
+  }
+  /// `GET v1/organization/api_key_settings`
+  public var retrieveorganizationApIkeysettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveorganizationApIkeysettings)
+  }
+  /// `POST v1/organization/api_key_settings`
+  public var updateorganizationApIkeysettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateorganizationApIkeysettings)
   }
   /// `GET v1/organization/audit_logs`
   public var listAuditLogs: HyperProxyProviderCall<OpenAIOperation> {
@@ -174,6 +190,30 @@ public struct OpenAIAdminCalls: Sendable {
   public var retrieveGroupUser: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.retrieveGroupUser)
   }
+  /// `GET v1/organization/health/alert_rules`
+  public var listhealthalertrules: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.listhealthalertrules)
+  }
+  /// `POST v1/organization/health/alert_rules`
+  public var createahealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.createahealthalertrule)
+  }
+  /// `DELETE v1/organization/health/alert_rules/{alert_rule_id}`
+  public var deleteahealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.deleteahealthalertrule)
+  }
+  /// `GET v1/organization/health/alert_rules/{alert_rule_id}`
+  public var retrieveahealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveahealthalertrule)
+  }
+  /// `POST v1/organization/health/alert_rules/{alert_rule_id}`
+  public var updateahealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateahealthalertrule)
+  }
+  /// `GET v1/organization/health/alerts/{alert_id}`
+  public var retrieveahealthalert: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveahealthalert)
+  }
   /// `GET v1/organization/invites`
   public var listInvites: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.listInvites)
@@ -261,6 +301,30 @@ public struct OpenAIAdminCalls: Sendable {
   /// `GET v1/organization/projects/{project_id}/groups/{group_id}`
   public var retrieveProjectGroup: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.retrieveProjectGroup)
+  }
+  /// `GET v1/organization/projects/{project_id}/health/alert_rules`
+  public var listprojecthealthalertrules: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.listprojecthealthalertrules)
+  }
+  /// `POST v1/organization/projects/{project_id}/health/alert_rules`
+  public var createaprojecthealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.createaprojecthealthalertrule)
+  }
+  /// `DELETE v1/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`
+  public var deleteaprojecthealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.deleteaprojecthealthalertrule)
+  }
+  /// `GET v1/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`
+  public var retrieveaprojecthealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveaprojecthealthalertrule)
+  }
+  /// `POST v1/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`
+  public var updateaprojecthealthalertrule: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateaprojecthealthalertrule)
+  }
+  /// `GET v1/organization/projects/{project_id}/health/alerts/{alert_id}`
+  public var retrieveaprojecthealthalert: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveaprojecthealthalert)
   }
   /// `GET v1/organization/projects/{project_id}/hosted_tool_permissions`
   public var retrieveProjectHostedToolPermissions: HyperProxyProviderCall<OpenAIOperation> {
@@ -354,6 +418,14 @@ public struct OpenAIAdminCalls: Sendable {
   public var updateprojectspendlimit: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.updateprojectspendlimit)
   }
+  /// `GET v1/organization/projects/{project_id}/text_watermarking`
+  public var getprojecttextwatermarkingsettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.getprojecttextwatermarkingsettings)
+  }
+  /// `POST v1/organization/projects/{project_id}/text_watermarking`
+  public var updateprojecttextwatermarkingsettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateprojecttextwatermarkingsettings)
+  }
   /// `GET v1/organization/projects/{project_id}/users`
   public var listProjectUsers: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.listProjectUsers)
@@ -394,6 +466,14 @@ public struct OpenAIAdminCalls: Sendable {
   public var updateRole: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.updateRole)
   }
+  /// `GET v1/organization/service_tier_settings`
+  public var retrieveorganizationservicetiersettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveorganizationservicetiersettings)
+  }
+  /// `POST v1/organization/service_tier_settings`
+  public var updateorganizationservicetiersettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateorganizationservicetiersettings)
+  }
   /// `GET v1/organization/spend_alerts`
   public var listOrganizationSpendAlerts: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.listOrganizationSpendAlerts)
@@ -425,6 +505,14 @@ public struct OpenAIAdminCalls: Sendable {
   /// `POST v1/organization/spend_limit`
   public var updateorganizationspendlimit: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.updateorganizationspendlimit)
+  }
+  /// `GET v1/organization/text_watermarking`
+  public var getorganizationtextwatermarkingsettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.getorganizationtextwatermarkingsettings)
+  }
+  /// `POST v1/organization/text_watermarking`
+  public var updateorganizationtextwatermarkingsettings: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateorganizationtextwatermarkingsettings)
   }
   /// `GET v1/organization/usage/audio_speeches`
   public var usageAudioSpeeches: HyperProxyProviderCall<OpenAIOperation> {

@@ -39,6 +39,7 @@ public enum AnthropicBetaResponseToolUnion: Codable, Sendable {
   case betaToolSearchToolBm2520251119(AnthropicBetaToolSearchToolBm2520251119)
   case betaToolSearchToolRegex20251119(AnthropicBetaToolSearchToolRegex20251119)
   case betaMCPToolset(AnthropicBetaMCPToolset)
+  case betaWaitTool20261101(AnthropicBetaWaitTool20261101)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -150,7 +151,11 @@ public enum AnthropicBetaResponseToolUnion: Codable, Sendable {
       self = .betaToolSearchToolRegex20251119(value)
       return
     }
-    self = .betaMCPToolset(try container.decode(AnthropicBetaMCPToolset.self))
+    if let value = try? container.decode(AnthropicBetaMCPToolset.self) {
+      self = .betaMCPToolset(value)
+      return
+    }
+    self = .betaWaitTool20261101(try container.decode(AnthropicBetaWaitTool20261101.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -211,6 +216,8 @@ public enum AnthropicBetaResponseToolUnion: Codable, Sendable {
     case .betaToolSearchToolRegex20251119(let value):
       try container.encode(value)
     case .betaMCPToolset(let value):
+      try container.encode(value)
+    case .betaWaitTool20261101(let value):
       try container.encode(value)
     }
   }

@@ -37,15 +37,19 @@ public struct OpenAIResponseConfigurationUpdate: Codable, Sendable {
 
   public struct Reasoning: Codable, Sendable {
     public var effort: OpenAIReasoningEffort?
+    public var experimental: OpenAIExperimentalReasoning?
 
     public init(
-      effort: OpenAIReasoningEffort? = nil
+      effort: OpenAIReasoningEffort? = nil,
+      experimental: OpenAIExperimentalReasoning? = nil
     ) {
       self.effort = effort
+      self.experimental = experimental
     }
 
     enum CodingKeys: String, CodingKey {
       case effort
+      case experimental
     }
   }
 

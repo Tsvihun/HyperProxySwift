@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIMcpTransportResourceHttp: Codable, Sendable {
   public var serverUrl: String
-  public var kind: OpenAIMcpTransportResourceHttp.Kind
+  public var kind: OpenAIHttpKind
 
   public init(
     serverUrl: String,
-    kind: OpenAIMcpTransportResourceHttp.Kind
+    kind: OpenAIHttpKind = .http
   ) {
     self.serverUrl = serverUrl
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIMcpTransportResourceHttp: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case serverUrl = "server_url"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case http = "http"
   }
 }

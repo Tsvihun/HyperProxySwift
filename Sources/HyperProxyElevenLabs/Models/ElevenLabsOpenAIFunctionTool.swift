@@ -14,17 +14,20 @@ public struct ElevenLabsOpenAIFunctionTool: Codable, Sendable {
   public var description: String?
   public var name: String
   public var parameters: [String: HyperProxyJSONValue]?
+  public var responseTimeoutSecs: Int?
   public var kind: ElevenLabsFunctionKind?
 
   public init(
     name: String,
     description: String? = nil,
     parameters: [String: HyperProxyJSONValue]? = nil,
+    responseTimeoutSecs: Int? = nil,
     kind: ElevenLabsFunctionKind? = nil
   ) {
     self.description = description
     self.name = name
     self.parameters = parameters
+    self.responseTimeoutSecs = responseTimeoutSecs
     self.kind = kind
   }
 
@@ -32,6 +35,7 @@ public struct ElevenLabsOpenAIFunctionTool: Codable, Sendable {
     case description
     case name
     case parameters
+    case responseTimeoutSecs = "response_timeout_secs"
     case kind = "type"
   }
 }

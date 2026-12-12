@@ -204,6 +204,60 @@ extension HyperProxyProviderService where Operation == DeepLOperation {
     return try await prepared.decoded(DeepLRephraseTextResponse.self)
   }
 
+  public func listExampleDocuments(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> DeepLListExampleDocumentsResponse {
+    let call = self.call(.listExampleDocuments)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(DeepLListExampleDocumentsResponse.self)
+  }
+
+  public func createExampleDocumentImport(
+    _ body: DeepLCreateExampleDocumentImportRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> DeepLCreateExampleDocumentImportResponse {
+    let call = self.call(.createExampleDocumentImport)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(DeepLCreateExampleDocumentImportResponse.self)
+  }
+
+  public func getExampleDocumentJob(
+    jobId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> DeepLExampleDocumentJob {
+    let call = self.call(.getExampleDocumentJob)
+      .path("job_id", jobId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(DeepLExampleDocumentJob.self)
+  }
+
+  public func getExampleDocument(
+    exampleDocumentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> DeepLExampleDocument {
+    let call = self.call(.getExampleDocument)
+      .path("example_document_id", exampleDocumentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(DeepLExampleDocument.self)
+  }
+
   public func glossariesList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

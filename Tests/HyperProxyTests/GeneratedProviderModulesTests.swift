@@ -23,11 +23,13 @@ struct GeneratedProviderModulesTests {
       appKey: "hp_live_test"
     )
     #expect(service.definition.id == "openai")
-    #expect(service.route(.adminApiKeysList).operation == OpenAIOperation.adminApiKeysList.rawValue)
+    #expect(
+      service.route(.getOrganizationProfile).operation
+        == OpenAIOperation.getOrganizationProfile.rawValue)
     #expect(service.runGrader.operation.rawValue == OpenAIOperation.runGrader.rawValue)
     #expect(
-      service.admin.adminApiKeysList.operation.rawValue == OpenAIOperation.adminApiKeysList.rawValue
-    )
+      service.admin.getOrganizationProfile.operation.rawValue
+        == OpenAIOperation.getOrganizationProfile.rawValue)
   }
 
   @Test("Anthropic operations match the catalog")
@@ -41,14 +43,12 @@ struct GeneratedProviderModulesTests {
     )
     #expect(service.definition.id == "anthropic")
     #expect(
-      service.route(.organizationAnalyticsAppsChatProjectsList).operation
-        == AnthropicOperation.organizationAnalyticsAppsChatProjectsList.rawValue)
+      service.route(.betaComplianceReviewCasesList).operation
+        == AnthropicOperation.betaComplianceReviewCasesList.rawValue)
+    #expect(service.betaAgentsList.operation.rawValue == AnthropicOperation.betaAgentsList.rawValue)
     #expect(
-      service.betaListEnvironments.operation.rawValue
-        == AnthropicOperation.betaListEnvironments.rawValue)
-    #expect(
-      service.admin.organizationAnalyticsAppsChatProjectsList.operation.rawValue
-        == AnthropicOperation.organizationAnalyticsAppsChatProjectsList.rawValue)
+      service.admin.betaComplianceReviewCasesList.operation.rawValue
+        == AnthropicOperation.betaComplianceReviewCasesList.rawValue)
   }
 
   @Test("Google Gemini operations match the catalog")

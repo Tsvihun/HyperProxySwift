@@ -26,9 +26,9 @@ public struct OpenAIVaultCredentialResource: Codable, Sendable {
     id: String,
     metadata: [String: String],
     name: String,
-    object: OpenAIVaultCredentialResource.Object,
     updatedAt: Int64,
-    vaultId: String
+    vaultId: String,
+    object: OpenAIVaultCredentialResource.Object = .vaultCredential
   ) {
     self.auth = auth
     self.createdAt = createdAt

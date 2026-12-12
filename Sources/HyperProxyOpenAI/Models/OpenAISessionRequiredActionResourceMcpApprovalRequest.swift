@@ -14,13 +14,13 @@ public struct OpenAISessionRequiredActionResourceMcpApprovalRequest: Codable, Se
   public var request: OpenAIMcpApprovalRequestResource
   public var requestId: String
   public var turnId: String
-  public var kind: OpenAISessionRequiredActionResourceMcpApprovalRequest.Kind
+  public var kind: OpenAIMcpApprovalRequestKind
 
   public init(
     request: OpenAIMcpApprovalRequestResource,
     requestId: String,
     turnId: String,
-    kind: OpenAISessionRequiredActionResourceMcpApprovalRequest.Kind
+    kind: OpenAIMcpApprovalRequestKind = .mcpApprovalRequest
   ) {
     self.request = request
     self.requestId = requestId
@@ -33,11 +33,5 @@ public struct OpenAISessionRequiredActionResourceMcpApprovalRequest: Codable, Se
     case requestId = "request_id"
     case turnId = "turn_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case mcpApprovalRequest = "mcp_approval_request"
   }
 }

@@ -15,6 +15,7 @@ public enum AnthropicBetaAnalyticsUsageGroupBy: String, Codable, Hashable, Senda
   case actorType = "actor_type"
   case agentId = "agent_id"
   case apiKeyId = "api_key_id"
+  case claudeProjectId = "claude_project_id"
   case claudeTagCategory = "claude_tag_category"
   case claudeTagUserId = "claude_tag_user_id"
   case contextWindow = "context_window"

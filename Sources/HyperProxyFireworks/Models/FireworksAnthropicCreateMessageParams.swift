@@ -17,6 +17,7 @@ public struct FireworksAnthropicCreateMessageParams: Codable, Sendable {
   public var model: String
   public var outputConfig: FireworksAnthropicOutputConfig?
   public var rawOutput: Bool?
+  public var serviceTier: FireworksAnthropicCreateMessageParams.ServiceTier?
   public var stopSequences: [String]?
   public var stream: Bool?
   public var system: FireworksAnthropicCreateMessageParams.System?
@@ -34,6 +35,7 @@ public struct FireworksAnthropicCreateMessageParams: Codable, Sendable {
     metadata: FireworksAnthropicMetadata? = nil,
     outputConfig: FireworksAnthropicOutputConfig? = nil,
     rawOutput: Bool? = nil,
+    serviceTier: FireworksAnthropicCreateMessageParams.ServiceTier? = nil,
     stopSequences: [String]? = nil,
     stream: Bool? = nil,
     system: FireworksAnthropicCreateMessageParams.System? = nil,
@@ -50,6 +52,7 @@ public struct FireworksAnthropicCreateMessageParams: Codable, Sendable {
     self.model = model
     self.outputConfig = outputConfig
     self.rawOutput = rawOutput
+    self.serviceTier = serviceTier
     self.stopSequences = stopSequences
     self.stream = stream
     self.system = system
@@ -68,6 +71,7 @@ public struct FireworksAnthropicCreateMessageParams: Codable, Sendable {
     case model
     case outputConfig = "output_config"
     case rawOutput = "raw_output"
+    case serviceTier = "service_tier"
     case stopSequences = "stop_sequences"
     case stream
     case system
@@ -77,6 +81,13 @@ public struct FireworksAnthropicCreateMessageParams: Codable, Sendable {
     case tools
     case topK = "top_k"
     case topP = "top_p"
+  }
+
+  public enum ServiceTier: String, Codable, Hashable, Sendable {
+    case auto = "auto"
+    case standardOnly = "standard_only"
+    case priority = "priority"
+    case spot = "spot"
   }
 
   public enum System: Codable, Sendable {

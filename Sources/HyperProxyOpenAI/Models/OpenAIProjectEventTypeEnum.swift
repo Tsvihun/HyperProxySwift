@@ -11,6 +11,8 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIProjectEventTypeEnum: String, Codable, Hashable, Sendable {
+  case healthAlertTriggered = "health.alert.triggered"
+  case healthAlertResolved = "health.alert.resolved"
   case batchCompleted = "batch.completed"
   case batchFailed = "batch.failed"
   case batchExpired = "batch.expired"

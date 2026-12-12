@@ -11,7 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayServerlessMode: Codable, Sendable {
+  public var aliases: [String]?
   public var createTime: String?
+  public var inferenceGeo: String?
+  public var modelTier: String?
   public var name: String?
   public var serviceTier: String?
   public var skuInfos: [FireworksGatewaySKUInfo]?
@@ -21,7 +24,10 @@ public struct FireworksGatewayServerlessMode: Codable, Sendable {
   public var useCases: [String]?
 
   public init(
+    aliases: [String]? = nil,
     createTime: String? = nil,
+    inferenceGeo: String? = nil,
+    modelTier: String? = nil,
     name: String? = nil,
     serviceTier: String? = nil,
     skuInfos: [FireworksGatewaySKUInfo]? = nil,
@@ -30,7 +36,10 @@ public struct FireworksGatewayServerlessMode: Codable, Sendable {
     usageIdentifier: String? = nil,
     useCases: [String]? = nil
   ) {
+    self.aliases = aliases
     self.createTime = createTime
+    self.inferenceGeo = inferenceGeo
+    self.modelTier = modelTier
     self.name = name
     self.serviceTier = serviceTier
     self.skuInfos = skuInfos
@@ -41,7 +50,10 @@ public struct FireworksGatewayServerlessMode: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case aliases
     case createTime
+    case inferenceGeo
+    case modelTier
     case name
     case serviceTier
     case skuInfos

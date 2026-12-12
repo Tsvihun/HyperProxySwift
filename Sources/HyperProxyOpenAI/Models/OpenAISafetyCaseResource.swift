@@ -23,8 +23,8 @@ public struct OpenAISafetyCaseResource: Codable, Sendable {
     entityIdentifier: String,
     id: String,
     notice: OpenAISafetyCaseNotice,
-    object: OpenAISafetyCaseResource.Object,
-    reason: String?
+    reason: String?,
+    object: OpenAISafetyCaseResource.Object = .safetyCase
   ) {
     self.createdAt = createdAt
     self.entityIdentifier = entityIdentifier

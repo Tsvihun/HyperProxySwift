@@ -24,6 +24,18 @@ extension TogetherAdminCalls {
     return try await call.decoded(TogetherBillingUsageReport.self)
   }
 
+  public func getOrganizationBillingUsage(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> TogetherBillingUsageReport {
+    let call = self.service.call(.getOrganizationBillingUsage)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(TogetherBillingUsageReport.self)
+  }
+
   public func endpointServiceListOrganizationEndpoints(
     organizationId: String,
     query: [URLQueryItem] = [],

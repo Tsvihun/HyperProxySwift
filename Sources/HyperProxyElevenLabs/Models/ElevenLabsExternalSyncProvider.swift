@@ -12,4 +12,5 @@ import HyperProxyCore
 
 public enum ElevenLabsExternalSyncProvider: String, Codable, Hashable, Sendable {
   case googleDrive = "google_drive"
+  case sharepoint = "sharepoint"
 }

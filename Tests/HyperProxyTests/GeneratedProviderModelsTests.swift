@@ -372,6 +372,55 @@ struct GeneratedProviderModelsTests {
         from: Data(#""aborted""#.utf8)) == .aborted)
   }
 
+  @Test("DeepSeek distinguishes tool search objects from function argument strings")
+  func deepSeekDeferredTools() throws {
+    let decoder = JSONDecoder()
+    let response = Data(
+      #"{"type":"tool_search_call","execution":"client","call_id":"c","arguments":{"query":"weather"}}"#
+        .utf8)
+    let output = try decoder.decode(DeepSeekOutputItem.self, from: response)
+    #expect(output.type == .toolSearchCall)
+    #expect(output.execution == .client)
+    guard case .objectDictionary(let arguments) = output.arguments else {
+      Issue.record("Expected tool search arguments")
+      return
+    }
+    #expect(arguments["query"] == "weather")
+    let replay = try decoder.decode(DeepSeekInputItem.self, from: JSONEncoder().encode(output))
+    #expect(replay.type == .toolSearchCall)
+    let result = try decoder.decode(
+      DeepSeekInputItem.self,
+      from: Data(
+        #"{"type":"tool_search_output","execution":"client","call_id":"c","tools":[{"type":"function","name":"weather"}]}"#
+          .utf8))
+    #expect(result.tools?.first?.name == "weather")
+    let function = try decoder.decode(
+      DeepSeekInputItem.self, from: Data(#"{"type":"function_call","arguments":"{}"}"#.utf8))
+    guard case .string("{}") = function.arguments else {
+      Issue.record("Expected a JSON-encoded string for function arguments")
+      return
+    }
+  }
+
+  @Test("DeepSeek Messages support tool additions and deferred loading")
+  func deepSeekMessagesToolAdditions() throws {
+    let decoder = JSONDecoder()
+    let block = try decoder.decode(
+      DeepSeekAnthropicContentBlock.self,
+      from: Data(
+        #"{"type":"tool_addition","tool":{"type":"tool_reference","name":"weather"}}"#.utf8))
+    #expect(block.type == .toolAddition)
+    #expect(block.tool?.name == "weather")
+    let tool = try decoder.decode(
+      DeepSeekAnthropicTool.self,
+      from: Data(#"{"name":"weather","input_schema":{"type":"object"},"defer_loading":true}"#.utf8))
+    #expect(tool.deferLoading == true)
+    let capabilities = try decoder.decode(
+      DeepSeekModelAnthropicMessagesCapabilities.self,
+      from: Data(#"{"system_prompt_update":"in-history","tool_update":"addition-only"}"#.utf8))
+    #expect(capabilities.toolUpdate == .additionOnly)
+  }
+
   @Test("DeepSeek tool outputs preserve image file references without requiring text")
   func deepSeekImageToolOutput() throws {
     let payload = Data(

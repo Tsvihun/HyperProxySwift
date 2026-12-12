@@ -17,12 +17,12 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
   public var id: String
   public var metadata: [String: String]
   public var name: String
-  public var object: OpenAIAutomationResourcePeriodic.Object
+  public var object: OpenAIAgentAutomationObject
   public var pauseReason: OpenAIAutomationResourcePeriodic.PauseReason?
   public var status: OpenAIPeriodicAutomationStatusResource
   public var target: OpenAIAutomationTargetResource
   public var timezone: String
-  public var kind: OpenAIAutomationResourcePeriodic.Kind
+  public var kind: OpenAIPeriodicKind
 
   public init(
     createdAt: Int64,
@@ -31,11 +31,11 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
     id: String,
     metadata: [String: String],
     name: String,
-    object: OpenAIAutomationResourcePeriodic.Object,
     status: OpenAIPeriodicAutomationStatusResource,
     target: OpenAIAutomationTargetResource,
     timezone: String,
-    kind: OpenAIAutomationResourcePeriodic.Kind,
+    object: OpenAIAgentAutomationObject = .agentAutomation,
+    kind: OpenAIPeriodicKind = .periodic,
     pauseReason: OpenAIAutomationResourcePeriodic.PauseReason? = nil
   ) {
     self.createdAt = createdAt
@@ -65,14 +65,6 @@ public struct OpenAIAutomationResourcePeriodic: Codable, Sendable {
     case target
     case timezone
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case periodic = "periodic"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case agentAutomation = "agent.automation"
   }
 
   public enum PauseReason: String, Codable, Hashable, Sendable {

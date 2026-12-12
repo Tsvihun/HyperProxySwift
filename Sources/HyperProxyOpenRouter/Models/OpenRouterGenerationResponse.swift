@@ -26,6 +26,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
   public struct DataValue: Codable, Sendable {
     public var apiType: OpenRouterGenerationResponse.DataValue.ApiType?
     public var appId: Int
+    public var billedDurationMs: Int?
     public var cacheDiscount: Double
     public var cancelled: Bool
     public var createdAt: String
@@ -64,7 +65,10 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
     public var tokensPrompt: Int
     public var totalCost: Double
     public var upstreamId: String
+    public var upstreamInferenceCompletionsCost: Double?
     public var upstreamInferenceCost: Double
+    public var upstreamInferencePromptCost: Double?
+    public var upstreamInferenceRequestCost: Double?
     public var usage: Double
     public var userAgent: String
     public var webSearchEngine: String
@@ -113,12 +117,17 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       userAgent: String,
       webSearchEngine: String,
       workspaceId: String,
+      billedDurationMs: Int? = nil,
       requestId: String? = nil,
       responseCacheSourceId: String? = nil,
-      sessionId: String? = nil
+      sessionId: String? = nil,
+      upstreamInferenceCompletionsCost: Double? = nil,
+      upstreamInferencePromptCost: Double? = nil,
+      upstreamInferenceRequestCost: Double? = nil
     ) {
       self.apiType = apiType
       self.appId = appId
+      self.billedDurationMs = billedDurationMs
       self.cacheDiscount = cacheDiscount
       self.cancelled = cancelled
       self.createdAt = createdAt
@@ -157,7 +166,10 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       self.tokensPrompt = tokensPrompt
       self.totalCost = totalCost
       self.upstreamId = upstreamId
+      self.upstreamInferenceCompletionsCost = upstreamInferenceCompletionsCost
       self.upstreamInferenceCost = upstreamInferenceCost
+      self.upstreamInferencePromptCost = upstreamInferencePromptCost
+      self.upstreamInferenceRequestCost = upstreamInferenceRequestCost
       self.usage = usage
       self.userAgent = userAgent
       self.webSearchEngine = webSearchEngine
@@ -167,6 +179,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case apiType = "api_type"
       case appId = "app_id"
+      case billedDurationMs = "billed_duration_ms"
       case cacheDiscount = "cache_discount"
       case cancelled
       case createdAt = "created_at"
@@ -205,7 +218,10 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       case tokensPrompt = "tokens_prompt"
       case totalCost = "total_cost"
       case upstreamId = "upstream_id"
+      case upstreamInferenceCompletionsCost = "upstream_inference_completions_cost"
       case upstreamInferenceCost = "upstream_inference_cost"
+      case upstreamInferencePromptCost = "upstream_inference_prompt_cost"
+      case upstreamInferenceRequestCost = "upstream_inference_request_cost"
       case usage
       case userAgent = "user_agent"
       case webSearchEngine = "web_search_engine"
@@ -223,6 +239,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       case stt = "stt"
       case image = "image"
       case toolsInvoke = "tools_invoke"
+      case realtime = "realtime"
     }
 
     public enum DataRegion: String, Codable, Hashable, Sendable {

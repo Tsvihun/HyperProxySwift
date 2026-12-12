@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralUpdateInvocationBody: Codable, Sendable {
+  public var callContext: [String: MistralUpdateInvocationBodyCallContextValue]?
   public var input: MistralUpdateInvocationBody.Input?
   public var name: String
 
   public init(
     name: String,
+    callContext: [String: MistralUpdateInvocationBodyCallContextValue]? = nil,
     input: MistralUpdateInvocationBody.Input? = nil
   ) {
+    self.callContext = callContext
     self.input = input
     self.name = name
   }
 
   enum CodingKeys: String, CodingKey {
+    case callContext = "call_context"
     case input
     case name
   }

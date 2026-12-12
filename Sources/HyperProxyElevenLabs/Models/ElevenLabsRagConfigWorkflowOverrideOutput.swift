@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsRagConfigWorkflowOverrideOutput: Codable, Sendable {
   public var embeddingModel: ElevenLabsEmbeddingModelEnum?
   public var enabled: Bool?
+  public var includeSourceUrls: Bool?
   public var knowledgeBaseToolInfo: ElevenLabsKnowledgeBaseToolInfo?
   public var maxDocumentsLength: Int?
   public var maxRetrievedRagChunksCount: Int?
@@ -23,6 +24,7 @@ public struct ElevenLabsRagConfigWorkflowOverrideOutput: Codable, Sendable {
   public init(
     embeddingModel: ElevenLabsEmbeddingModelEnum? = nil,
     enabled: Bool? = nil,
+    includeSourceUrls: Bool? = nil,
     knowledgeBaseToolInfo: ElevenLabsKnowledgeBaseToolInfo? = nil,
     maxDocumentsLength: Int? = nil,
     maxRetrievedRagChunksCount: Int? = nil,
@@ -32,6 +34,7 @@ public struct ElevenLabsRagConfigWorkflowOverrideOutput: Codable, Sendable {
   ) {
     self.embeddingModel = embeddingModel
     self.enabled = enabled
+    self.includeSourceUrls = includeSourceUrls
     self.knowledgeBaseToolInfo = knowledgeBaseToolInfo
     self.maxDocumentsLength = maxDocumentsLength
     self.maxRetrievedRagChunksCount = maxRetrievedRagChunksCount
@@ -43,6 +46,7 @@ public struct ElevenLabsRagConfigWorkflowOverrideOutput: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case embeddingModel = "embedding_model"
     case enabled
+    case includeSourceUrls = "include_source_urls"
     case knowledgeBaseToolInfo = "knowledge_base_tool_info"
     case maxDocumentsLength = "max_documents_length"
     case maxRetrievedRagChunksCount = "max_retrieved_rag_chunks_count"

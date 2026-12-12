@@ -22,7 +22,7 @@ public struct OpenAIVaultResource: Codable, Sendable {
     id: String,
     metadata: [String: String],
     name: String,
-    object: OpenAIVaultResource.Object
+    object: OpenAIVaultResource.Object = .vault
   ) {
     self.createdAt = createdAt
     self.id = id

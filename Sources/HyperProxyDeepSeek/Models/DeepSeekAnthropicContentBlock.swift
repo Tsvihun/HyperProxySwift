@@ -25,6 +25,8 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
   public var text: String?
   public var thinking: String?
   public var title: String?
+  public var tool: DeepSeekAnthropicToolReference?
+  public var toolName: String?
   public var toolUseId: String?
   public var type: DeepSeekAnthropicContentBlockType
   public var url: String?
@@ -45,6 +47,8 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
     text: String? = nil,
     thinking: String? = nil,
     title: String? = nil,
+    tool: DeepSeekAnthropicToolReference? = nil,
+    toolName: String? = nil,
     toolUseId: String? = nil,
     url: String? = nil
   ) {
@@ -62,6 +66,8 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
     self.text = text
     self.thinking = thinking
     self.title = title
+    self.tool = tool
+    self.toolName = toolName
     self.toolUseId = toolUseId
     self.type = type
     self.url = url
@@ -82,6 +88,8 @@ public struct DeepSeekAnthropicContentBlock: Codable, Sendable {
     case text
     case thinking
     case title
+    case tool
+    case toolName = "tool_name"
     case toolUseId = "tool_use_id"
     case type
     case url

@@ -22,10 +22,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
   public var previousJobId: String?
   public var prompt: String?
   public var provider: OpenRouterVideoGenerationRequest.Provider?
+  public var quality: OpenRouterVideoGenerationRequest.Quality?
   public var resolution: OpenRouterVideoGenerationRequest.Resolution?
   public var seed: Int?
   public var sessionId: String?
   public var size: String?
+  public var task: OpenRouterVideoGenerationRequest.Task?
   public var trace: OpenRouterTraceConfig?
   public var upscaleFactor: Double?
   public var user: String?
@@ -42,10 +44,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     previousJobId: String? = nil,
     prompt: String? = nil,
     provider: OpenRouterVideoGenerationRequest.Provider? = nil,
+    quality: OpenRouterVideoGenerationRequest.Quality? = nil,
     resolution: OpenRouterVideoGenerationRequest.Resolution? = nil,
     seed: Int? = nil,
     sessionId: String? = nil,
     size: String? = nil,
+    task: OpenRouterVideoGenerationRequest.Task? = nil,
     trace: OpenRouterTraceConfig? = nil,
     upscaleFactor: Double? = nil,
     user: String? = nil
@@ -61,10 +65,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     self.previousJobId = previousJobId
     self.prompt = prompt
     self.provider = provider
+    self.quality = quality
     self.resolution = resolution
     self.seed = seed
     self.sessionId = sessionId
     self.size = size
+    self.task = task
     self.trace = trace
     self.upscaleFactor = upscaleFactor
     self.user = user
@@ -82,10 +88,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     case previousJobId = "previous_job_id"
     case prompt
     case provider
+    case quality
     case resolution
     case seed
     case sessionId = "session_id"
     case size
+    case task
     case trace
     case upscaleFactor = "upscale_factor"
     case user
@@ -106,6 +114,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
   }
 
   public struct Provider: Codable, Sendable {
+    public var allowFallbacks: Bool?
     public var dataCollection: OpenRouterVideoGenerationRequest.Provider.DataCollection?
     public var ignore: [OpenRouterVideoGenerationRequest.Provider.IgnoreElement]?
     public var only: [OpenRouterVideoGenerationRequest.Provider.OnlyElement]?
@@ -114,6 +123,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     public var zdr: Bool?
 
     public init(
+      allowFallbacks: Bool? = nil,
       dataCollection: OpenRouterVideoGenerationRequest.Provider.DataCollection? = nil,
       ignore: [OpenRouterVideoGenerationRequest.Provider.IgnoreElement]? = nil,
       only: [OpenRouterVideoGenerationRequest.Provider.OnlyElement]? = nil,
@@ -121,6 +131,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       order: [OpenRouterVideoGenerationRequest.Provider.OrderElement]? = nil,
       zdr: Bool? = nil
     ) {
+      self.allowFallbacks = allowFallbacks
       self.dataCollection = dataCollection
       self.ignore = ignore
       self.only = only
@@ -130,6 +141,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
+      case allowFallbacks = "allow_fallbacks"
       case dataCollection = "data_collection"
       case ignore
       case only
@@ -148,6 +160,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     public enum IgnoreElement: RawRepresentable, Codable, Hashable,
       Sendable
     {
+      case hyperbolic
       case modal
       case akashMl
       case ai21
@@ -159,6 +172,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case amazonBedrock
       case amazonNova
       case anthropic
+      case anyScale
       case arceeAI
       case assemblyAI
       case atlasCloud
@@ -167,6 +181,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case baseTen
       case bytePlus
       case blackForestLabs
+      case celeris
       case cerebras
       case chutes
       case cirrascale
@@ -174,6 +189,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case clarifai
       case cloudflare
       case cohere
+      case confidentialAI
       case coreWeave
       case cosine
       case crucible
@@ -188,6 +204,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case digitalOcean
       case doubleword
       case elevenLabs
+      case fal
       case featherless
       case fireworks
       case fishAudio
@@ -205,7 +222,9 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case ioNet
       case inferactVLlm
       case inflection
+      case juice
       case kt
+      case langChain
       case liquid
       case makora
       case mara
@@ -223,6 +242,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case nebius
       case nexAgi
       case nextBit
+      case nscale
       case novita
       case nvidia
       case ollama
@@ -231,6 +251,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case parallel
       case parasail
       case paretoAlpha
+      case paretoInference
       case particleAI
       case pearlResearch
       case poolside
@@ -241,6 +262,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case phala
       case recraft
       case recursive
+      case reflection
       case reka
       case relace
       case respan
@@ -277,6 +299,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
 
       public init(rawValue: String) {
         switch rawValue {
+        case "Hyperbolic":
+          self = .hyperbolic
         case "Modal":
           self = .modal
         case "AkashML":
@@ -299,6 +323,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .amazonNova
         case "Anthropic":
           self = .anthropic
+        case "AnyScale":
+          self = .anyScale
         case "Arcee AI":
           self = .arceeAI
         case "AssemblyAI":
@@ -315,6 +341,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .bytePlus
         case "Black Forest Labs":
           self = .blackForestLabs
+        case "Celeris":
+          self = .celeris
         case "Cerebras":
           self = .cerebras
         case "Chutes":
@@ -329,6 +357,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .cloudflare
         case "Cohere":
           self = .cohere
+        case "Confidential AI":
+          self = .confidentialAI
         case "CoreWeave":
           self = .coreWeave
         case "Cosine":
@@ -357,6 +387,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .doubleword
         case "ElevenLabs":
           self = .elevenLabs
+        case "Fal":
+          self = .fal
         case "Featherless":
           self = .featherless
         case "Fireworks":
@@ -391,8 +423,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .inferactVLlm
         case "Inflection":
           self = .inflection
+        case "Juice":
+          self = .juice
         case "KT":
           self = .kt
+        case "LangChain":
+          self = .langChain
         case "Liquid":
           self = .liquid
         case "Makora":
@@ -427,6 +463,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .nexAgi
         case "NextBit":
           self = .nextBit
+        case "Nscale":
+          self = .nscale
         case "Novita":
           self = .novita
         case "Nvidia":
@@ -443,6 +481,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .parasail
         case "ParetoAlpha":
           self = .paretoAlpha
+        case "Pareto Inference":
+          self = .paretoInference
         case "Particle AI":
           self = .particleAI
         case "Pearl Research":
@@ -463,6 +503,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .recraft
         case "Recursive":
           self = .recursive
+        case "Reflection":
+          self = .reflection
         case "Reka":
           self = .reka
         case "Relace":
@@ -534,6 +576,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
 
       public var rawValue: String {
         switch self {
+        case .hyperbolic:
+          return "Hyperbolic"
         case .modal:
           return "Modal"
         case .akashMl:
@@ -556,6 +600,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Amazon Nova"
         case .anthropic:
           return "Anthropic"
+        case .anyScale:
+          return "AnyScale"
         case .arceeAI:
           return "Arcee AI"
         case .assemblyAI:
@@ -572,6 +618,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "BytePlus"
         case .blackForestLabs:
           return "Black Forest Labs"
+        case .celeris:
+          return "Celeris"
         case .cerebras:
           return "Cerebras"
         case .chutes:
@@ -586,6 +634,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Cloudflare"
         case .cohere:
           return "Cohere"
+        case .confidentialAI:
+          return "Confidential AI"
         case .coreWeave:
           return "CoreWeave"
         case .cosine:
@@ -614,6 +664,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Doubleword"
         case .elevenLabs:
           return "ElevenLabs"
+        case .fal:
+          return "Fal"
         case .featherless:
           return "Featherless"
         case .fireworks:
@@ -648,8 +700,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Inferact vLLM"
         case .inflection:
           return "Inflection"
+        case .juice:
+          return "Juice"
         case .kt:
           return "KT"
+        case .langChain:
+          return "LangChain"
         case .liquid:
           return "Liquid"
         case .makora:
@@ -684,6 +740,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Nex AGI"
         case .nextBit:
           return "NextBit"
+        case .nscale:
+          return "Nscale"
         case .novita:
           return "Novita"
         case .nvidia:
@@ -700,6 +758,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Parasail"
         case .paretoAlpha:
           return "ParetoAlpha"
+        case .paretoInference:
+          return "Pareto Inference"
         case .particleAI:
           return "Particle AI"
         case .pearlResearch:
@@ -720,6 +780,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Recraft"
         case .recursive:
           return "Recursive"
+        case .reflection:
+          return "Reflection"
         case .reka:
           return "Reka"
         case .relace:
@@ -803,6 +865,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     public enum OnlyElement: RawRepresentable, Codable, Hashable,
       Sendable
     {
+      case hyperbolic
       case modal
       case akashMl
       case ai21
@@ -814,6 +877,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case amazonBedrock
       case amazonNova
       case anthropic
+      case anyScale
       case arceeAI
       case assemblyAI
       case atlasCloud
@@ -822,6 +886,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case baseTen
       case bytePlus
       case blackForestLabs
+      case celeris
       case cerebras
       case chutes
       case cirrascale
@@ -829,6 +894,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case clarifai
       case cloudflare
       case cohere
+      case confidentialAI
       case coreWeave
       case cosine
       case crucible
@@ -843,6 +909,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case digitalOcean
       case doubleword
       case elevenLabs
+      case fal
       case featherless
       case fireworks
       case fishAudio
@@ -860,7 +927,9 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case ioNet
       case inferactVLlm
       case inflection
+      case juice
       case kt
+      case langChain
       case liquid
       case makora
       case mara
@@ -878,6 +947,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case nebius
       case nexAgi
       case nextBit
+      case nscale
       case novita
       case nvidia
       case ollama
@@ -886,6 +956,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case parallel
       case parasail
       case paretoAlpha
+      case paretoInference
       case particleAI
       case pearlResearch
       case poolside
@@ -896,6 +967,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case phala
       case recraft
       case recursive
+      case reflection
       case reka
       case relace
       case respan
@@ -932,6 +1004,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
 
       public init(rawValue: String) {
         switch rawValue {
+        case "Hyperbolic":
+          self = .hyperbolic
         case "Modal":
           self = .modal
         case "AkashML":
@@ -954,6 +1028,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .amazonNova
         case "Anthropic":
           self = .anthropic
+        case "AnyScale":
+          self = .anyScale
         case "Arcee AI":
           self = .arceeAI
         case "AssemblyAI":
@@ -970,6 +1046,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .bytePlus
         case "Black Forest Labs":
           self = .blackForestLabs
+        case "Celeris":
+          self = .celeris
         case "Cerebras":
           self = .cerebras
         case "Chutes":
@@ -984,6 +1062,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .cloudflare
         case "Cohere":
           self = .cohere
+        case "Confidential AI":
+          self = .confidentialAI
         case "CoreWeave":
           self = .coreWeave
         case "Cosine":
@@ -1012,6 +1092,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .doubleword
         case "ElevenLabs":
           self = .elevenLabs
+        case "Fal":
+          self = .fal
         case "Featherless":
           self = .featherless
         case "Fireworks":
@@ -1046,8 +1128,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .inferactVLlm
         case "Inflection":
           self = .inflection
+        case "Juice":
+          self = .juice
         case "KT":
           self = .kt
+        case "LangChain":
+          self = .langChain
         case "Liquid":
           self = .liquid
         case "Makora":
@@ -1082,6 +1168,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .nexAgi
         case "NextBit":
           self = .nextBit
+        case "Nscale":
+          self = .nscale
         case "Novita":
           self = .novita
         case "Nvidia":
@@ -1098,6 +1186,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .parasail
         case "ParetoAlpha":
           self = .paretoAlpha
+        case "Pareto Inference":
+          self = .paretoInference
         case "Particle AI":
           self = .particleAI
         case "Pearl Research":
@@ -1118,6 +1208,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .recraft
         case "Recursive":
           self = .recursive
+        case "Reflection":
+          self = .reflection
         case "Reka":
           self = .reka
         case "Relace":
@@ -1189,6 +1281,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
 
       public var rawValue: String {
         switch self {
+        case .hyperbolic:
+          return "Hyperbolic"
         case .modal:
           return "Modal"
         case .akashMl:
@@ -1211,6 +1305,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Amazon Nova"
         case .anthropic:
           return "Anthropic"
+        case .anyScale:
+          return "AnyScale"
         case .arceeAI:
           return "Arcee AI"
         case .assemblyAI:
@@ -1227,6 +1323,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "BytePlus"
         case .blackForestLabs:
           return "Black Forest Labs"
+        case .celeris:
+          return "Celeris"
         case .cerebras:
           return "Cerebras"
         case .chutes:
@@ -1241,6 +1339,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Cloudflare"
         case .cohere:
           return "Cohere"
+        case .confidentialAI:
+          return "Confidential AI"
         case .coreWeave:
           return "CoreWeave"
         case .cosine:
@@ -1269,6 +1369,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Doubleword"
         case .elevenLabs:
           return "ElevenLabs"
+        case .fal:
+          return "Fal"
         case .featherless:
           return "Featherless"
         case .fireworks:
@@ -1303,8 +1405,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Inferact vLLM"
         case .inflection:
           return "Inflection"
+        case .juice:
+          return "Juice"
         case .kt:
           return "KT"
+        case .langChain:
+          return "LangChain"
         case .liquid:
           return "Liquid"
         case .makora:
@@ -1339,6 +1445,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Nex AGI"
         case .nextBit:
           return "NextBit"
+        case .nscale:
+          return "Nscale"
         case .novita:
           return "Novita"
         case .nvidia:
@@ -1355,6 +1463,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Parasail"
         case .paretoAlpha:
           return "ParetoAlpha"
+        case .paretoInference:
+          return "Pareto Inference"
         case .particleAI:
           return "Particle AI"
         case .pearlResearch:
@@ -1375,6 +1485,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Recraft"
         case .recursive:
           return "Recursive"
+        case .reflection:
+          return "Reflection"
         case .reka:
           return "Reka"
         case .relace:
@@ -1458,6 +1570,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     public enum OrderElement: RawRepresentable, Codable, Hashable,
       Sendable
     {
+      case hyperbolic
       case modal
       case akashMl
       case ai21
@@ -1469,6 +1582,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case amazonBedrock
       case amazonNova
       case anthropic
+      case anyScale
       case arceeAI
       case assemblyAI
       case atlasCloud
@@ -1477,6 +1591,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case baseTen
       case bytePlus
       case blackForestLabs
+      case celeris
       case cerebras
       case chutes
       case cirrascale
@@ -1484,6 +1599,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case clarifai
       case cloudflare
       case cohere
+      case confidentialAI
       case coreWeave
       case cosine
       case crucible
@@ -1498,6 +1614,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case digitalOcean
       case doubleword
       case elevenLabs
+      case fal
       case featherless
       case fireworks
       case fishAudio
@@ -1515,7 +1632,9 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case ioNet
       case inferactVLlm
       case inflection
+      case juice
       case kt
+      case langChain
       case liquid
       case makora
       case mara
@@ -1533,6 +1652,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case nebius
       case nexAgi
       case nextBit
+      case nscale
       case novita
       case nvidia
       case ollama
@@ -1541,6 +1661,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case parallel
       case parasail
       case paretoAlpha
+      case paretoInference
       case particleAI
       case pearlResearch
       case poolside
@@ -1551,6 +1672,7 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
       case phala
       case recraft
       case recursive
+      case reflection
       case reka
       case relace
       case respan
@@ -1587,6 +1709,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
 
       public init(rawValue: String) {
         switch rawValue {
+        case "Hyperbolic":
+          self = .hyperbolic
         case "Modal":
           self = .modal
         case "AkashML":
@@ -1609,6 +1733,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .amazonNova
         case "Anthropic":
           self = .anthropic
+        case "AnyScale":
+          self = .anyScale
         case "Arcee AI":
           self = .arceeAI
         case "AssemblyAI":
@@ -1625,6 +1751,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .bytePlus
         case "Black Forest Labs":
           self = .blackForestLabs
+        case "Celeris":
+          self = .celeris
         case "Cerebras":
           self = .cerebras
         case "Chutes":
@@ -1639,6 +1767,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .cloudflare
         case "Cohere":
           self = .cohere
+        case "Confidential AI":
+          self = .confidentialAI
         case "CoreWeave":
           self = .coreWeave
         case "Cosine":
@@ -1667,6 +1797,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .doubleword
         case "ElevenLabs":
           self = .elevenLabs
+        case "Fal":
+          self = .fal
         case "Featherless":
           self = .featherless
         case "Fireworks":
@@ -1701,8 +1833,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .inferactVLlm
         case "Inflection":
           self = .inflection
+        case "Juice":
+          self = .juice
         case "KT":
           self = .kt
+        case "LangChain":
+          self = .langChain
         case "Liquid":
           self = .liquid
         case "Makora":
@@ -1737,6 +1873,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .nexAgi
         case "NextBit":
           self = .nextBit
+        case "Nscale":
+          self = .nscale
         case "Novita":
           self = .novita
         case "Nvidia":
@@ -1753,6 +1891,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .parasail
         case "ParetoAlpha":
           self = .paretoAlpha
+        case "Pareto Inference":
+          self = .paretoInference
         case "Particle AI":
           self = .particleAI
         case "Pearl Research":
@@ -1773,6 +1913,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           self = .recraft
         case "Recursive":
           self = .recursive
+        case "Reflection":
+          self = .reflection
         case "Reka":
           self = .reka
         case "Relace":
@@ -1844,6 +1986,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
 
       public var rawValue: String {
         switch self {
+        case .hyperbolic:
+          return "Hyperbolic"
         case .modal:
           return "Modal"
         case .akashMl:
@@ -1866,6 +2010,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Amazon Nova"
         case .anthropic:
           return "Anthropic"
+        case .anyScale:
+          return "AnyScale"
         case .arceeAI:
           return "Arcee AI"
         case .assemblyAI:
@@ -1882,6 +2028,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "BytePlus"
         case .blackForestLabs:
           return "Black Forest Labs"
+        case .celeris:
+          return "Celeris"
         case .cerebras:
           return "Cerebras"
         case .chutes:
@@ -1896,6 +2044,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Cloudflare"
         case .cohere:
           return "Cohere"
+        case .confidentialAI:
+          return "Confidential AI"
         case .coreWeave:
           return "CoreWeave"
         case .cosine:
@@ -1924,6 +2074,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Doubleword"
         case .elevenLabs:
           return "ElevenLabs"
+        case .fal:
+          return "Fal"
         case .featherless:
           return "Featherless"
         case .fireworks:
@@ -1958,8 +2110,12 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Inferact vLLM"
         case .inflection:
           return "Inflection"
+        case .juice:
+          return "Juice"
         case .kt:
           return "KT"
+        case .langChain:
+          return "LangChain"
         case .liquid:
           return "Liquid"
         case .makora:
@@ -1994,6 +2150,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Nex AGI"
         case .nextBit:
           return "NextBit"
+        case .nscale:
+          return "Nscale"
         case .novita:
           return "Novita"
         case .nvidia:
@@ -2010,6 +2168,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Parasail"
         case .paretoAlpha:
           return "ParetoAlpha"
+        case .paretoInference:
+          return "Pareto Inference"
         case .particleAI:
           return "Particle AI"
         case .pearlResearch:
@@ -2030,6 +2190,8 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
           return "Recraft"
         case .recursive:
           return "Recursive"
+        case .reflection:
+          return "Reflection"
         case .reka:
           return "Reka"
         case .relace:
@@ -2111,6 +2273,11 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     }
   }
 
+  public enum Quality: String, Codable, Hashable, Sendable {
+    case low = "low"
+    case high = "high"
+  }
+
   public enum Resolution: String, Codable, Hashable, Sendable {
     case value360p = "360p"
     case value480p = "480p"
@@ -2120,5 +2287,11 @@ public struct OpenRouterVideoGenerationRequest: Codable, Sendable {
     case value1k = "1K"
     case value2k = "2K"
     case value4k = "4K"
+  }
+
+  public enum Task: String, Codable, Hashable, Sendable {
+    case generate = "generate"
+    case edit = "edit"
+    case extend = "extend"
   }
 }

@@ -23,10 +23,10 @@ public struct OpenAIRole: Codable, Sendable {
     description: String?,
     id: String,
     name: String,
-    object: OpenAIRole.Object,
     permissions: [String],
     predefinedRole: Bool,
-    resourceType: String
+    resourceType: String,
+    object: OpenAIRole.Object = .role
   ) {
     self.description = description
     self.id = id

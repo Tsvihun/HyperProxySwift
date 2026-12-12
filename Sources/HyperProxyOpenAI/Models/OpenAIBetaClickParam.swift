@@ -13,15 +13,15 @@ import HyperProxyCore
 public struct OpenAIBetaClickParam: Codable, Sendable {
   public var button: OpenAIBetaClickButtonType
   public var keys: [String]?
-  public var kind: OpenAIBetaClickParam.Kind
+  public var kind: OpenAIClickKind
   public var x: Int
   public var y: Int
 
   public init(
     button: OpenAIBetaClickButtonType,
-    kind: OpenAIBetaClickParam.Kind,
     x: Int,
     y: Int,
+    kind: OpenAIClickKind = .click,
     keys: [String]? = nil
   ) {
     self.button = button
@@ -37,9 +37,5 @@ public struct OpenAIBetaClickParam: Codable, Sendable {
     case kind = "type"
     case x
     case y
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case click = "click"
   }
 }

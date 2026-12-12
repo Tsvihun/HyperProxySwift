@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct OpenAIEnvironmentParamSelfHosted: Codable, Sendable {
   public var capabilityDirectories: [String]?
-  public var kind: OpenAIEnvironmentParamSelfHosted.Kind
+  public var kind: OpenAISelfHostedKind
   public var workspaceDirectory: String
 
   public init(
-    kind: OpenAIEnvironmentParamSelfHosted.Kind,
     workspaceDirectory: String,
+    kind: OpenAISelfHostedKind = .selfHosted,
     capabilityDirectories: [String]? = nil
   ) {
     self.capabilityDirectories = capabilityDirectories
@@ -29,9 +29,5 @@ public struct OpenAIEnvironmentParamSelfHosted: Codable, Sendable {
     case capabilityDirectories = "capability_directories"
     case kind = "type"
     case workspaceDirectory = "workspace_directory"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case selfHosted = "self_hosted"
   }
 }

@@ -16,15 +16,17 @@ public struct ElevenLabsProcedureDraftResponseModel: Codable, Sendable {
   public var name: String
   public var procedureId: String
   public var trigger: String?
-  public var kind: ElevenLabsProcedureType?
+  public var kind: ElevenLabsProcedureType
+  public var visibility: ElevenLabsProcedureVisibilityOutput?
 
   public init(
     content: String,
     name: String,
     procedureId: String,
+    kind: ElevenLabsProcedureType,
     folderParentId: String? = nil,
     trigger: String? = nil,
-    kind: ElevenLabsProcedureType? = nil
+    visibility: ElevenLabsProcedureVisibilityOutput? = nil
   ) {
     self.content = content
     self.folderParentId = folderParentId
@@ -32,6 +34,7 @@ public struct ElevenLabsProcedureDraftResponseModel: Codable, Sendable {
     self.procedureId = procedureId
     self.trigger = trigger
     self.kind = kind
+    self.visibility = visibility
   }
 
   enum CodingKeys: String, CodingKey {
@@ -41,5 +44,6 @@ public struct ElevenLabsProcedureDraftResponseModel: Codable, Sendable {
     case procedureId = "procedure_id"
     case trigger
     case kind = "type"
+    case visibility
   }
 }

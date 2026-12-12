@@ -14,6 +14,7 @@ public struct FireworksGatewayAwsS3ModelSource: Codable, Sendable {
   public var accessKeyId: String?
   public var accessSecret: String?
   public var roleArn: String?
+  public var roleArnSecret: String?
   public var s3Bucket: String
   public var s3Path: String?
 
@@ -22,11 +23,13 @@ public struct FireworksGatewayAwsS3ModelSource: Codable, Sendable {
     accessKeyId: String? = nil,
     accessSecret: String? = nil,
     roleArn: String? = nil,
+    roleArnSecret: String? = nil,
     s3Path: String? = nil
   ) {
     self.accessKeyId = accessKeyId
     self.accessSecret = accessSecret
     self.roleArn = roleArn
+    self.roleArnSecret = roleArnSecret
     self.s3Bucket = s3Bucket
     self.s3Path = s3Path
   }
@@ -35,6 +38,7 @@ public struct FireworksGatewayAwsS3ModelSource: Codable, Sendable {
     case accessKeyId
     case accessSecret
     case roleArn
+    case roleArnSecret
     case s3Bucket
     case s3Path
   }

@@ -11,18 +11,18 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIInputMessageResource: Codable, Sendable {
-  public var content: OpenAIInputMessageContentList
+  public var content: [OpenAIReturnedInputContent]
   public var id: String
-  public var role: OpenAIInputMessageRole
-  public var status: OpenAIInputMessageStatus?
-  public var kind: OpenAIMessageKind
+  public var role: OpenAIInputMessageResource.Role
+  public var status: OpenAIInputMessageResource.Status?
+  public var kind: OpenAIInputMessageResource.Kind
 
   public init(
-    content: OpenAIInputMessageContentList,
+    content: [OpenAIReturnedInputContent],
     id: String,
-    role: OpenAIInputMessageRole,
-    kind: OpenAIMessageKind = .message,
-    status: OpenAIInputMessageStatus? = nil
+    role: OpenAIInputMessageResource.Role,
+    kind: OpenAIInputMessageResource.Kind,
+    status: OpenAIInputMessageResource.Status? = nil
   ) {
     self.content = content
     self.id = id
@@ -39,17 +39,19 @@ public struct OpenAIInputMessageResource: Codable, Sendable {
     case kind = "type"
   }
 
-  public struct WithId: Codable, Sendable {
-    public var id: String
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case message = "message"
+  }
 
-    public init(
-      id: String
-    ) {
-      self.id = id
-    }
+  public enum Role: String, Codable, Hashable, Sendable {
+    case user = "user"
+    case system = "system"
+    case developer = "developer"
+  }
 
-    enum CodingKeys: String, CodingKey {
-      case id
-    }
+  public enum Status: String, Codable, Hashable, Sendable {
+    case inProgress = "in_progress"
+    case completed = "completed"
+    case incomplete = "incomplete"
   }
 }

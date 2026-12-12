@@ -16,7 +16,7 @@ public struct OpenAIDecisionInputJson: Codable, Sendable {
 
   public init(
     data: OpenAIDecisionInputJson.DataValue,
-    kind: OpenAIDecisionInputJson.Kind
+    kind: OpenAIDecisionInputJson.Kind = .inputJson
   ) {
     self.data = data
     self.kind = kind

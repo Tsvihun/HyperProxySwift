@@ -15,17 +15,20 @@ public struct OpenRouterCostDetails: Codable, Sendable {
   public var upstreamInferenceCompletionsCost: Double
   public var upstreamInferenceCost: Double?
   public var upstreamInferencePromptCost: Double
+  public var upstreamInferenceRequestCost: Double?
 
   public init(
     upstreamInferenceCompletionsCost: Double,
     upstreamInferencePromptCost: Double,
     serverToolCost: Double? = nil,
-    upstreamInferenceCost: Double? = nil
+    upstreamInferenceCost: Double? = nil,
+    upstreamInferenceRequestCost: Double? = nil
   ) {
     self.serverToolCost = serverToolCost
     self.upstreamInferenceCompletionsCost = upstreamInferenceCompletionsCost
     self.upstreamInferenceCost = upstreamInferenceCost
     self.upstreamInferencePromptCost = upstreamInferencePromptCost
+    self.upstreamInferenceRequestCost = upstreamInferenceRequestCost
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,5 +36,6 @@ public struct OpenRouterCostDetails: Codable, Sendable {
     case upstreamInferenceCompletionsCost = "upstream_inference_completions_cost"
     case upstreamInferenceCost = "upstream_inference_cost"
     case upstreamInferencePromptCost = "upstream_inference_prompt_cost"
+    case upstreamInferenceRequestCost = "upstream_inference_request_cost"
   }
 }

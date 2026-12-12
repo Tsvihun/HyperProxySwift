@@ -18,7 +18,7 @@ public struct OpenAIRunStepDeltaObject: Codable, Sendable {
   public init(
     delta: OpenAIRunStepDeltaObject.Delta,
     id: String,
-    object: OpenAIRunStepDeltaObject.Object
+    object: OpenAIRunStepDeltaObject.Object = .threadRunStepDelta
   ) {
     self.delta = delta
     self.id = id

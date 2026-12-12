@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaModelCapabilities: Codable, Sendable {
+  public var asyncTools: AnthropicBetaCapabilitySupport
   public var batch: AnthropicBetaCapabilitySupport
   public var citations: AnthropicBetaCapabilitySupport
   public var codeExecution: AnthropicBetaCapabilitySupport
@@ -24,6 +25,7 @@ public struct AnthropicBetaModelCapabilities: Codable, Sendable {
   public var thinking: AnthropicBetaThinkingCapability
 
   public init(
+    asyncTools: AnthropicBetaCapabilitySupport,
     batch: AnthropicBetaCapabilitySupport,
     citations: AnthropicBetaCapabilitySupport,
     codeExecution: AnthropicBetaCapabilitySupport,
@@ -36,6 +38,7 @@ public struct AnthropicBetaModelCapabilities: Codable, Sendable {
     thinking: AnthropicBetaThinkingCapability,
     compaction: AnthropicBetaCompactionCapability? = nil
   ) {
+    self.asyncTools = asyncTools
     self.batch = batch
     self.citations = citations
     self.codeExecution = codeExecution
@@ -50,6 +53,7 @@ public struct AnthropicBetaModelCapabilities: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case asyncTools = "async_tools"
     case batch
     case citations
     case codeExecution = "code_execution"

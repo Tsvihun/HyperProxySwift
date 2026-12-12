@@ -16,20 +16,28 @@ public struct MistralGetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGet
   public var datasetId: String
   public var page: Int?
   public var pageSize: Int?
+  public var split: String?
+  public var splitPath: String?
 
   public init(
     datasetId: String,
     page: Int? = nil,
-    pageSize: Int? = nil
+    pageSize: Int? = nil,
+    split: String? = nil,
+    splitPath: String? = nil
   ) {
     self.datasetId = datasetId
     self.page = page
     self.pageSize = pageSize
+    self.split = split
+    self.splitPath = splitPath
   }
 
   enum CodingKeys: String, CodingKey {
     case datasetId = "dataset_id"
     case page
     case pageSize = "page_size"
+    case split
+    case splitPath = "split_path"
   }
 }

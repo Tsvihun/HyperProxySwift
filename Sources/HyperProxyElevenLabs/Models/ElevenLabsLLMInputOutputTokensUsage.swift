@@ -15,17 +15,20 @@ public struct ElevenLabsLLMInputOutputTokensUsage: Codable, Sendable {
   public var inputCacheRead: ElevenLabsLLMTokensCategoryUsage?
   public var inputCacheWrite: ElevenLabsLLMTokensCategoryUsage?
   public var outputTotal: ElevenLabsLLMTokensCategoryUsage?
+  public var outputTotalReasoningPortion: ElevenLabsLLMTokensCategoryUsage?
 
   public init(
     input: ElevenLabsLLMTokensCategoryUsage? = nil,
     inputCacheRead: ElevenLabsLLMTokensCategoryUsage? = nil,
     inputCacheWrite: ElevenLabsLLMTokensCategoryUsage? = nil,
-    outputTotal: ElevenLabsLLMTokensCategoryUsage? = nil
+    outputTotal: ElevenLabsLLMTokensCategoryUsage? = nil,
+    outputTotalReasoningPortion: ElevenLabsLLMTokensCategoryUsage? = nil
   ) {
     self.input = input
     self.inputCacheRead = inputCacheRead
     self.inputCacheWrite = inputCacheWrite
     self.outputTotal = outputTotal
+    self.outputTotalReasoningPortion = outputTotalReasoningPortion
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,5 +36,6 @@ public struct ElevenLabsLLMInputOutputTokensUsage: Codable, Sendable {
     case inputCacheRead = "input_cache_read"
     case inputCacheWrite = "input_cache_write"
     case outputTotal = "output_total"
+    case outputTotalReasoningPortion = "output_total_reasoning_portion"
   }
 }

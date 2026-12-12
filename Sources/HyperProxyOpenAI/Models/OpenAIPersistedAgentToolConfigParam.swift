@@ -19,6 +19,8 @@ public enum OpenAIPersistedAgentToolConfigParam: Codable, Sendable {
   case persistedAgentToolConfigParamWebSearch(OpenAIPersistedAgentToolConfigParamWebSearch)
   case persistedAgentToolConfigParamComputerUse(OpenAIPersistedAgentToolConfigParamComputerUse)
   case persistedAgentToolConfigParamAutomations(OpenAIPersistedAgentToolConfigParamAutomations)
+  case persistedAgentToolConfigParamMemory(OpenAIPersistedAgentToolConfigParamMemory)
+  case persistedAgentToolConfigParamHistory(OpenAIPersistedAgentToolConfigParamHistory)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -48,8 +50,16 @@ public enum OpenAIPersistedAgentToolConfigParam: Codable, Sendable {
       self = .persistedAgentToolConfigParamComputerUse(value)
       return
     }
-    self = .persistedAgentToolConfigParamAutomations(
-      try container.decode(OpenAIPersistedAgentToolConfigParamAutomations.self))
+    if let value = try? container.decode(OpenAIPersistedAgentToolConfigParamAutomations.self) {
+      self = .persistedAgentToolConfigParamAutomations(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIPersistedAgentToolConfigParamMemory.self) {
+      self = .persistedAgentToolConfigParamMemory(value)
+      return
+    }
+    self = .persistedAgentToolConfigParamHistory(
+      try container.decode(OpenAIPersistedAgentToolConfigParamHistory.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -68,6 +78,10 @@ public enum OpenAIPersistedAgentToolConfigParam: Codable, Sendable {
     case .persistedAgentToolConfigParamComputerUse(let value):
       try container.encode(value)
     case .persistedAgentToolConfigParamAutomations(let value):
+      try container.encode(value)
+    case .persistedAgentToolConfigParamMemory(let value):
+      try container.encode(value)
+    case .persistedAgentToolConfigParamHistory(let value):
       try container.encode(value)
     }
   }

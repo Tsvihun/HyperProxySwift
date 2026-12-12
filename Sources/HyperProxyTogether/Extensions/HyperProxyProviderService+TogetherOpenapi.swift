@@ -824,25 +824,25 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
     return try await prepared.decoded(TogetherEmbeddingsResponse.self)
   }
 
-  public func getAllEvaluationJobs(
+  public func v1EvaluationGet(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> TogetherGetAllEvaluationJobsResponse {
-    let call = self.call(.getAllEvaluationJobs)
+  ) async throws -> TogetherGetV1EvaluationResponse {
+    let call = self.call(.v1EvaluationGet)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(TogetherGetAllEvaluationJobsResponse.self)
+    return try await call.decoded(TogetherGetV1EvaluationResponse.self)
   }
 
-  public func createEvaluationJob(
+  public func v1EvaluationPost(
     _ body: TogetherEvaluationTypedRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> TogetherEvaluationResponse {
-    let call = self.call(.createEvaluationJob)
+    let call = self.call(.v1EvaluationPost)
       .query(query)
       .headers(headers)
       .timeout(timeout)
@@ -850,25 +850,25 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
     return try await prepared.decoded(TogetherEvaluationResponse.self)
   }
 
-  public func getModelList(
+  public func v1EvaluationModelListGet(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> TogetherGetModelListResponse {
-    let call = self.call(.getModelList)
+  ) async throws -> TogetherGetV1EvaluationModelListResponse {
+    let call = self.call(.v1EvaluationModelListGet)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(TogetherGetModelListResponse.self)
+    return try await call.decoded(TogetherGetV1EvaluationModelListResponse.self)
   }
 
-  public func getEvaluationJobDetails(
+  public func v1EvaluationIdGet(
     id: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> TogetherEvaluationJob {
-    let call = self.call(.getEvaluationJobDetails)
+    let call = self.call(.v1EvaluationIdGet)
       .path("id", id)
       .query(query)
       .headers(headers)
@@ -876,18 +876,18 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
     return try await call.decoded(TogetherEvaluationJob.self)
   }
 
-  public func getEvaluationJobStatusAndResults(
+  public func v1EvaluationIdStatusGet(
     id: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> TogetherGetEvaluationJobStatusAndResultsResponse {
-    let call = self.call(.getEvaluationJobStatusAndResults)
+  ) async throws -> TogetherGetV1EvaluationIdStatusResponse {
+    let call = self.call(.v1EvaluationIdStatusGet)
       .path("id", id)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(TogetherGetEvaluationJobStatusAndResultsResponse.self)
+    return try await call.decoded(TogetherGetV1EvaluationIdStatusResponse.self)
   }
 
   public func filesList(
@@ -1236,6 +1236,42 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(TogetherRerankResponse.self)
+  }
+
+  public func responses(
+    _ body: TogetherResponsesCreateRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> TogetherResponsesObject {
+    let call = self.call(.responses)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    if body.stream == true {
+      throw HyperProxyProviderRouteError.streamingBodyOnJSONCall(
+        operation: "responses",
+        streamingVariant: "responsesStream"
+      )
+    }
+    let prepared = try call.json(body)
+    return try await prepared.decoded(TogetherResponsesObject.self)
+  }
+
+  public func responsesStream(
+    _ body: TogetherResponsesCreateRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) throws -> AsyncThrowingStream<TogetherResponsesStreamEvent, Error> {
+    let call = self.call(.responses)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    var streamingBody = body
+    streamingBody.stream = true
+    let prepared = try call.json(streamingBody)
+    return try prepared.events(decoding: TogetherResponsesStreamEvent.self)
   }
 
   public func listCheckpoints(

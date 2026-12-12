@@ -14,7 +14,9 @@ public enum FireworksGatewayMultiRegion: String, Codable, Hashable, Sendable {
   case multiRegionUnspecified = "MULTI_REGION_UNSPECIFIED"
   case global = "GLOBAL"
   case us = "US"
-  case canada = "CANADA"
   case europe = "EUROPE"
   case apac = "APAC"
+  case canada = "CANADA"
+  case notUs = "NOT_US"
+  case na = "NA"
 }

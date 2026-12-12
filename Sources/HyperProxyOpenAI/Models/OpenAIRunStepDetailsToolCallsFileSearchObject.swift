@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRunStepDetailsToolCallsFileSearchObject: Codable, Sendable {
   public var fileSearch: OpenAIRunStepDetailsToolCallsFileSearchObject.FileSearch
   public var id: String
-  public var kind: OpenAIRunStepDetailsToolCallsFileSearchObject.Kind
+  public var kind: OpenAIFileSearchKind
 
   public init(
     fileSearch: OpenAIRunStepDetailsToolCallsFileSearchObject.FileSearch,
     id: String,
-    kind: OpenAIRunStepDetailsToolCallsFileSearchObject.Kind
+    kind: OpenAIFileSearchKind = .fileSearch
   ) {
     self.fileSearch = fileSearch
     self.id = id
@@ -47,9 +47,5 @@ public struct OpenAIRunStepDetailsToolCallsFileSearchObject: Codable, Sendable {
       case rankingOptions = "ranking_options"
       case results
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileSearch = "file_search"
   }
 }

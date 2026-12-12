@@ -1,0 +1,31 @@
+//
+//  AnthropicBetaPluginLimitExceededErrorDetails.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public struct AnthropicBetaPluginLimitExceededErrorDetails: Codable, Sendable {
+  public var errorCode: AnthropicBetaPluginLimitExceededErrorDetails.ErrorCode
+
+  public init(
+    errorCode: AnthropicBetaPluginLimitExceededErrorDetails.ErrorCode
+  ) {
+    self.errorCode = errorCode
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case errorCode = "error_code"
+  }
+
+  public enum ErrorCode: String, Codable, Hashable,
+    Sendable
+  {
+    case pluginLimitExceeded = "plugin_limit_exceeded"
+  }
+}

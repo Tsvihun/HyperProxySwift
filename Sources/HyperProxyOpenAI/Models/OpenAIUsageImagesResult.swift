@@ -24,7 +24,7 @@ public struct OpenAIUsageImagesResult: Codable, Sendable {
   public init(
     images: Int,
     numModelRequests: Int,
-    object: OpenAIUsageImagesResult.Object,
+    object: OpenAIUsageImagesResult.Object = .organizationUsageImagesResult,
     apiKeyId: String? = nil,
     model: String? = nil,
     projectId: String? = nil,

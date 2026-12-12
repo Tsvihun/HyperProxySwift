@@ -11,7 +11,9 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterGuardrail: Codable, Sendable {
+  public var allowProvisionalProviders: Bool?
   public var allowSafetyRetentionGoogle: Bool?
+  public var allowSafetyRetentionOpenai: Bool?
   public var allowSafetyRetentionOther: Bool?
   public var allowedDataRegions: [OpenRouterGuardrailDataRegion]?
   public var allowedModels: [String]?
@@ -46,7 +48,9 @@ public struct OpenRouterGuardrail: Codable, Sendable {
     includeByokInBudgets: Bool,
     name: String,
     workspaceId: String,
+    allowProvisionalProviders: Bool? = nil,
     allowSafetyRetentionGoogle: Bool? = nil,
+    allowSafetyRetentionOpenai: Bool? = nil,
     allowSafetyRetentionOther: Bool? = nil,
     allowedDataRegions: [OpenRouterGuardrailDataRegion]? = nil,
     allowedModels: [String]? = nil,
@@ -70,7 +74,9 @@ public struct OpenRouterGuardrail: Codable, Sendable {
     resetInterval: OpenRouterGuardrailInterval? = nil,
     updatedAt: String? = nil
   ) {
+    self.allowProvisionalProviders = allowProvisionalProviders
     self.allowSafetyRetentionGoogle = allowSafetyRetentionGoogle
+    self.allowSafetyRetentionOpenai = allowSafetyRetentionOpenai
     self.allowSafetyRetentionOther = allowSafetyRetentionOther
     self.allowedDataRegions = allowedDataRegions
     self.allowedModels = allowedModels
@@ -101,7 +107,9 @@ public struct OpenRouterGuardrail: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowProvisionalProviders = "allow_provisional_providers"
     case allowSafetyRetentionGoogle = "allow_safety_retention_google"
+    case allowSafetyRetentionOpenai = "allow_safety_retention_openai"
     case allowSafetyRetentionOther = "allow_safety_retention_other"
     case allowedDataRegions = "allowed_data_regions"
     case allowedModels = "allowed_models"

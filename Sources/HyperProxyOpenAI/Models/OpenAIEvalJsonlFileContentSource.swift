@@ -16,7 +16,7 @@ public struct OpenAIEvalJsonlFileContentSource: Codable, Sendable {
 
   public init(
     content: [OpenAIEvalJsonlFileContentSource.ContentElement],
-    kind: OpenAIEvalJsonlFileContentSource.Kind
+    kind: OpenAIEvalJsonlFileContentSource.Kind = .fileContent
   ) {
     self.content = content
     self.kind = kind

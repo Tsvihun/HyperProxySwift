@@ -16,14 +16,14 @@ public struct OpenAIBetaProgramOutput: Codable, Sendable {
   public var id: String
   public var result: String
   public var status: OpenAIBetaProgramOutputStatus
-  public var kind: OpenAIBetaProgramOutput.Kind
+  public var kind: OpenAIProgramOutputKind
 
   public init(
     callId: String,
     id: String,
     result: String,
     status: OpenAIBetaProgramOutputStatus,
-    kind: OpenAIBetaProgramOutput.Kind,
+    kind: OpenAIProgramOutputKind = .programOutput,
     agent: OpenAIBetaAgentTag? = nil
   ) {
     self.agent = agent
@@ -41,9 +41,5 @@ public struct OpenAIBetaProgramOutput: Codable, Sendable {
     case result
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case programOutput = "program_output"
   }
 }

@@ -15,14 +15,14 @@ public struct OpenAIMessageContentTextAnnotationsFilePathObject: Codable, Sendab
   public var filePath: OpenAIMessageContentTextAnnotationsFilePathObject.FilePath
   public var startIndex: Int
   public var text: String
-  public var kind: OpenAIMessageContentTextAnnotationsFilePathObject.Kind
+  public var kind: OpenAIFilePathKind
 
   public init(
     endIndex: Int,
     filePath: OpenAIMessageContentTextAnnotationsFilePathObject.FilePath,
     startIndex: Int,
     text: String,
-    kind: OpenAIMessageContentTextAnnotationsFilePathObject.Kind
+    kind: OpenAIFilePathKind = .filePath
   ) {
     self.endIndex = endIndex
     self.filePath = filePath
@@ -51,11 +51,5 @@ public struct OpenAIMessageContentTextAnnotationsFilePathObject: Codable, Sendab
     enum CodingKeys: String, CodingKey {
       case fileId = "file_id"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case filePath = "file_path"
   }
 }

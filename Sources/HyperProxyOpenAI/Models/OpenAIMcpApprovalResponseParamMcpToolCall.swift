@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIMcpApprovalResponseParamMcpToolCall: Codable, Sendable {
   public var decision: OpenAIMcpApprovalDecisionParam
-  public var kind: OpenAIMcpApprovalResponseParamMcpToolCall.Kind
+  public var kind: OpenAIMcpToolCallKind
 
   public init(
     decision: OpenAIMcpApprovalDecisionParam,
-    kind: OpenAIMcpApprovalResponseParamMcpToolCall.Kind
+    kind: OpenAIMcpToolCallKind = .mcpToolCall
   ) {
     self.decision = decision
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIMcpApprovalResponseParamMcpToolCall: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case decision
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpToolCall = "mcp_tool_call"
   }
 }

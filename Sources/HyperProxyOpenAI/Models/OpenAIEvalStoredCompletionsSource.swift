@@ -16,10 +16,10 @@ public struct OpenAIEvalStoredCompletionsSource: Codable, Sendable {
   public var limit: Int?
   public var metadata: OpenAIMetadata?
   public var model: String?
-  public var kind: OpenAIEvalStoredCompletionsSource.Kind
+  public var kind: OpenAIStoredCompletionsKind
 
   public init(
-    kind: OpenAIEvalStoredCompletionsSource.Kind,
+    kind: OpenAIStoredCompletionsKind = .storedCompletions,
     createdAfter: Int? = nil,
     createdBefore: Int? = nil,
     limit: Int? = nil,
@@ -41,9 +41,5 @@ public struct OpenAIEvalStoredCompletionsSource: Codable, Sendable {
     case metadata
     case model
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case storedCompletions = "stored_completions"
   }
 }

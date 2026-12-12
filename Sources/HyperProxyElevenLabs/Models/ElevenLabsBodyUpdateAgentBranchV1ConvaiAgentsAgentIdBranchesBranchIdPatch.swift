@@ -18,19 +18,22 @@ public struct ElevenLabsBodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranch
   public var isArchived: Bool?
   public var name: String?
   public var protectionStatus: ElevenLabsBranchProtectionStatus?
+  public var syncBranchId: String?
 
   public init(
     autoRebase: Bool? = nil,
     description: String? = nil,
     isArchived: Bool? = nil,
     name: String? = nil,
-    protectionStatus: ElevenLabsBranchProtectionStatus? = nil
+    protectionStatus: ElevenLabsBranchProtectionStatus? = nil,
+    syncBranchId: String? = nil
   ) {
     self.autoRebase = autoRebase
     self.description = description
     self.isArchived = isArchived
     self.name = name
     self.protectionStatus = protectionStatus
+    self.syncBranchId = syncBranchId
   }
 
   enum CodingKeys: String, CodingKey {
@@ -39,5 +42,6 @@ public struct ElevenLabsBodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranch
     case isArchived = "is_archived"
     case name
     case protectionStatus = "protection_status"
+    case syncBranchId = "sync_branch_id"
   }
 }

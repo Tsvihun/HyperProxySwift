@@ -14,6 +14,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
   public var customSipHeaders:
     [ElevenLabsWorkflowPhoneNumberNodeModelOutput.CustomSipHeadersElement]
   public var edgeOrder: [String]
+  public var label: String?
   public var position: ElevenLabsPositionOutput
   public var postDialDigits: ElevenLabsWorkflowPhoneNumberNodeModelOutputPostDialDigitsVariant?
   public var providerConfigs: [ElevenLabsWorkflowPhoneNumberNodeModelOutput.ProviderConfigsElement]
@@ -26,6 +27,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
   public init(
     customSipHeaders: [ElevenLabsWorkflowPhoneNumberNodeModelOutput.CustomSipHeadersElement],
     edgeOrder: [String],
+    label: String?,
     position: ElevenLabsPositionOutput,
     postDialDigits: ElevenLabsWorkflowPhoneNumberNodeModelOutputPostDialDigitsVariant?,
     providerConfigs: [ElevenLabsWorkflowPhoneNumberNodeModelOutput.ProviderConfigsElement],
@@ -37,6 +39,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
   ) {
     self.customSipHeaders = customSipHeaders
     self.edgeOrder = edgeOrder
+    self.label = label
     self.position = position
     self.postDialDigits = postDialDigits
     self.providerConfigs = providerConfigs
@@ -50,6 +53,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelOutput: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case customSipHeaders = "custom_sip_headers"
     case edgeOrder = "edge_order"
+    case label
     case position
     case postDialDigits = "post_dial_digits"
     case providerConfigs = "provider_configs"

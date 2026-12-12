@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIMCPProtocolError: Codable, Sendable {
   public var code: Int
   public var message: String
-  public var kind: OpenAIMCPProtocolError.Kind
+  public var kind: OpenAIMcpProtocolErrorKind
 
   public init(
     code: Int,
     message: String,
-    kind: OpenAIMCPProtocolError.Kind
+    kind: OpenAIMcpProtocolErrorKind = .mcpProtocolError
   ) {
     self.code = code
     self.message = message
@@ -29,9 +29,5 @@ public struct OpenAIMCPProtocolError: Codable, Sendable {
     case code
     case message
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcpProtocolError = "mcp_protocol_error"
   }
 }

@@ -18,7 +18,7 @@ public struct OpenAIMessageDeltaObject: Codable, Sendable {
   public init(
     delta: OpenAIMessageDeltaObject.Delta,
     id: String,
-    object: OpenAIMessageDeltaObject.Object
+    object: OpenAIMessageDeltaObject.Object = .threadMessageDelta
   ) {
     self.delta = delta
     self.id = id

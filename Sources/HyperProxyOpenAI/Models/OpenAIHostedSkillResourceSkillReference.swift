@@ -14,15 +14,15 @@ public struct OpenAIHostedSkillResourceSkillReference: Codable, Sendable {
   public var description: String
   public var name: String
   public var skillId: String
-  public var kind: OpenAIHostedSkillResourceSkillReference.Kind
+  public var kind: OpenAISkillReferenceKind
   public var version: String
 
   public init(
     description: String,
     name: String,
     skillId: String,
-    kind: OpenAIHostedSkillResourceSkillReference.Kind,
-    version: String
+    version: String,
+    kind: OpenAISkillReferenceKind = .skillReference
   ) {
     self.description = description
     self.name = name
@@ -37,9 +37,5 @@ public struct OpenAIHostedSkillResourceSkillReference: Codable, Sendable {
     case skillId = "skill_id"
     case kind = "type"
     case version
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case skillReference = "skill_reference"
   }
 }

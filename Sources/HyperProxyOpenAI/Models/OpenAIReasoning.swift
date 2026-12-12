@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIReasoning: Codable, Sendable {
   public var context: OpenAIReasoning.Context?
   public var effort: OpenAIReasoningEffort?
+  public var experimental: OpenAIExperimentalReasoningParam?
   public var generateSummary: OpenAIReasoning.GenerateSummary?
   public var mode: OpenAIReasoningModeEnum?
   public var summary: OpenAIReasoning.Summary?
@@ -20,12 +21,14 @@ public struct OpenAIReasoning: Codable, Sendable {
   public init(
     context: OpenAIReasoning.Context? = nil,
     effort: OpenAIReasoningEffort? = nil,
+    experimental: OpenAIExperimentalReasoningParam? = nil,
     generateSummary: OpenAIReasoning.GenerateSummary? = nil,
     mode: OpenAIReasoningModeEnum? = nil,
     summary: OpenAIReasoning.Summary? = nil
   ) {
     self.context = context
     self.effort = effort
+    self.experimental = experimental
     self.generateSummary = generateSummary
     self.mode = mode
     self.summary = summary
@@ -34,6 +37,7 @@ public struct OpenAIReasoning: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case context
     case effort
+    case experimental
     case generateSummary = "generate_summary"
     case mode
     case summary

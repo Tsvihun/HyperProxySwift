@@ -86,6 +86,38 @@ public struct MistralAdminCalls: Sendable {
   public var usersApiAdminSpendLimitsUpdateSpendLimits: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminSpendLimitsUpdateSpendLimits)
   }
+  /// `GET v1/admin/spending-limits`
+  public var adminListSpendingLimits: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminListSpendingLimits)
+  }
+  /// `POST v1/admin/spending-limits`
+  public var adminCreateSpendingLimit: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminCreateSpendingLimit)
+  }
+  /// `GET v1/admin/spending-limits/applied`
+  public var adminGetAppliedSpendingLimits: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetAppliedSpendingLimits)
+  }
+  /// `DELETE v1/admin/spending-limits/{limit_id}`
+  public var adminDeleteSpendingLimit: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminDeleteSpendingLimit)
+  }
+  /// `GET v1/admin/spending-limits/{limit_id}`
+  public var adminGetSpendingLimit: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetSpendingLimit)
+  }
+  /// `PATCH v1/admin/spending-limits/{limit_id}`
+  public var adminUpdateSpendingLimit: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminUpdateSpendingLimit)
+  }
+  /// `GET v1/admin/spending-limits/{limit_id}/api-keys`
+  public var adminGetSpendingLimitApiKeys: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetSpendingLimitApiKeys)
+  }
+  /// `GET v1/admin/spending-limits/{limit_id}/users`
+  public var adminGetSpendingLimitUsers: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetSpendingLimitUsers)
+  }
   /// `GET v1/admin/usage`
   public var usersApiAdminUsageGetUsage: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminUsageGetUsage)
@@ -228,6 +260,10 @@ public struct MistralAdminCalls: Sendable {
   public var usersApiAdminWorkspacesRemoveUsersWorkspaces: HyperProxyProviderCall<MistralOperation>
   {
     self.service.call(.usersApiAdminWorkspacesRemoveUsersWorkspaces)
+  }
+  /// `GET v1/admin/workspaces/{workspace_uuid}/users`
+  public var usersApiAdminWorkspacesListWorkspaceUsers: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.usersApiAdminWorkspacesListWorkspaceUsers)
   }
   /// `PATCH v1/admin/workspaces/{workspace_uuid}/users`
   public var usersApiAdminWorkspacesAddOrUpdateUsersWorkspaces:

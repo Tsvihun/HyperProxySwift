@@ -14,11 +14,11 @@ public struct OpenAIMcpTransportConfigParamHttp: Codable, Sendable {
   public var authorization: String?
   public var headers: [String: String]?
   public var serverUrl: String
-  public var kind: OpenAIMcpTransportConfigParamHttp.Kind
+  public var kind: OpenAIHttpKind
 
   public init(
     serverUrl: String,
-    kind: OpenAIMcpTransportConfigParamHttp.Kind,
+    kind: OpenAIHttpKind = .http,
     authorization: String? = nil,
     headers: [String: String]? = nil
   ) {
@@ -33,9 +33,5 @@ public struct OpenAIMcpTransportConfigParamHttp: Codable, Sendable {
     case headers
     case serverUrl = "server_url"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case http = "http"
   }
 }

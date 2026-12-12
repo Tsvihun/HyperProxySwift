@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralWorkflowExecutionRequest: Codable, Sendable {
+  public var callContext: [String: MistralWorkflowExecutionRequestCallContextValue]?
   public var customTracingAttributes: [String: String]?
   public var deploymentName: String?
   public var executionId: String?
@@ -23,6 +24,7 @@ public struct MistralWorkflowExecutionRequest: Codable, Sendable {
   public var waitForResult: Bool?
 
   public init(
+    callContext: [String: MistralWorkflowExecutionRequestCallContextValue]? = nil,
     customTracingAttributes: [String: String]? = nil,
     deploymentName: String? = nil,
     executionId: String? = nil,
@@ -34,6 +36,7 @@ public struct MistralWorkflowExecutionRequest: Codable, Sendable {
     traceparent: String? = nil,
     waitForResult: Bool? = nil
   ) {
+    self.callContext = callContext
     self.customTracingAttributes = customTracingAttributes
     self.deploymentName = deploymentName
     self.executionId = executionId
@@ -47,6 +50,7 @@ public struct MistralWorkflowExecutionRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case callContext = "call_context"
     case customTracingAttributes = "custom_tracing_attributes"
     case deploymentName = "deployment_name"
     case executionId = "execution_id"

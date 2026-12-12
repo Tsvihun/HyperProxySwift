@@ -11,21 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIPromptCacheComparisonResponseNotFoundDiagnosticsBody: Codable, Sendable {
-  public var kind: OpenAIPromptCacheComparisonResponseNotFoundDiagnosticsBody.Kind
+  public var kind: OpenAIComparisonResponseNotFoundKind
 
   public init(
-    kind: OpenAIPromptCacheComparisonResponseNotFoundDiagnosticsBody.Kind
+    kind: OpenAIComparisonResponseNotFoundKind = .comparisonResponseNotFound
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case comparisonResponseNotFound = "comparison_response_not_found"
   }
 }

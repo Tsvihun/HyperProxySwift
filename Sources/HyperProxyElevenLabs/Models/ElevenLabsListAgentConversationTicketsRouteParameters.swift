@@ -16,14 +16,15 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
   public var conversationId: String?
   public var cursor: String?
   public var label: String?
+  public var mergedIntoIssueId: String?
   public var mergedIntoTicketId: String?
   public var ownerUserId: String?
   public var pageSize: Int?
-  public var priorities: [ElevenLabsAgentConversationTicketPriority]?
+  public var priorities: [ElevenLabsAgentIssuePriority]?
   public var search: String?
-  public var sortBy: ElevenLabsAgentConversationTicketSortBy?
-  public var sources: [ElevenLabsAgentConversationTicketSource]?
-  public var status: ElevenLabsAgentConversationTicketStatus?
+  public var sortBy: ElevenLabsAgentIssueSortBy?
+  public var sources: [ElevenLabsAgentIssueSource]?
+  public var status: ElevenLabsAgentIssueStatus?
   public var xiApiKey: String?
 
   public init(
@@ -32,14 +33,15 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
     conversationId: String? = nil,
     cursor: String? = nil,
     label: String? = nil,
+    mergedIntoIssueId: String? = nil,
     mergedIntoTicketId: String? = nil,
     ownerUserId: String? = nil,
     pageSize: Int? = nil,
-    priorities: [ElevenLabsAgentConversationTicketPriority]? = nil,
+    priorities: [ElevenLabsAgentIssuePriority]? = nil,
     search: String? = nil,
-    sortBy: ElevenLabsAgentConversationTicketSortBy? = nil,
-    sources: [ElevenLabsAgentConversationTicketSource]? = nil,
-    status: ElevenLabsAgentConversationTicketStatus? = nil,
+    sortBy: ElevenLabsAgentIssueSortBy? = nil,
+    sources: [ElevenLabsAgentIssueSource]? = nil,
+    status: ElevenLabsAgentIssueStatus? = nil,
     xiApiKey: String? = nil
   ) {
     self.agentId = agentId
@@ -47,6 +49,7 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
     self.conversationId = conversationId
     self.cursor = cursor
     self.label = label
+    self.mergedIntoIssueId = mergedIntoIssueId
     self.mergedIntoTicketId = mergedIntoTicketId
     self.ownerUserId = ownerUserId
     self.pageSize = pageSize
@@ -64,6 +67,7 @@ public struct ElevenLabsListAgentConversationTicketsRouteParameters: Codable, Se
     case conversationId = "conversation_id"
     case cursor
     case label
+    case mergedIntoIssueId = "merged_into_issue_id"
     case mergedIntoTicketId = "merged_into_ticket_id"
     case ownerUserId = "owner_user_id"
     case pageSize = "page_size"

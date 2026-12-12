@@ -20,7 +20,7 @@ public struct OpenAIConversationResource: Codable, Sendable {
     createdAt: Int,
     id: String,
     metadata: [String: String],
-    object: OpenAIConversationResource.Object
+    object: OpenAIConversationResource.Object = .conversation
   ) {
     self.createdAt = createdAt
     self.id = id

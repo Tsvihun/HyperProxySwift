@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIDeletedConversationResource: Codable, Sendable {
   public var deleted: Bool
   public var id: String
-  public var object: OpenAIDeletedConversationResourceObject
+  public var object: OpenAIConversationDeletedObject
 
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedConversationResourceObject
+    object: OpenAIConversationDeletedObject = .conversationDeleted
   ) {
     self.deleted = deleted
     self.id = id

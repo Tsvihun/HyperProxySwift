@@ -16,6 +16,7 @@ public struct MistralStreamEventSsePayload: Codable, Sendable {
   public var metadata: [String: HyperProxyJSONValue]?
   public var stream: String
   public var timestamp: String?
+  public var timestampUnixNano: Int?
   public var workflowContext: MistralStreamEventWorkflowContext
 
   public init(
@@ -24,13 +25,15 @@ public struct MistralStreamEventSsePayload: Codable, Sendable {
     stream: String,
     workflowContext: MistralStreamEventWorkflowContext,
     metadata: [String: HyperProxyJSONValue]? = nil,
-    timestamp: String? = nil
+    timestamp: String? = nil,
+    timestampUnixNano: Int? = nil
   ) {
     self.brokerSequence = brokerSequence
     self.data = data
     self.metadata = metadata
     self.stream = stream
     self.timestamp = timestamp
+    self.timestampUnixNano = timestampUnixNano
     self.workflowContext = workflowContext
   }
 
@@ -40,6 +43,7 @@ public struct MistralStreamEventSsePayload: Codable, Sendable {
     case metadata
     case stream
     case timestamp
+    case timestampUnixNano = "timestamp_unix_nano"
     case workflowContext = "workflow_context"
   }
 

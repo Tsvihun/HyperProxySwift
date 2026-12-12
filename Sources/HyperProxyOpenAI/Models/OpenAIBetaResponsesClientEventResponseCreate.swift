@@ -19,7 +19,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   public var generate: Bool?
   public var image: OpenAIBetaImageOptionsParam?
   public var include: [OpenAIBetaIncludeEnum]?
-  public var input: OpenAIBetaInputParam?
+  public var input: OpenAIBetaResponsesWebSocketInput?
   public var instructions: String?
   public var maxOutputTokens: Int?
   public var maxToolCalls: Int?
@@ -36,6 +36,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   public var reasoning: OpenAIBetaReasoning?
   public var safetyIdentifier: String?
   public var serviceTier: OpenAIBetaServiceTierResponses?
+  public var storageRouting: OpenAIBetastorageRouting?
   public var store: Bool?
   public var stream: Bool?
   public var streamId: String?
@@ -46,7 +47,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
   public var tools: OpenAIBetaToolsArray?
   public var topLogprobs: Int?
   public var topP: Double?
-  public var truncation: OpenAIBetaCreateResponseTruncation?
+  public var truncation: OpenAIBetaCreateResponsePropertiesTruncation?
   public var kind: OpenAIResponseCreateKind
   public var user: String?
 
@@ -60,7 +61,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
     generate: Bool? = nil,
     image: OpenAIBetaImageOptionsParam? = nil,
     include: [OpenAIBetaIncludeEnum]? = nil,
-    input: OpenAIBetaInputParam? = nil,
+    input: OpenAIBetaResponsesWebSocketInput? = nil,
     instructions: String? = nil,
     maxOutputTokens: Int? = nil,
     maxToolCalls: Int? = nil,
@@ -77,6 +78,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
     reasoning: OpenAIBetaReasoning? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenAIBetaServiceTierResponses? = nil,
+    storageRouting: OpenAIBetastorageRouting? = nil,
     store: Bool? = nil,
     stream: Bool? = nil,
     streamId: String? = nil,
@@ -87,7 +89,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
     tools: OpenAIBetaToolsArray? = nil,
     topLogprobs: Int? = nil,
     topP: Double? = nil,
-    truncation: OpenAIBetaCreateResponseTruncation? = nil,
+    truncation: OpenAIBetaCreateResponsePropertiesTruncation? = nil,
     user: String? = nil
   ) {
     self.accessPrograms = accessPrograms
@@ -115,6 +117,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
     self.reasoning = reasoning
     self.safetyIdentifier = safetyIdentifier
     self.serviceTier = serviceTier
+    self.storageRouting = storageRouting
     self.store = store
     self.stream = stream
     self.streamId = streamId
@@ -156,6 +159,7 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
     case reasoning
     case safetyIdentifier = "safety_identifier"
     case serviceTier = "service_tier"
+    case storageRouting = "storage_routing"
     case store
     case stream
     case streamId = "stream_id"
@@ -190,6 +194,20 @@ public struct OpenAIBetaResponsesClientEventResponseCreate: Codable, Sendable {
       case generate
       case streamId = "stream_id"
       case kind = "type"
+    }
+  }
+
+  public struct WithInput: Codable, Sendable {
+    public var input: OpenAIBetaResponsesWebSocketInput?
+
+    public init(
+      input: OpenAIBetaResponsesWebSocketInput? = nil
+    ) {
+      self.input = input
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case input
     }
   }
 }

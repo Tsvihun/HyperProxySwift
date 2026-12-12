@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
+  public var value3dGeneration: OpenRouterThreeDGeneration?
   public var decisions: OpenRouterDecisions?
   public var embeddings: OpenRouterEmbeddings?
   public var extractions: OpenRouterExtractions?
@@ -23,6 +24,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
   public var videoGeneration: OpenRouterVideoGeneration?
 
   public init(
+    value3dGeneration: OpenRouterThreeDGeneration? = nil,
     decisions: OpenRouterDecisions? = nil,
     embeddings: OpenRouterEmbeddings? = nil,
     extractions: OpenRouterExtractions? = nil,
@@ -34,6 +36,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
     unknown: OpenRouterUnknown? = nil,
     videoGeneration: OpenRouterVideoGeneration? = nil
   ) {
+    self.value3dGeneration = value3dGeneration
     self.decisions = decisions
     self.embeddings = embeddings
     self.extractions = extractions
@@ -47,6 +50,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case value3dGeneration = "3d_generation"
     case decisions
     case embeddings
     case extractions

@@ -14,7 +14,7 @@ public struct MistralPriceData: Codable, Sendable {
   public var apiZone: MistralApiZone
   public var billingGroup: String
   public var billingMetric: String
-  public var eventType: MistralLagoEventType?
+  public var eventType: MistralBillingEventType?
   public var price: MistralPriceData.Price
   public var serviceTier: MistralServiceTier
 
@@ -22,7 +22,7 @@ public struct MistralPriceData: Codable, Sendable {
     apiZone: MistralApiZone,
     billingGroup: String,
     billingMetric: String,
-    eventType: MistralLagoEventType?,
+    eventType: MistralBillingEventType?,
     price: MistralPriceData.Price,
     serviceTier: MistralServiceTier
   ) {

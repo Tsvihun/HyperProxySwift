@@ -12,6 +12,32 @@ import HyperProxyCore
 import HyperProxyProviders
 
 extension OpenAIAdminCalls {
+  public func getOrganizationProfile(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAITypedOrganizationResource {
+    let call = self.service.call(.getOrganizationProfile)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAITypedOrganizationResource.self)
+  }
+
+  public func updateOrganizationProfile(
+    _ body: OpenAIUpdateOrganizationProfileBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAITypedOrganizationResource {
+    let call = self.service.call(.updateOrganizationProfile)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAITypedOrganizationResource.self)
+  }
+
   public func adminApiKeysList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -64,6 +90,32 @@ extension OpenAIAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenAIAdminApiKeysDeleteResponse.self)
+  }
+
+  public func retrieveorganizationApIkeysettings(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationApiKeySettingsResource {
+    let call = self.service.call(.retrieveorganizationApIkeysettings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationApiKeySettingsResource.self)
+  }
+
+  public func updateorganizationApIkeysettings(
+    _ body: OpenAIUpdateOrganizationApiKeySettingsBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationApiKeySettingsResource {
+    let call = self.service.call(.updateorganizationApIkeysettings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationApiKeySettingsResource.self)
   }
 
   public func listAuditLogs(
@@ -180,12 +232,12 @@ extension OpenAIAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> OpenAIUsageResponse {
+  ) async throws -> OpenAIPublicOrganizationCostsResource {
     let call = self.service.call(.usageCosts)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(OpenAIUsageResponse.self)
+    return try await call.decoded(OpenAIPublicOrganizationCostsResource.self)
   }
 
   public func retrieveOrganizationDataRetention(
@@ -299,13 +351,13 @@ extension OpenAIAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> OpenAIExternalStorageResponse {
+  ) async throws -> OpenAIExternalStorageCreateResource {
     let call = self.service.call(.createanexternalstorageconfiguration)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(OpenAIExternalStorageResponse.self)
+    return try await prepared.decoded(OpenAIExternalStorageCreateResource.self)
   }
 
   public func getanexternalstorageconfiguration(
@@ -542,6 +594,90 @@ extension OpenAIAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenAIGroupUserDeletedResource.self)
+  }
+
+  public func listhealthalertrules(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRulePageResource {
+    let call = self.service.call(.listhealthalertrules)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHealthAlertRulePageResource.self)
+  }
+
+  public func createahealthalertrule(
+    _ body: OpenAICreateHealthAlertRuleBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRuleResource {
+    let call = self.service.call(.createahealthalertrule)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIHealthAlertRuleResource.self)
+  }
+
+  public func retrieveahealthalertrule(
+    alertRuleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRuleResource {
+    let call = self.service.call(.retrieveahealthalertrule)
+      .path("alert_rule_id", alertRuleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHealthAlertRuleResource.self)
+  }
+
+  public func updateahealthalertrule(
+    _ body: OpenAIUpdateHealthAlertRuleBody,
+    alertRuleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRuleResource {
+    let call = self.service.call(.updateahealthalertrule)
+      .path("alert_rule_id", alertRuleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIHealthAlertRuleResource.self)
+  }
+
+  public func deleteahealthalertrule(
+    alertRuleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIDeletedHealthAlertRuleResource {
+    let call = self.service.call(.deleteahealthalertrule)
+      .path("alert_rule_id", alertRuleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIDeletedHealthAlertRuleResource.self)
+  }
+
+  public func retrieveahealthalert(
+    alertId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertResource {
+    let call = self.service.call(.retrieveahealthalert)
+      .path("alert_id", alertId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHealthAlertResource.self)
   }
 
   public func listInvites(
@@ -868,6 +1004,102 @@ extension OpenAIAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenAIProjectGroupDeletedResource.self)
+  }
+
+  public func listprojecthealthalertrules(
+    projectId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRulePageResource {
+    let call = self.service.call(.listprojecthealthalertrules)
+      .path("project_id", projectId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHealthAlertRulePageResource.self)
+  }
+
+  public func createaprojecthealthalertrule(
+    _ body: OpenAICreateHealthAlertRuleBody,
+    projectId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRuleResource {
+    let call = self.service.call(.createaprojecthealthalertrule)
+      .path("project_id", projectId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIHealthAlertRuleResource.self)
+  }
+
+  public func retrieveaprojecthealthalertrule(
+    projectId: String,
+    alertRuleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRuleResource {
+    let call = self.service.call(.retrieveaprojecthealthalertrule)
+      .path("project_id", projectId)
+      .path("alert_rule_id", alertRuleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHealthAlertRuleResource.self)
+  }
+
+  public func updateaprojecthealthalertrule(
+    _ body: OpenAIUpdateHealthAlertRuleBody,
+    projectId: String,
+    alertRuleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertRuleResource {
+    let call = self.service.call(.updateaprojecthealthalertrule)
+      .path("project_id", projectId)
+      .path("alert_rule_id", alertRuleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIHealthAlertRuleResource.self)
+  }
+
+  public func deleteaprojecthealthalertrule(
+    projectId: String,
+    alertRuleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIDeletedHealthAlertRuleResource {
+    let call = self.service.call(.deleteaprojecthealthalertrule)
+      .path("project_id", projectId)
+      .path("alert_rule_id", alertRuleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIDeletedHealthAlertRuleResource.self)
+  }
+
+  public func retrieveaprojecthealthalert(
+    projectId: String,
+    alertId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIHealthAlertResource {
+    let call = self.service.call(.retrieveaprojecthealthalert)
+      .path("project_id", projectId)
+      .path("alert_id", alertId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIHealthAlertResource.self)
   }
 
   public func retrieveProjectHostedToolPermissions(
@@ -1228,6 +1460,36 @@ extension OpenAIAdminCalls {
     return try await call.decoded(OpenAIProjectSpendLimitDeletedResource.self)
   }
 
+  public func getprojecttextwatermarkingsettings(
+    projectId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIProjectTextWatermarkingResource {
+    let call = self.service.call(.getprojecttextwatermarkingsettings)
+      .path("project_id", projectId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIProjectTextWatermarkingResource.self)
+  }
+
+  public func updateprojecttextwatermarkingsettings(
+    _ body: OpenAIUpdateProjectTextWatermarkingBody,
+    projectId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIProjectTextWatermarkingResource {
+    let call = self.service.call(.updateprojecttextwatermarkingsettings)
+      .path("project_id", projectId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIProjectTextWatermarkingResource.self)
+  }
+
   public func listProjectUsers(
     projectId: String,
     query: [URLQueryItem] = [],
@@ -1378,6 +1640,32 @@ extension OpenAIAdminCalls {
     return try await call.decoded(OpenAIRoleDeletedResource.self)
   }
 
+  public func retrieveorganizationservicetiersettings(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationServiceTierSettingsResource {
+    let call = self.service.call(.retrieveorganizationservicetiersettings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationServiceTierSettingsResource.self)
+  }
+
+  public func updateorganizationservicetiersettings(
+    _ body: OpenAIUpdateOrganizationServiceTierSettingsBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationServiceTierSettingsResource {
+    let call = self.service.call(.updateorganizationservicetiersettings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationServiceTierSettingsResource.self)
+  }
+
   public func listOrganizationSpendAlerts(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1484,6 +1772,32 @@ extension OpenAIAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenAIOrganizationSpendLimitDeletedResource.self)
+  }
+
+  public func getorganizationtextwatermarkingsettings(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationTextWatermarkingResource {
+    let call = self.service.call(.getorganizationtextwatermarkingsettings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationTextWatermarkingResource.self)
+  }
+
+  public func updateorganizationtextwatermarkingsettings(
+    _ body: OpenAIUpdateOrganizationTextWatermarkingBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationTextWatermarkingResource {
+    let call = self.service.call(.updateorganizationtextwatermarkingsettings)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationTextWatermarkingResource.self)
   }
 
   public func usageAudioSpeeches(

@@ -46,6 +46,9 @@ public struct MistralEmbeddingRequest: Codable, Sendable {
   public enum Input: Codable, Sendable {
     case string(String)
     case stringArray([String])
+    case embeddingInputArray([MistralEmbeddingInput])
+    case imageURLChunk(MistralImageURLChunk)
+    case audioChunk(MistralAudioChunk)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -53,7 +56,19 @@ public struct MistralEmbeddingRequest: Codable, Sendable {
         self = .string(value)
         return
       }
-      self = .stringArray(try container.decode([String].self))
+      if let value = try? container.decode([String].self) {
+        self = .stringArray(value)
+        return
+      }
+      if let value = try? container.decode([MistralEmbeddingInput].self) {
+        self = .embeddingInputArray(value)
+        return
+      }
+      if let value = try? container.decode(MistralImageURLChunk.self) {
+        self = .imageURLChunk(value)
+        return
+      }
+      self = .audioChunk(try container.decode(MistralAudioChunk.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -63,6 +78,12 @@ public struct MistralEmbeddingRequest: Codable, Sendable {
         try container.encode(value)
       case .stringArray(let value):
         try container.encode(value)
+      case .embeddingInputArray(let value):
+        try container.encode(value)
+      case .imageURLChunk(let value):
+        try container.encode(value)
+      case .audioChunk(let value):
+        try container.encode(value)
       }
     }
   }
@@ -71,11 +92,5 @@ public struct MistralEmbeddingRequest: Codable, Sendable {
 extension MistralEmbeddingRequest.Input: ExpressibleByStringLiteral {
   public init(stringLiteral value: String) {
     self = .string(value)
-  }
-}
-
-extension MistralEmbeddingRequest.Input: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: String...) {
-    self = .stringArray(elements)
   }
 }

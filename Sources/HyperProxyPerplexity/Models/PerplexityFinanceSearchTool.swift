@@ -11,15 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityFinanceSearchTool: Codable, Sendable {
+  public var allowedCallers: PerplexityAllowedToolCallers?
   public var kind: PerplexityFinanceSearchTool.Kind
 
   public init(
-    kind: PerplexityFinanceSearchTool.Kind
+    kind: PerplexityFinanceSearchTool.Kind,
+    allowedCallers: PerplexityAllowedToolCallers? = nil
   ) {
+    self.allowedCallers = allowedCallers
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowedCallers = "allowed_callers"
     case kind = "type"
   }
 

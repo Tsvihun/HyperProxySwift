@@ -15,12 +15,12 @@ public struct OpenAIBetaTextResponseFormatJsonSchema: Codable, Sendable {
   public var name: String
   public var schema: OpenAIBetaResponseFormatJsonSchemaSchema
   public var strict: Bool?
-  public var kind: OpenAIBetaTextResponseFormatJsonSchema.Kind
+  public var kind: OpenAIJsonSchemaKind
 
   public init(
     name: String,
     schema: OpenAIBetaResponseFormatJsonSchemaSchema,
-    kind: OpenAIBetaTextResponseFormatJsonSchema.Kind,
+    kind: OpenAIJsonSchemaKind = .jsonSchema,
     description: String? = nil,
     strict: Bool? = nil
   ) {
@@ -37,9 +37,5 @@ public struct OpenAIBetaTextResponseFormatJsonSchema: Codable, Sendable {
     case schema
     case strict
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case jsonSchema = "json_schema"
   }
 }

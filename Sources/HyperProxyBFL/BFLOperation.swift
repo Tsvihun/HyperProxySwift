@@ -33,6 +33,10 @@ public enum BFLOperation: String, HyperProxyCatalogOperation {
   case flux3ImageV1Flux3ImagePost = "flux.3.image.v1.flux.3.image.post"
   /// `POST v1/flux-3-image-klein`
   case flux3ImageKleinV1Flux3ImageKleinPost = "flux.3.image.klein.v1.flux.3.image.klein.post"
+  /// `POST v1/flux-3.1-image`
+  case flux31ImageV1Flux31ImagePost = "flux31.image.v1.flux.3.1.image.post"
+  /// `POST v1/flux-3.1-video`
+  case flux31VideoV1Flux31VideoPost = "flux.3.1.video.v1.flux.3.1.video.post"
   /// `POST v1/flux-dev`
   case imagesFlux1Dev = "images.flux1Dev"
   /// `POST v1/flux-kontext-max`

@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenRouterReasoningDetailEncrypted: Codable, Sendable {
   public var data: String
-  public var format: OpenRouterReasoningFormat?
+  public var format: String?
   public var id: String?
   public var index: Int?
   public var kind: OpenRouterReasoningDetailEncrypted.Kind
@@ -20,7 +20,7 @@ public struct OpenRouterReasoningDetailEncrypted: Codable, Sendable {
   public init(
     data: String,
     kind: OpenRouterReasoningDetailEncrypted.Kind,
-    format: OpenRouterReasoningFormat? = nil,
+    format: String? = nil,
     id: String? = nil,
     index: Int? = nil
   ) {

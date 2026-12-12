@@ -13,7 +13,6 @@ import HyperProxyCore
 public struct OpenRouterOutputReasoningItem: Codable, Sendable {
   public var content: [OpenRouterReasoningTextContent]?
   public var encryptedContent: String?
-  public var format: OpenRouterReasoningFormat?
   public var id: String
   public var signature: String?
   public var status: OpenRouterOutputItemReasoningStatus?
@@ -26,13 +25,11 @@ public struct OpenRouterOutputReasoningItem: Codable, Sendable {
     kind: OpenRouterOutputItemReasoningKind,
     content: [OpenRouterReasoningTextContent]? = nil,
     encryptedContent: String? = nil,
-    format: OpenRouterReasoningFormat? = nil,
     signature: String? = nil,
     status: OpenRouterOutputItemReasoningStatus? = nil
   ) {
     self.content = content
     self.encryptedContent = encryptedContent
-    self.format = format
     self.id = id
     self.signature = signature
     self.status = status
@@ -43,7 +40,6 @@ public struct OpenRouterOutputReasoningItem: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case content
     case encryptedContent = "encrypted_content"
-    case format
     case id
     case signature
     case status
@@ -51,24 +47,20 @@ public struct OpenRouterOutputReasoningItem: Codable, Sendable {
     case kind = "type"
   }
 
-  public struct WithContentAndFormatAndSignature: Codable, Sendable {
+  public struct WithContentAndSignature: Codable, Sendable {
     public var content: [OpenRouterReasoningTextContent]?
-    public var format: OpenRouterReasoningFormat?
     public var signature: String?
 
     public init(
       content: [OpenRouterReasoningTextContent]? = nil,
-      format: OpenRouterReasoningFormat? = nil,
       signature: String? = nil
     ) {
       self.content = content
-      self.format = format
       self.signature = signature
     }
 
     enum CodingKeys: String, CodingKey {
       case content
-      case format
       case signature
     }
   }

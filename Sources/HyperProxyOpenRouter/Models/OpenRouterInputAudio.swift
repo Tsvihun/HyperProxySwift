@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterInputAudio: Codable, Sendable {
-  public var inputAudio: OpenRouterInputAudio.InputAudio
+  public var audioUrl: String?
+  public var inputAudio: OpenRouterInputAudio.InputAudio?
   public var kind: OpenRouterInputAudio.Kind
 
   public init(
-    inputAudio: OpenRouterInputAudio.InputAudio,
-    kind: OpenRouterInputAudio.Kind
+    kind: OpenRouterInputAudio.Kind,
+    audioUrl: String? = nil,
+    inputAudio: OpenRouterInputAudio.InputAudio? = nil
   ) {
+    self.audioUrl = audioUrl
     self.inputAudio = inputAudio
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case audioUrl = "audio_url"
     case inputAudio = "input_audio"
     case kind = "type"
   }

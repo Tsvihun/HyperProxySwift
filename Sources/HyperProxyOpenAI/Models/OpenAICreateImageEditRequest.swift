@@ -20,6 +20,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
   public var markup: OpenAIMarkup?
   public var mask: String?
   public var model: OpenAICreateImageEditRequest.Model
+  public var moderation: OpenAIImageModeration?
   public var n: Int?
   public var outputCompression: Int?
   public var outputFormat: OpenAIImagesApiOutputFormat?
@@ -44,6 +45,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
     inputFidelity: OpenAIInputFidelity? = nil,
     markup: OpenAIMarkup? = nil,
     mask: String? = nil,
+    moderation: OpenAIImageModeration? = nil,
     n: Int? = nil,
     outputCompression: Int? = nil,
     outputFormat: OpenAIImagesApiOutputFormat? = nil,
@@ -65,6 +67,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
     self.markup = markup
     self.mask = mask
     self.model = model
+    self.moderation = moderation
     self.n = n
     self.outputCompression = outputCompression
     self.outputFormat = outputFormat
@@ -89,6 +92,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
     case markup
     case mask
     case model
+    case moderation
     case n
     case outputCompression = "output_compression"
     case outputFormat = "output_format"

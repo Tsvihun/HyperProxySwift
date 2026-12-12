@@ -15,6 +15,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
   public var actorType: AnthropicBetaAnalyticsActorType?
   public var agentId: String?
   public var apiKeyId: String?
+  public var claudeProjectId: String?
   public var claudeTagCategory: AnthropicBetaAnalyticsClaudeTagCategory?
   public var claudeTagUserId: String?
   public var contextWindow: AnthropicBetaAnalyticsContextWindow?
@@ -30,6 +31,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
   public var sessionId: String?
   public var slackChannelId: String?
   public var speed: AnthropicBetaAnalyticsSpeed?
+  public var tags: [String: [String: String?]]?
   public var tokenType: AnthropicBetaAnalyticsTokenType?
   public var userProfileId: String?
   public var workspaceId: String?
@@ -39,6 +41,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     actorType: AnthropicBetaAnalyticsActorType? = nil,
     agentId: String? = nil,
     apiKeyId: String? = nil,
+    claudeProjectId: String? = nil,
     claudeTagCategory: AnthropicBetaAnalyticsClaudeTagCategory? = nil,
     claudeTagUserId: String? = nil,
     contextWindow: AnthropicBetaAnalyticsContextWindow? = nil,
@@ -54,6 +57,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     sessionId: String? = nil,
     slackChannelId: String? = nil,
     speed: AnthropicBetaAnalyticsSpeed? = nil,
+    tags: [String: [String: String?]]? = nil,
     tokenType: AnthropicBetaAnalyticsTokenType? = nil,
     userProfileId: String? = nil,
     workspaceId: String? = nil
@@ -62,6 +66,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     self.actorType = actorType
     self.agentId = agentId
     self.apiKeyId = apiKeyId
+    self.claudeProjectId = claudeProjectId
     self.claudeTagCategory = claudeTagCategory
     self.claudeTagUserId = claudeTagUserId
     self.contextWindow = contextWindow
@@ -77,6 +82,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     self.sessionId = sessionId
     self.slackChannelId = slackChannelId
     self.speed = speed
+    self.tags = tags
     self.tokenType = tokenType
     self.userProfileId = userProfileId
     self.workspaceId = workspaceId
@@ -87,6 +93,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     case actorType = "actor_type"
     case agentId = "agent_id"
     case apiKeyId = "api_key_id"
+    case claudeProjectId = "claude_project_id"
     case claudeTagCategory = "claude_tag_category"
     case claudeTagUserId = "claude_tag_user_id"
     case contextWindow = "context_window"
@@ -102,6 +109,7 @@ public struct AnthropicBetaAnalyticsCostGroup: Codable, Sendable {
     case sessionId = "session_id"
     case slackChannelId = "slack_channel_id"
     case speed
+    case tags
     case tokenType = "token_type"
     case userProfileId = "user_profile_id"
     case workspaceId = "workspace_id"

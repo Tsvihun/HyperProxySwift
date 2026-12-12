@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAICodeInterpreterOutputImage: Codable, Sendable {
-  public var kind: OpenAICodeInterpreterOutputImage.Kind
+  public var kind: OpenAIImageKind
   public var url: String
 
   public init(
-    kind: OpenAICodeInterpreterOutputImage.Kind,
-    url: String
+    url: String,
+    kind: OpenAIImageKind = .image
   ) {
     self.kind = kind
     self.url = url
@@ -25,9 +25,5 @@ public struct OpenAICodeInterpreterOutputImage: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case kind = "type"
     case url
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case image = "image"
   }
 }

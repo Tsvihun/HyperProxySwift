@@ -14,12 +14,12 @@ public struct OpenAICompactionBody: Codable, Sendable {
   public var createdBy: String?
   public var encryptedContent: String
   public var id: String
-  public var kind: OpenAICompactionBody.Kind
+  public var kind: OpenAICompactionKind
 
   public init(
     encryptedContent: String,
     id: String,
-    kind: OpenAICompactionBody.Kind,
+    kind: OpenAICompactionKind = .compaction,
     createdBy: String? = nil
   ) {
     self.createdBy = createdBy
@@ -33,9 +33,5 @@ public struct OpenAICompactionBody: Codable, Sendable {
     case encryptedContent = "encrypted_content"
     case id
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case compaction = "compaction"
   }
 }

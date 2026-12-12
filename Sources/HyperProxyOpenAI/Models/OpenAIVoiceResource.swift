@@ -22,8 +22,8 @@ public struct OpenAIVoiceResource: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIVoiceResource.Object,
     kind: OpenAIVoiceResource.Kind,
+    object: OpenAIVoiceResource.Object = .audioVoice,
     prompt: String? = nil
   ) {
     self.createdAt = createdAt
@@ -43,12 +43,12 @@ public struct OpenAIVoiceResource: Codable, Sendable {
     case kind = "type"
   }
 
+  public enum Object: String, Codable, Hashable, Sendable {
+    case audioVoice = "audio.voice"
+  }
+
   public enum Kind: String, Codable, Hashable, Sendable {
     case audioSample = "audio_sample"
     case prompt = "prompt"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case audioVoice = "audio.voice"
   }
 }

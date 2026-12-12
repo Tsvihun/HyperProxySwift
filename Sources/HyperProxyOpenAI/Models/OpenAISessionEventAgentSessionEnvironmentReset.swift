@@ -25,7 +25,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentReset: Codable, Sendable 
     resetCount: Int64,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentReset.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentReset.Kind = .agentSessionEnvironmentReset,
     obfuscation: String? = nil
   ) {
     self.environmentId = environmentId

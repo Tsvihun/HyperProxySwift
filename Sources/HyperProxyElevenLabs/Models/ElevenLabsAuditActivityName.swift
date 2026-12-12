@@ -12,6 +12,8 @@ import HyperProxyCore
 
 public enum ElevenLabsAuditActivityName: String, Codable, Hashable, Sendable {
   case accountSecurityChange = "Account Security Change"
+  case agentsUserDeleted = "Agents User Deleted"
+  case agentsUserExported = "Agents User Exported"
   case agentsUserMemoryEntityDeleted = "Agents User Memory Entity Deleted"
   case agentsUserMemoryErased = "Agents User Memory Erased"
   case agentsUserMemoryExported = "Agents User Memory Exported"
@@ -43,6 +45,12 @@ public enum ElevenLabsAuditActivityName: String, Codable, Hashable, Sendable {
   case domainVerificationManagement = "Domain Verification Management"
   case domainVerificationRemoval = "Domain Verification Removal"
   case domainVerificationStatusUpdate = "Domain Verification Status Update"
+  case elevenAIAccountCreated = "ElevenAI Account Created"
+  case elevenAIMeetingAccessUpdated = "ElevenAI Meeting Access Updated"
+  case elevenAIMeetingAutoShared = "ElevenAI Meeting Auto Shared"
+  case elevenAIMeetingPublished = "ElevenAI Meeting Published"
+  case elevenAIMeetingShareLinkRotated = "ElevenAI Meeting Share Link Rotated"
+  case elevenAIMeetingUnpublished = "ElevenAI Meeting Unpublished"
   case encryptionKeyDeleted = "Encryption Key Deleted"
   case encryptionKeyPaused = "Encryption Key Paused"
   case encryptionKeyRegistered = "Encryption Key Registered"

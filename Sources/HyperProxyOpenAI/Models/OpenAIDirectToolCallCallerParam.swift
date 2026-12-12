@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIDirectToolCallCallerParam: Codable, Sendable {
-  public var kind: OpenAIDirectToolCallCallerParam.Kind
+  public var kind: OpenAIDirectKind
 
   public init(
-    kind: OpenAIDirectToolCallCallerParam.Kind
+    kind: OpenAIDirectKind = .direct
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case direct = "direct"
   }
 }

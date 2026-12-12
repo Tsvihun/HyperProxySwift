@@ -18,7 +18,7 @@ public struct OpenRouterChatResult: Codable, Sendable {
   public var model: String
   public var object: OpenRouterChatResult.Object
   public var openrouterMetadata: OpenRouterMetadata?
-  public var safeguardResults: [OpenRouterArmorSafeguardResult]?
+  public var safeguardResults: [OpenRouterChatResult.SafeguardResultsElement]?
   public var serviceTier: String?
   public var systemFingerprint: String
   public var usage: OpenRouterChatUsage?
@@ -32,7 +32,7 @@ public struct OpenRouterChatResult: Codable, Sendable {
     systemFingerprint: String,
     alignment: OpenRouterAlignment? = nil,
     openrouterMetadata: OpenRouterMetadata? = nil,
-    safeguardResults: [OpenRouterArmorSafeguardResult]? = nil,
+    safeguardResults: [OpenRouterChatResult.SafeguardResultsElement]? = nil,
     serviceTier: String? = nil,
     usage: OpenRouterChatUsage? = nil
   ) {
@@ -65,5 +65,29 @@ public struct OpenRouterChatResult: Codable, Sendable {
 
   public enum Object: String, Codable, Hashable, Sendable {
     case chatCompletion = "chat.completion"
+  }
+
+  public enum SafeguardResultsElement: Codable, Sendable {
+    case anthropicSafeguardResult(OpenRouterAnthropicSafeguardResult)
+    case armorSafeguardResult(OpenRouterArmorSafeguardResult)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(OpenRouterAnthropicSafeguardResult.self) {
+        self = .anthropicSafeguardResult(value)
+        return
+      }
+      self = .armorSafeguardResult(try container.decode(OpenRouterArmorSafeguardResult.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .anthropicSafeguardResult(let value):
+        try container.encode(value)
+      case .armorSafeguardResult(let value):
+        try container.encode(value)
+      }
+    }
   }
 }

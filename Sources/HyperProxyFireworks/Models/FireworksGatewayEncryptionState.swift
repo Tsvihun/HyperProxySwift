@@ -14,4 +14,5 @@ public enum FireworksGatewayEncryptionState: String, Codable, Hashable, Sendable
   case encryptionStateUnspecified = "ENCRYPTION_STATE_UNSPECIFIED"
   case encryptionStatePlaintext = "ENCRYPTION_STATE_PLAINTEXT"
   case encryptionStateCmek = "ENCRYPTION_STATE_CMEK"
+  case encryptionStateFireworksManaged = "ENCRYPTION_STATE_FIREWORKS_MANAGED"
 }

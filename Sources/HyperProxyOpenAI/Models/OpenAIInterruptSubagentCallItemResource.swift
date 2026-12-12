@@ -24,7 +24,7 @@ public struct OpenAIInterruptSubagentCallItemResource: Codable, Sendable {
     senderAgentId: String,
     status: OpenAIFunctionCallStatusResource,
     turnId: String,
-    kind: OpenAIInterruptSubagentCallItemResource.Kind
+    kind: OpenAIInterruptSubagentCallItemResource.Kind = .interruptSubagentCall
   ) {
     self.id = id
     self.recipientAgentId = recipientAgentId

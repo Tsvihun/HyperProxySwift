@@ -14,12 +14,12 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsFileSearchObject: Codable, S
   public var fileSearch: HyperProxyJSONValue
   public var id: String?
   public var index: Int
-  public var kind: OpenAIRunStepDeltaStepDetailsToolCallsFileSearchObject.Kind
+  public var kind: OpenAIFileSearchKind
 
   public init(
     fileSearch: HyperProxyJSONValue,
     index: Int,
-    kind: OpenAIRunStepDeltaStepDetailsToolCallsFileSearchObject.Kind,
+    kind: OpenAIFileSearchKind = .fileSearch,
     id: String? = nil
   ) {
     self.fileSearch = fileSearch
@@ -33,11 +33,5 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsFileSearchObject: Codable, S
     case id
     case index
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case fileSearch = "file_search"
   }
 }

@@ -12,8 +12,10 @@ import HyperProxyCore
 
 public struct MistralGoalResultItem: Codable, Sendable {
   public var actual: Double
+  public var coverage: Double?
   public var direction: MistralGoalResultItem.Direction?
   public var metric: String
+  public var minCoverage: Double?
   public var operatorValue: String
   public var passed: Bool
   public var target: Double?
@@ -25,14 +27,18 @@ public struct MistralGoalResultItem: Codable, Sendable {
     metric: String,
     operatorValue: String,
     passed: Bool,
+    coverage: Double? = nil,
     direction: MistralGoalResultItem.Direction? = nil,
+    minCoverage: Double? = nil,
     target: Double? = nil,
     targetMax: Double? = nil,
     targetMin: Double? = nil
   ) {
     self.actual = actual
+    self.coverage = coverage
     self.direction = direction
     self.metric = metric
+    self.minCoverage = minCoverage
     self.operatorValue = operatorValue
     self.passed = passed
     self.target = target
@@ -42,8 +48,10 @@ public struct MistralGoalResultItem: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case actual
+    case coverage
     case direction
     case metric
+    case minCoverage = "min_coverage"
     case operatorValue = "operator"
     case passed
     case target

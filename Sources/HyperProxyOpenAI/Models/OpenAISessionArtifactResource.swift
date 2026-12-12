@@ -24,11 +24,11 @@ public struct OpenAISessionArtifactResource: Codable, Sendable {
     createdAt: Int64,
     environmentId: String,
     id: String,
-    object: OpenAISessionArtifactResource.Object,
     path: String,
     sessionId: String,
     sizeBytes: Int64,
-    turnId: String
+    turnId: String,
+    object: OpenAISessionArtifactResource.Object = .agentSessionArtifact
   ) {
     self.createdAt = createdAt
     self.environmentId = environmentId

@@ -14,12 +14,12 @@ public struct OpenAISessionEventAgentSessionCreated: Codable, Sendable {
   public var eventId: String
   public var obfuscation: String?
   public var session: OpenAISessionResource
-  public var kind: OpenAISessionEventAgentSessionCreated.Kind
+  public var kind: OpenAIAgentSessionCreatedKind
 
   public init(
     eventId: String,
     session: OpenAISessionResource,
-    kind: OpenAISessionEventAgentSessionCreated.Kind,
+    kind: OpenAIAgentSessionCreatedKind = .agentSessionCreated,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId
@@ -33,9 +33,5 @@ public struct OpenAISessionEventAgentSessionCreated: Codable, Sendable {
     case obfuscation
     case session
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case agentSessionCreated = "agent.session.created"
   }
 }

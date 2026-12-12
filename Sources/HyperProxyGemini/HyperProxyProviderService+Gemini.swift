@@ -267,10 +267,6 @@ extension HyperProxyProviderService where Operation == GeminiOperation {
   public var generativelanguageModelsBatchEmbedText: HyperProxyProviderCall<GeminiOperation> {
     self.call(.generativelanguageModelsBatchEmbedText)
   }
-  /// `POST v1beta/models/{modelsId}:countMessageTokens`
-  public var generativelanguageModelsCountMessageTokens: HyperProxyProviderCall<GeminiOperation> {
-    self.call(.generativelanguageModelsCountMessageTokens)
-  }
   /// `POST v1beta/models/{modelsId}:countTextTokens`
   public var generativelanguageModelsCountTextTokens: HyperProxyProviderCall<GeminiOperation> {
     self.call(.generativelanguageModelsCountTextTokens)
@@ -282,10 +278,6 @@ extension HyperProxyProviderService where Operation == GeminiOperation {
   /// `POST v1beta/models/{modelsId}:generateAnswer`
   public var generativelanguageModelsGenerateAnswer: HyperProxyProviderCall<GeminiOperation> {
     self.call(.generativelanguageModelsGenerateAnswer)
-  }
-  /// `POST v1beta/models/{modelsId}:generateMessage`
-  public var generativelanguageModelsGenerateMessage: HyperProxyProviderCall<GeminiOperation> {
-    self.call(.generativelanguageModelsGenerateMessage)
   }
   /// `POST v1beta/models/{modelsId}:generateText`
   public var generativelanguageModelsGenerateText: HyperProxyProviderCall<GeminiOperation> {

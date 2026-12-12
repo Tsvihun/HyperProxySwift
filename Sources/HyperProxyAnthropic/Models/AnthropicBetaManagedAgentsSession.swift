@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct AnthropicBetaManagedAgentsSession: Codable, Sendable {
   public var agent: AnthropicBetaManagedAgentsSessionAgent
   public var archivedAt: String?
+  public var asyncTools: AnthropicBetaManagedAgentsSessionAsyncTools
   public var budget: AnthropicBetaManagedAgentsBudgetLimit?
   public var createdAt: String
   public var deploymentId: String?
@@ -31,6 +32,7 @@ public struct AnthropicBetaManagedAgentsSession: Codable, Sendable {
 
   public init(
     agent: AnthropicBetaManagedAgentsSessionAgent,
+    asyncTools: AnthropicBetaManagedAgentsSessionAsyncTools,
     createdAt: String,
     environmentId: String,
     id: String,
@@ -50,6 +52,7 @@ public struct AnthropicBetaManagedAgentsSession: Codable, Sendable {
   ) {
     self.agent = agent
     self.archivedAt = archivedAt
+    self.asyncTools = asyncTools
     self.budget = budget
     self.createdAt = createdAt
     self.deploymentId = deploymentId
@@ -70,6 +73,7 @@ public struct AnthropicBetaManagedAgentsSession: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case agent
     case archivedAt = "archived_at"
+    case asyncTools = "async_tools"
     case budget
     case createdAt = "created_at"
     case deploymentId = "deployment_id"

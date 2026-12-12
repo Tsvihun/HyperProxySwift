@@ -14,13 +14,13 @@ public struct OpenAIToolSearchOutputNamespaceToolParam: Codable, Sendable {
   public var description: String
   public var name: String
   public var tools: [OpenAIToolSearchOutputNamespaceToolParam.ToolsElement]
-  public var kind: OpenAIToolSearchOutputNamespaceToolParam.Kind
+  public var kind: OpenAINamespaceKind
 
   public init(
     description: String,
     name: String,
     tools: [OpenAIToolSearchOutputNamespaceToolParam.ToolsElement],
-    kind: OpenAIToolSearchOutputNamespaceToolParam.Kind
+    kind: OpenAINamespaceKind = .namespace
   ) {
     self.description = description
     self.name = name
@@ -33,10 +33,6 @@ public struct OpenAIToolSearchOutputNamespaceToolParam: Codable, Sendable {
     case name
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case namespace = "namespace"
   }
 
   public enum ToolsElement: Codable, Sendable {

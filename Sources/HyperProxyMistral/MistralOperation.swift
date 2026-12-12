@@ -49,6 +49,22 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/admin/spend-limit`
   case usersApiAdminSpendLimitsUpdateSpendLimits =
     "users.api.admin.spend.limits.update.spend.limits"
+  /// `GET v1/admin/spending-limits`
+  case adminListSpendingLimits = "admin.list.spending.limits"
+  /// `POST v1/admin/spending-limits`
+  case adminCreateSpendingLimit = "admin.create.spending.limit"
+  /// `GET v1/admin/spending-limits/applied`
+  case adminGetAppliedSpendingLimits = "admin.get.applied.spending.limits"
+  /// `DELETE v1/admin/spending-limits/{limit_id}`
+  case adminDeleteSpendingLimit = "admin.delete.spending.limit"
+  /// `GET v1/admin/spending-limits/{limit_id}`
+  case adminGetSpendingLimit = "admin.get.spending.limit"
+  /// `PATCH v1/admin/spending-limits/{limit_id}`
+  case adminUpdateSpendingLimit = "admin.update.spending.limit"
+  /// `GET v1/admin/spending-limits/{limit_id}/api-keys`
+  case adminGetSpendingLimitApiKeys = "admin.get.spending.limit.api.keys"
+  /// `GET v1/admin/spending-limits/{limit_id}/users`
+  case adminGetSpendingLimitUsers = "admin.get.spending.limit.users"
   /// `GET v1/admin/usage`
   case usersApiAdminUsageGetUsage = "users.api.admin.usage.get.usage"
   /// `POST v1/admin/usage/query`
@@ -125,6 +141,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `DELETE v1/admin/workspaces/{workspace_uuid}/remove-users`
   case usersApiAdminWorkspacesRemoveUsersWorkspaces =
     "users.api.admin.workspaces.remove.users.workspaces"
+  /// `GET v1/admin/workspaces/{workspace_uuid}/users`
+  case usersApiAdminWorkspacesListWorkspaceUsers = "users.api.admin.workspaces.list.workspace.users"
   /// `PATCH v1/admin/workspaces/{workspace_uuid}/users`
   case usersApiAdminWorkspacesAddOrUpdateUsersWorkspaces =
     "users.api.admin.workspaces.add.or.update.users.workspaces"
@@ -246,6 +264,9 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/context/search-indexes/{index_name}/documents`
   case ingestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost =
     "ingest.documents.v1.context.search.indexes.index.name.documents.post"
+  /// `PATCH v1/context/search-indexes/{index_name}/documents/{document_id}`
+  case updateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch =
+    "update.document.v1.context.search.indexes.index.name.documents.document.id.patch"
   /// `POST v1/context/search-indexes/{index_name}/grep`
   case grepIndexV1ContextSearchIndexesIndexNameGrepPost =
     "grep.index.v1.context.search.indexes.index.name.grep.post"
@@ -367,9 +388,6 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/observability/datasets/{dataset_id}/imports/from-file`
   case postDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePost =
     "post.dataset.records.from.file.v1.observability.datasets.dataset.id.imports.from.file.post"
-  /// `POST v1/observability/datasets/{dataset_id}/imports/from-playground`
-  case postDatasetRecordsFromPlaygroundV1ObservabilityDatasetsDatasetIdImportsFromPlaygroundPost =
-    "post.dataset.records.from.playground.v1.observability.datasets.dataset.id.imports.from.playground.post"
   /// `POST v1/observability/datasets/{dataset_id}/imports/from-spans`
   case postDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPost =
     "post.dataset.records.from.spans.v1.observability.datasets.dataset.id.imports.from.spans.post"
@@ -379,6 +397,9 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/observability/datasets/{dataset_id}/records`
   case createDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPost =
     "create.dataset.record.v1.observability.datasets.dataset.id.records.post"
+  /// `POST v1/observability/datasets/{dataset_id}/records/bulk`
+  case createDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPost =
+    "create.dataset.records.v1.observability.datasets.dataset.id.records.bulk.post"
   /// `GET v1/observability/datasets/{dataset_id}/tasks`
   case getDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGet =
     "get.dataset.import.tasks.v1.observability.datasets.dataset.id.tasks.get"
@@ -510,16 +531,6 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/observability/traces/{trace_id}/spans/{span_id}`
   case getSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGet =
     "get.span.by.id.v1.observability.traces.trace.id.spans.span.id.get"
-  /// `GET v1/rag/deployments`
-  case getDeploymentSummariesV1RagDeploymentsGet = "get.deployment.summaries.v1.rag.deployments.get"
-  /// `PUT v1/rag/deployments`
-  case registerDeploymentV1RagDeploymentsPut = "register.deployment.v1.rag.deployments.put"
-  /// `DELETE v1/rag/deployments/{deployment_id}`
-  case unregisterDeploymentV1RagDeploymentsDeploymentIdDelete =
-    "unregister.deployment.v1.rag.deployments.deployment.id.delete"
-  /// `PUT v1/rag/deployments/{deployment_id}/metrics`
-  case updateIndexMetricsV1RagDeploymentsDeploymentIdMetricsPut =
-    "update.index.metrics.v1.rag.deployments.deployment.id.metrics.put"
   /// `GET v1/rag/ingestion_pipeline_configurations`
   case getConfigsV1RagIngestionPipelineConfigurationsGet =
     "get.configs.v1.rag.ingestion.pipeline.configurations.get"
@@ -621,6 +632,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `PATCH v1/audio/sessions/{session_id}`
   case updateSessionV1AudioSessionsSessionIdPatch =
     "update.session.v1.audio.sessions.session.id.patch"
+  /// `POST v1/audio/sessions/{session_id}/close`
+  case audioV1SessionsClose = "audio.v1.sessions.close"
   /// `POST v1/audio/speech`
   case audioSpeech = "audio.speech"
   /// `POST v1/audio/transcriptions`
@@ -709,6 +722,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/responses/input_tokens`
   case countInputTokensV1ResponsesInputTokensPost =
     "count.input.tokens.v1.responses.input.tokens.post"
+  /// `POST v1/watermarking/detect`
+  case detectionsV1WatermarkingDetectPost = "detections.v1.watermarking.detect.post"
   /// `GET v1/workflows`
   case getWorkflowsV1WorkflowsGet = "get.workflows.v1.workflows.get"
   /// `PUT v1/workflows/archive`
@@ -718,6 +733,9 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/workflows/deployments`
   case createDeploymentV1WorkflowsDeploymentsPost =
     "create.deployment.v1.workflows.deployments.post"
+  /// `POST v1/workflows/deployments/archives`
+  case createDeploymentArchiveV1WorkflowsDeploymentsArchivesPost =
+    "create.deployment.archive.v1.workflows.deployments.archives.post"
   /// `POST v1/workflows/deployments/{deployment_id}/unharden`
   case unhardenDeploymentV1WorkflowsDeploymentsDeploymentIdUnhardenPost =
     "unharden.deployment.v1.workflows.deployments.deployment.id.unharden.post"

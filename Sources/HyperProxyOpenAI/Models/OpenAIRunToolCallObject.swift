@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIRunToolCallObject: Codable, Sendable {
   public var function: OpenAIRunToolCallObject.Function
   public var id: String
-  public var kind: OpenAIRunToolCallObject.Kind
+  public var kind: OpenAIFunctionKind
 
   public init(
     function: OpenAIRunToolCallObject.Function,
     id: String,
-    kind: OpenAIRunToolCallObject.Kind
+    kind: OpenAIFunctionKind = .function
   ) {
     self.function = function
     self.id = id
@@ -47,9 +47,5 @@ public struct OpenAIRunToolCallObject: Codable, Sendable {
       case arguments
       case name
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case function = "function"
   }
 }

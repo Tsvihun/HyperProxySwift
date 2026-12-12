@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIMessageContentImageUrlObject: Codable, Sendable {
   public var imageUrl: OpenAIMessageContentImageUrlObject.ImageUrl
-  public var kind: OpenAIMessageContentImageUrlObject.Kind
+  public var kind: OpenAIImageUrlKind
 
   public init(
     imageUrl: OpenAIMessageContentImageUrlObject.ImageUrl,
-    kind: OpenAIMessageContentImageUrlObject.Kind
+    kind: OpenAIImageUrlKind = .imageUrl
   ) {
     self.imageUrl = imageUrl
     self.kind = kind
@@ -49,9 +49,5 @@ public struct OpenAIMessageContentImageUrlObject: Codable, Sendable {
       case low = "low"
       case high = "high"
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageUrl = "image_url"
   }
 }

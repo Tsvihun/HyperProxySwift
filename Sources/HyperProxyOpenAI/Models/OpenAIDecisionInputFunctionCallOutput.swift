@@ -15,12 +15,12 @@ public struct OpenAIDecisionInputFunctionCallOutput: Codable, Sendable {
   public var id: String?
   public var output: OpenAIDecisionInputToolOutputContent
   public var status: OpenAIFunctionCallStatusParam?
-  public var kind: OpenAIDecisionInputFunctionCallOutput.Kind
+  public var kind: OpenAIFunctionCallOutputKind
 
   public init(
     callId: String,
     output: OpenAIDecisionInputToolOutputContent,
-    kind: OpenAIDecisionInputFunctionCallOutput.Kind,
+    kind: OpenAIFunctionCallOutputKind = .functionCallOutput,
     id: String? = nil,
     status: OpenAIFunctionCallStatusParam? = nil
   ) {
@@ -37,9 +37,5 @@ public struct OpenAIDecisionInputFunctionCallOutput: Codable, Sendable {
     case output
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case functionCallOutput = "function_call_output"
   }
 }

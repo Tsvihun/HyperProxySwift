@@ -15,6 +15,7 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
   public var acceleratorType: FireworksGatewayAcceleratorType?
   public var baseModel: String
   public var createTime: String?
+  public var createdBy: String?
   public var description: String?
   public var disableDeploymentSizeValidation: Bool?
   public var disableSpeculativeDecoding: Bool?
@@ -31,6 +32,7 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
   public var parameterCount: String?
   public var precision: FireworksDeploymentPrecision?
   public var presetType: FireworksDeploymentShapePresetType?
+  public var supportsAutoscaling: Bool?
   public var updateTime: String?
 
   public init(
@@ -38,6 +40,7 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
     acceleratorCount: Int? = nil,
     acceleratorType: FireworksGatewayAcceleratorType? = nil,
     createTime: String? = nil,
+    createdBy: String? = nil,
     description: String? = nil,
     disableDeploymentSizeValidation: Bool? = nil,
     disableSpeculativeDecoding: Bool? = nil,
@@ -54,12 +57,14 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
     parameterCount: String? = nil,
     precision: FireworksDeploymentPrecision? = nil,
     presetType: FireworksDeploymentShapePresetType? = nil,
+    supportsAutoscaling: Bool? = nil,
     updateTime: String? = nil
   ) {
     self.acceleratorCount = acceleratorCount
     self.acceleratorType = acceleratorType
     self.baseModel = baseModel
     self.createTime = createTime
+    self.createdBy = createdBy
     self.description = description
     self.disableDeploymentSizeValidation = disableDeploymentSizeValidation
     self.disableSpeculativeDecoding = disableSpeculativeDecoding
@@ -76,6 +81,7 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
     self.parameterCount = parameterCount
     self.precision = precision
     self.presetType = presetType
+    self.supportsAutoscaling = supportsAutoscaling
     self.updateTime = updateTime
   }
 
@@ -84,6 +90,7 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
     case acceleratorType
     case baseModel
     case createTime
+    case createdBy
     case description
     case disableDeploymentSizeValidation
     case disableSpeculativeDecoding
@@ -100,6 +107,7 @@ public struct FireworksGatewayDeploymentShape: Codable, Sendable {
     case parameterCount
     case precision
     case presetType
+    case supportsAutoscaling
     case updateTime
   }
 }

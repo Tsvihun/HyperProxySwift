@@ -14,6 +14,7 @@ public struct OpenAIImageEditCompletedEvent: Codable, Sendable {
   public var b64Json: String
   public var background: OpenAIImageEditCompletedEvent.Background
   public var createdAt: Int
+  public var model: String?
   public var outputFormat: OpenAIImageEditCompletedEvent.OutputFormat
   public var quality: OpenAIImageEditCompletedEvent.Quality
   public var safetyIdentifier: String?
@@ -30,11 +31,13 @@ public struct OpenAIImageEditCompletedEvent: Codable, Sendable {
     size: OpenAIImageEditCompletedEvent.Size,
     usage: OpenAIImagesUsage,
     kind: OpenAIImageEditCompletedEvent.Kind = .imageEditCompleted,
+    model: String? = nil,
     safetyIdentifier: String? = nil
   ) {
     self.b64Json = b64Json
     self.background = background
     self.createdAt = createdAt
+    self.model = model
     self.outputFormat = outputFormat
     self.quality = quality
     self.safetyIdentifier = safetyIdentifier
@@ -47,6 +50,7 @@ public struct OpenAIImageEditCompletedEvent: Codable, Sendable {
     case b64Json = "b64_json"
     case background
     case createdAt = "created_at"
+    case model
     case outputFormat = "output_format"
     case quality
     case safetyIdentifier = "safety_identifier"

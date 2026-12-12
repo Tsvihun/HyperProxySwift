@@ -62,6 +62,7 @@ public struct DeepLGetLanguageResourcesResponseItem: Codable, Sendable {
       case translatedSpeech = "translated_speech"
       case spokenTerms = "spoken_terms"
       case translationMemory = "translation_memory"
+      case exampleDocuments = "example_documents"
     }
   }
 
@@ -73,5 +74,6 @@ public struct DeepLGetLanguageResourcesResponseItem: Codable, Sendable {
     case write = "write"
     case styleRules = "style_rules"
     case translationMemory = "translation_memory"
+    case exampleDocuments = "example_documents"
   }
 }

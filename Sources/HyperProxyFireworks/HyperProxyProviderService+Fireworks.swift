@@ -101,17 +101,13 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayGetBatchInferenceJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetBatchInferenceJob)
   }
-  /// `GET v1/accounts/{account_id}/billingSettings`
-  public var gatewayGetBillingSettings: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetBillingSettings)
+  /// `GET v1/accounts/{account_id}/billableCheckpoints`
+  public var gatewayListBillableCheckpoints: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListBillableCheckpoints)
   }
-  /// `PATCH v1/accounts/{account_id}/billingSettings`
-  public var gatewayUpdateBillingSettings: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayUpdateBillingSettings)
-  }
-  /// `GET v1/accounts/{account_id}/billingUsage`
-  public var gatewayGetAccountUsage: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetAccountUsage)
+  /// `GET v1/accounts/{account_id}/checkpointStorageSummary`
+  public var gatewayGetCheckpointStorageSummary: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetCheckpointStorageSummary)
   }
   /// `POST v1/accounts/{account_id}/checkpoints/{checkpoint_id}:promote`
   public var gatewayPromoteCheckpoint: HyperProxyProviderCall<FireworksOperation> {
@@ -172,6 +168,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `POST v1/accounts/{account_id}/datasets/{dataset_id}:getUploadEndpoint`
   public var gatewayGetDatasetUploadEndpoint: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetDatasetUploadEndpoint)
+  }
+  /// `POST v1/accounts/{account_id}/datasets/{dataset_id}:renderPreview`
+  public var gatewayRenderDatasetPreview: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayRenderDatasetPreview)
   }
   /// `POST v1/accounts/{account_id}/datasets/{dataset_id}:splitDataset`
   public var gatewaySplitDataset: HyperProxyProviderCall<FireworksOperation> {
@@ -261,6 +261,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayUpdateDeployment: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayUpdateDeployment)
   }
+  /// `GET v1/accounts/{account_id}/deployments/{deployment_id}/events`
+  public var gatewayListDeploymentEvents: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListDeploymentEvents)
+  }
   /// `DELETE v1/accounts/{account_id}/deployments/{deployment_id}/ledger`
   public var gatewayResetLedger: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayResetLedger)
@@ -273,9 +277,25 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayListDeploymentShards: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListDeploymentShards)
   }
+  /// `GET v1/accounts/{account_id}/deployments/{deployment_id}/shards/{shard_id}/replicaGroups`
+  public var gatewayListReplicaGroups: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListReplicaGroups)
+  }
+  /// `GET v1/accounts/{account_id}/deployments/{deployment_id}/shards/{shard_id}/replicaGroups/{replica_group_id}`
+  public var gatewayGetReplicaGroup: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetReplicaGroup)
+  }
+  /// `PATCH v1/accounts/{account_id}/deployments/{deployment_id}/shards/{shard_id}/replicaGroups/{replica_group_id}`
+  public var gatewayUpdateReplicaGroup: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayUpdateReplicaGroup)
+  }
   /// `GET v1/accounts/{account_id}/deployments/{deployment_id}/terminationMessage`
   public var gatewayGetTerminationMessage: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetTerminationMessage)
+  }
+  /// `POST v1/accounts/{account_id}/deployments/{deployment_id}:deleteTags`
+  public var gatewayDeleteDeploymentTags: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteDeploymentTags)
   }
   /// `GET v1/accounts/{account_id}/deployments/{deployment_id}:metrics`
   public var gatewayGetDeploymentMetrics: HyperProxyProviderCall<FireworksOperation> {
@@ -285,9 +305,17 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayScaleDeployment: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayScaleDeployment)
   }
+  /// `POST v1/accounts/{account_id}/deployments/{deployment_id}:setTags`
+  public var gatewaySetDeploymentTags: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewaySetDeploymentTags)
+  }
   /// `POST v1/accounts/{account_id}/deployments/{deployment_id}:undelete`
   public var gatewayUndeleteDeployment: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayUndeleteDeployment)
+  }
+  /// `POST v1/accounts/{account_id}/deployments:checkPTUCapacity`
+  public var gatewayCheckPtuDeploymentCapacity: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCheckPtuDeploymentCapacity)
   }
   /// `GET v1/accounts/{account_id}/developerPasses`
   public var gatewayListDeveloperPasses: HyperProxyProviderCall<FireworksOperation> {
@@ -305,6 +333,26 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayUpdateDeveloperPass: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayUpdateDeveloperPass)
   }
+  /// `GET v1/accounts/{account_id}/directorySyncConfiguration`
+  public var gatewayGetDirectorySyncConfiguration: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetDirectorySyncConfiguration)
+  }
+  /// `PATCH v1/accounts/{account_id}/directorySyncConfiguration`
+  public var gatewayUpdateDirectorySyncConfiguration: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayUpdateDirectorySyncConfiguration)
+  }
+  /// `POST v1/accounts/{account_id}/directorySyncConfiguration:beginSetup`
+  public var gatewayBeginDirectorySyncSetup: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayBeginDirectorySyncSetup)
+  }
+  /// `POST v1/accounts/{account_id}/directorySyncConfiguration:cancelSetup`
+  public var gatewayCancelDirectorySyncSetup: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCancelDirectorySyncSetup)
+  }
+  /// `POST v1/accounts/{account_id}/directorySyncConfiguration:resendInvitation`
+  public var gatewayResendDirectorySyncInvitation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayResendDirectorySyncInvitation)
+  }
   /// `GET v1/accounts/{account_id}/dpoJobs`
   public var gatewayListDpoJobs: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListDpoJobs)
@@ -321,6 +369,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayGetDpoJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetDpoJob)
   }
+  /// `GET v1/accounts/{account_id}/dpoJobs/{dpo_job_id}/checkpoints`
+  public var gatewayListTrainingJobCheckpoints2: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListTrainingJobCheckpoints2)
+  }
+  /// `POST v1/accounts/{account_id}/dpoJobs/{dpo_job_id}/checkpoints/{checkpoint_id}:promote`
+  public var gatewayPromoteTrainingJobCheckpoint2: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayPromoteTrainingJobCheckpoint2)
+  }
   /// `POST v1/accounts/{account_id}/dpoJobs/{dpo_job_id}:cancel`
   public var gatewayCancelDpoJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayCancelDpoJob)
@@ -332,6 +388,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `POST v1/accounts/{account_id}/dpoJobs/{dpo_job_id}:resume`
   public var gatewayResumeDpoJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayResumeDpoJob)
+  }
+  /// `POST v1/accounts/{account_id}/dpoJobs:estimateCost`
+  public var gatewayEstimateDpoJobCost: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayEstimateDpoJobCost)
   }
   /// `GET v1/accounts/{account_id}/evaluationJobs`
   public var gatewayListEvaluationJobs: HyperProxyProviderCall<FireworksOperation> {
@@ -474,6 +534,30 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var fineTuningJobsCancel: HyperProxyProviderCall<FireworksOperation> {
     self.call(.fineTuningJobsCancel)
   }
+  /// `GET v1/accounts/{account_id}/groupUsageLimitTiers`
+  public var gatewayListGroupUsageLimitTiers: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListGroupUsageLimitTiers)
+  }
+  /// `POST v1/accounts/{account_id}/groupUsageLimitTiers`
+  public var gatewayCreateGroupUsageLimitTier: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCreateGroupUsageLimitTier)
+  }
+  /// `DELETE v1/accounts/{account_id}/groupUsageLimitTiers/{group_usage_limit_tier_id}`
+  public var gatewayDeleteGroupUsageLimitTier: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteGroupUsageLimitTier)
+  }
+  /// `GET v1/accounts/{account_id}/groupUsageLimitTiers/{group_usage_limit_tier_id}`
+  public var gatewayGetGroupUsageLimitTier: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetGroupUsageLimitTier)
+  }
+  /// `PATCH v1/accounts/{account_id}/groupUsageLimitTiers/{group_usage_limit_tier_id}`
+  public var gatewayUpdateGroupUsageLimitTier: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayUpdateGroupUsageLimitTier)
+  }
+  /// `GET v1/accounts/{account_id}/groupUsageLimits`
+  public var gatewayListGroupUsageLimits: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListGroupUsageLimits)
+  }
   /// `GET v1/accounts/{account_id}/identityProviders`
   public var gatewayListIdentityProviders: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListIdentityProviders)
@@ -493,6 +577,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `PATCH v1/accounts/{account_id}/identityProviders/{identity_provider_id}`
   public var gatewayUpdateIdentityProvider: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayUpdateIdentityProvider)
+  }
+  /// `GET v1/accounts/{account_id}/modelPrices`
+  public var gatewayListModelPrices: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListModelPrices)
   }
   /// `GET v1/accounts/{account_id}/models`
   public var modelsList: HyperProxyProviderCall<FireworksOperation> {
@@ -562,6 +650,42 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayGetPricingPlan: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetPricingPlan)
   }
+  /// `GET v1/accounts/{account_id}/providerKeyBindings`
+  public var gatewayListProviderKeyBindings: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListProviderKeyBindings)
+  }
+  /// `GET v1/accounts/{account_id}/providerKeyBindings/{provider_key_binding_id}`
+  public var gatewayGetProviderKeyBinding: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetProviderKeyBinding)
+  }
+  /// `POST v1/accounts/{account_id}/providerKeyBindings/{provider_key_binding_id}:bind`
+  public var gatewayBindProviderKey: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayBindProviderKey)
+  }
+  /// `POST v1/accounts/{account_id}/providerKeyBindings/{provider_key_binding_id}:unbind`
+  public var gatewayUnbindProviderKey: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayUnbindProviderKey)
+  }
+  /// `GET v1/accounts/{account_id}/providerKeys`
+  public var gatewayListProviderKeys: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListProviderKeys)
+  }
+  /// `DELETE v1/accounts/{account_id}/providerKeys/{provider_key_id}`
+  public var gatewayDeleteProviderKey: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteProviderKey)
+  }
+  /// `GET v1/accounts/{account_id}/providerKeys/{provider_key_id}`
+  public var gatewayGetProviderKey: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetProviderKey)
+  }
+  /// `POST v1/accounts/{account_id}/providerKeys:upload`
+  public var gatewayUploadProviderKey: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayUploadProviderKey)
+  }
+  /// `POST v1/accounts/{account_id}/providerKeys:verifyFoundry`
+  public var gatewayVerifyFoundryWorkloadIdentity: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayVerifyFoundryWorkloadIdentity)
+  }
   /// `GET v1/accounts/{account_id}/quotas`
   public var gatewayListQuotas: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListQuotas)
@@ -620,6 +744,63 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayGetReservation: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetReservation)
   }
+  /// `GET v1/accounts/{account_id}/reservedThroughputListPrices`
+  public var gatewayListReservedThroughputListPrices: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListReservedThroughputListPrices)
+  }
+  /// `GET v1/accounts/{account_id}/reservedThroughputMetrics`
+  public var gatewayListAccountReservedThroughputMetrics: HyperProxyProviderCall<FireworksOperation>
+  {
+    self.call(.gatewayListAccountReservedThroughputMetrics)
+  }
+  /// `GET v1/accounts/{account_id}/rewardGuidedFineTuningJobs`
+  public var gatewayListRewardGuidedFineTuningJobs: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListRewardGuidedFineTuningJobs)
+  }
+  /// `POST v1/accounts/{account_id}/rewardGuidedFineTuningJobs`
+  public var gatewayCreateRewardGuidedFineTuningJob: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCreateRewardGuidedFineTuningJob)
+  }
+  /// `GET v1/accounts/{account_id}/rewardGuidedFineTuningJobs/{reward_guided_fine_tuning_job_id}`
+  public var gatewayGetRewardGuidedFineTuningJob: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetRewardGuidedFineTuningJob)
+  }
+  /// `POST v1/accounts/{account_id}/rewardGuidedFineTuningJobs/{reward_guided_fine_tuning_job_id}:cancel`
+  public var gatewayCancelRewardGuidedFineTuningJob: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCancelRewardGuidedFineTuningJob)
+  }
+  /// `GET v1/accounts/{account_id}/rewardModelTrainingJobs`
+  public var gatewayListRewardModelTrainingJobs: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListRewardModelTrainingJobs)
+  }
+  /// `POST v1/accounts/{account_id}/rewardModelTrainingJobs`
+  public var gatewayCreateRewardModelTrainingJob: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCreateRewardModelTrainingJob)
+  }
+  /// `GET v1/accounts/{account_id}/rewardModelTrainingJobs/{reward_model_training_job_id}`
+  public var gatewayGetRewardModelTrainingJob: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetRewardModelTrainingJob)
+  }
+  /// `POST v1/accounts/{account_id}/rewardModelTrainingJobs/{reward_model_training_job_id}:cancel`
+  public var gatewayCancelRewardModelTrainingJob: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCancelRewardModelTrainingJob)
+  }
+  /// `GET v1/accounts/{account_id}/rewards`
+  public var gatewayListRewards: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListRewards)
+  }
+  /// `POST v1/accounts/{account_id}/rewards`
+  public var gatewayCreateReward: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCreateReward)
+  }
+  /// `DELETE v1/accounts/{account_id}/rewards/{reward_id}`
+  public var gatewayDeleteReward: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteReward)
+  }
+  /// `GET v1/accounts/{account_id}/rewards/{reward_id}`
+  public var gatewayGetReward: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetReward)
+  }
   /// `GET v1/accounts/{account_id}/rlorTrainerJobs`
   public var gatewayListRlorTrainerJobs: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListRlorTrainerJobs)
@@ -640,6 +821,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayListRlorTrainerJobCheckpoints: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListRlorTrainerJobCheckpoints)
   }
+  /// `DELETE v1/accounts/{account_id}/rlorTrainerJobs/{rlor_trainer_job_id}/checkpoints/{checkpoint_id}`
+  public var gatewayDeleteCheckpoint: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteCheckpoint)
+  }
   /// `POST v1/accounts/{account_id}/rlorTrainerJobs/{rlor_trainer_job_id}/checkpoints/{checkpoint_id}:sync`
   public var gatewaySyncRlorTrainerJobCheckpoint: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewaySyncRlorTrainerJobCheckpoint)
@@ -651,6 +836,15 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `POST v1/accounts/{account_id}/rlorTrainerJobs/{rlor_trainer_job_id}:cancel`
   public var gatewayCancelRlorTrainerJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayCancelRlorTrainerJob)
+  }
+  /// `GET v1/accounts/{account_id}/rlorTrainerJobs/{rlor_trainer_job_id}:getMetricsFileEndpoint`
+  public var gatewayGetRlorTrainerJobMetricsFileEndpoint: HyperProxyProviderCall<FireworksOperation>
+  {
+    self.call(.gatewayGetRlorTrainerJobMetricsFileEndpoint)
+  }
+  /// `POST v1/accounts/{account_id}/rlorTrainerJobs/{rlor_trainer_job_id}:logMetrics`
+  public var gatewayLogRlorTrainerJobMetrics: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayLogRlorTrainerJobMetrics)
   }
   /// `POST v1/accounts/{account_id}/rlorTrainerJobs/{rlor_trainer_job_id}:resume`
   public var gatewayResumeRlorTrainerJob: HyperProxyProviderCall<FireworksOperation> {
@@ -696,6 +890,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayUpdateSecret: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayUpdateSecret)
   }
+  /// `GET v1/accounts/{account_id}/serverlessMetrics`
+  public var gatewayListAccountServerlessMetrics: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListAccountServerlessMetrics)
+  }
   /// `GET v1/accounts/{account_id}/serverlessModels`
   public var gatewayListServerlessModels: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListServerlessModels)
@@ -724,6 +922,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayGetSupervisedFineTuningJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetSupervisedFineTuningJob)
   }
+  /// `GET v1/accounts/{account_id}/supervisedFineTuningJobs/{supervised_fine_tuning_job_id}/checkpoints`
+  public var gatewayListTrainingJobCheckpoints: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListTrainingJobCheckpoints)
+  }
+  /// `POST v1/accounts/{account_id}/supervisedFineTuningJobs/{supervised_fine_tuning_job_id}/checkpoints/{checkpoint_id}:promote`
+  public var gatewayPromoteTrainingJobCheckpoint: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayPromoteTrainingJobCheckpoint)
+  }
   /// `POST v1/accounts/{account_id}/supervisedFineTuningJobs/{supervised_fine_tuning_job_id}:cancel`
   public var gatewayCancelSupervisedFineTuningJob: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayCancelSupervisedFineTuningJob)
@@ -737,29 +943,55 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   {
     self.call(.gatewayEstimateSupervisedFineTuningJobCost)
   }
-  /// `GET v1/accounts/{account_id}/trails`
-  public var gatewayListTrails: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayListTrails)
+  /// `GET v1/accounts/{account_id}/thirdPartyModels`
+  public var gatewayListThirdPartyModels: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListThirdPartyModels)
   }
-  /// `POST v1/accounts/{account_id}/trails`
-  public var gatewayCreateTrail: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayCreateTrail)
+  /// `GET v1/accounts/{account_id}/thirdPartyModels/{third_party_model_id}`
+  public var gatewayGetThirdPartyModel: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetThirdPartyModel)
   }
-  /// `DELETE v1/accounts/{account_id}/trails/{trail_id}`
-  public var gatewayDeleteTrail: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayDeleteTrail)
+  /// `GET v1/accounts/{account_id}/throughputReservationContracts`
+  public var gatewayListThroughputReservationContracts: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListThroughputReservationContracts)
   }
-  /// `GET v1/accounts/{account_id}/trails/{trail_id}`
-  public var gatewayGetTrail: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetTrail)
+  /// `GET v1/accounts/{account_id}/throughputReservationRequests`
+  public var gatewayListThroughputReservationRequests: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListThroughputReservationRequests)
   }
-  /// `PATCH v1/accounts/{account_id}/trails/{trail_id}`
-  public var gatewayUpdateTrail: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayUpdateTrail)
+  /// `POST v1/accounts/{account_id}/throughputReservationRequests`
+  public var gatewayCreateThroughputReservationRequest: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCreateThroughputReservationRequest)
   }
-  /// `GET v1/accounts/{account_id}/trails/{trail_id}:getMetrics`
-  public var gatewayGetTrailMetrics: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetTrailMetrics)
+  /// `GET v1/accounts/{account_id}/throughputReservationRequests/{throughput_reservation_request_id}`
+  public var gatewayGetThroughputReservationRequest: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetThroughputReservationRequest)
+  }
+  /// `POST v1/accounts/{account_id}/throughputReservationRequests/{throughput_reservation_request_id}:cancel`
+  public var gatewayCancelThroughputReservationRequest: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCancelThroughputReservationRequest)
+  }
+  /// `GET v1/accounts/{account_id}/throughputReservations/{throughput_reservation_id}/loras`
+  public var gatewayListThroughputReservationLoras: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListThroughputReservationLoras)
+  }
+  /// `GET v1/accounts/{account_id}/throughputReservations/{throughput_reservation_id}/performanceMetrics`
+  public var gatewayListDedicatedThroughputReservationPerformanceMetrics:
+    HyperProxyProviderCall<FireworksOperation>
+  {
+    self.call(.gatewayListDedicatedThroughputReservationPerformanceMetrics)
+  }
+  /// `POST v1/accounts/{account_id}/throughputReservations/{throughput_reservation_id}:loadLora`
+  public var gatewayLoadThroughputReservationLora: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayLoadThroughputReservationLora)
+  }
+  /// `POST v1/accounts/{account_id}/throughputReservations/{throughput_reservation_id}:unloadLora`
+  public var gatewayUnloadThroughputReservationLora: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayUnloadThroughputReservationLora)
+  }
+  /// `GET v1/accounts/{account_id}/tokenUsage`
+  public var gatewayListAccountTokenUsage: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListAccountTokenUsage)
   }
   /// `GET v1/accounts/{account_id}/trainingRuns`
   public var gatewayListTrainingRuns: HyperProxyProviderCall<FireworksOperation> {
@@ -772,6 +1004,10 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `GET v1/accounts/{account_id}/trainingRuns/{training_run_id}`
   public var gatewayGetTrainingRun: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayGetTrainingRun)
+  }
+  /// `DELETE v1/accounts/{account_id}/trainingRuns/{training_run_id}/checkpoints/{checkpoint_id}`
+  public var gatewayDeleteCheckpoint2: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteCheckpoint2)
   }
   /// `POST v1/accounts/{account_id}/trainingRuns/{training_run_id}:abortMaterialization`
   public var gatewayAbortTrainingRunMaterialization: HyperProxyProviderCall<FireworksOperation> {
@@ -857,72 +1093,65 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   public var gatewayUpdateTrainingShapeVersion: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayUpdateTrainingShapeVersion)
   }
-  /// `POST v1/accounts/{account_id}/usageCosts:query`
-  public var gatewayQueryUsageCosts: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayQueryUsageCosts)
+  /// `GET v1/accounts/{account_id}/userInvitations`
+  public var gatewayListUserInvitations: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayListUserInvitations)
   }
-  /// `GET v1/accounts/{account_id}/usageLimitIncreaseRequests`
-  public var gatewayListUserUsageLimitIncreaseRequests: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayListUserUsageLimitIncreaseRequests)
+  /// `POST v1/accounts/{account_id}/userInvitations`
+  public var gatewayCreateUserInvitation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayCreateUserInvitation)
   }
-  /// `POST v1/accounts/{account_id}/usageLimitIncreaseRequests`
-  public var gatewayCreateUserUsageLimitIncreaseRequest: HyperProxyProviderCall<FireworksOperation>
-  {
-    self.call(.gatewayCreateUserUsageLimitIncreaseRequest)
+  /// `DELETE v1/accounts/{account_id}/userInvitations/{user_invitation_id}`
+  public var gatewayDeleteUserInvitation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeleteUserInvitation)
   }
-  /// `POST v1/accounts/{account_id}/usageLimitIncreaseRequests/{usage_limit_increase_request_id}:approve`
-  public var gatewayApproveUserUsageLimitIncreaseRequest: HyperProxyProviderCall<FireworksOperation>
-  {
-    self.call(.gatewayApproveUserUsageLimitIncreaseRequest)
+  /// `GET v1/accounts/{account_id}/userInvitations/{user_invitation_id}`
+  public var gatewayGetUserInvitation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetUserInvitation)
   }
-  /// `POST v1/accounts/{account_id}/usageLimitIncreaseRequests/{usage_limit_increase_request_id}:reject`
-  public var gatewayRejectUserUsageLimitIncreaseRequest: HyperProxyProviderCall<FireworksOperation>
-  {
-    self.call(.gatewayRejectUserUsageLimitIncreaseRequest)
+  /// `POST v1/accounts/{account_id}/userInvitations/{user_invitation_id}:accept`
+  public var gatewayAcceptUserInvitation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayAcceptUserInvitation)
   }
-  /// `GET v1/accounts/{account_id}/usageLimits`
-  public var gatewayGetAccountUsageLimits: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetAccountUsageLimits)
-  }
-  /// `PATCH v1/accounts/{account_id}/usageLimits`
-  public var gatewayUpdateAccountUsageLimits: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayUpdateAccountUsageLimits)
+  /// `POST v1/accounts/{account_id}/userInvitations/{user_invitation_id}:decline`
+  public var gatewayDeclineUserInvitation: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayDeclineUserInvitation)
   }
   /// `GET v1/accounts/{account_id}/userUsageLimits`
   public var gatewayListUserUsageLimits: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayListUserUsageLimits)
   }
-  /// `GET v1/accounts/{account_id}/users`
-  public var gatewayListUsers: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayListUsers)
+  /// `POST v1/accounts/{account_id}:queryUsageCostReport`
+  public var gatewayQueryUsageCostReport: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayQueryUsageCostReport)
   }
-  /// `POST v1/accounts/{account_id}/users`
-  public var gatewayCreateUser: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayCreateUser)
+  /// `POST v1/auth/revoke-id-token`
+  public var gatewayRevokeCurrentIDToken: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayRevokeCurrentIDToken)
   }
-  /// `GET v1/accounts/{account_id}/users/{user_id}`
-  public var gatewayGetUser: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetUser)
+  /// `GET v1/azure/ptu/limits:lookup`
+  public var gatewayLookupAzurePtuLimit: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayLookupAzurePtuLimit)
   }
-  /// `PATCH v1/accounts/{account_id}/users/{user_id}`
-  public var gatewayUpdateUser: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayUpdateUser)
+  /// `POST v1/azure/ptu/limits:revoke`
+  public var gatewayRevokeAzurePtuLimit: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayRevokeAzurePtuLimit)
   }
-  /// `POST v1/accounts/{account_id}/users/{user_id}/apiKeys:delete`
-  public var gatewayDeleteApiKey: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayDeleteApiKey)
+  /// `POST v1/azure/ptu/limits:set`
+  public var gatewaySetAzurePtuLimit: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewaySetAzurePtuLimit)
   }
-  /// `GET v1/accounts/{account_id}/users/{user_id}/usageLimits`
-  public var gatewayGetUserUsageLimits: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayGetUserUsageLimits)
+  /// `GET v1/azure/tpm/limits:lookup`
+  public var gatewayLookupAzureTpmLimit: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayLookupAzureTpmLimit)
   }
-  /// `PATCH v1/accounts/{account_id}/users/{user_id}/usageLimits`
-  public var gatewayUpdateUserUsageLimits: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayUpdateUserUsageLimits)
+  /// `POST v1/azure/tpm/limits:revoke`
+  public var gatewayRevokeAzureTpmLimit: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayRevokeAzureTpmLimit)
   }
-  /// `POST v1/auth/refresh`
-  public var gatewayRefreshSessionToken: HyperProxyProviderCall<FireworksOperation> {
-    self.call(.gatewayRefreshSessionToken)
+  /// `POST v1/azure/tpm/limits:set`
+  public var gatewaySetAzureTpmLimit: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewaySetAzureTpmLimit)
   }
   /// `POST v1/creditCodes:redeem`
   public var gatewayRedeemCreditCode: HyperProxyProviderCall<FireworksOperation> {
@@ -931,6 +1160,22 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   /// `POST v1/validateModelConfig`
   public var gatewayValidateModelConfig: HyperProxyProviderCall<FireworksOperation> {
     self.call(.gatewayValidateModelConfig)
+  }
+  /// `GET v1/waitRoom/{roomName}`
+  public var gatewayGetWaitRoomSession: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayGetWaitRoomSession)
+  }
+  /// `POST v1/waitRoom/{roomName}:heartbeat`
+  public var gatewayHeartbeatWaitRoomSession: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayHeartbeatWaitRoomSession)
+  }
+  /// `POST v1/waitRoom/{roomName}:join`
+  public var gatewayJoinWaitRoom: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayJoinWaitRoom)
+  }
+  /// `POST v1/waitRoom/{roomName}:leave`
+  public var gatewayLeaveWaitRoom: HyperProxyProviderCall<FireworksOperation> {
+    self.call(.gatewayLeaveWaitRoom)
   }
 
   /// Organization-administration operations. Kept out of the

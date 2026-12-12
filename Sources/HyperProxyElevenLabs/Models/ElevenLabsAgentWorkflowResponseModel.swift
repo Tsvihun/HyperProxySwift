@@ -37,7 +37,9 @@ public struct ElevenLabsAgentWorkflowResponseModel: Codable, Sendable {
     case workflowPhoneNumberNodeModelOutput(ElevenLabsWorkflowPhoneNumberNodeModelOutput)
     case workflowOverrideAgentNodeModelOutput(ElevenLabsWorkflowOverrideAgentNodeModelOutput)
     case workflowStandaloneAgentNodeModelOutput(ElevenLabsWorkflowStandaloneAgentNodeModelOutput)
+    case workflowSayNodeModelOutput(ElevenLabsWorkflowSayNodeModelOutput)
     case workflowToolNodeModelOutput(ElevenLabsWorkflowToolNodeModelOutput)
+    case workflowUpdateStateNodeModelOutput(ElevenLabsWorkflowUpdateStateNodeModelOutput)
     case workflowStartProcedureNodeModelOutput(ElevenLabsWorkflowStartProcedureNodeModelOutput)
 
     public init(from decoder: any Decoder) throws {
@@ -62,8 +64,16 @@ public struct ElevenLabsAgentWorkflowResponseModel: Codable, Sendable {
         self = .workflowStandaloneAgentNodeModelOutput(value)
         return
       }
+      if let value = try? container.decode(ElevenLabsWorkflowSayNodeModelOutput.self) {
+        self = .workflowSayNodeModelOutput(value)
+        return
+      }
       if let value = try? container.decode(ElevenLabsWorkflowToolNodeModelOutput.self) {
         self = .workflowToolNodeModelOutput(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsWorkflowUpdateStateNodeModelOutput.self) {
+        self = .workflowUpdateStateNodeModelOutput(value)
         return
       }
       self = .workflowStartProcedureNodeModelOutput(
@@ -83,7 +93,11 @@ public struct ElevenLabsAgentWorkflowResponseModel: Codable, Sendable {
         try container.encode(value)
       case .workflowStandaloneAgentNodeModelOutput(let value):
         try container.encode(value)
+      case .workflowSayNodeModelOutput(let value):
+        try container.encode(value)
       case .workflowToolNodeModelOutput(let value):
+        try container.encode(value)
+      case .workflowUpdateStateNodeModelOutput(let value):
         try container.encode(value)
       case .workflowStartProcedureNodeModelOutput(let value):
         try container.encode(value)

@@ -20,7 +20,7 @@ public struct OpenAIUsageFileSearchCallsResult: Codable, Sendable {
 
   public init(
     numRequests: Int,
-    object: OpenAIUsageFileSearchCallsResult.Object,
+    object: OpenAIUsageFileSearchCallsResult.Object = .organizationUsageFileSearchesResult,
     apiKeyId: String? = nil,
     projectId: String? = nil,
     userId: String? = nil,

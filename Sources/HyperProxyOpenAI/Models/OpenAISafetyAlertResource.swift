@@ -27,11 +27,11 @@ public struct OpenAISafetyAlertResource: Codable, Sendable {
     errorType: OpenAISafetyAlertErrorType,
     id: String,
     model: String,
-    object: OpenAISafetyAlertResource.Object,
     reason: String?,
     requestId: String,
     requestPaused: Bool,
     responseId: String,
+    object: OpenAISafetyAlertResource.Object = .safetyAlert,
     detailedExplanation: String? = nil
   ) {
     self.createdAt = createdAt

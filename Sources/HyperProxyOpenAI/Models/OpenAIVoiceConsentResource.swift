@@ -15,14 +15,14 @@ public struct OpenAIVoiceConsentResource: Codable, Sendable {
   public var id: String
   public var language: String
   public var name: String
-  public var object: OpenAIVoiceConsentResource.Object
+  public var object: OpenAIAudioVoiceConsentObject
 
   public init(
     createdAt: Int,
     id: String,
     language: String,
     name: String,
-    object: OpenAIVoiceConsentResource.Object
+    object: OpenAIAudioVoiceConsentObject = .audioVoiceConsent
   ) {
     self.createdAt = createdAt
     self.id = id
@@ -37,9 +37,5 @@ public struct OpenAIVoiceConsentResource: Codable, Sendable {
     case language
     case name
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case audioVoiceConsent = "audio.voice_consent"
   }
 }

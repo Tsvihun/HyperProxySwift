@@ -16,7 +16,7 @@ public struct OpenAICodeInterpreterToolCall: Codable, Sendable {
   public var id: String
   public var outputs: [OpenAICodeInterpreterToolCallOutputsItem]?
   public var status: OpenAICodeInterpreterToolCall.Status
-  public var kind: OpenAICodeInterpreterToolCall.Kind
+  public var kind: OpenAICodeInterpreterCallKind
 
   public init(
     code: String?,
@@ -24,7 +24,7 @@ public struct OpenAICodeInterpreterToolCall: Codable, Sendable {
     id: String,
     outputs: [OpenAICodeInterpreterToolCallOutputsItem]?,
     status: OpenAICodeInterpreterToolCall.Status,
-    kind: OpenAICodeInterpreterToolCall.Kind
+    kind: OpenAICodeInterpreterCallKind = .codeInterpreterCall
   ) {
     self.code = code
     self.containerId = containerId
@@ -41,10 +41,6 @@ public struct OpenAICodeInterpreterToolCall: Codable, Sendable {
     case outputs
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case codeInterpreterCall = "code_interpreter_call"
   }
 
   public enum Status: String, Codable, Hashable, Sendable {

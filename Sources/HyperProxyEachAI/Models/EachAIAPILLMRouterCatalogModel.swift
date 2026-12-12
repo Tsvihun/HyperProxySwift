@@ -17,7 +17,6 @@ public struct EachAIAPILLMRouterCatalogModel: Codable, Sendable {
   public var family: String?
   public var faqs: [EachAIAPILLMRouterCatalogFAQ]?
   public var id: String?
-  public var legacyRequesty: Bool?
   public var readmeMd: String?
   public var routingPolicy: String?
   public var status: String?
@@ -30,7 +29,6 @@ public struct EachAIAPILLMRouterCatalogModel: Codable, Sendable {
     family: String? = nil,
     faqs: [EachAIAPILLMRouterCatalogFAQ]? = nil,
     id: String? = nil,
-    legacyRequesty: Bool? = nil,
     readmeMd: String? = nil,
     routingPolicy: String? = nil,
     status: String? = nil,
@@ -42,7 +40,6 @@ public struct EachAIAPILLMRouterCatalogModel: Codable, Sendable {
     self.family = family
     self.faqs = faqs
     self.id = id
-    self.legacyRequesty = legacyRequesty
     self.readmeMd = readmeMd
     self.routingPolicy = routingPolicy
     self.status = status
@@ -56,7 +53,6 @@ public struct EachAIAPILLMRouterCatalogModel: Codable, Sendable {
     case family
     case faqs
     case id
-    case legacyRequesty = "legacy_requesty"
     case readmeMd = "readme_md"
     case routingPolicy = "routing_policy"
     case status

@@ -12,17 +12,20 @@ import HyperProxyCore
 
 public struct ElevenLabsWorkflowToolNodeModelOutput: Codable, Sendable {
   public var edgeOrder: [String]
+  public var label: String?
   public var position: ElevenLabsPositionOutput
   public var tools: [ElevenLabsWorkflowToolLocator]
   public var kind: ElevenLabsToolKind
 
   public init(
     edgeOrder: [String],
+    label: String?,
     position: ElevenLabsPositionOutput,
     tools: [ElevenLabsWorkflowToolLocator],
     kind: ElevenLabsToolKind = .tool
   ) {
     self.edgeOrder = edgeOrder
+    self.label = label
     self.position = position
     self.tools = tools
     self.kind = kind
@@ -30,6 +33,7 @@ public struct ElevenLabsWorkflowToolNodeModelOutput: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case edgeOrder = "edge_order"
+    case label
     case position
     case tools
     case kind = "type"

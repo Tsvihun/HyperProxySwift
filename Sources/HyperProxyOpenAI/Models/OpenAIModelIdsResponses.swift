@@ -41,6 +41,9 @@ public enum OpenAIModelIdsResponses: Codable, Sendable {
   public static var gpt6_2Astra: Self { .modelIdsShared(.gpt6_2Astra) }
 
   /// Provider-native value without the schema union wrapper.
+  public static var gpt6_3Astra: Self { .modelIdsShared(.gpt6_3Astra) }
+
+  /// Provider-native value without the schema union wrapper.
   public static var gpt6_1Sol: Self { .modelIdsShared(.gpt6_1Sol) }
 
   /// Provider-native value without the schema union wrapper.
@@ -397,6 +400,27 @@ public enum OpenAIModelIdsResponses: Codable, Sendable {
   /// Provider-native value without the schema union wrapper.
   public static var gpt6_2AstraLaw: Self { .responsesOnlyModel(.gpt6_2AstraLaw) }
 
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6AstraHealthcare: Self { .responsesOnlyModel(.gpt6AstraHealthcare) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_1SolHealthcare: Self { .responsesOnlyModel(.gpt6_1SolHealthcare) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_2AstraHealthcare: Self { .responsesOnlyModel(.gpt6_2AstraHealthcare) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_2SolHealthcare: Self { .responsesOnlyModel(.gpt6_2SolHealthcare) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_3AstraHealthcare: Self { .responsesOnlyModel(.gpt6_3AstraHealthcare) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_1TerraHealthcare: Self { .responsesOnlyModel(.gpt6_1TerraHealthcare) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6LunaHealthcare: Self { .responsesOnlyModel(.gpt6LunaHealthcare) }
+
   public enum ResponsesOnlyModel: String, Codable, Hashable, Sendable {
     case o1Pro = "o1-pro"
     case o1Pro2025_03_19 = "o1-pro-2025-03-19"
@@ -421,5 +445,12 @@ public enum OpenAIModelIdsResponses: Codable, Sendable {
     case gptRosalindResearch = "gpt-rosalind-research"
     case gpt6Rosalind = "gpt-6-rosalind"
     case gpt6_2AstraLaw = "gpt-6.2-astra-law"
+    case gpt6AstraHealthcare = "gpt-6-astra-healthcare"
+    case gpt6_1SolHealthcare = "gpt-6.1-sol-healthcare"
+    case gpt6_2AstraHealthcare = "gpt-6.2-astra-healthcare"
+    case gpt6_2SolHealthcare = "gpt-6.2-sol-healthcare"
+    case gpt6_3AstraHealthcare = "gpt-6.3-astra-healthcare"
+    case gpt6_1TerraHealthcare = "gpt-6.1-terra-healthcare"
+    case gpt6LunaHealthcare = "gpt-6-luna-healthcare"
   }
 }

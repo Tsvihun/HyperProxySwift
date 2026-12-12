@@ -23,7 +23,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentPending: Codable, Sendabl
     eventId: String,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentPending.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentPending.Kind = .agentSessionEnvironmentPending,
     obfuscation: String? = nil
   ) {
     self.environment = environment
@@ -43,9 +43,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentPending: Codable, Sendabl
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionEnvironmentPending = "agent.session.environment.pending"
   }
 }

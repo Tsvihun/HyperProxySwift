@@ -16,7 +16,7 @@ public struct OpenAICreateEvalJsonlRunDataSource: Codable, Sendable {
 
   public init(
     source: OpenAICreateEvalJsonlRunDataSource.Source,
-    kind: OpenAICreateEvalJsonlRunDataSource.Kind
+    kind: OpenAICreateEvalJsonlRunDataSource.Kind = .jsonl
   ) {
     self.source = source
     self.kind = kind
@@ -25,10 +25,6 @@ public struct OpenAICreateEvalJsonlRunDataSource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case source
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case jsonl = "jsonl"
   }
 
   public enum Source: Codable, Sendable {
@@ -53,5 +49,9 @@ public struct OpenAICreateEvalJsonlRunDataSource: Codable, Sendable {
         try container.encode(value)
       }
     }
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case jsonl = "jsonl"
   }
 }

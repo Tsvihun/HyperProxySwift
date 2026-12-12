@@ -37,11 +37,11 @@ public struct OpenAIRunStepDetailsToolCallsFileSearchResultObject: Codable, Send
 
   public struct ContentElement: Codable, Sendable {
     public var text: String?
-    public var kind: OpenAIRunStepDetailsToolCallsFileSearchResultObject.ContentElement.Kind?
+    public var kind: OpenAITextKind?
 
     public init(
       text: String? = nil,
-      kind: OpenAIRunStepDetailsToolCallsFileSearchResultObject.ContentElement.Kind? = nil
+      kind: OpenAITextKind? = nil
     ) {
       self.text = text
       self.kind = kind
@@ -50,12 +50,6 @@ public struct OpenAIRunStepDetailsToolCallsFileSearchResultObject: Codable, Send
     enum CodingKeys: String, CodingKey {
       case text
       case kind = "type"
-    }
-
-    public enum Kind: String, Codable,
-      Hashable, Sendable
-    {
-      case text = "text"
     }
   }
 }

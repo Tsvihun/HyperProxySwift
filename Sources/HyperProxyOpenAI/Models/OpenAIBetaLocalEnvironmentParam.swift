@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIBetaLocalEnvironmentParam: Codable, Sendable {
   public var skills: [OpenAIBetaLocalSkillParam]?
-  public var kind: OpenAIBetaLocalEnvironmentParam.Kind
+  public var kind: OpenAILocalKind
 
   public init(
-    kind: OpenAIBetaLocalEnvironmentParam.Kind,
+    kind: OpenAILocalKind = .local,
     skills: [OpenAIBetaLocalSkillParam]? = nil
   ) {
     self.skills = skills
@@ -25,9 +25,5 @@ public struct OpenAIBetaLocalEnvironmentParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case skills
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case local = "local"
   }
 }

@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAIRunStepDeltaStepDetailsToolCallsObject: Codable, Sendable {
   public var toolCalls: [OpenAIRunStepDeltaStepDetailsToolCallsObject.ToolCallsElement]?
-  public var kind: OpenAIRunStepDeltaStepDetailsToolCallsObject.Kind
+  public var kind: OpenAIToolCallsKind
 
   public init(
-    kind: OpenAIRunStepDeltaStepDetailsToolCallsObject.Kind,
+    kind: OpenAIToolCallsKind = .toolCalls,
     toolCalls: [OpenAIRunStepDeltaStepDetailsToolCallsObject.ToolCallsElement]? = nil
   ) {
     self.toolCalls = toolCalls
@@ -25,10 +25,6 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsObject: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case toolCalls = "tool_calls"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case toolCalls = "tool_calls"
   }
 
   public enum ToolCallsElement: Codable, Sendable {

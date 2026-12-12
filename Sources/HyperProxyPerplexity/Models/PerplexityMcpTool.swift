@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityMcpTool: Codable, Sendable {
+  public var allowedCallers: PerplexityAllowedToolCallers?
   public var allowedTools: [String]?
   public var authorization: String?
   public var deferLoading: Bool?
@@ -24,12 +25,14 @@ public struct PerplexityMcpTool: Codable, Sendable {
     serverLabel: String,
     serverUrl: String,
     kind: PerplexityMcpTool.Kind,
+    allowedCallers: PerplexityAllowedToolCallers? = nil,
     allowedTools: [String]? = nil,
     authorization: String? = nil,
     deferLoading: Bool? = nil,
     headers: [String: String]? = nil,
     requireApproval: PerplexityRequireApproval? = nil
   ) {
+    self.allowedCallers = allowedCallers
     self.allowedTools = allowedTools
     self.authorization = authorization
     self.deferLoading = deferLoading
@@ -41,6 +44,7 @@ public struct PerplexityMcpTool: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowedCallers = "allowed_callers"
     case allowedTools = "allowed_tools"
     case authorization
     case deferLoading = "defer_loading"

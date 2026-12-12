@@ -16,7 +16,7 @@ public struct OpenAIResponseShellCallOutputContentDoneStreamingEvent: Codable, S
   public var output: [OpenAIFunctionShellCallOutputContent]
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenAIResponseShellCallOutputContentDoneStreamingEventKind
+  public var kind: OpenAIResponseShellCallOutputContentDoneKind
 
   public init(
     commandIndex: Int,
@@ -24,7 +24,7 @@ public struct OpenAIResponseShellCallOutputContentDoneStreamingEvent: Codable, S
     output: [OpenAIFunctionShellCallOutputContent],
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenAIResponseShellCallOutputContentDoneStreamingEventKind
+    kind: OpenAIResponseShellCallOutputContentDoneKind = .responseShellCallOutputContentDone
   ) {
     self.commandIndex = commandIndex
     self.itemId = itemId

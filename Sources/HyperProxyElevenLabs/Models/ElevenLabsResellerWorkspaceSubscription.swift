@@ -16,6 +16,7 @@ public struct ElevenLabsResellerWorkspaceSubscription: Codable, Sendable {
   public var cancelAtUnix: Int?
   public var pendingDowngradeAtUnix: Int?
   public var pendingDowngradeTier: String?
+  public var subscriptionPriceUsd: Double?
   public var tierId: String
 
   public init(
@@ -24,13 +25,15 @@ public struct ElevenLabsResellerWorkspaceSubscription: Codable, Sendable {
     tierId: String,
     cancelAtUnix: Int? = nil,
     pendingDowngradeAtUnix: Int? = nil,
-    pendingDowngradeTier: String? = nil
+    pendingDowngradeTier: String? = nil,
+    subscriptionPriceUsd: Double? = nil
   ) {
     self.billingPeriod = billingPeriod
     self.billingPeriodEndUnix = billingPeriodEndUnix
     self.cancelAtUnix = cancelAtUnix
     self.pendingDowngradeAtUnix = pendingDowngradeAtUnix
     self.pendingDowngradeTier = pendingDowngradeTier
+    self.subscriptionPriceUsd = subscriptionPriceUsd
     self.tierId = tierId
   }
 
@@ -40,6 +43,7 @@ public struct ElevenLabsResellerWorkspaceSubscription: Codable, Sendable {
     case cancelAtUnix = "cancel_at_unix"
     case pendingDowngradeAtUnix = "pending_downgrade_at_unix"
     case pendingDowngradeTier = "pending_downgrade_tier"
+    case subscriptionPriceUsd = "subscription_price_usd"
     case tierId = "tier_id"
   }
 

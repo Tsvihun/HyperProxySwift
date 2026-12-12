@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject: Codable, Sendable {
   public var image: OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?
   public var index: Int
-  public var kind: OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Kind
+  public var kind: OpenAIImageKind
 
   public init(
     index: Int,
-    kind: OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Kind,
+    kind: OpenAIImageKind = .image,
     image: OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image? = nil
   ) {
     self.image = image
@@ -43,11 +43,5 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject: Codab
     enum CodingKeys: String, CodingKey {
       case fileId = "file_id"
     }
-  }
-
-  public enum Kind: String, Codable,
-    Hashable, Sendable
-  {
-    case image = "image"
   }
 }

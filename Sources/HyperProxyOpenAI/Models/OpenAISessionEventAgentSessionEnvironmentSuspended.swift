@@ -23,7 +23,8 @@ public struct OpenAISessionEventAgentSessionEnvironmentSuspended: Codable, Senda
     eventId: String,
     sessionId: String,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionEnvironmentSuspended.Kind,
+    kind: OpenAISessionEventAgentSessionEnvironmentSuspended.Kind =
+      .agentSessionEnvironmentSuspended,
     obfuscation: String? = nil
   ) {
     self.environment = environment
@@ -43,9 +44,7 @@ public struct OpenAISessionEventAgentSessionEnvironmentSuspended: Codable, Senda
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case agentSessionEnvironmentSuspended = "agent.session.environment.suspended"
   }
 }

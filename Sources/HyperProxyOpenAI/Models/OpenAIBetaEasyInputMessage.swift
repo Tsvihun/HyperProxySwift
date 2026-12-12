@@ -14,13 +14,13 @@ public struct OpenAIBetaEasyInputMessage: Codable, Sendable {
   public var content: OpenAIBetaEasyInputMessage.Content
   public var phase: OpenAIBetaMessagePhase?
   public var role: OpenAIBetaEasyInputMessage.Role
-  public var kind: OpenAIBetaEasyInputMessage.Kind?
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIBetaEasyInputMessage.Content,
     role: OpenAIBetaEasyInputMessage.Role,
     phase: OpenAIBetaMessagePhase? = nil,
-    kind: OpenAIBetaEasyInputMessage.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.phase = phase
@@ -58,10 +58,6 @@ public struct OpenAIBetaEasyInputMessage: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

@@ -21,4 +21,6 @@ public enum FireworksGatewayDatasetValidationFormat: String, Codable, Hashable, 
     "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_ALLOW_TRAILING_ASSISTANT"
   case datasetValidationFormatBatchInference = "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE"
   case datasetValidationFormatDpo = "DATASET_VALIDATION_FORMAT_DPO"
+  case datasetValidationFormatBatchInferenceEmbeddings =
+    "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_EMBEDDINGS"
 }

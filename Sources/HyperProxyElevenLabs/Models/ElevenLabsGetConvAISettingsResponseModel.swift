@@ -17,6 +17,7 @@ public struct ElevenLabsGetConvAISettingsResponseModel: Codable, Sendable {
     ElevenLabsConversationInitiationClientDataWebhook?
   public var defaultLivekitStack: ElevenLabsLivekitStackType?
   public var ragRetentionPeriodDays: Int?
+  public var userMemory: ElevenLabsWorkspaceUserMemorySettings?
   public var webhooks: ElevenLabsConvAIWebhooks?
 
   public init(
@@ -26,6 +27,7 @@ public struct ElevenLabsGetConvAISettingsResponseModel: Codable, Sendable {
       nil,
     defaultLivekitStack: ElevenLabsLivekitStackType? = nil,
     ragRetentionPeriodDays: Int? = nil,
+    userMemory: ElevenLabsWorkspaceUserMemorySettings? = nil,
     webhooks: ElevenLabsConvAIWebhooks? = nil
   ) {
     self.canUseMcpServers = canUseMcpServers
@@ -33,6 +35,7 @@ public struct ElevenLabsGetConvAISettingsResponseModel: Codable, Sendable {
     self.conversationInitiationClientDataWebhook = conversationInitiationClientDataWebhook
     self.defaultLivekitStack = defaultLivekitStack
     self.ragRetentionPeriodDays = ragRetentionPeriodDays
+    self.userMemory = userMemory
     self.webhooks = webhooks
   }
 
@@ -42,6 +45,7 @@ public struct ElevenLabsGetConvAISettingsResponseModel: Codable, Sendable {
     case conversationInitiationClientDataWebhook = "conversation_initiation_client_data_webhook"
     case defaultLivekitStack = "default_livekit_stack"
     case ragRetentionPeriodDays = "rag_retention_period_days"
+    case userMemory = "user_memory"
     case webhooks
   }
 }

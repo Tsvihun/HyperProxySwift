@@ -12,13 +12,13 @@ import HyperProxyCore
 import HyperProxyProviders
 
 extension HyperProxyProviderService where Operation == AnthropicOperation {
-  public func betaArchiveAgent(
+  public func betaAgentsArchive(
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsAgent {
-    let call = self.call(.betaArchiveAgent)
+    let call = self.call(.betaAgentsArchive)
       .path("agent_id", agentId)
       .query(query)
       .headers(headers)
@@ -40,13 +40,13 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await call.decoded(AnthropicBetaManagedAgentsListAgentVersions.self)
   }
 
-  public func betaGetAgent(
+  public func betaAgentsRetrieve(
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsAgent {
-    let call = self.call(.betaGetAgent)
+    let call = self.call(.betaAgentsRetrieve)
       .path("agent_id", agentId)
       .query(query)
       .headers(headers)
@@ -54,14 +54,14 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await call.decoded(AnthropicBetaManagedAgentsAgent.self)
   }
 
-  public func betaUpdateAgent(
+  public func betaAgentsUpdate(
     _ body: AnthropicBetaManagedAgentsUpdateAgentParams,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsAgent {
-    let call = self.call(.betaUpdateAgent)
+    let call = self.call(.betaAgentsUpdate)
       .path("agent_id", agentId)
       .query(query)
       .headers(headers)
@@ -70,25 +70,25 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await prepared.decoded(AnthropicBetaManagedAgentsAgent.self)
   }
 
-  public func betaListAgents(
+  public func betaAgentsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsListAgents {
-    let call = self.call(.betaListAgents)
+    let call = self.call(.betaAgentsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(AnthropicBetaManagedAgentsListAgents.self)
   }
 
-  public func betaCreateAgent(
+  public func betaAgentsCreate(
     _ body: AnthropicBetaManagedAgentsCreateAgentParams,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsAgent {
-    let call = self.call(.betaCreateAgent)
+    let call = self.call(.betaAgentsCreate)
       .query(query)
       .headers(headers)
       .timeout(timeout)
@@ -940,13 +940,13 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await call.decoded(AnthropicModelInfo.self)
   }
 
-  public func betaArchiveSession(
+  public func betaSessionsArchive(
     sessionId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsSession {
-    let call = self.call(.betaArchiveSession)
+    let call = self.call(.betaSessionsArchive)
       .path("session_id", sessionId)
       .query(query)
       .headers(headers)
@@ -1186,13 +1186,13 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await call.decoded(AnthropicBetaManagedAgentsListSessionThreads.self)
   }
 
-  public func betaGetSession(
+  public func betaSessionsRetrieve(
     sessionId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsSession {
-    let call = self.call(.betaGetSession)
+    let call = self.call(.betaSessionsRetrieve)
       .path("session_id", sessionId)
       .query(query)
       .headers(headers)
@@ -1200,14 +1200,14 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await call.decoded(AnthropicBetaManagedAgentsSession.self)
   }
 
-  public func betaUpdateSession(
+  public func betaSessionsUpdate(
     _ body: AnthropicBetaManagedAgentsUpdateSessionParams,
     sessionId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsSession {
-    let call = self.call(.betaUpdateSession)
+    let call = self.call(.betaSessionsUpdate)
       .path("session_id", sessionId)
       .query(query)
       .headers(headers)
@@ -1216,13 +1216,13 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await prepared.decoded(AnthropicBetaManagedAgentsSession.self)
   }
 
-  public func betaDeleteSession(
+  public func betaSessionsDelete(
     sessionId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsDeletedSession {
-    let call = self.call(.betaDeleteSession)
+    let call = self.call(.betaSessionsDelete)
       .path("session_id", sessionId)
       .query(query)
       .headers(headers)
@@ -1230,25 +1230,25 @@ extension HyperProxyProviderService where Operation == AnthropicOperation {
     return try await call.decoded(AnthropicBetaManagedAgentsDeletedSession.self)
   }
 
-  public func betaListSessions(
+  public func betaSessionsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsListSessions {
-    let call = self.call(.betaListSessions)
+    let call = self.call(.betaSessionsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(AnthropicBetaManagedAgentsListSessions.self)
   }
 
-  public func betaCreateSession(
+  public func betaSessionsCreate(
     _ body: AnthropicBetaManagedAgentsCreateSessionParams,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) async throws -> AnthropicBetaManagedAgentsSession {
-    let call = self.call(.betaCreateSession)
+    let call = self.call(.betaSessionsCreate)
       .query(query)
       .headers(headers)
       .timeout(timeout)

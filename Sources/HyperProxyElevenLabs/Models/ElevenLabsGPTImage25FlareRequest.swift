@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsGPTImage25FlareRequest: Codable, Sendable {
   public var aspectRatio: ElevenLabsGPTImage25FlareRequest.AspectRatio?
+  public var background: ElevenLabsGPTImage25FlareRequest.Background?
   public var images: [ElevenLabsImageReference]?
   public var mask: ElevenLabsImageReference?
   public var modelId: ElevenLabsGPTImage25FlareRequest.ModelId
@@ -24,6 +25,7 @@ public struct ElevenLabsGPTImage25FlareRequest: Codable, Sendable {
     prompt: String,
     modelId: ElevenLabsGPTImage25FlareRequest.ModelId = .gptImage2_5Flare,
     aspectRatio: ElevenLabsGPTImage25FlareRequest.AspectRatio? = nil,
+    background: ElevenLabsGPTImage25FlareRequest.Background? = nil,
     images: [ElevenLabsImageReference]? = nil,
     mask: ElevenLabsImageReference? = nil,
     quality: ElevenLabsGPTImage25FlareRequest.Quality? = nil,
@@ -31,6 +33,7 @@ public struct ElevenLabsGPTImage25FlareRequest: Codable, Sendable {
     webhook: ElevenLabsWebhookTarget? = nil
   ) {
     self.aspectRatio = aspectRatio
+    self.background = background
     self.images = images
     self.mask = mask
     self.modelId = modelId
@@ -42,6 +45,7 @@ public struct ElevenLabsGPTImage25FlareRequest: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case aspectRatio = "aspect_ratio"
+    case background
     case images
     case mask
     case modelId = "model_id"
@@ -67,6 +71,12 @@ public struct ElevenLabsGPTImage25FlareRequest: Codable, Sendable {
     case ratio21x9 = "21:9"
     case ratio1x3 = "1:3"
     case ratio3x1 = "3:1"
+  }
+
+  public enum Background: String, Codable, Hashable, Sendable {
+    case transparent = "transparent"
+    case opaque = "opaque"
+    case auto = "auto"
   }
 
   public enum Quality: String, Codable, Hashable, Sendable {

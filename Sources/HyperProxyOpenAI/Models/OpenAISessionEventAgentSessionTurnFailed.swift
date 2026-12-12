@@ -24,8 +24,8 @@ public struct OpenAISessionEventAgentSessionTurnFailed: Codable, Sendable {
     sessionId: String,
     turn: OpenAITurnResource,
     turnId: String,
-    kind: OpenAISessionEventAgentSessionTurnFailed.Kind,
     usage: OpenAITokenUsageResource?,
+    kind: OpenAISessionEventAgentSessionTurnFailed.Kind = .agentSessionTurnFailed,
     obfuscation: String? = nil
   ) {
     self.eventId = eventId

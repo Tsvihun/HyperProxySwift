@@ -14,23 +14,29 @@ public struct OpenAICompactResource: Codable, Sendable {
   public var createdAt: Int
   public var id: String
   public var image: OpenAIResolvedImageOptions?
-  public var object: OpenAICompactResource.Object
+  public var object: OpenAIResponseCompactionObject
   public var output: [OpenAIItemField]
+  public var safetyIdentifier: String?
+  public var serviceTier: String?
   public var usage: OpenAIResponseUsage
 
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAICompactResource.Object,
     output: [OpenAIItemField],
+    safetyIdentifier: String?,
     usage: OpenAIResponseUsage,
-    image: OpenAIResolvedImageOptions? = nil
+    object: OpenAIResponseCompactionObject = .responseCompaction,
+    image: OpenAIResolvedImageOptions? = nil,
+    serviceTier: String? = nil
   ) {
     self.createdAt = createdAt
     self.id = id
     self.image = image
     self.object = object
     self.output = output
+    self.safetyIdentifier = safetyIdentifier
+    self.serviceTier = serviceTier
     self.usage = usage
   }
 
@@ -40,10 +46,8 @@ public struct OpenAICompactResource: Codable, Sendable {
     case image
     case object
     case output
+    case safetyIdentifier = "safety_identifier"
+    case serviceTier = "service_tier"
     case usage
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case responseCompaction = "response.compaction"
   }
 }

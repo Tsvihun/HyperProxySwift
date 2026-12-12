@@ -89,6 +89,20 @@ struct HyperProxyProviderCatalogTests {
     #expect(!HyperProxyProviders.mistral.routes(lifecycle: .beta).isEmpty)
   }
 
+  @Test("Management operations are confined to the admin surface")
+  func managementRoutes() {
+    let routes = HyperProxyProviders.all.flatMap(\.routes)
+    for path in [
+      "v1/compliance/review/cases", "api/v1/guardrails/policies/capacity",
+      "v1/account/spending-locks", "v1/accounts/{account_id}/billingUsage:query",
+      "v1/workspace/members",
+    ] {
+      let matches = routes.filter { $0.pathTemplate == path }
+      #expect(!matches.isEmpty)
+      #expect(matches.allSatisfy { $0.access == .admin })
+    }
+  }
+
   @Test("Preserves official request and response media types")
   func preservesOfficialMediaTypes() {
     let routes = HyperProxyProviders.all.flatMap(\.routes)
@@ -145,7 +159,10 @@ struct HyperProxyProviderCatalogTests {
     )
     #expect(deepSeekMessages.surface == "anthropic-compatible")
 
-    #expect(HyperProxyProviders.bfl.routes.count == 37)
+    #expect(HyperProxyProviders.bfl.routes.count == 39)
+    let bflPaths = Set(HyperProxyProviders.bfl.routes.map(\.pathTemplate))
+    #expect(bflPaths.contains("v1/flux-3.1-image"))
+    #expect(bflPaths.contains("v1/flux-3.1-video"))
     #expect(
       Set(HyperProxyProviders.bfl.routes.compactMap(\.upstreamBaseURL)) == [
         "https://api.bfl.ai"

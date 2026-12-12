@@ -27,6 +27,8 @@ public enum PerplexityOutputItem: Codable, Sendable {
   case mcpCallOutputItem(PerplexityMcpCallOutputItem)
   case mcpApprovalRequestOutputItem(PerplexityMcpApprovalRequestOutputItem)
   case toolSearchOutputItem(PerplexityToolSearchOutputItem)
+  case programOutputItem(PerplexityProgramOutputItem)
+  case programResultOutputItem(PerplexityProgramResultOutputItem)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -90,7 +92,15 @@ public enum PerplexityOutputItem: Codable, Sendable {
       self = .mcpApprovalRequestOutputItem(value)
       return
     }
-    self = .toolSearchOutputItem(try container.decode(PerplexityToolSearchOutputItem.self))
+    if let value = try? container.decode(PerplexityToolSearchOutputItem.self) {
+      self = .toolSearchOutputItem(value)
+      return
+    }
+    if let value = try? container.decode(PerplexityProgramOutputItem.self) {
+      self = .programOutputItem(value)
+      return
+    }
+    self = .programResultOutputItem(try container.decode(PerplexityProgramResultOutputItem.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -127,6 +137,10 @@ public enum PerplexityOutputItem: Codable, Sendable {
     case .mcpApprovalRequestOutputItem(let value):
       try container.encode(value)
     case .toolSearchOutputItem(let value):
+      try container.encode(value)
+    case .programOutputItem(let value):
+      try container.encode(value)
+    case .programResultOutputItem(let value):
       try container.encode(value)
     }
   }

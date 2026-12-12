@@ -246,24 +246,24 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
     self.call(.embeddingsCreate)
   }
   /// `GET v1/evaluation`
-  public var getAllEvaluationJobs: HyperProxyProviderCall<TogetherOperation> {
-    self.call(.getAllEvaluationJobs)
+  public var v1EvaluationGet: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.v1EvaluationGet)
   }
   /// `POST v1/evaluation`
-  public var createEvaluationJob: HyperProxyProviderCall<TogetherOperation> {
-    self.call(.createEvaluationJob)
+  public var v1EvaluationPost: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.v1EvaluationPost)
   }
   /// `GET v1/evaluation/model-list`
-  public var getModelList: HyperProxyProviderCall<TogetherOperation> {
-    self.call(.getModelList)
+  public var v1EvaluationModelListGet: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.v1EvaluationModelListGet)
   }
   /// `GET v1/evaluation/{id}`
-  public var getEvaluationJobDetails: HyperProxyProviderCall<TogetherOperation> {
-    self.call(.getEvaluationJobDetails)
+  public var v1EvaluationIdGet: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.v1EvaluationIdGet)
   }
   /// `GET v1/evaluation/{id}/status`
-  public var getEvaluationJobStatusAndResults: HyperProxyProviderCall<TogetherOperation> {
-    self.call(.getEvaluationJobStatusAndResults)
+  public var v1EvaluationIdStatusGet: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.v1EvaluationIdStatusGet)
   }
   /// `GET v1/files`
   public var filesList: HyperProxyProviderCall<TogetherOperation> {
@@ -388,6 +388,10 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
   /// `POST v1/rerank`
   public var rerankCreate: HyperProxyProviderCall<TogetherOperation> {
     self.call(.rerankCreate)
+  }
+  /// `POST v1/responses`
+  public var responses: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.responses)
   }
   /// `GET v1/rl/checkpoints`
   public var listCheckpoints: HyperProxyProviderCall<TogetherOperation> {

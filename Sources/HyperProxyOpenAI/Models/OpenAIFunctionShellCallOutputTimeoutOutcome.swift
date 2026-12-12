@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIFunctionShellCallOutputTimeoutOutcome: Codable, Sendable {
-  public var kind: OpenAIFunctionShellCallOutputTimeoutOutcome.Kind
+  public var kind: OpenAITimeoutKind
 
   public init(
-    kind: OpenAIFunctionShellCallOutputTimeoutOutcome.Kind
+    kind: OpenAITimeoutKind = .timeout
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case timeout = "timeout"
   }
 }

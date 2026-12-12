@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsTTSConversationalConfigOverride: Codable, Sendable {
   public var cloneStrength: Double?
+  public var gainDb: Double?
   public var modelId: ElevenLabsTTSConversationalModel?
   public var pronunciationDictionaryLocators:
     [ElevenLabsPydanticPronunciationDictionaryVersionLocator]?
@@ -23,6 +24,7 @@ public struct ElevenLabsTTSConversationalConfigOverride: Codable, Sendable {
 
   public init(
     cloneStrength: Double? = nil,
+    gainDb: Double? = nil,
     modelId: ElevenLabsTTSConversationalModel? = nil,
     pronunciationDictionaryLocators: [ElevenLabsPydanticPronunciationDictionaryVersionLocator]? =
       nil,
@@ -33,6 +35,7 @@ public struct ElevenLabsTTSConversationalConfigOverride: Codable, Sendable {
     voiceId: String? = nil
   ) {
     self.cloneStrength = cloneStrength
+    self.gainDb = gainDb
     self.modelId = modelId
     self.pronunciationDictionaryLocators = pronunciationDictionaryLocators
     self.similarityBoost = similarityBoost
@@ -44,6 +47,7 @@ public struct ElevenLabsTTSConversationalConfigOverride: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case cloneStrength = "clone_strength"
+    case gainDb = "gain_db"
     case modelId = "model_id"
     case pronunciationDictionaryLocators = "pronunciation_dictionary_locators"
     case similarityBoost = "similarity_boost"

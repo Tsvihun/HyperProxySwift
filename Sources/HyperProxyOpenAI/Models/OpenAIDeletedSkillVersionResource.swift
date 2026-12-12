@@ -19,8 +19,8 @@ public struct OpenAIDeletedSkillVersionResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedSkillVersionResource.Object,
-    version: String
+    version: String,
+    object: OpenAIDeletedSkillVersionResource.Object = .skillVersionDeleted
   ) {
     self.deleted = deleted
     self.id = id

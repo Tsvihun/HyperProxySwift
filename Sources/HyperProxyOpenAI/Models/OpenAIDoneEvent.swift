@@ -15,8 +15,8 @@ public struct OpenAIDoneEvent: Codable, Sendable {
   public var event: OpenAIDoneEvent.Event
 
   public init(
-    data: OpenAIDoneEvent.DataValue,
-    event: OpenAIDoneEvent.Event
+    data: OpenAIDoneEvent.DataValue = .done,
+    event: OpenAIDoneEvent.Event = .done
   ) {
     self.data = data
     self.event = event

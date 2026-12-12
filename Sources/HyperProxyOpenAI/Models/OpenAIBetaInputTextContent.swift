@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIBetaInputTextContent: Codable, Sendable {
   public var promptCacheBreakpoint: OpenAIBetaPromptCacheBreakpointConfig?
   public var text: String
-  public var kind: OpenAIBetaInputTextContent.Kind
+  public var kind: OpenAIInputTextKind
 
   public init(
     text: String,
-    kind: OpenAIBetaInputTextContent.Kind,
+    kind: OpenAIInputTextKind = .inputText,
     promptCacheBreakpoint: OpenAIBetaPromptCacheBreakpointConfig? = nil
   ) {
     self.promptCacheBreakpoint = promptCacheBreakpoint
@@ -29,9 +29,5 @@ public struct OpenAIBetaInputTextContent: Codable, Sendable {
     case promptCacheBreakpoint = "prompt_cache_breakpoint"
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputText = "input_text"
   }
 }

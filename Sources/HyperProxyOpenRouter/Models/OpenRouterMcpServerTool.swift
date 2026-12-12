@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenRouterMcpServerTool: Codable, Sendable {
   public var allowedTools: OpenRouterMcpServerTool.AllowedTools?
   public var authorization: String?
+  public var connectionId: String?
   public var connectorId: String?
   public var headers: [String: String]?
   public var requireApproval: OpenRouterMcpServerTool.RequireApproval?
@@ -26,6 +27,7 @@ public struct OpenRouterMcpServerTool: Codable, Sendable {
     kind: OpenRouterMcpServerTool.Kind,
     allowedTools: OpenRouterMcpServerTool.AllowedTools? = nil,
     authorization: String? = nil,
+    connectionId: String? = nil,
     connectorId: String? = nil,
     headers: [String: String]? = nil,
     requireApproval: OpenRouterMcpServerTool.RequireApproval? = nil,
@@ -34,6 +36,7 @@ public struct OpenRouterMcpServerTool: Codable, Sendable {
   ) {
     self.allowedTools = allowedTools
     self.authorization = authorization
+    self.connectionId = connectionId
     self.connectorId = connectorId
     self.headers = headers
     self.requireApproval = requireApproval
@@ -46,6 +49,7 @@ public struct OpenRouterMcpServerTool: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case allowedTools = "allowed_tools"
     case authorization
+    case connectionId = "connection_id"
     case connectorId = "connector_id"
     case headers
     case requireApproval = "require_approval"

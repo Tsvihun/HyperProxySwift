@@ -28,11 +28,11 @@ public struct OpenAIEvalRunOutputItem: Codable, Sendable {
     datasourceItemId: Int,
     evalId: String,
     id: String,
-    object: OpenAIEvalRunOutputItem.Object,
     results: [OpenAIEvalRunOutputItemResult],
     runId: String,
     sample: OpenAIEvalRunOutputItem.Sample,
-    status: String
+    status: String,
+    object: OpenAIEvalRunOutputItem.Object = .evalRunOutputItem
   ) {
     self.createdAt = createdAt
     self.datasourceItem = datasourceItem

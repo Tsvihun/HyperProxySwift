@@ -13,17 +13,21 @@ import HyperProxyCore
 public struct FireworksGatewayGetModelUploadEndpointResponse: Codable, Sendable {
   public var filenameToSignedUrls: [String: String]?
   public var filenameToUnsignedUris: [String: String]?
+  public var skippedFiles: [String]?
 
   public init(
     filenameToSignedUrls: [String: String]? = nil,
-    filenameToUnsignedUris: [String: String]? = nil
+    filenameToUnsignedUris: [String: String]? = nil,
+    skippedFiles: [String]? = nil
   ) {
     self.filenameToSignedUrls = filenameToSignedUrls
     self.filenameToUnsignedUris = filenameToUnsignedUris
+    self.skippedFiles = skippedFiles
   }
 
   enum CodingKeys: String, CodingKey {
     case filenameToSignedUrls
     case filenameToUnsignedUris
+    case skippedFiles
   }
 }

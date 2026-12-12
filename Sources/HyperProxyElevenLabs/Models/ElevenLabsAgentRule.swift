@@ -16,19 +16,22 @@ public struct ElevenLabsAgentRule: Codable, Sendable {
   public var id: String?
   public var priority: ElevenLabsRulePriority?
   public var title: String
+  public var updatedAtUnix: Int?
 
   public init(
     description: String,
     title: String,
     createdAtUnix: Int? = nil,
     id: String? = nil,
-    priority: ElevenLabsRulePriority? = nil
+    priority: ElevenLabsRulePriority? = nil,
+    updatedAtUnix: Int? = nil
   ) {
     self.createdAtUnix = createdAtUnix
     self.description = description
     self.id = id
     self.priority = priority
     self.title = title
+    self.updatedAtUnix = updatedAtUnix
   }
 
   enum CodingKeys: String, CodingKey {
@@ -37,5 +40,6 @@ public struct ElevenLabsAgentRule: Codable, Sendable {
     case id
     case priority
     case title
+    case updatedAtUnix = "updated_at_unix"
   }
 }

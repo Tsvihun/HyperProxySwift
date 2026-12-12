@@ -13,14 +13,14 @@ import HyperProxyCore
 public struct OpenAIAutomationEnvironmentResourceSelfHosted: Codable, Sendable {
   public var capabilityDirectories: [String]
   public var environmentId: String
-  public var kind: OpenAIAutomationEnvironmentResourceSelfHosted.Kind
+  public var kind: OpenAISelfHostedKind
   public var workspaceDirectory: String
 
   public init(
     capabilityDirectories: [String],
     environmentId: String,
-    kind: OpenAIAutomationEnvironmentResourceSelfHosted.Kind,
-    workspaceDirectory: String
+    workspaceDirectory: String,
+    kind: OpenAISelfHostedKind = .selfHosted
   ) {
     self.capabilityDirectories = capabilityDirectories
     self.environmentId = environmentId
@@ -33,9 +33,5 @@ public struct OpenAIAutomationEnvironmentResourceSelfHosted: Codable, Sendable {
     case environmentId = "environment_id"
     case kind = "type"
     case workspaceDirectory = "workspace_directory"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case selfHosted = "self_hosted"
   }
 }

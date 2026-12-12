@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIBetaFilePath: Codable, Sendable {
   public var fileId: String
   public var index: Int
-  public var kind: OpenAIBetaFilePath.Kind
+  public var kind: OpenAIFilePathKind
 
   public init(
     fileId: String,
     index: Int,
-    kind: OpenAIBetaFilePath.Kind
+    kind: OpenAIFilePathKind = .filePath
   ) {
     self.fileId = fileId
     self.index = index
@@ -29,9 +29,5 @@ public struct OpenAIBetaFilePath: Codable, Sendable {
     case fileId = "file_id"
     case index
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case filePath = "file_path"
   }
 }

@@ -32,13 +32,13 @@ public struct OpenAIVideoResource: Codable, Sendable {
     expiresAt: Int?,
     id: String,
     model: OpenAIVideoModel,
-    object: OpenAIVideoResource.Object,
     progress: Int,
     prompt: String?,
     remixedFromVideoId: String?,
     seconds: String,
     size: OpenAIVideoSize,
-    status: OpenAIVideoStatus
+    status: OpenAIVideoStatus,
+    object: OpenAIVideoResource.Object = .video
   ) {
     self.completedAt = completedAt
     self.createdAt = createdAt

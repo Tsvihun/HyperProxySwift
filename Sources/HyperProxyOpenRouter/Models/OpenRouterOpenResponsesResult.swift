@@ -38,7 +38,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
   public var promptCacheKey: String?
   public var promptCacheOptions: OpenRouterPromptCacheOptions?
   public var reasoning: OpenRouterBaseReasoningConfig?
-  public var safeguardResults: [OpenRouterArmorSafeguardResult]?
+  public var safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]?
   public var safetyIdentifier: String?
   public var serviceTier: OpenRouterServiceTier?
   public var status: OpenRouterOpenAIResponsesResponseStatus
@@ -86,7 +86,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     promptCacheKey: String? = nil,
     promptCacheOptions: OpenRouterPromptCacheOptions? = nil,
     reasoning: OpenRouterBaseReasoningConfig? = nil,
-    safeguardResults: [OpenRouterArmorSafeguardResult]? = nil,
+    safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenRouterServiceTier? = nil,
     store: Bool? = nil,
@@ -191,7 +191,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     public var inputTransformations: [OpenRouterResponsesInputTransformation]?
     public var openrouterMetadata: OpenRouterMetadata?
     public var output: [OpenRouterOutputItems]?
-    public var safeguardResults: [OpenRouterArmorSafeguardResult]?
+    public var safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]?
     public var serviceTier: String?
     public var text: OpenRouterTextExtendedConfig?
     public var usage: OpenRouterUsage?
@@ -204,7 +204,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       inputTransformations: [OpenRouterResponsesInputTransformation]? = nil,
       openrouterMetadata: OpenRouterMetadata? = nil,
       output: [OpenRouterOutputItems]? = nil,
-      safeguardResults: [OpenRouterArmorSafeguardResult]? = nil,
+      safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]? = nil,
       serviceTier: String? = nil,
       text: OpenRouterTextExtendedConfig? = nil,
       usage: OpenRouterUsage? = nil

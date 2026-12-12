@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralCreateWebhook: Codable, Sendable {
+  public var description: String?
   public var encryptionKey: String?
   public var eventIdPattern: String?
   public var eventTypePattern: String?
@@ -26,12 +27,14 @@ public struct MistralCreateWebhook: Codable, Sendable {
   public var signaturePayloadPattern: String?
   public var successStatusCode: Int?
   public var timestampExtractorRegex: String?
+  public var timestampPattern: String?
   public var urlVerificationToken: String?
   public var validityPeriodSecond: Int?
 
   public init(
     name: String,
     provider: MistralWebhookProvider,
+    description: String? = nil,
     encryptionKey: String? = nil,
     eventIdPattern: String? = nil,
     eventTypePattern: String? = nil,
@@ -45,9 +48,11 @@ public struct MistralCreateWebhook: Codable, Sendable {
     signaturePayloadPattern: String? = nil,
     successStatusCode: Int? = nil,
     timestampExtractorRegex: String? = nil,
+    timestampPattern: String? = nil,
     urlVerificationToken: String? = nil,
     validityPeriodSecond: Int? = nil
   ) {
+    self.description = description
     self.encryptionKey = encryptionKey
     self.eventIdPattern = eventIdPattern
     self.eventTypePattern = eventTypePattern
@@ -63,11 +68,13 @@ public struct MistralCreateWebhook: Codable, Sendable {
     self.signaturePayloadPattern = signaturePayloadPattern
     self.successStatusCode = successStatusCode
     self.timestampExtractorRegex = timestampExtractorRegex
+    self.timestampPattern = timestampPattern
     self.urlVerificationToken = urlVerificationToken
     self.validityPeriodSecond = validityPeriodSecond
   }
 
   enum CodingKeys: String, CodingKey {
+    case description
     case encryptionKey = "encryption_key"
     case eventIdPattern = "event_id_pattern"
     case eventTypePattern = "event_type_pattern"
@@ -83,6 +90,7 @@ public struct MistralCreateWebhook: Codable, Sendable {
     case signaturePayloadPattern = "signature_payload_pattern"
     case successStatusCode = "success_status_code"
     case timestampExtractorRegex = "timestamp_extractor_regex"
+    case timestampPattern = "timestamp_pattern"
     case urlVerificationToken = "url_verification_token"
     case validityPeriodSecond = "validity_period_second"
   }

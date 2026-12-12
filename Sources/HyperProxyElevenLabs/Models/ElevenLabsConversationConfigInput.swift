@@ -16,6 +16,7 @@ public struct ElevenLabsConversationConfigInput: Codable, Sendable {
   public var dtmfInputSettings: ElevenLabsDTMFInputConfig?
   public var fileInput: ElevenLabsFileInputConfig?
   public var maxDurationSeconds: Int?
+  public var maxDurationWarningSeconds: Int?
   public var monitoringEnabled: Bool?
   public var monitoringEvents: [ElevenLabsClientEvent]?
   public var sourceAttribution: Bool?
@@ -27,6 +28,7 @@ public struct ElevenLabsConversationConfigInput: Codable, Sendable {
     dtmfInputSettings: ElevenLabsDTMFInputConfig? = nil,
     fileInput: ElevenLabsFileInputConfig? = nil,
     maxDurationSeconds: Int? = nil,
+    maxDurationWarningSeconds: Int? = nil,
     monitoringEnabled: Bool? = nil,
     monitoringEvents: [ElevenLabsClientEvent]? = nil,
     sourceAttribution: Bool? = nil,
@@ -37,6 +39,7 @@ public struct ElevenLabsConversationConfigInput: Codable, Sendable {
     self.dtmfInputSettings = dtmfInputSettings
     self.fileInput = fileInput
     self.maxDurationSeconds = maxDurationSeconds
+    self.maxDurationWarningSeconds = maxDurationWarningSeconds
     self.monitoringEnabled = monitoringEnabled
     self.monitoringEvents = monitoringEvents
     self.sourceAttribution = sourceAttribution
@@ -49,6 +52,7 @@ public struct ElevenLabsConversationConfigInput: Codable, Sendable {
     case dtmfInputSettings = "dtmf_input_settings"
     case fileInput = "file_input"
     case maxDurationSeconds = "max_duration_seconds"
+    case maxDurationWarningSeconds = "max_duration_warning_seconds"
     case monitoringEnabled = "monitoring_enabled"
     case monitoringEvents = "monitoring_events"
     case sourceAttribution = "source_attribution"

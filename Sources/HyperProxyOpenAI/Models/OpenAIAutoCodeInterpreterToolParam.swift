@@ -14,10 +14,10 @@ public struct OpenAIAutoCodeInterpreterToolParam: Codable, Sendable {
   public var fileIds: [String]?
   public var memoryLimit: OpenAIContainerMemoryLimit?
   public var networkPolicy: OpenAIAutoCodeInterpreterToolParam.NetworkPolicy?
-  public var kind: OpenAIAutoCodeInterpreterToolParam.Kind
+  public var kind: OpenAIAutoKind
 
   public init(
-    kind: OpenAIAutoCodeInterpreterToolParam.Kind,
+    kind: OpenAIAutoKind = .auto,
     fileIds: [String]? = nil,
     memoryLimit: OpenAIContainerMemoryLimit? = nil,
     networkPolicy: OpenAIAutoCodeInterpreterToolParam.NetworkPolicy? = nil
@@ -33,10 +33,6 @@ public struct OpenAIAutoCodeInterpreterToolParam: Codable, Sendable {
     case memoryLimit = "memory_limit"
     case networkPolicy = "network_policy"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case auto = "auto"
   }
 
   public enum NetworkPolicy: Codable, Sendable {

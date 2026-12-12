@@ -11,57 +11,57 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIMessageStreamEvent: Codable, Sendable {
-  case withDataAndEventdgddeaho(OpenAIMessageStreamEvent.WithDataAndEventdgddeaho)
-  case withDataAndEventlimhjhdk(OpenAIMessageStreamEvent.WithDataAndEventlimhjhdk)
-  case withDataAndEventoegiojpf(OpenAIMessageStreamEvent.WithDataAndEventoegiojpf)
-  case withDataAndEventlhfdgpom(OpenAIMessageStreamEvent.WithDataAndEventlhfdgpom)
-  case withDataAndEventkabmejeg(OpenAIMessageStreamEvent.WithDataAndEventkabmejeg)
+  case withDataAndEventbpkicfak(OpenAIMessageStreamEvent.WithDataAndEventbpkicfak)
+  case withDataAndEventeagbgkbj(OpenAIMessageStreamEvent.WithDataAndEventeagbgkbj)
+  case withDataAndEventdhdfkmjb(OpenAIMessageStreamEvent.WithDataAndEventdhdfkmjb)
+  case withDataAndEventedpolmci(OpenAIMessageStreamEvent.WithDataAndEventedpolmci)
+  case withDataAndEventdohpcjpb(OpenAIMessageStreamEvent.WithDataAndEventdohpcjpb)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventdgddeaho.self) {
-      self = .withDataAndEventdgddeaho(value)
+    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventbpkicfak.self) {
+      self = .withDataAndEventbpkicfak(value)
       return
     }
-    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventlimhjhdk.self) {
-      self = .withDataAndEventlimhjhdk(value)
+    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventeagbgkbj.self) {
+      self = .withDataAndEventeagbgkbj(value)
       return
     }
-    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventoegiojpf.self) {
-      self = .withDataAndEventoegiojpf(value)
+    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventdhdfkmjb.self) {
+      self = .withDataAndEventdhdfkmjb(value)
       return
     }
-    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventlhfdgpom.self) {
-      self = .withDataAndEventlhfdgpom(value)
+    if let value = try? container.decode(OpenAIMessageStreamEvent.WithDataAndEventedpolmci.self) {
+      self = .withDataAndEventedpolmci(value)
       return
     }
-    self = .withDataAndEventkabmejeg(
-      try container.decode(OpenAIMessageStreamEvent.WithDataAndEventkabmejeg.self))
+    self = .withDataAndEventdohpcjpb(
+      try container.decode(OpenAIMessageStreamEvent.WithDataAndEventdohpcjpb.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .withDataAndEventdgddeaho(let value):
+    case .withDataAndEventbpkicfak(let value):
       try container.encode(value)
-    case .withDataAndEventlimhjhdk(let value):
+    case .withDataAndEventeagbgkbj(let value):
       try container.encode(value)
-    case .withDataAndEventoegiojpf(let value):
+    case .withDataAndEventdhdfkmjb(let value):
       try container.encode(value)
-    case .withDataAndEventlhfdgpom(let value):
+    case .withDataAndEventedpolmci(let value):
       try container.encode(value)
-    case .withDataAndEventkabmejeg(let value):
+    case .withDataAndEventdohpcjpb(let value):
       try container.encode(value)
     }
   }
 
-  public struct WithDataAndEventdgddeaho: Codable, Sendable {
+  public struct WithDataAndEventbpkicfak: Codable, Sendable {
     public var data: OpenAIMessageObject
-    public var event: OpenAIMessageStreamEvent.WithDataAndEventdgddeaho.Event
+    public var event: OpenAIMessageStreamEvent.WithDataAndEventbpkicfak.Event
 
     public init(
       data: OpenAIMessageObject,
-      event: OpenAIMessageStreamEvent.WithDataAndEventdgddeaho.Event
+      event: OpenAIMessageStreamEvent.WithDataAndEventbpkicfak.Event = .threadMessageCreated
     ) {
       self.data = data
       self.event = event
@@ -77,13 +77,13 @@ public enum OpenAIMessageStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventlimhjhdk: Codable, Sendable {
+  public struct WithDataAndEventeagbgkbj: Codable, Sendable {
     public var data: OpenAIMessageObject
-    public var event: OpenAIMessageStreamEvent.WithDataAndEventlimhjhdk.Event
+    public var event: OpenAIMessageStreamEvent.WithDataAndEventeagbgkbj.Event
 
     public init(
       data: OpenAIMessageObject,
-      event: OpenAIMessageStreamEvent.WithDataAndEventlimhjhdk.Event
+      event: OpenAIMessageStreamEvent.WithDataAndEventeagbgkbj.Event = .threadMessageInProgress
     ) {
       self.data = data
       self.event = event
@@ -99,13 +99,13 @@ public enum OpenAIMessageStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventoegiojpf: Codable, Sendable {
+  public struct WithDataAndEventdhdfkmjb: Codable, Sendable {
     public var data: OpenAIMessageDeltaObject
-    public var event: OpenAIMessageStreamEvent.WithDataAndEventoegiojpf.Event
+    public var event: OpenAIMessageStreamEvent.WithDataAndEventdhdfkmjb.Event
 
     public init(
       data: OpenAIMessageDeltaObject,
-      event: OpenAIMessageStreamEvent.WithDataAndEventoegiojpf.Event
+      event: OpenAIMessageStreamEvent.WithDataAndEventdhdfkmjb.Event = .threadMessageDelta
     ) {
       self.data = data
       self.event = event
@@ -121,13 +121,13 @@ public enum OpenAIMessageStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventlhfdgpom: Codable, Sendable {
+  public struct WithDataAndEventedpolmci: Codable, Sendable {
     public var data: OpenAIMessageObject
-    public var event: OpenAIMessageStreamEvent.WithDataAndEventlhfdgpom.Event
+    public var event: OpenAIMessageStreamEvent.WithDataAndEventedpolmci.Event
 
     public init(
       data: OpenAIMessageObject,
-      event: OpenAIMessageStreamEvent.WithDataAndEventlhfdgpom.Event
+      event: OpenAIMessageStreamEvent.WithDataAndEventedpolmci.Event = .threadMessageCompleted
     ) {
       self.data = data
       self.event = event
@@ -143,13 +143,13 @@ public enum OpenAIMessageStreamEvent: Codable, Sendable {
     }
   }
 
-  public struct WithDataAndEventkabmejeg: Codable, Sendable {
+  public struct WithDataAndEventdohpcjpb: Codable, Sendable {
     public var data: OpenAIMessageObject
-    public var event: OpenAIMessageStreamEvent.WithDataAndEventkabmejeg.Event
+    public var event: OpenAIMessageStreamEvent.WithDataAndEventdohpcjpb.Event
 
     public init(
       data: OpenAIMessageObject,
-      event: OpenAIMessageStreamEvent.WithDataAndEventkabmejeg.Event
+      event: OpenAIMessageStreamEvent.WithDataAndEventdohpcjpb.Event = .threadMessageIncomplete
     ) {
       self.data = data
       self.event = event

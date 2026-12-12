@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct EachAIAPIModel: Codable, Sendable {
+  public var cost: EachAIAPIModelCostEstimate?
   public var outputType: String?
   public var requestSchema: HyperProxyJSONValue?
   public var slug: String?
@@ -18,12 +19,14 @@ public struct EachAIAPIModel: Codable, Sendable {
   public var version: String?
 
   public init(
+    cost: EachAIAPIModelCostEstimate? = nil,
     outputType: String? = nil,
     requestSchema: HyperProxyJSONValue? = nil,
     slug: String? = nil,
     title: String? = nil,
     version: String? = nil
   ) {
+    self.cost = cost
     self.outputType = outputType
     self.requestSchema = requestSchema
     self.slug = slug
@@ -32,6 +35,7 @@ public struct EachAIAPIModel: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case cost
     case outputType = "output_type"
     case requestSchema = "request_schema"
     case slug

@@ -15,13 +15,13 @@ public struct OpenAICreateAutomationParamsOnce: Codable, Sendable {
   public var name: String
   public var runAt: Int64
   public var target: OpenAIAutomationTargetParam
-  public var kind: OpenAICreateAutomationParamsOnce.Kind
+  public var kind: OpenAIOnceKind
 
   public init(
     name: String,
     runAt: Int64,
     target: OpenAIAutomationTargetParam,
-    kind: OpenAICreateAutomationParamsOnce.Kind,
+    kind: OpenAIOnceKind = .once,
     metadata: [String: String]? = nil
   ) {
     self.metadata = metadata
@@ -37,9 +37,5 @@ public struct OpenAICreateAutomationParamsOnce: Codable, Sendable {
     case runAt = "run_at"
     case target
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case once = "once"
   }
 }

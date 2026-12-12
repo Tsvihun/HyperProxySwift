@@ -16,7 +16,7 @@ public struct OpenAISessionRequiredActionResourceEnvironmentConnection: Codable,
 
   public init(
     environmentId: String,
-    kind: OpenAISessionRequiredActionResourceEnvironmentConnection.Kind
+    kind: OpenAISessionRequiredActionResourceEnvironmentConnection.Kind = .environmentConnection
   ) {
     self.environmentId = environmentId
     self.kind = kind
@@ -27,9 +27,7 @@ public struct OpenAISessionRequiredActionResourceEnvironmentConnection: Codable,
     case kind = "type"
   }
 
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
+  public enum Kind: String, Codable, Hashable, Sendable {
     case environmentConnection = "environment_connection"
   }
 }

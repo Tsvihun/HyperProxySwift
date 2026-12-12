@@ -84,6 +84,9 @@ public struct OpenRouterMessagesMessageParam: Codable, Sendable {
       case messagesShellToolResultBlock(OpenRouterMessagesShellToolResultBlock)
       case messagesBashToolResultBlock(OpenRouterMessagesBashToolResultBlock)
       case orAnthropicToolSearchResultParam(OpenRouterORAnthropicToolSearchResultParam)
+      case messagesToolSearchToolResultBlock(OpenRouterMessagesToolSearchToolResultBlock)
+      case messagesMcpToolUseBlock(OpenRouterMessagesMcpToolUseBlock)
+      case messagesMcpToolResultBlock(OpenRouterMessagesMcpToolResultBlock)
 
       public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -165,8 +168,20 @@ public struct OpenRouterMessagesMessageParam: Codable, Sendable {
           self = .messagesBashToolResultBlock(value)
           return
         }
-        self = .orAnthropicToolSearchResultParam(
-          try container.decode(OpenRouterORAnthropicToolSearchResultParam.self))
+        if let value = try? container.decode(OpenRouterORAnthropicToolSearchResultParam.self) {
+          self = .orAnthropicToolSearchResultParam(value)
+          return
+        }
+        if let value = try? container.decode(OpenRouterMessagesToolSearchToolResultBlock.self) {
+          self = .messagesToolSearchToolResultBlock(value)
+          return
+        }
+        if let value = try? container.decode(OpenRouterMessagesMcpToolUseBlock.self) {
+          self = .messagesMcpToolUseBlock(value)
+          return
+        }
+        self = .messagesMcpToolResultBlock(
+          try container.decode(OpenRouterMessagesMcpToolResultBlock.self))
       }
 
       public func encode(to encoder: any Encoder) throws {
@@ -205,6 +220,12 @@ public struct OpenRouterMessagesMessageParam: Codable, Sendable {
         case .messagesBashToolResultBlock(let value):
           try container.encode(value)
         case .orAnthropicToolSearchResultParam(let value):
+          try container.encode(value)
+        case .messagesToolSearchToolResultBlock(let value):
+          try container.encode(value)
+        case .messagesMcpToolUseBlock(let value):
+          try container.encode(value)
+        case .messagesMcpToolResultBlock(let value):
           try container.encode(value)
         }
       }

@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct TogetherDECreateEndpointRequest: Codable, Sendable {
+  public var ipAllowlist: TogetherDEIPAllowlist?
   public var name: String
   public var visibility: TogetherDECreateEndpointRequest.Visibility?
 
   public init(
     name: String,
+    ipAllowlist: TogetherDEIPAllowlist? = nil,
     visibility: TogetherDECreateEndpointRequest.Visibility? = nil
   ) {
+    self.ipAllowlist = ipAllowlist
     self.name = name
     self.visibility = visibility
   }
 
   enum CodingKeys: String, CodingKey {
+    case ipAllowlist
     case name
     case visibility
   }

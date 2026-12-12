@@ -517,7 +517,7 @@ public enum OpenRouterInputs: Codable, Sendable {
     public struct VariantValuelllhfmmf: Codable, Sendable {
       public var content: [OpenRouterReasoningTextContent]?
       public var encryptedContent: String?
-      public var format: OpenRouterReasoningFormat?
+      public var format: String?
       public var id: String
       public var signature: String?
       public var status: OpenRouterOutputItemReasoningStatus?
@@ -530,7 +530,7 @@ public enum OpenRouterInputs: Codable, Sendable {
         kind: OpenRouterOutputItemReasoningKind,
         content: [OpenRouterReasoningTextContent]? = nil,
         encryptedContent: String? = nil,
-        format: OpenRouterReasoningFormat? = nil,
+        format: String? = nil,
         signature: String? = nil,
         status: OpenRouterOutputItemReasoningStatus? = nil
       ) {
@@ -555,16 +555,20 @@ public enum OpenRouterInputs: Codable, Sendable {
         case kind = "type"
       }
 
-      public struct WithSummary: Codable, Sendable {
+      public struct WithFormatAndSummary: Codable, Sendable {
+        public var format: String?
         public var summary: [OpenRouterReasoningSummaryText]?
 
         public init(
+          format: String? = nil,
           summary: [OpenRouterReasoningSummaryText]? = nil
         ) {
+          self.format = format
           self.summary = summary
         }
 
         enum CodingKeys: String, CodingKey {
+          case format
           case summary
         }
       }

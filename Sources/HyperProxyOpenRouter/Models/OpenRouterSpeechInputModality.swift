@@ -14,6 +14,7 @@ public enum OpenRouterSpeechInputModality: Codable, Sendable {
   case text(OpenRouterSpeechInputModality.Text)
   case audio(OpenRouterSpeechInputModality.Audio)
   case image(OpenRouterSpeechInputModality.Image)
+  case video(OpenRouterSpeechInputModality.Video)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,8 +26,12 @@ public enum OpenRouterSpeechInputModality: Codable, Sendable {
       self = .audio(value)
       return
     }
-    self = .image(
-      try container.decode(OpenRouterSpeechInputModality.Image.self))
+    if let value = try? container.decode(OpenRouterSpeechInputModality.Image.self) {
+      self = .image(value)
+      return
+    }
+    self = .video(
+      try container.decode(OpenRouterSpeechInputModality.Video.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -37,6 +42,8 @@ public enum OpenRouterSpeechInputModality: Codable, Sendable {
     case .audio(let value):
       try container.encode(value)
     case .image(let value):
+      try container.encode(value)
+    case .video(let value):
       try container.encode(value)
     }
   }
@@ -147,6 +154,42 @@ public enum OpenRouterSpeechInputModality: Codable, Sendable {
       {
         case requiredValue = "required"
         case excluded = "excluded"
+      }
+    }
+  }
+
+  public struct Video: Codable, Sendable {
+    public var supportedInputs: OpenRouterSpeechInputModality.Video.SupportedInputs
+    public var kind: OpenRouterSpeechInputModality.Video.Kind
+
+    public init(
+      supportedInputs: OpenRouterSpeechInputModality.Video.SupportedInputs,
+      kind: OpenRouterSpeechInputModality.Video.Kind
+    ) {
+      self.supportedInputs = supportedInputs
+      self.kind = kind
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case supportedInputs = "supported_inputs"
+      case kind = "type"
+    }
+
+    public enum Kind: String, Codable, Hashable, Sendable {
+      case video = "video"
+    }
+
+    public struct SupportedInputs: Codable, Sendable {
+      public var references: OpenRouterSpeechReferenceCount
+
+      public init(
+        references: OpenRouterSpeechReferenceCount
+      ) {
+        self.references = references
+      }
+
+      enum CodingKeys: String, CodingKey {
+        case references
       }
     }
   }

@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIProgrammaticToolCallingParam: Codable, Sendable {
-  public var kind: OpenAIProgrammaticToolCallingParam.Kind
+  public var kind: OpenAIProgrammaticToolCallingKind
 
   public init(
-    kind: OpenAIProgrammaticToolCallingParam.Kind
+    kind: OpenAIProgrammaticToolCallingKind = .programmaticToolCalling
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case programmaticToolCalling = "programmatic_tool_calling"
   }
 }

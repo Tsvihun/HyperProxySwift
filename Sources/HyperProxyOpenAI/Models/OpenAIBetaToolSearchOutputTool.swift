@@ -20,7 +20,6 @@ public enum OpenAIBetaToolSearchOutputTool: Codable, Sendable {
   case betaCodeInterpreterTool(OpenAIBetaCodeInterpreterTool)
   case betaProgrammaticToolCallingParam(OpenAIBetaProgrammaticToolCallingParam)
   case betaImageGenTool(OpenAIBetaImageGenTool)
-  case betaLocalShellToolParam(OpenAIBetaLocalShellToolParam)
   case betaFunctionShellToolParam(OpenAIBetaFunctionShellToolParam)
   case betaCustomToolParam(OpenAIBetaCustomToolParam)
   case betaToolSearchOutputNamespaceToolParam(OpenAIBetaToolSearchOutputNamespaceToolParam)
@@ -66,10 +65,6 @@ public enum OpenAIBetaToolSearchOutputTool: Codable, Sendable {
       self = .betaImageGenTool(value)
       return
     }
-    if let value = try? container.decode(OpenAIBetaLocalShellToolParam.self) {
-      self = .betaLocalShellToolParam(value)
-      return
-    }
     if let value = try? container.decode(OpenAIBetaFunctionShellToolParam.self) {
       self = .betaFunctionShellToolParam(value)
       return
@@ -113,8 +108,6 @@ public enum OpenAIBetaToolSearchOutputTool: Codable, Sendable {
     case .betaProgrammaticToolCallingParam(let value):
       try container.encode(value)
     case .betaImageGenTool(let value):
-      try container.encode(value)
-    case .betaLocalShellToolParam(let value):
       try container.encode(value)
     case .betaFunctionShellToolParam(let value):
       try container.encode(value)

@@ -18,6 +18,7 @@ public struct ElevenLabsReceptionProcedureResponse: Codable, Sendable {
   public var name: String
   public var sourceKey: String?
   public var trigger: String
+  public var updatedAtUnix: Int?
 
   public init(
     name: String,
@@ -26,7 +27,8 @@ public struct ElevenLabsReceptionProcedureResponse: Codable, Sendable {
     createdAtUnix: Int? = nil,
     id: String? = nil,
     missingTools: [String]? = nil,
-    sourceKey: String? = nil
+    sourceKey: String? = nil,
+    updatedAtUnix: Int? = nil
   ) {
     self.body = body
     self.createdAtUnix = createdAtUnix
@@ -35,6 +37,7 @@ public struct ElevenLabsReceptionProcedureResponse: Codable, Sendable {
     self.name = name
     self.sourceKey = sourceKey
     self.trigger = trigger
+    self.updatedAtUnix = updatedAtUnix
   }
 
   enum CodingKeys: String, CodingKey {
@@ -45,5 +48,6 @@ public struct ElevenLabsReceptionProcedureResponse: Codable, Sendable {
     case name
     case sourceKey = "source_key"
     case trigger
+    case updatedAtUnix = "updated_at_unix"
   }
 }

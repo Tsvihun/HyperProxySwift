@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAITokenCountsResource: Codable, Sendable {
   public var inputTokens: Int
-  public var object: OpenAITokenCountsResource.Object
+  public var object: OpenAIResponseInputTokensObject
 
   public init(
     inputTokens: Int,
-    object: OpenAITokenCountsResource.Object
+    object: OpenAIResponseInputTokensObject = .responseInputTokens
   ) {
     self.inputTokens = inputTokens
     self.object = object
@@ -25,9 +25,5 @@ public struct OpenAITokenCountsResource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case inputTokens = "input_tokens"
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case responseInputTokens = "response.input_tokens"
   }
 }

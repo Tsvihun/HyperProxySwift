@@ -77,5 +77,6 @@ public struct OpenAIUsageCompletionsParameters: Codable, Sendable {
     case batch = "batch"
     case serviceTier = "service_tier"
     case apiSource = "api_source"
+    case completionWindow = "completion_window"
   }
 }

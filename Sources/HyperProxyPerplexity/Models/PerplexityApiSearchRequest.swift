@@ -16,6 +16,7 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
   public var lastUpdatedAfterFilter: String?
   public var lastUpdatedBeforeFilter: String?
   public var maxResults: Int?
+  public var maxTokensPerPage: Int?
   public var query: PerplexityApiSearchRequestQuery
   public var searchAfterDateFilter: String?
   public var searchBeforeDateFilter: String?
@@ -23,6 +24,7 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
   public var searchLanguageFilter: [String]?
   public var searchRecencyFilter: PerplexitySearchRecencyFilter?
   public var searchType: PerplexityApiSearchRequestSearchType?
+  public var snapshotAsOf: String?
 
   public init(
     query: PerplexityApiSearchRequestQuery,
@@ -31,18 +33,21 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     lastUpdatedAfterFilter: String? = nil,
     lastUpdatedBeforeFilter: String? = nil,
     maxResults: Int? = nil,
+    maxTokensPerPage: Int? = nil,
     searchAfterDateFilter: String? = nil,
     searchBeforeDateFilter: String? = nil,
     searchDomainFilter: [String]? = nil,
     searchLanguageFilter: [String]? = nil,
     searchRecencyFilter: PerplexitySearchRecencyFilter? = nil,
-    searchType: PerplexityApiSearchRequestSearchType? = nil
+    searchType: PerplexityApiSearchRequestSearchType? = nil,
+    snapshotAsOf: String? = nil
   ) {
     self.country = country
     self.displayServerTime = displayServerTime
     self.lastUpdatedAfterFilter = lastUpdatedAfterFilter
     self.lastUpdatedBeforeFilter = lastUpdatedBeforeFilter
     self.maxResults = maxResults
+    self.maxTokensPerPage = maxTokensPerPage
     self.query = query
     self.searchAfterDateFilter = searchAfterDateFilter
     self.searchBeforeDateFilter = searchBeforeDateFilter
@@ -50,6 +55,7 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     self.searchLanguageFilter = searchLanguageFilter
     self.searchRecencyFilter = searchRecencyFilter
     self.searchType = searchType
+    self.snapshotAsOf = snapshotAsOf
   }
 
   enum CodingKeys: String, CodingKey {
@@ -58,6 +64,7 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     case lastUpdatedAfterFilter = "last_updated_after_filter"
     case lastUpdatedBeforeFilter = "last_updated_before_filter"
     case maxResults = "max_results"
+    case maxTokensPerPage = "max_tokens_per_page"
     case query
     case searchAfterDateFilter = "search_after_date_filter"
     case searchBeforeDateFilter = "search_before_date_filter"
@@ -65,39 +72,48 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     case searchLanguageFilter = "search_language_filter"
     case searchRecencyFilter = "search_recency_filter"
     case searchType = "search_type"
+    case snapshotAsOf = "snapshot_as_of"
   }
 
   public struct WithCountryAndDisplayServerTimeAndMaxResults: Codable, Sendable {
     public var country: String?
     public var displayServerTime: Bool?
     public var maxResults: Int?
+    public var maxTokensPerPage: Int?
     public var query: PerplexityApiSearchRequestQuery
     public var searchLanguageFilter: [String]?
     public var searchType: PerplexityApiSearchRequestSearchType?
+    public var snapshotAsOf: String?
 
     public init(
       query: PerplexityApiSearchRequestQuery,
       country: String? = nil,
       displayServerTime: Bool? = nil,
       maxResults: Int? = nil,
+      maxTokensPerPage: Int? = nil,
       searchLanguageFilter: [String]? = nil,
-      searchType: PerplexityApiSearchRequestSearchType? = nil
+      searchType: PerplexityApiSearchRequestSearchType? = nil,
+      snapshotAsOf: String? = nil
     ) {
       self.country = country
       self.displayServerTime = displayServerTime
       self.maxResults = maxResults
+      self.maxTokensPerPage = maxTokensPerPage
       self.query = query
       self.searchLanguageFilter = searchLanguageFilter
       self.searchType = searchType
+      self.snapshotAsOf = snapshotAsOf
     }
 
     enum CodingKeys: String, CodingKey {
       case country
       case displayServerTime = "display_server_time"
       case maxResults = "max_results"
+      case maxTokensPerPage = "max_tokens_per_page"
       case query
       case searchLanguageFilter = "search_language_filter"
       case searchType = "search_type"
+      case snapshotAsOf = "snapshot_as_of"
     }
   }
 }

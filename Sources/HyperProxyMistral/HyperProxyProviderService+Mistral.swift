@@ -178,6 +178,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.ingestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost)
   }
+  /// `PATCH v1/context/search-indexes/{index_name}/documents/{document_id}`
+  public var updateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.updateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch)
+  }
   /// `POST v1/context/search-indexes/{index_name}/grep`
   public var grepIndexV1ContextSearchIndexesIndexNameGrepPost:
     HyperProxyProviderCall<MistralOperation>
@@ -421,14 +427,6 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.postDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePost)
   }
-  /// `POST v1/observability/datasets/{dataset_id}/imports/from-playground`
-  public
-    var postDatasetRecordsFromPlaygroundV1ObservabilityDatasetsDatasetIdImportsFromPlaygroundPost:
-    HyperProxyProviderCall<MistralOperation>
-  {
-    self.call(
-      .postDatasetRecordsFromPlaygroundV1ObservabilityDatasetsDatasetIdImportsFromPlaygroundPost)
-  }
   /// `POST v1/observability/datasets/{dataset_id}/imports/from-spans`
   public var postDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPost:
     HyperProxyProviderCall<MistralOperation>
@@ -446,6 +444,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     HyperProxyProviderCall<MistralOperation>
   {
     self.call(.createDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPost)
+  }
+  /// `POST v1/observability/datasets/{dataset_id}/records/bulk`
+  public var createDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.createDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPost)
   }
   /// `GET v1/observability/datasets/{dataset_id}/tasks`
   public var getDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGet:
@@ -702,26 +706,6 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.getSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGet)
   }
-  /// `GET v1/rag/deployments`
-  public var getDeploymentSummariesV1RagDeploymentsGet: HyperProxyProviderCall<MistralOperation> {
-    self.call(.getDeploymentSummariesV1RagDeploymentsGet)
-  }
-  /// `PUT v1/rag/deployments`
-  public var registerDeploymentV1RagDeploymentsPut: HyperProxyProviderCall<MistralOperation> {
-    self.call(.registerDeploymentV1RagDeploymentsPut)
-  }
-  /// `DELETE v1/rag/deployments/{deployment_id}`
-  public var unregisterDeploymentV1RagDeploymentsDeploymentIdDelete:
-    HyperProxyProviderCall<MistralOperation>
-  {
-    self.call(.unregisterDeploymentV1RagDeploymentsDeploymentIdDelete)
-  }
-  /// `PUT v1/rag/deployments/{deployment_id}/metrics`
-  public var updateIndexMetricsV1RagDeploymentsDeploymentIdMetricsPut:
-    HyperProxyProviderCall<MistralOperation>
-  {
-    self.call(.updateIndexMetricsV1RagDeploymentsDeploymentIdMetricsPut)
-  }
   /// `GET v1/rag/ingestion_pipeline_configurations`
   public var getConfigsV1RagIngestionPipelineConfigurationsGet:
     HyperProxyProviderCall<MistralOperation>
@@ -919,6 +903,10 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   public var updateSessionV1AudioSessionsSessionIdPatch: HyperProxyProviderCall<MistralOperation> {
     self.call(.updateSessionV1AudioSessionsSessionIdPatch)
   }
+  /// `POST v1/audio/sessions/{session_id}/close`
+  public var audioV1SessionsClose: HyperProxyProviderCall<MistralOperation> {
+    self.call(.audioV1SessionsClose)
+  }
   /// `POST v1/audio/speech`
   public var audioSpeech: HyperProxyProviderCall<MistralOperation> {
     self.call(.audioSpeech)
@@ -1089,6 +1077,10 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   public var countInputTokensV1ResponsesInputTokensPost: HyperProxyProviderCall<MistralOperation> {
     self.call(.countInputTokensV1ResponsesInputTokensPost)
   }
+  /// `POST v1/watermarking/detect`
+  public var detectionsV1WatermarkingDetectPost: HyperProxyProviderCall<MistralOperation> {
+    self.call(.detectionsV1WatermarkingDetectPost)
+  }
   /// `GET v1/workflows`
   public var getWorkflowsV1WorkflowsGet: HyperProxyProviderCall<MistralOperation> {
     self.call(.getWorkflowsV1WorkflowsGet)
@@ -1104,6 +1096,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   /// `POST v1/workflows/deployments`
   public var createDeploymentV1WorkflowsDeploymentsPost: HyperProxyProviderCall<MistralOperation> {
     self.call(.createDeploymentV1WorkflowsDeploymentsPost)
+  }
+  /// `POST v1/workflows/deployments/archives`
+  public var createDeploymentArchiveV1WorkflowsDeploymentsArchivesPost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.createDeploymentArchiveV1WorkflowsDeploymentsArchivesPost)
   }
   /// `POST v1/workflows/deployments/{deployment_id}/unharden`
   public var unhardenDeploymentV1WorkflowsDeploymentsDeploymentIdUnhardenPost:

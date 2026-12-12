@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIHostedEnvironmentFileParamInline: Codable, Sendable {
   public var data: String
   public var path: String
-  public var kind: OpenAIHostedEnvironmentFileParamInline.Kind
+  public var kind: OpenAIInlineKind
 
   public init(
     data: String,
     path: String,
-    kind: OpenAIHostedEnvironmentFileParamInline.Kind
+    kind: OpenAIInlineKind = .inline
   ) {
     self.data = data
     self.path = path
@@ -29,9 +29,5 @@ public struct OpenAIHostedEnvironmentFileParamInline: Codable, Sendable {
     case data
     case path
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inline = "inline"
   }
 }

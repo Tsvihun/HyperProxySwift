@@ -17,6 +17,7 @@ public struct ElevenLabsBuiltInToolsOutput: Codable, Sendable {
   public var skipTurn: ElevenLabsSystemToolConfigOutput?
   public var transferToAgent: ElevenLabsSystemToolConfigOutput?
   public var transferToNumber: ElevenLabsSystemToolConfigOutput?
+  public var updateState: ElevenLabsSystemToolConfigOutput?
   public var voicemailDetection: ElevenLabsSystemToolConfigOutput?
 
   public init(
@@ -26,6 +27,7 @@ public struct ElevenLabsBuiltInToolsOutput: Codable, Sendable {
     skipTurn: ElevenLabsSystemToolConfigOutput? = nil,
     transferToAgent: ElevenLabsSystemToolConfigOutput? = nil,
     transferToNumber: ElevenLabsSystemToolConfigOutput? = nil,
+    updateState: ElevenLabsSystemToolConfigOutput? = nil,
     voicemailDetection: ElevenLabsSystemToolConfigOutput? = nil
   ) {
     self.endCall = endCall
@@ -34,6 +36,7 @@ public struct ElevenLabsBuiltInToolsOutput: Codable, Sendable {
     self.skipTurn = skipTurn
     self.transferToAgent = transferToAgent
     self.transferToNumber = transferToNumber
+    self.updateState = updateState
     self.voicemailDetection = voicemailDetection
   }
 
@@ -44,6 +47,7 @@ public struct ElevenLabsBuiltInToolsOutput: Codable, Sendable {
     case skipTurn = "skip_turn"
     case transferToAgent = "transfer_to_agent"
     case transferToNumber = "transfer_to_number"
+    case updateState = "update_state"
     case voicemailDetection = "voicemail_detection"
   }
 }

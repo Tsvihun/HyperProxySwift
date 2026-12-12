@@ -24,6 +24,7 @@ public enum OpenRouterBaseResponsesResultOutputItem: Codable, Sendable {
   case outputItemMcpListTools(OpenRouterOutputItemMcpListTools)
   case outputItemMcpCall(OpenRouterOutputItemMcpCall)
   case outputItemMcpApprovalRequest(OpenRouterOutputItemMcpApprovalRequest)
+  case outputItemToolSearchCall(OpenRouterOutputItemToolSearchCall)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -75,8 +76,11 @@ public enum OpenRouterBaseResponsesResultOutputItem: Codable, Sendable {
       self = .outputItemMcpCall(value)
       return
     }
-    self = .outputItemMcpApprovalRequest(
-      try container.decode(OpenRouterOutputItemMcpApprovalRequest.self))
+    if let value = try? container.decode(OpenRouterOutputItemMcpApprovalRequest.self) {
+      self = .outputItemMcpApprovalRequest(value)
+      return
+    }
+    self = .outputItemToolSearchCall(try container.decode(OpenRouterOutputItemToolSearchCall.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -107,6 +111,8 @@ public enum OpenRouterBaseResponsesResultOutputItem: Codable, Sendable {
     case .outputItemMcpCall(let value):
       try container.encode(value)
     case .outputItemMcpApprovalRequest(let value):
+      try container.encode(value)
+    case .outputItemToolSearchCall(let value):
       try container.encode(value)
     }
   }

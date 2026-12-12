@@ -21,8 +21,8 @@ public struct OpenAIThreadObject: Codable, Sendable {
     createdAt: Int,
     id: String,
     metadata: OpenAIMetadata?,
-    object: OpenAIThreadObject.Object,
-    toolResources: OpenAIThreadObjectToolResourcesWithCodeInterpreterAndFileSearch?
+    toolResources: OpenAIThreadObjectToolResourcesWithCodeInterpreterAndFileSearch?,
+    object: OpenAIThreadObject.Object = .thread
   ) {
     self.createdAt = createdAt
     self.id = id

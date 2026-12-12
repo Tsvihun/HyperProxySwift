@@ -17,8 +17,8 @@ public struct OpenAIGroupUserAssignment: Codable, Sendable {
 
   public init(
     groupId: String,
-    object: OpenAIGroupUserAssignment.Object,
-    userId: String
+    userId: String,
+    object: OpenAIGroupUserAssignment.Object = .groupUser
   ) {
     self.groupId = groupId
     self.object = object

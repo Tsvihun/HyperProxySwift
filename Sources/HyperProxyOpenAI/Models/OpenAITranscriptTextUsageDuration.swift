@@ -16,7 +16,7 @@ public struct OpenAITranscriptTextUsageDuration: Codable, Sendable {
 
   public init(
     seconds: Double,
-    kind: OpenAITranscriptTextUsageDuration.Kind
+    kind: OpenAITranscriptTextUsageDuration.Kind = .duration
   ) {
     self.seconds = seconds
     self.kind = kind
