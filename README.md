@@ -9,9 +9,8 @@ transport in a trusted environment.
 · [Usage guide](Documentation/UsageGuide.md) · [SwiftUI Playground](Examples/Playground)
 · [Issues](https://github.com/Tsvihun/HyperProxySwift/issues)
 
-**SDK release: 0.6.0.** The examples below target
-0.6.0, with shorter request names,
-message factories and catalog-bound services. Release changes are listed in the
+**SDK 0.7.0** shortens generated type and enum case names. When upgrading from
+0.6.x, update the package requirement and migrate affected call sites using the
 [changelog](CHANGELOG.md). Source decisions and app privacy requirements are
 recorded in [release checks](Compliance/README.md).
 
@@ -43,13 +42,13 @@ In Xcode, choose **File → Add Package Dependencies** and enter:
 https://github.com/Tsvihun/HyperProxySwift.git
 ```
 
-Select the `0.6.x` release line:
+Select the `0.7.x` release line:
 
 <!-- docs-check: manifest -->
 ```swift
 .package(
   url: "https://github.com/Tsvihun/HyperProxySwift.git",
-  .upToNextMinor(from: "0.6.0")
+  .upToNextMinor(from: "0.7.0")
 )
 ```
 
@@ -210,8 +209,8 @@ contact [HyperProxy support](mailto:contact@hyperproxyai.com).
 ## License and third-party names
 
 The SDK's license is [MIT](LICENSE). It does not grant rights to provider services, third-party
-content or trademarks. The generated interfaces have an outstanding
-[source-rights review](Compliance/README.md) before the next release.
+content or trademarks. See the [0.7.0 source review](Compliance/0.7.0-release-review.md)
+for the generated interfaces and the remaining redistribution risks.
 
 Provider names identify compatible services. HyperProxySwift is an independent SDK, not an
 official SDK of OpenAI, Anthropic, Google or the other listed providers; no affiliation or

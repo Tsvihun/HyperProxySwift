@@ -1,8 +1,18 @@
 # Changelog
 
-## Unreleased — 2026-12-12
+## 0.7.0 — 2026-12-12
 
-- Refresh 65 sources across 18 providers. The development snapshot includes
+### Upgrading from 0.6.x
+
+- In SwiftPM, select `.upToNextMinor(from: "0.7.0")`. In CocoaPods, update
+  every selected HyperProxy component to the same tag. See the
+  [installation examples](CocoaPods/README.md).
+- Replace explicit provider types with their shorter names. Where possible,
+  use Swift type inference for nested request values and enum cases.
+
+### December 12
+
+- Refresh 65 sources across 18 providers. The release includes
   2,988 routes, 26,800 generated types and 2,759 typed operations.
 - **Breaking Swift API change.** Generated models and union cases now use shorter
   names. Repeated route fragments and schema paths have been removed, with no
@@ -45,7 +55,8 @@
   removal of SMB and private-endpoint PUT operations and migration of Mistral
   managed indexes to context search indexes; affected callers need API migration.
 - Support Swift 6.4 formatter configuration and both SwiftPM module layouts in
-  documentation checks. Changed source snapshots retain pending release reviews.
+  documentation checks. See the [release review](Compliance/0.7.0-release-review.md)
+  for the changed snapshots.
 
 ## 0.6.0 — 2026-10-25
 

@@ -1,8 +1,9 @@
 # Provider coverage contract
 
-This document describes the **development snapshot refreshed on 2026-12-12**.
-The published 0.6.0 package retains its 2026-10-25 snapshot; read [the 0.6.0 coverage contract](https://github.com/Tsvihun/HyperProxySwift/blob/0.6.0/PROVIDER_COVERAGE.md).
-New source snapshots remain subject to the recorded release review before a new package tag is published.
+This document describes **HyperProxySwift 0.7.0** with the 2026-12-12 catalog.
+See the [source review](Compliance/0.7.0-release-review.md) and the
+[0.6.0 coverage contract](https://github.com/Tsvihun/HyperProxySwift/blob/0.6.0/PROVIDER_COVERAGE.md)
+for the previous catalog.
 
 ## The invariant
 

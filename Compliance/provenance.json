@@ -7,7 +7,7 @@
       "snapshotSha256": "2c8180fb91837290b68426e4e1d7f01073d1109fd44f47854790aa36a9d7f47b",
       "pointerURL": "https://api.github.com/repos/anthropics/anthropic-sdk-python/commits/main",
       "pointerSha256": "9503710f60a322a9b37f1f63b7c4935d9cf026b12e557a6f40d1fd6575cb190f",
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "rightsBasis": "No explicit redistribution grant for the resolved schema has been documented; provider permission or counsel review is required.",
       "rightsEvidenceURL": "https://github.com/anthropics/anthropic-sdk-typescript",
       "noticeFiles": [],
@@ -98,7 +98,10 @@
       "baselineSha256": "8a5cbd0e3a1e2db9df7f35d750bdabb3228da9d635c3acb967fc969f5fbb2d17",
       "snapshotBasis": "Current official Python SDK AST reconciled with the reviewed pre-SDK schema; old source and rights records retained in snapshotHistory.",
       "companionSDKCommit": "9d82dcc9543ea0772980ba8aa00ded6f878b02f6",
-      "companionSDKURL": "https://api.github.com/repos/anthropics/anthropic-sdk-typescript/commits/main"
+      "companionSDKURL": "https://api.github.com/repos/anthropics/anthropic-sdk-typescript/commits/main",
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "bfl/licenses-openapi": {
       "kind": "openapi",
@@ -129,7 +132,7 @@
         "snapshotSha256": "5d7c5ddab12dc1bad7d2575cc535678284b9da9749520938ace98b2d43c6fbe9",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -152,7 +155,10 @@
           "acceptedBy": "Pavel Tsvihun (maintainer)",
           "acceptedAt": "2026-10-25"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "bfl/reviewed-lora-openapi": {
       "kind": "reviewedOpenAPI",
@@ -213,7 +219,7 @@
         "acceptedBy": "Pavel Tsvihun (maintainer)",
         "acceptedAt": "2026-10-04"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -264,7 +270,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "deepl/voice-asyncapi": {
       "kind": "asyncapi",
@@ -293,7 +302,7 @@
         "acceptedAt": "2026-09-20",
         "snapshotSha256": "2ab0642b10d1739b9fde8d28c54e01fe2196ba628fe8f4d2edb3f47fdae05994"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "reviewedOpenAPI",
@@ -328,7 +337,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "deepseek/reviewed-core-openapi": {
       "kind": "reviewedOpenAPI",
@@ -345,7 +357,7 @@
         "acceptedAt": "2026-09-20",
         "snapshotSha256": "e206c8a4ae9f6dd41bc45797e93a6d9ff6de95d2b57e954b0475e28ca640a131"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "reviewedOpenAPI",
@@ -390,7 +402,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "deepseek/reviewed-responses-openapi": {
       "kind": "reviewedOpenAPI",
@@ -407,7 +422,7 @@
         "acceptedAt": "2026-09-20",
         "snapshotSha256": "21a28b35261a82e2ff5dd7f315315e0ddb180a93b1e67507303da6073b844100"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "reviewedOpenAPI",
@@ -442,7 +457,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "eachai/openapi-api": {
       "kind": "openapi",
@@ -461,7 +479,7 @@
         "acceptedBy": "Pavel Tsvihun (maintainer)",
         "acceptedAt": "2026-10-04"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -484,7 +502,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "eachai/openapi-workflows-host": {
       "kind": "openapi",
@@ -503,7 +524,7 @@
         "snapshotSha256": "8811722724aa12b004967ef39c608896a0283989e39333b2a87582201da54e02",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -526,7 +547,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "eachai/reviewed-sense": {
       "kind": "reviewedOpenAPI",
@@ -558,7 +582,7 @@
         "snapshotSha256": "dd67fc039c6e3950a2d0e5da46fe452e298adc9d848f049d7e2e7cf2c8835eab",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -618,7 +642,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "fal/platform-openapi": {
       "kind": "openapi",
@@ -637,7 +664,7 @@
         "snapshotSha256": "ed394730bb823e5855b81ffffaa961c2950f523d1fa50f98e13321a171361cc7",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -669,7 +696,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "fireworks/merged-openapi": {
       "kind": "openapi",
@@ -688,7 +718,7 @@
         "snapshotSha256": "dd8b69c2eba74be590dfd2c526b868a2526c0cbf06b49aa09e72d401f9c7123c",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -711,7 +741,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "gemini/discovery-v1beta": {
       "kind": "googleDiscovery",
@@ -730,7 +763,7 @@
         "acceptedBy": "Pavel Tsvihun (maintainer)",
         "acceptedAt": "2026-10-04"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "googleDiscovery",
@@ -790,7 +823,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "groq/official-sdk-openapi": {
       "kind": "pythonSDK",
@@ -844,7 +880,7 @@
         "acceptedBy": "Pavel Tsvihun (maintainer)",
         "acceptedAt": "2026-10-04"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -895,7 +931,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "openai/openapi": {
       "kind": "openapi",
@@ -917,7 +956,7 @@
           "Compliance/notices/OpenAI-OpenAPI-MIT.txt"
         ]
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -988,7 +1027,10 @@
           ],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "openrouter/openapi": {
       "kind": "openapi",
@@ -1007,7 +1049,7 @@
         "snapshotSha256": "62124c640e813f866111dad50996496338a1a4739ba52696e1cce0a6d12ac2af",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -1067,7 +1109,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "perplexity/openapi": {
       "kind": "openapi",
@@ -1086,7 +1131,7 @@
         "snapshotSha256": "8c1c50724852fffdc6dc540c37f400bbbaf5f1fda0fca6f400ff869ecffdd42b",
         "noticeFiles": []
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -1146,7 +1191,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "replicate/openapi": {
       "kind": "openapi",
@@ -1164,7 +1212,7 @@
       "kind": "openapi",
       "sourceURL": "https://api.stability.ai/v2alpha/openapi",
       "snapshotSha256": "1160ee44e80272b63c53aa0528ac704a79a4eaa4613bc346ce2648bbb6cb0d2f",
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "rightsBasis": "No explicit redistribution grant has been documented; provider permission or counsel review is required.",
       "rightsEvidenceURL": "https://api.stability.ai/v2alpha/openapi",
       "noticeFiles": [],
@@ -1210,7 +1258,10 @@
           "rightsEvidenceURL": "https://api.stability.ai/v2alpha/openapi",
           "noticeFiles": []
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "together/openapi": {
       "kind": "openapi",
@@ -1229,7 +1280,7 @@
         "acceptedBy": "Pavel Tsvihun (maintainer)",
         "acceptedAt": "2026-10-04"
       },
-      "rightsStatus": "pending",
+      "rightsStatus": "riskAccepted",
       "snapshotHistory": [
         {
           "kind": "openapi",
@@ -1289,7 +1340,10 @@
           "noticeFiles": [],
           "rightsStatus": "pending"
         }
-      ]
+      ],
+      "riskDecision": "Pavel Tsvihun accepted the redistribution risk for the 0.7.0 snapshots in Compliance/0.7.0-release-review.md and authorized publication of the Git tag, GitHub Release and all 22 CocoaPods. This decision grants no additional upstream rights.",
+      "acceptedBy": "Pavel Tsvihun (maintainer)",
+      "acceptedAt": "2026-12-12"
     },
     "eachai/reviewed-billing": {
       "noticeFiles": [],
@@ -1308,7 +1362,7 @@
     {
       "module": "HyperProxyAnthropic",
       "artifactSha256": "65dffa3e10870b5a7d884cbda39a3a60f941cb4ed872fd57c56c19077d09224c",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "anthropic/official-sdk-openapi"
       ],
@@ -1387,12 +1441,14 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyBFL",
       "artifactSha256": "af6bbcff497ab30260e424f1391771f7bec7fe2533e0332b27d30dad89884619",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "bfl/licenses-openapi",
         "bfl/openapi",
@@ -1461,7 +1517,9 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyBrave",
@@ -1485,7 +1543,7 @@
     {
       "module": "HyperProxyDeepL",
       "artifactSha256": "07588965a760e5c96dda8ba52a8394d347b500cf0edffd16d5747adb2a853830",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "deepl/openapi",
         "deepl/voice-asyncapi"
@@ -1553,12 +1611,14 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyDeepSeek",
       "artifactSha256": "7ee3164f2c4c637ee3eb11eb72826072ea7df87af7615bc0cc5faf4fc0740edb",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "deepseek/reviewed-anthropic-openapi",
         "deepseek/reviewed-core-openapi",
@@ -1614,12 +1674,14 @@
         "reviewStatus": "approved",
         "reviewedBy": "Pavel Tsvihun (maintainer)",
         "reviewedAt": "2026-10-25"
-      }
+      },
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyEachAI",
       "artifactSha256": "06c3a97d016ca3414abdfb250c4481a298acf0feb4d76e8711cdb7ca3e007380",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "eachai/openapi-api",
         "eachai/openapi-workflows-host",
@@ -1690,12 +1752,14 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyElevenLabs",
       "artifactSha256": "47230522e1966e51770a0aeaad2810a3ff3fba98e52b6c604891cd4d67abec92",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "elevenlabs/openapi"
       ],
@@ -1766,12 +1830,14 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyFal",
       "artifactSha256": "ef0ff691dfab7f6a827fce0344ef6a0e2d46f5c05bd6c7f68ed4127da619acf3",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "fal/platform-openapi"
       ],
@@ -1811,12 +1877,14 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyFireworks",
       "artifactSha256": "af1db5819bf23396b790bdc8d0873fa7a5fd8da04c75e6ef1c4138b1042ba2fd",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "fireworks/merged-openapi"
       ],
@@ -1884,12 +1952,14 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyGemini",
       "artifactSha256": "cd705a7150356b2f63013c1947f0073f3440e4384f36a83674c5d1d01748be06",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "gemini/discovery-v1beta"
       ],
@@ -1955,7 +2025,9 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyGroq",
@@ -2013,7 +2085,7 @@
     {
       "module": "HyperProxyMistral",
       "artifactSha256": "c35c861bcd7020ce354c011532bca94a108cced3be4e53f3e49bc0be39549d54",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "mistral/openapi"
       ],
@@ -2084,12 +2156,14 @@
           "artifactReviewedBy": "Codex (regenerated development snapshot)",
           "artifactReviewedAt": "2026-11-21"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyOpenAI",
       "artifactSha256": "f9c823e54f1576d43ceffae4d00d4ad1a7ea09115554fe85a782106b58b525f6",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "openai/openapi"
       ],
@@ -2160,12 +2234,14 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyOpenRouter",
       "artifactSha256": "7105266e64be36eb46fd97887769ba228cf4d65b95688d6d0b80701e7d5d8f05",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "openrouter/openapi"
       ],
@@ -2236,12 +2312,14 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyPerplexity",
       "artifactSha256": "f709a2145b814636437622d5b7c06267630b838661999d4a36b1ddea0648f508",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "perplexity/openapi"
       ],
@@ -2312,12 +2390,14 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyProviders",
       "artifactSha256": "a64610bc1a0a37d57df9452984f88e3dacdef12ca002a818276129686b20c413",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "anthropic/official-sdk-openapi",
         "bfl/licenses-openapi",
@@ -2472,7 +2552,9 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyReplicate",
@@ -2506,7 +2588,7 @@
     {
       "module": "HyperProxyStability",
       "artifactSha256": "e7335f2d006c9990dbe9e0cf0fa12707acb90a7898fc6ad3474505a04b393bc5",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "stability/openapi-v2beta"
       ],
@@ -2534,12 +2616,14 @@
           "artifactReviewedBy": "Codex (generated Swift diff, local compilation and contract tests)",
           "artifactReviewedAt": "2026-10-25"
         }
-      ]
+      ],
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     },
     {
       "module": "HyperProxyTogether",
       "artifactSha256": "f7d63be60750b6a8cf6a66f88547f1a07594a580d58e5d0c9e5ebea302cb1346",
-      "reviewStatus": "pending",
+      "reviewStatus": "approved",
       "sourceIDs": [
         "together/openapi"
       ],
@@ -2610,7 +2694,9 @@
         }
       ],
       "artifactReviewedBy": "Codex (regenerated development snapshot)",
-      "artifactReviewedAt": "2026-12-12"
+      "artifactReviewedAt": "2026-12-12",
+      "reviewedBy": "Pavel Tsvihun (maintainer)",
+      "reviewedAt": "2026-12-12"
     }
   ]
 }

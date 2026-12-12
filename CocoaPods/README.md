@@ -2,15 +2,15 @@
 
 CocoaPods supports iOS 15+ and macOS 13+. SwiftPM additionally supports visionOS and watchOS.
 
-**SDK release: 0.6.0.** The explicit Git-tag installation below resolves every
+**SDK release: 0.7.0.** The explicit Git-tag installation below resolves every
 component from the same reviewed snapshot without depending on Trunk indexing.
 
-## Install 0.6.0
+## Install 0.7.0
 
 For OpenAI, put all three entries inside your application target in the Podfile:
 
 ```ruby
-sdk = { git: 'https://github.com/Tsvihun/HyperProxySwift.git', tag: '0.6.0' }
+sdk = { git: 'https://github.com/Tsvihun/HyperProxySwift.git', tag: '0.7.0' }
 pod 'HyperProxyCore', **sdk
 pod 'HyperProxyProviders', **sdk
 pod 'HyperProxyOpenAI', **sdk
@@ -24,7 +24,7 @@ For the aggregate, supply **every component** from the same tag; otherwise its
 exact-version dependencies would still be looked up in Trunk:
 
 ```ruby
-sdk = { git: 'https://github.com/Tsvihun/HyperProxySwift.git', tag: '0.6.0' }
+sdk = { git: 'https://github.com/Tsvihun/HyperProxySwift.git', tag: '0.7.0' }
 %w[
   HyperProxy HyperProxyCore HyperProxyProviders
   HyperProxyRealtimeAudio HyperProxyOpenAI HyperProxyAnthropic
@@ -38,7 +38,7 @@ sdk = { git: 'https://github.com/Tsvihun/HyperProxySwift.git', tag: '0.6.0' }
 ```
 
 Run `pod install` and open the generated `.xcworkspace`. Import only the product
-you use. See the [usage guide](../Documentation/UsageGuide.md) for the 0.6.0 API.
+you use. See the [usage guide](../Documentation/UsageGuide.md) for the 0.7.0 API.
 Main can contain later changes; the tag keeps application builds reproducible.
 
 ## Maintainer release layout
