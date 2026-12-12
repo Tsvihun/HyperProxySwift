@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaIPAllowlistCannotRemoveLastRangeError: Codable, Sendable {
-  public var details: AnthropicBetaIPAllowlistCannotRemoveLastRangeErrorDetails
+  public var details: AnthropicBetaIPAllowlistCannotRemoveLastRangeFailure
   public var errorCode: AnthropicBetaIPAllowlistCannotRemoveLastRangeError.ErrorCode
 
   public init(
-    details: AnthropicBetaIPAllowlistCannotRemoveLastRangeErrorDetails,
+    details: AnthropicBetaIPAllowlistCannotRemoveLastRangeFailure,
     errorCode: AnthropicBetaIPAllowlistCannotRemoveLastRangeError.ErrorCode
   ) {
     self.details = details

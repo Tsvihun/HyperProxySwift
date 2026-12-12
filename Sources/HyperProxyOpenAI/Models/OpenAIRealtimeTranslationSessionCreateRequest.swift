@@ -45,17 +45,13 @@ public struct OpenAIRealtimeTranslationSessionCreateRequest: Codable, Sendable {
     }
 
     public struct Input: Codable, Sendable {
-      public var noiseReduction:
-        OpenAIRealtimeTranslationSessionCreateRequestAudioInputNoiseReductionWithStrengthAndValueType?
-      public var transcription:
-        OpenAIRealtimeTranslationSessionCreateRequestAudioInputTranscriptionWithModel?
+      public var noiseReduction: OpenAIRealtimeTranslationCreateNoiseReduction?
+      public var transcription: OpenAIRealtimeTranslationCreateTranscription?
 
       public init(
-        noiseReduction:
-          OpenAIRealtimeTranslationSessionCreateRequestAudioInputNoiseReductionWithStrengthAndValueType? =
+        noiseReduction: OpenAIRealtimeTranslationCreateNoiseReduction? =
           nil,
-        transcription:
-          OpenAIRealtimeTranslationSessionCreateRequestAudioInputTranscriptionWithModel? = nil
+        transcription: OpenAIRealtimeTranslationCreateTranscription? = nil
       ) {
         self.noiseReduction = noiseReduction
         self.transcription = transcription

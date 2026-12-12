@@ -12,14 +12,14 @@ import HyperProxyCore
 
 public struct ElevenLabsTriggeredGuardrailCommonModel: Codable, Sendable {
   public var executionMode: ElevenLabsGuardrailExecutionMode?
-  public var guardrailDetails: ElevenLabsTriggeredGuardrailCommonModelGuardrailDetailsVariant?
+  public var guardrailDetails: ElevenLabsTriggeredGuardrailDetails?
   public var guardrailName: String?
   public var guardrailType: ElevenLabsGuardrailType
 
   public init(
     guardrailType: ElevenLabsGuardrailType,
     executionMode: ElevenLabsGuardrailExecutionMode? = nil,
-    guardrailDetails: ElevenLabsTriggeredGuardrailCommonModelGuardrailDetailsVariant? = nil,
+    guardrailDetails: ElevenLabsTriggeredGuardrailDetails? = nil,
     guardrailName: String? = nil
   ) {
     self.executionMode = executionMode

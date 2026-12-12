@@ -11,69 +11,69 @@ import Foundation
 import HyperProxyCore
 
 public enum PerplexityOrchestratorChatChatCompletionRequestMessage: Codable, Sendable {
-  case orchestratorChatChatCompletionRequestDeveloperMessage(
-    PerplexityOrchestratorChatChatCompletionRequestDeveloperMessage)
-  case orchestratorChatChatCompletionRequestSystemMessage(
-    PerplexityOrchestratorChatChatCompletionRequestSystemMessage)
-  case orchestratorChatChatCompletionRequestUserMessage(
-    PerplexityOrchestratorChatChatCompletionRequestUserMessage)
-  case orchestratorChatChatCompletionRequestAssistantMessage(
-    PerplexityOrchestratorChatChatCompletionRequestAssistantMessage)
-  case orchestratorChatChatCompletionRequestToolMessage(
-    PerplexityOrchestratorChatChatCompletionRequestToolMessage)
-  case orchestratorChatChatCompletionRequestFunctionMessage(
-    PerplexityOrchestratorChatChatCompletionRequestFunctionMessage)
+  case orchestratorChatDeveloperMessage(
+    PerplexityOrchestratorChatDeveloperMessage)
+  case orchestratorChatSystemMessage(
+    PerplexityOrchestratorChatSystemMessage)
+  case orchestratorChatUserMessage(
+    PerplexityOrchestratorChatUserMessage)
+  case orchestratorChatAssistantMessage(
+    PerplexityOrchestratorChatAssistantMessage)
+  case orchestratorChatToolMessage(
+    PerplexityOrchestratorChatToolMessage)
+  case orchestratorChatFunctionMessage(
+    PerplexityOrchestratorChatFunctionMessage)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      PerplexityOrchestratorChatChatCompletionRequestDeveloperMessage.self)
+      PerplexityOrchestratorChatDeveloperMessage.self)
     {
-      self = .orchestratorChatChatCompletionRequestDeveloperMessage(value)
+      self = .orchestratorChatDeveloperMessage(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorChatChatCompletionRequestSystemMessage.self)
+      PerplexityOrchestratorChatSystemMessage.self)
     {
-      self = .orchestratorChatChatCompletionRequestSystemMessage(value)
+      self = .orchestratorChatSystemMessage(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorChatChatCompletionRequestUserMessage.self)
+      PerplexityOrchestratorChatUserMessage.self)
     {
-      self = .orchestratorChatChatCompletionRequestUserMessage(value)
+      self = .orchestratorChatUserMessage(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorChatChatCompletionRequestAssistantMessage.self)
+      PerplexityOrchestratorChatAssistantMessage.self)
     {
-      self = .orchestratorChatChatCompletionRequestAssistantMessage(value)
+      self = .orchestratorChatAssistantMessage(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorChatChatCompletionRequestToolMessage.self)
+      PerplexityOrchestratorChatToolMessage.self)
     {
-      self = .orchestratorChatChatCompletionRequestToolMessage(value)
+      self = .orchestratorChatToolMessage(value)
       return
     }
-    self = .orchestratorChatChatCompletionRequestFunctionMessage(
-      try container.decode(PerplexityOrchestratorChatChatCompletionRequestFunctionMessage.self))
+    self = .orchestratorChatFunctionMessage(
+      try container.decode(PerplexityOrchestratorChatFunctionMessage.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .orchestratorChatChatCompletionRequestDeveloperMessage(let value):
+    case .orchestratorChatDeveloperMessage(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionRequestSystemMessage(let value):
+    case .orchestratorChatSystemMessage(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionRequestUserMessage(let value):
+    case .orchestratorChatUserMessage(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionRequestAssistantMessage(let value):
+    case .orchestratorChatAssistantMessage(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionRequestToolMessage(let value):
+    case .orchestratorChatToolMessage(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionRequestFunctionMessage(let value):
+    case .orchestratorChatFunctionMessage(let value):
       try container.encode(value)
     }
   }

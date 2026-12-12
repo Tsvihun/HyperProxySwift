@@ -84,181 +84,180 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsAppsChatProjectsListResponse {
+  ) async throws -> AnthropicOrgAnalyticsAppsChatProjectsListResponse {
     let call = self.service.call(.organizationAnalyticsAppsChatProjectsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsAppsChatProjectsListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsAppsChatProjectsListResponse.self)
   }
 
   public func organizationAnalyticsArtifactsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsArtifactsListResponse {
+  ) async throws -> AnthropicOrgAnalyticsArtifactsListResponse {
     let call = self.service.call(.organizationAnalyticsArtifactsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsArtifactsListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsArtifactsListResponse.self)
   }
 
   public func organizationAnalyticsConnectorsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsConnectorsListResponse {
+  ) async throws -> AnthropicOrgAnalyticsConnectorsListResponse {
     let call = self.service.call(.organizationAnalyticsConnectorsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsConnectorsListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsConnectorsListResponse.self)
   }
 
   public func betaOrganizationAnalyticsCostList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsCostListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsCostListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsCostList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAnalyticsCostListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsCostListResponse.self)
   }
 
   public func betaOrganizationAnalyticsCostReportList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsCostReportListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsCostReportListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsCostReportList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAnalyticsCostReportListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsCostReportListResponse.self)
   }
 
   public func organizationAnalyticsPluginsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsPluginsListResponse {
+  ) async throws -> AnthropicOrgAnalyticsPluginsListResponse {
     let call = self.service.call(.organizationAnalyticsPluginsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsPluginsListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsPluginsListResponse.self)
   }
 
   public func betaOrganizationAnalyticsProjectsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsProjectsListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsProjectsListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsProjectsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAnalyticsProjectsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsProjectsListResponse.self)
   }
 
   public func organizationAnalyticsSkillsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsSkillsListResponse {
+  ) async throws -> AnthropicOrgAnalyticsSkillsListResponse {
     let call = self.service.call(.organizationAnalyticsSkillsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsSkillsListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsSkillsListResponse.self)
   }
 
   public func organizationAnalyticsSummariesList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsSummariesListResponse {
+  ) async throws -> AnthropicOrgAnalyticsSummariesListResponse {
     let call = self.service.call(.organizationAnalyticsSummariesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsSummariesListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsSummariesListResponse.self)
   }
 
   public func betaOrganizationAnalyticsUsageList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsUsageListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsUsageListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsUsageList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAnalyticsUsageListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsUsageListResponse.self)
   }
 
   public func betaOrganizationAnalyticsUsageReportList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsUsageReportListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsUsageReportListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsUsageReportList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAnalyticsUsageReportListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsUsageReportListResponse.self)
   }
 
   public func betaOrganizationAnalyticsUserCostReportList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsUserCostReportListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsUserCostReportListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsUserCostReportList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAnalyticsUserCostReportListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsUserCostReportListResponse.self)
   }
 
   public func betaOrganizationAnalyticsUserUsageReportList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAnalyticsUserUsageReportListResponse {
+  ) async throws -> AnthropicBetaOrgAnalyticsUserUsageReportListResponse {
     let call = self.service.call(.betaOrganizationAnalyticsUserUsageReportList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationAnalyticsUserUsageReportListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAnalyticsUserUsageReportListResponse.self)
   }
 
   public func organizationAnalyticsUsersList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationAnalyticsUsersListResponse {
+  ) async throws -> AnthropicOrgAnalyticsUsersListResponse {
     let call = self.service.call(.organizationAnalyticsUsersList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationAnalyticsUsersListResponse.self)
+    return try await call.decoded(AnthropicOrgAnalyticsUsersListResponse.self)
   }
 
   public func organizationApiKeysList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationApiKeysListResponse {
+  ) async throws -> AnthropicOrgApiKeysListResponse {
     let call = self.service.call(.organizationApiKeysList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationApiKeysListResponse.self)
+    return try await call.decoded(AnthropicOrgApiKeysListResponse.self)
   }
 
   public func organizationApiKeysRetrieve(
@@ -276,7 +275,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationApiKeysUpdate(
-    _ body: AnthropicOrganizationApiKeysUpdateRequest,
+    _ body: AnthropicOrgApiKeysUpdateRequest,
     apiKeyId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -296,18 +295,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAppsProjectTagKeysValuesListResponse {
+  ) async throws -> AnthropicBetaOrgAppsProjectTagKeysValuesListResponse {
     let call = self.service.call(.betaOrganizationAppsProjectTagKeysValuesList)
       .path("project_tag_key_id", projectTagKeyId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationAppsProjectTagKeysValuesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAppsProjectTagKeysValuesListResponse.self)
   }
 
   public func betaOrganizationAppsProjectTagKeysValuesCreate(
-    _ body: AnthropicBetaOrganizationAppsProjectTagKeysValuesCreateRequest,
+    _ body: AnthropicBetaOrgAppsProjectTagKeysValuesCreateRequest,
     projectTagKeyId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -340,12 +338,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationAppsProjectTagKeysListResponse {
+  ) async throws -> AnthropicBetaOrgAppsProjectTagKeysListResponse {
     let call = self.service.call(.betaOrganizationAppsProjectTagKeysList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationAppsProjectTagKeysListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgAppsProjectTagKeysListResponse.self)
   }
 
   public func betaOrganizationAppsProjectsTagsRetrieve(
@@ -363,7 +361,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationAppsProjectsTagsUpdate(
-    _ body: AnthropicBetaOrganizationAppsProjectsTagsUpdateRequest,
+    _ body: AnthropicBetaOrgAppsProjectsTagsUpdateRequest,
     claudeProjectId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -391,7 +389,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeCodeManagedSettingsConfigurationUpdate(
-    _ body: AnthropicBetaOrganizationClaudeCodeManagedSettingsConfigurationUpdateRequest,
+    _ body: AnthropicBetaOrgCodeSettingsConfigurationUpdateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -417,7 +415,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdate(
-    _ body: AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupDefaultUpdateRequest,
+    _ body: AnthropicBetaOrgCodeSettingsRBACDefaultUpdateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -445,7 +443,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeCodeManagedSettingsRbacGroupsSet(
-    _ body: AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupsSetRequest,
+    _ body: AnthropicBetaOrgCodeSettingsRbacGroupsSetRequest,
     rbacGroupId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -478,13 +476,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupsListResponse {
+  ) async throws -> AnthropicBetaOrgCodeSettingsRbacGroupsListResponse {
     let call = self.service.call(.betaOrganizationClaudeCodeManagedSettingsRbacGroupsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationClaudeCodeManagedSettingsRbacGroupsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgCodeSettingsRbacGroupsListResponse.self)
   }
 
   public func betaOrganizationClaudeTagBundlesPluginsRetrieve(
@@ -502,7 +499,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeTagBundlesPluginsUpdate(
-    _ body: AnthropicBetaOrganizationClaudeTagBundlesPluginsUpdateRequest,
+    _ body: AnthropicBetaOrgClaudeTagBundlesPluginsUpdateRequest,
     bundleId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -532,7 +529,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeTagBundlesRepositoriesUpdate(
-    _ body: AnthropicBetaOrganizationClaudeTagBundlesRepositoriesUpdateRequest,
+    _ body: AnthropicBetaOrgTagBundleReposUpdateRequest,
     bundleId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -584,17 +581,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationClaudeTagBundlesTargetsListResponse {
+  ) async throws -> AnthropicBetaOrgClaudeTagBundlesTargetsListResponse {
     let call = self.service.call(.betaOrganizationClaudeTagBundlesTargetsList)
       .path("bundle_id", bundleId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationClaudeTagBundlesTargetsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgClaudeTagBundlesTargetsListResponse.self)
   }
 
   public func betaOrganizationClaudeTagBundlesTargetsCreate(
-    _ body: AnthropicBetaOrganizationClaudeTagBundlesTargetsCreateRequest,
+    _ body: AnthropicBetaOrgClaudeTagBundlesTargetsCreateRequest,
     bundleId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -624,7 +621,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeTagBundlesUpdate(
-    _ body: AnthropicBetaOrganizationClaudeTagBundlesUpdateRequest,
+    _ body: AnthropicBetaOrgClaudeTagBundlesUpdateRequest,
     bundleId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -643,12 +640,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationClaudeTagBundlesListResponse {
+  ) async throws -> AnthropicBetaOrgClaudeTagBundlesListResponse {
     let call = self.service.call(.betaOrganizationClaudeTagBundlesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationClaudeTagBundlesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgClaudeTagBundlesListResponse.self)
   }
 
   public func betaOrganizationClaudeTagSlackChannelsRetrieve(
@@ -666,7 +663,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeTagSlackChannelsUpdate(
-    _ body: AnthropicBetaOrganizationClaudeTagSlackChannelsUpdateRequest,
+    _ body: AnthropicBetaOrgClaudeTagSlackChannelsUpdateRequest,
     id: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -699,16 +696,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationClaudeTagSlackChannelsListResponse {
+  ) async throws -> AnthropicBetaOrgClaudeTagSlackChannelsListResponse {
     let call = self.service.call(.betaOrganizationClaudeTagSlackChannelsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationClaudeTagSlackChannelsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgClaudeTagSlackChannelsListResponse.self)
   }
 
   public func betaOrganizationClaudeTagSlackChannelsCreate(
-    _ body: AnthropicBetaOrganizationClaudeTagSlackChannelsCreateRequest,
+    _ body: AnthropicBetaOrgClaudeTagSlackChannelsCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -736,7 +733,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationClaudeTagSlackWorkspacesUpdate(
-    _ body: AnthropicBetaOrganizationClaudeTagSlackWorkspacesUpdateRequest,
+    _ body: AnthropicBetaOrgClaudeTagSlackWorkspacesUpdateRequest,
     id: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -755,39 +752,38 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationClaudeTagSlackWorkspacesListResponse {
+  ) async throws -> AnthropicBetaOrgClaudeTagSlackWorkspacesListResponse {
     let call = self.service.call(.betaOrganizationClaudeTagSlackWorkspacesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationClaudeTagSlackWorkspacesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgClaudeTagSlackWorkspacesListResponse.self)
   }
 
   public func organizationComplianceSettingsRetrieve(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationComplianceSettings {
+  ) async throws -> AnthropicOrgComplianceSettings {
     let call = self.service.call(.organizationComplianceSettingsRetrieve)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationComplianceSettings.self)
+    return try await call.decoded(AnthropicOrgComplianceSettings.self)
   }
 
   public func organizationComplianceSettingsUpdate(
-    _ body: AnthropicOrganizationComplianceSettingsUpdateRequest,
+    _ body: AnthropicOrgComplianceSettingsUpdateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationComplianceSettings {
+  ) async throws -> AnthropicOrgComplianceSettings {
     let call = self.service.call(.organizationComplianceSettingsUpdate)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicOrganizationComplianceSettings.self)
+    return try await prepared.decoded(AnthropicOrgComplianceSettings.self)
   }
 
   public func betaOrganizationConnectorRequestBlocksRetrieve(
@@ -836,12 +832,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationConnectorRequestBlocksListResponse {
+  ) async throws -> AnthropicBetaOrgConnectorRequestBlocksListResponse {
     let call = self.service.call(.betaOrganizationConnectorRequestBlocksList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationConnectorRequestBlocksListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgConnectorRequestBlocksListResponse.self)
   }
 
   public func betaOrganizationConnectorRequestsApprove(
@@ -859,7 +855,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationConnectorRequestsDeny(
-    _ body: AnthropicBetaOrganizationConnectorRequestsDenyRequest,
+    _ body: AnthropicBetaOrgConnectorRequestsDenyRequest,
     directoryConnectorId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -879,14 +875,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationConnectorRequestsRequestersListResponse {
+  ) async throws -> AnthropicBetaOrgConnectorRequestsRequestersListResponse {
     let call = self.service.call(.betaOrganizationConnectorRequestsRequestersList)
       .path("directory_connector_id", directoryConnectorId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationConnectorRequestsRequestersListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgConnectorRequestsRequestersListResponse.self)
   }
 
   public func betaOrganizationConnectorRequestsRetrieve(
@@ -907,12 +902,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationConnectorRequestsListResponse {
+  ) async throws -> AnthropicBetaOrgConnectorRequestsListResponse {
     let call = self.service.call(.betaOrganizationConnectorRequestsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationConnectorRequestsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgConnectorRequestsListResponse.self)
   }
 
   public func betaOrganizationConnectorsRbacRolesList(
@@ -920,13 +915,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationConnectorsRbacRolesListResponse {
+  ) async throws -> AnthropicBetaOrgConnectorsRbacRolesListResponse {
     let call = self.service.call(.betaOrganizationConnectorsRbacRolesList)
       .path("connector_id", connectorId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationConnectorsRbacRolesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgConnectorsRbacRolesListResponse.self)
   }
 
   public func betaOrganizationConnectorsRetrieve(
@@ -947,12 +942,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationConnectorsListResponse {
+  ) async throws -> AnthropicBetaOrgConnectorsListResponse {
     let call = self.service.call(.betaOrganizationConnectorsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationConnectorsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgConnectorsListResponse.self)
   }
 
   public func betaGetCostReport(
@@ -971,16 +966,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationExternalKeysListResponse {
+  ) async throws -> AnthropicOrgExternalKeysListResponse {
     let call = self.service.call(.organizationExternalKeysList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationExternalKeysListResponse.self)
+    return try await call.decoded(AnthropicOrgExternalKeysListResponse.self)
   }
 
   public func organizationExternalKeysCreate(
-    _ body: AnthropicOrganizationExternalKeysCreateRequest,
+    _ body: AnthropicOrgExternalKeysCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1008,7 +1003,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationExternalKeysUpdate(
-    _ body: AnthropicOrganizationExternalKeysUpdateRequest,
+    _ body: AnthropicOrgExternalKeysUpdateRequest,
     externalKeyId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1080,7 +1075,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationExternalStorageUpdate(
-    _ body: AnthropicBetaOrganizationExternalStorageUpdateRequest,
+    _ body: AnthropicBetaOrgExternalStorageUpdateRequest,
     externalStorageId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1113,16 +1108,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationExternalStorageListResponse {
+  ) async throws -> AnthropicBetaOrgExternalStorageListResponse {
     let call = self.service.call(.betaOrganizationExternalStorageList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationExternalStorageListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgExternalStorageListResponse.self)
   }
 
   public func betaOrganizationExternalStorageCreate(
-    _ body: AnthropicBetaOrganizationExternalStorageCreateRequest,
+    _ body: AnthropicBetaOrgExternalStorageCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1139,16 +1134,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationFederationIssuersListResponse {
+  ) async throws -> AnthropicOrgFederationIssuersListResponse {
     let call = self.service.call(.organizationFederationIssuersList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationFederationIssuersListResponse.self)
+    return try await call.decoded(AnthropicOrgFederationIssuersListResponse.self)
   }
 
   public func organizationFederationIssuersCreate(
-    _ body: AnthropicOrganizationFederationIssuersCreateRequest,
+    _ body: AnthropicOrgFederationIssuersCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1176,7 +1171,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationFederationIssuersUpdate(
-    _ body: AnthropicOrganizationFederationIssuersUpdateRequest,
+    _ body: AnthropicOrgFederationIssuersUpdateRequest,
     federationIssuerId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1209,16 +1204,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationFederationRulesListResponse {
+  ) async throws -> AnthropicOrgFederationRulesListResponse {
     let call = self.service.call(.organizationFederationRulesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationFederationRulesListResponse.self)
+    return try await call.decoded(AnthropicOrgFederationRulesListResponse.self)
   }
 
   public func organizationFederationRulesCreate(
-    _ body: AnthropicOrganizationFederationRulesCreateRequest,
+    _ body: AnthropicOrgFederationRulesCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1246,7 +1241,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationFederationRulesUpdate(
-    _ body: AnthropicOrganizationFederationRulesUpdateRequest,
+    _ body: AnthropicOrgFederationRulesUpdateRequest,
     federationRuleId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1280,17 +1275,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationFederationRulesWorkspacesListResponse {
+  ) async throws -> AnthropicOrgFederationRulesWorkspacesListResponse {
     let call = self.service.call(.organizationFederationRulesWorkspacesList)
       .path("federation_rule_id", federationRuleId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationFederationRulesWorkspacesListResponse.self)
+    return try await call.decoded(AnthropicOrgFederationRulesWorkspacesListResponse.self)
   }
 
   public func organizationFederationRulesWorkspacesAdd(
-    _ body: AnthropicOrganizationFederationRulesWorkspacesAddRequest,
+    _ body: AnthropicOrgFederationRulesWorkspacesAddRequest,
     federationRuleId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1311,40 +1306,40 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationFederationRulesWorkspaceRemoveResponse {
+  ) async throws -> AnthropicOrgFederationRulesWorkspaceRemoveResponse {
     let call = self.service.call(.organizationFederationRulesWorkspacesRemove)
       .path("federation_rule_id", federationRuleId)
       .path("workspace_id", workspaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationFederationRulesWorkspaceRemoveResponse.self)
+    return try await call.decoded(AnthropicOrgFederationRulesWorkspaceRemoveResponse.self)
   }
 
   public func organizationInvitesList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationInvitesListResponse {
+  ) async throws -> AnthropicOrgInvitesListResponse {
     let call = self.service.call(.organizationInvitesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationInvitesListResponse.self)
+    return try await call.decoded(AnthropicOrgInvitesListResponse.self)
   }
 
   public func organizationInvitesCreate(
-    _ body: AnthropicOrganizationInvitesCreateRequest,
+    _ body: AnthropicOrgInvitesCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationInvite {
+  ) async throws -> AnthropicOrgInvite {
     let call = self.service.call(.organizationInvitesCreate)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicOrganizationInvite.self)
+    return try await prepared.decoded(AnthropicOrgInvite.self)
   }
 
   public func organizationInvitesRetrieve(
@@ -1352,13 +1347,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationInvite {
+  ) async throws -> AnthropicOrgInvite {
     let call = self.service.call(.organizationInvitesRetrieve)
       .path("invite_id", inviteId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationInvite.self)
+    return try await call.decoded(AnthropicOrgInvite.self)
   }
 
   public func organizationInvitesDelete(
@@ -1388,7 +1383,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationIpAllowlistUpdate(
-    _ body: AnthropicBetaOrganizationIpAllowlistUpdateRequest,
+    _ body: AnthropicBetaOrgIpAllowlistUpdateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1405,16 +1400,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationInfo {
+  ) async throws -> AnthropicOrgInfo {
     let call = self.service.call(.organizationRetrieve)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationInfo.self)
+    return try await call.decoded(AnthropicOrgInfo.self)
   }
 
   public func betaOrganizationPluginMarketplacesValidateRepository(
-    _ body: AnthropicBetaOrganizationPluginMarketplacesValidateRepositoryRequest,
+    _ body: AnthropicBetaOrgPluginMarketplacesValidateRepoRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1442,7 +1437,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationPluginMarketplacesUpdate(
-    _ body: AnthropicBetaOrganizationPluginMarketplacesUpdateRequest,
+    _ body: AnthropicBetaOrgPluginMarketplacesUpdateRequest,
     marketplaceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1461,16 +1456,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationPluginMarketplacesListResponse {
+  ) async throws -> AnthropicBetaOrgPluginMarketplacesListResponse {
     let call = self.service.call(.betaOrganizationPluginMarketplacesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationPluginMarketplacesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgPluginMarketplacesListResponse.self)
   }
 
   public func betaOrganizationPluginsInstallationSettingsSet(
-    _ body: AnthropicBetaOrganizationPluginsInstallationSettingsSetRequest,
+    _ body: AnthropicBetaOrgPluginsInstallationSettingsSetRequest,
     pluginId: String,
     target: String,
     query: [URLQueryItem] = [],
@@ -1508,14 +1503,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationPluginsInstallationSettingsListResponse {
+  ) async throws -> AnthropicBetaOrgPluginsInstallationSettingsListResponse {
     let call = self.service.call(.betaOrganizationPluginsInstallationSettingsList)
       .path("plugin_id", pluginId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationPluginsInstallationSettingsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgPluginsInstallationSettingsListResponse.self)
   }
 
   public func betaOrganizationPluginsSharesList(
@@ -1523,13 +1517,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationPluginsSharesListResponse {
+  ) async throws -> AnthropicBetaOrgPluginsSharesListResponse {
     let call = self.service.call(.betaOrganizationPluginsSharesList)
       .path("plugin_id", pluginId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationPluginsSharesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgPluginsSharesListResponse.self)
   }
 
   public func betaOrganizationPluginsVersionsDownload(
@@ -1569,13 +1563,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationPluginsVersionsListResponse {
+  ) async throws -> AnthropicBetaOrgPluginsVersionsListResponse {
     let call = self.service.call(.betaOrganizationPluginsVersionsList)
       .path("plugin_id", pluginId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationPluginsVersionsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgPluginsVersionsListResponse.self)
   }
 
   public func betaOrganizationPluginsRetrieve(
@@ -1593,7 +1587,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationPluginsUpdate(
-    _ body: AnthropicBetaOrganizationPluginsUpdateRequest,
+    _ body: AnthropicBetaOrgPluginsUpdateRequest,
     pluginId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1626,12 +1620,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationPluginsListResponse {
+  ) async throws -> AnthropicBetaOrgPluginsListResponse {
     let call = self.service.call(.betaOrganizationPluginsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationPluginsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgPluginsListResponse.self)
   }
 
   public func betaOrganizationProvidersGoogleProjectsDataControlsRetrieve(
@@ -1649,7 +1643,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationProvidersGoogleProjectsDataControlsUpdate(
-    _ body: AnthropicBetaOrganizationProvidersGoogleProjectsDataControlsUpdateRequest,
+    _ body: AnthropicBetaOrgGoogleProjectsDataControlsUpdateRequest,
     projectNumber: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1668,28 +1662,28 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationRateLimitsListResponse {
+  ) async throws -> AnthropicOrgRateLimitsListResponse {
     let call = self.service.call(.organizationRateLimitsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationRateLimitsListResponse.self)
+    return try await call.decoded(AnthropicOrgRateLimitsListResponse.self)
   }
 
   public func organizationRbacGroupsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationRbacGroupsListResponse {
+  ) async throws -> AnthropicOrgRbacGroupsListResponse {
     let call = self.service.call(.organizationRbacGroupsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationRbacGroupsListResponse.self)
+    return try await call.decoded(AnthropicOrgRbacGroupsListResponse.self)
   }
 
   public func organizationRbacGroupsCreate(
-    _ body: AnthropicOrganizationRbacGroupsCreateRequest,
+    _ body: AnthropicOrgRbacGroupsCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1717,7 +1711,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationRbacGroupsUpdate(
-    _ body: AnthropicOrganizationRbacGroupsUpdateRequest,
+    _ body: AnthropicOrgRbacGroupsUpdateRequest,
     rbacGroupId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1751,17 +1745,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationRbacGroupsMembersListResponse {
+  ) async throws -> AnthropicOrgRbacGroupsMembersListResponse {
     let call = self.service.call(.organizationRbacGroupsMembersList)
       .path("rbac_group_id", rbacGroupId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationRbacGroupsMembersListResponse.self)
+    return try await call.decoded(AnthropicOrgRbacGroupsMembersListResponse.self)
   }
 
   public func organizationRbacGroupsMembersAdd(
-    _ body: AnthropicOrganizationRbacGroupsMembersAddRequest,
+    _ body: AnthropicOrgRbacGroupsMembersAddRequest,
     rbacGroupId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1796,12 +1790,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationRbacRolesListResponse {
+  ) async throws -> AnthropicOrgRbacRolesListResponse {
     let call = self.service.call(.organizationRbacRolesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationRbacRolesListResponse.self)
+    return try await call.decoded(AnthropicOrgRbacRolesListResponse.self)
   }
 
   public func organizationRbacRolesRetrieve(
@@ -1823,29 +1817,29 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationRbacRolesPermissionsListResponse {
+  ) async throws -> AnthropicOrgRbacRolesPermissionsListResponse {
     let call = self.service.call(.organizationRbacRolesPermissionsList)
       .path("rbac_role_id", rbacRoleId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationRbacRolesPermissionsListResponse.self)
+    return try await call.decoded(AnthropicOrgRbacRolesPermissionsListResponse.self)
   }
 
   public func organizationServiceAccountsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationServiceAccountsListResponse {
+  ) async throws -> AnthropicOrgServiceAccountsListResponse {
     let call = self.service.call(.organizationServiceAccountsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationServiceAccountsListResponse.self)
+    return try await call.decoded(AnthropicOrgServiceAccountsListResponse.self)
   }
 
   public func organizationServiceAccountsCreate(
-    _ body: AnthropicOrganizationServiceAccountsCreateRequest,
+    _ body: AnthropicOrgServiceAccountsCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1873,7 +1867,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationServiceAccountsUpdate(
-    _ body: AnthropicOrganizationServiceAccountsUpdateRequest,
+    _ body: AnthropicOrgServiceAccountsUpdateRequest,
     serviceAccountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1907,17 +1901,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationServiceAccountsWorkspacesListResponse {
+  ) async throws -> AnthropicOrgServiceAccountsWorkspacesListResponse {
     let call = self.service.call(.organizationServiceAccountsWorkspacesList)
       .path("service_account_id", serviceAccountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationServiceAccountsWorkspacesListResponse.self)
+    return try await call.decoded(AnthropicOrgServiceAccountsWorkspacesListResponse.self)
   }
 
   public func organizationServiceAccountsWorkspacesAdd(
-    _ body: AnthropicOrganizationServiceAccountsWorkspacesAddRequest,
+    _ body: AnthropicOrgServiceAccountsWorkspacesAddRequest,
     serviceAccountId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1938,26 +1932,26 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationServiceAccountsWorkspaceRemoveResponse {
+  ) async throws -> AnthropicOrgServiceAccountsWorkspaceRemoveResponse {
     let call = self.service.call(.organizationServiceAccountsWorkspacesRemove)
       .path("service_account_id", serviceAccountId)
       .path("workspace_id", workspaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationServiceAccountsWorkspaceRemoveResponse.self)
+    return try await call.decoded(AnthropicOrgServiceAccountsWorkspaceRemoveResponse.self)
   }
 
   public func organizationSpendLimitsIncreaseRequestsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationSpendLimitsIncreaseRequestsListResponse {
+  ) async throws -> AnthropicOrgSpendLimitsIncreaseRequestsListResponse {
     let call = self.service.call(.organizationSpendLimitsIncreaseRequestsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationSpendLimitsIncreaseRequestsListResponse.self)
+    return try await call.decoded(AnthropicOrgSpendLimitsIncreaseRequestsListResponse.self)
   }
 
   public func organizationSpendLimitsIncreaseRequestsRetrieve(
@@ -1975,7 +1969,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationSpendLimitsIncreaseRequestsApprove(
-    _ body: AnthropicOrganizationSpendLimitsIncreaseRequestsApproveRequest,
+    _ body: AnthropicOrgSpendLimitsIncreaseRequestsApproveRequest,
     spendLimitIncreaseRequestId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1991,7 +1985,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationSpendLimitsIncreaseRequestsDeny(
-    _ body: AnthropicOrganizationSpendLimitsIncreaseRequestsDenyRequest,
+    _ body: AnthropicOrgSpendLimitsIncreaseRequestsDenyRequest,
     spendLimitIncreaseRequestId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2010,12 +2004,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationSpendLimitsEffectiveListResponse {
+  ) async throws -> AnthropicOrgSpendLimitsEffectiveListResponse {
     let call = self.service.call(.organizationSpendLimitsEffectiveList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationSpendLimitsEffectiveListResponse.self)
+    return try await call.decoded(AnthropicOrgSpendLimitsEffectiveListResponse.self)
   }
 
   public func betaOrganizationSpendLimitsRetrieve(
@@ -2050,16 +2044,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationSpendLimitsListResponse {
+  ) async throws -> AnthropicBetaOrgSpendLimitsListResponse {
     let call = self.service.call(.betaOrganizationSpendLimitsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationSpendLimitsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgSpendLimitsListResponse.self)
   }
 
   public func betaOrganizationSpendLimitsSet(
-    _ body: AnthropicBetaOrganizationSpendLimitsSetRequest,
+    _ body: AnthropicBetaOrgSpendLimitsSetRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -2123,14 +2117,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTelemetryDestinationsWorkspacesListResponse {
+  ) async throws -> AnthropicBetaOrgTelemetryWorkspacesListResponse {
     let call = self.service.call(.betaOrganizationTelemetryDestinationsWorkspacesList)
       .path("destination_id", destinationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      AnthropicBetaOrganizationTelemetryDestinationsWorkspacesListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgTelemetryWorkspacesListResponse.self)
   }
 
   public func betaOrganizationTelemetryDestinationsRetrieve(
@@ -2148,7 +2141,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaOrganizationTelemetryDestinationsUpdate(
-    _ body: AnthropicBetaOrganizationTelemetryDestinationsUpdateRequest,
+    _ body: AnthropicBetaOrgTelemetryDestinationsUpdateRequest,
     destinationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2181,16 +2174,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTelemetryDestinationsListResponse {
+  ) async throws -> AnthropicBetaOrgTelemetryDestinationsListResponse {
     let call = self.service.call(.betaOrganizationTelemetryDestinationsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationTelemetryDestinationsListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgTelemetryDestinationsListResponse.self)
   }
 
   public func betaOrganizationTelemetryDestinationsCreate(
-    _ body: AnthropicBetaOrganizationTelemetryDestinationsCreateRequest,
+    _ body: AnthropicBetaOrgTelemetryDestinationsCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -2208,13 +2201,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnel {
+  ) async throws -> AnthropicBetaOrgTunnel {
     let call = self.service.call(.betaArchiveOrganizationTunnel)
       .path("tunnel_id", tunnelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationTunnel.self)
+    return try await call.decoded(AnthropicBetaOrgTunnel.self)
   }
 
   public func betaArchiveOrganizationTunnelCertificate(
@@ -2223,14 +2216,14 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnelCertificate {
+  ) async throws -> AnthropicBetaOrgTunnelCertificate {
     let call = self.service.call(.betaArchiveOrganizationTunnelCertificate)
       .path("tunnel_id", tunnelId)
       .path("certificate_id", certificateId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationTunnelCertificate.self)
+    return try await call.decoded(AnthropicBetaOrgTunnelCertificate.self)
   }
 
   public func betaGetOrganizationTunnelCertificate(
@@ -2239,14 +2232,14 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnelCertificate {
+  ) async throws -> AnthropicBetaOrgTunnelCertificate {
     let call = self.service.call(.betaGetOrganizationTunnelCertificate)
       .path("tunnel_id", tunnelId)
       .path("certificate_id", certificateId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationTunnelCertificate.self)
+    return try await call.decoded(AnthropicBetaOrgTunnelCertificate.self)
   }
 
   public func betaListOrganizationTunnelCertificates(
@@ -2269,14 +2262,14 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnelCertificate {
+  ) async throws -> AnthropicBetaOrgTunnelCertificate {
     let call = self.service.call(.betaCreateOrganizationTunnelCertificate)
       .path("tunnel_id", tunnelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaOrganizationTunnelCertificate.self)
+    return try await prepared.decoded(AnthropicBetaOrgTunnelCertificate.self)
   }
 
   public func betaRevealOrganizationTunnelToken(
@@ -2284,13 +2277,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnelToken {
+  ) async throws -> AnthropicBetaOrgTunnelToken {
     let call = self.service.call(.betaRevealOrganizationTunnelToken)
       .path("tunnel_id", tunnelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationTunnelToken.self)
+    return try await call.decoded(AnthropicBetaOrgTunnelToken.self)
   }
 
   public func betaRotateOrganizationTunnelToken(
@@ -2299,14 +2292,14 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnelToken {
+  ) async throws -> AnthropicBetaOrgTunnelToken {
     let call = self.service.call(.betaRotateOrganizationTunnelToken)
       .path("tunnel_id", tunnelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaOrganizationTunnelToken.self)
+    return try await prepared.decoded(AnthropicBetaOrgTunnelToken.self)
   }
 
   public func betaGetOrganizationTunnel(
@@ -2314,13 +2307,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationTunnel {
+  ) async throws -> AnthropicBetaOrgTunnel {
     let call = self.service.call(.betaGetOrganizationTunnel)
       .path("tunnel_id", tunnelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationTunnel.self)
+    return try await call.decoded(AnthropicBetaOrgTunnel.self)
   }
 
   public func betaListOrganizationTunnels(
@@ -2363,12 +2356,12 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationUsersListResponse {
+  ) async throws -> AnthropicOrgUsersListResponse {
     let call = self.service.call(.organizationUsersList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationUsersListResponse.self)
+    return try await call.decoded(AnthropicOrgUsersListResponse.self)
   }
 
   public func organizationUsersRetrieve(
@@ -2376,29 +2369,29 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationUser {
+  ) async throws -> AnthropicOrgUser {
     let call = self.service.call(.organizationUsersRetrieve)
       .path("user_id", userId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationUser.self)
+    return try await call.decoded(AnthropicOrgUser.self)
   }
 
   public func organizationUsersUpdate(
-    _ body: AnthropicOrganizationUsersUpdateRequest,
+    _ body: AnthropicOrgUsersUpdateRequest,
     userId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationUser {
+  ) async throws -> AnthropicOrgUser {
     let call = self.service.call(.organizationUsersUpdate)
       .path("user_id", userId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicOrganizationUser.self)
+    return try await prepared.decoded(AnthropicOrgUser.self)
   }
 
   public func organizationUsersRemove(
@@ -2420,13 +2413,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationUser {
+  ) async throws -> AnthropicBetaOrgUser {
     let call = self.service.call(.betaOrganizationUsersSignOut)
       .path("user_id", userId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationUser.self)
+    return try await call.decoded(AnthropicBetaOrgUser.self)
   }
 
   public func betaOrganizationWebhooksRegenerateSigningSecret(
@@ -2434,13 +2427,13 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationWebhookEndpointSigningSecret {
+  ) async throws -> AnthropicBetaOrgWebhookEndpointSigningSecret {
     let call = self.service.call(.betaOrganizationWebhooksRegenerateSigningSecret)
       .path("webhook_endpoint_id", webhookEndpointId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationWebhookEndpointSigningSecret.self)
+    return try await call.decoded(AnthropicBetaOrgWebhookEndpointSigningSecret.self)
   }
 
   public func betaOrganizationWebhooksRetrieve(
@@ -2448,29 +2441,29 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationWebhookEndpoint {
+  ) async throws -> AnthropicBetaOrgWebhookEndpoint {
     let call = self.service.call(.betaOrganizationWebhooksRetrieve)
       .path("webhook_endpoint_id", webhookEndpointId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationWebhookEndpoint.self)
+    return try await call.decoded(AnthropicBetaOrgWebhookEndpoint.self)
   }
 
   public func betaOrganizationWebhooksUpdate(
-    _ body: AnthropicBetaOrganizationWebhooksUpdateRequest,
+    _ body: AnthropicBetaOrgWebhooksUpdateRequest,
     webhookEndpointId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationWebhookEndpoint {
+  ) async throws -> AnthropicBetaOrgWebhookEndpoint {
     let call = self.service.call(.betaOrganizationWebhooksUpdate)
       .path("webhook_endpoint_id", webhookEndpointId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaOrganizationWebhookEndpoint.self)
+    return try await prepared.decoded(AnthropicBetaOrgWebhookEndpoint.self)
   }
 
   public func betaOrganizationWebhooksDelete(
@@ -2491,16 +2484,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrganizationWebhooksListResponse {
+  ) async throws -> AnthropicBetaOrgWebhooksListResponse {
     let call = self.service.call(.betaOrganizationWebhooksList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrganizationWebhooksListResponse.self)
+    return try await call.decoded(AnthropicBetaOrgWebhooksListResponse.self)
   }
 
   public func betaOrganizationWebhooksCreate(
-    _ body: AnthropicBetaOrganizationWebhooksCreateRequest,
+    _ body: AnthropicBetaOrgWebhooksCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -2517,16 +2510,16 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationWorkspacesListResponse {
+  ) async throws -> AnthropicOrgWorkspacesListResponse {
     let call = self.service.call(.organizationWorkspacesList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationWorkspacesListResponse.self)
+    return try await call.decoded(AnthropicOrgWorkspacesListResponse.self)
   }
 
   public func organizationWorkspacesCreate(
-    _ body: AnthropicOrganizationWorkspacesCreateRequest,
+    _ body: AnthropicOrgWorkspacesCreateRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -2554,7 +2547,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationWorkspacesUpdate(
-    _ body: AnthropicOrganizationWorkspacesUpdateRequest,
+    _ body: AnthropicOrgWorkspacesUpdateRequest,
     workspaceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2588,17 +2581,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationWorkspacesMembersListResponse {
+  ) async throws -> AnthropicOrgWorkspacesMembersListResponse {
     let call = self.service.call(.organizationWorkspacesMembersList)
       .path("workspace_id", workspaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationWorkspacesMembersListResponse.self)
+    return try await call.decoded(AnthropicOrgWorkspacesMembersListResponse.self)
   }
 
   public func organizationWorkspacesMembersAdd(
-    _ body: AnthropicOrganizationWorkspacesMembersAddRequest,
+    _ body: AnthropicOrgWorkspacesMembersAddRequest,
     workspaceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2630,7 +2623,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationWorkspacesMembersUpdate(
-    _ body: AnthropicOrganizationWorkspacesMembersUpdateRequest,
+    _ body: AnthropicOrgWorkspacesMembersUpdateRequest,
     workspaceId: String,
     userId: String,
     query: [URLQueryItem] = [],
@@ -2668,17 +2661,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationWorkspacesRateLimitsListResponse {
+  ) async throws -> AnthropicOrgWorkspacesRateLimitsListResponse {
     let call = self.service.call(.organizationWorkspacesRateLimitsList)
       .path("workspace_id", workspaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationWorkspacesRateLimitsListResponse.self)
+    return try await call.decoded(AnthropicOrgWorkspacesRateLimitsListResponse.self)
   }
 
   public func organizationWorkspacesRateLimitsUpdate(
-    _ body: AnthropicOrganizationWorkspacesRateLimitsUpdateRequest,
+    _ body: AnthropicOrgWorkspacesRateLimitsUpdateRequest,
     workspaceId: String,
     rateLimitId: String,
     query: [URLQueryItem] = [],
@@ -2700,17 +2693,17 @@ extension AnthropicAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicOrganizationWorkspacesServiceAccountsListResponse {
+  ) async throws -> AnthropicOrgWorkspacesServiceAccountsListResponse {
     let call = self.service.call(.organizationWorkspacesServiceAccountsList)
       .path("workspace_id", workspaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicOrganizationWorkspacesServiceAccountsListResponse.self)
+    return try await call.decoded(AnthropicOrgWorkspacesServiceAccountsListResponse.self)
   }
 
   public func organizationWorkspacesServiceAccountsAdd(
-    _ body: AnthropicOrganizationWorkspacesServiceAccountsAddRequest,
+    _ body: AnthropicOrgWorkspacesServiceAccountsAddRequest,
     workspaceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2742,7 +2735,7 @@ extension AnthropicAdminCalls {
   }
 
   public func organizationWorkspacesServiceAccountsUpdate(
-    _ body: AnthropicOrganizationWorkspacesServiceAccountsUpdateRequest,
+    _ body: AnthropicOrgWorkspacesServiceAccountsUpdateRequest,
     workspaceId: String,
     serviceAccountId: String,
     query: [URLQueryItem] = [],
@@ -2830,7 +2823,7 @@ extension AnthropicAdminCalls {
   }
 
   public func betaUserProfilesProvidersGoogleDataControlsUpdate(
-    _ body: AnthropicBetaUserProfilesProvidersGoogleDataControlsUpdateRequest,
+    _ body: AnthropicBetaUserProfilesGoogleDataControlsUpdateRequest,
     userProfileId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

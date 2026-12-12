@@ -11,7 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterModelAvailabilityAccountGuardrailPolicyRequest: Codable, Sendable {
-  public var config: OpenRouterGuardrailModelAvailabilityPolicyAuthoringConfig
+  public var config: OpenRouterGuardrailModelAvailabilityPolicy
   public var floorReassignment:
     OpenRouterModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment?
   public var isDefault: Bool?
@@ -23,7 +23,7 @@ public struct OpenRouterModelAvailabilityAccountGuardrailPolicyRequest: Codable,
   public var workspaceIds: [String]?
 
   public init(
-    config: OpenRouterGuardrailModelAvailabilityPolicyAuthoringConfig,
+    config: OpenRouterGuardrailModelAvailabilityPolicy,
     name: String,
     policyType: OpenRouterModelAvailabilityAccountGuardrailPolicyRequest.PolicyType,
     floorReassignment: OpenRouterModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment? =

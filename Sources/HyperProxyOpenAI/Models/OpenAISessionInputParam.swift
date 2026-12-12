@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAISessionInputParam: Codable, Sendable {
-  case sessionInputParamAgentSessionInputMcpApprovalRequestResult(
-    OpenAISessionInputParamAgentSessionInputMcpApprovalRequestResult)
-  case sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
-    OpenAISessionInputParamAgentSessionInputComputerUseApprovalRequestResult)
+  case agentInputMcpApprovalRequestResult(
+    OpenAIAgentInputMcpApprovalRequestResult)
+  case agentInputComputerUseApprovalRequestResult(
+    OpenAIAgentInputComputerUseApprovalRequestResult)
   case sessionInputParamAgentSessionInputMessage(OpenAISessionInputParamAgentSessionInputMessage)
   case sessionInputParamAgentSessionInputCancel(OpenAISessionInputParamAgentSessionInputCancel)
   case sessionInputParamAgentSessionInputToolResult(
@@ -23,15 +23,15 @@ public enum OpenAISessionInputParam: Codable, Sendable {
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      OpenAISessionInputParamAgentSessionInputMcpApprovalRequestResult.self)
+      OpenAIAgentInputMcpApprovalRequestResult.self)
     {
-      self = .sessionInputParamAgentSessionInputMcpApprovalRequestResult(value)
+      self = .agentInputMcpApprovalRequestResult(value)
       return
     }
     if let value = try? container.decode(
-      OpenAISessionInputParamAgentSessionInputComputerUseApprovalRequestResult.self)
+      OpenAIAgentInputComputerUseApprovalRequestResult.self)
     {
-      self = .sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(value)
+      self = .agentInputComputerUseApprovalRequestResult(value)
       return
     }
     if let value = try? container.decode(OpenAISessionInputParamAgentSessionInputMessage.self) {
@@ -49,9 +49,9 @@ public enum OpenAISessionInputParam: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .sessionInputParamAgentSessionInputMcpApprovalRequestResult(let value):
+    case .agentInputMcpApprovalRequestResult(let value):
       try container.encode(value)
-    case .sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(let value):
+    case .agentInputComputerUseApprovalRequestResult(let value):
       try container.encode(value)
     case .sessionInputParamAgentSessionInputMessage(let value):
       try container.encode(value)

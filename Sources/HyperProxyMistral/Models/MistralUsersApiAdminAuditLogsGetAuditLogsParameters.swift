@@ -19,7 +19,7 @@ public struct MistralUsersApiAdminAuditLogsGetAuditLogsParameters: Codable, Send
   public var before: String?
   public var eventType: [MistralAuditLogEventType]?
   public var limit: Int?
-  public var sort: MistralUsersApiAdminAuditLogsGetAuditLogsParametersSortAuditLogsSorting?
+  public var sort: MistralAdminAuditLogSort?
   public var targetType: [MistralTargetType]?
 
   public init(
@@ -31,7 +31,7 @@ public struct MistralUsersApiAdminAuditLogsGetAuditLogsParameters: Codable, Send
     before: String? = nil,
     eventType: [MistralAuditLogEventType]? = nil,
     limit: Int? = nil,
-    sort: MistralUsersApiAdminAuditLogsGetAuditLogsParametersSortAuditLogsSorting? = nil,
+    sort: MistralAdminAuditLogSort? = nil,
     targetType: [MistralTargetType]? = nil
   ) {
     self.actorApiKeyId = actorApiKeyId

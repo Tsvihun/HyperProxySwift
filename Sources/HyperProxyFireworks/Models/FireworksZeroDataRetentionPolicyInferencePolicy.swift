@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksZeroDataRetentionPolicyInferencePolicy: Codable, Sendable {
-  public var enforcement: FireworksZeroDataRetentionPolicyInferencePolicyEnforcement?
+  public var enforcement: FireworksZeroDataRetentionInferencePolicyEnforcement?
 
   public init(
-    enforcement: FireworksZeroDataRetentionPolicyInferencePolicyEnforcement? = nil
+    enforcement: FireworksZeroDataRetentionInferencePolicyEnforcement? = nil
   ) {
     self.enforcement = enforcement
   }

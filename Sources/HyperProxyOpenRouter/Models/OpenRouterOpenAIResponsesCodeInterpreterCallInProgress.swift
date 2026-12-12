@@ -14,13 +14,13 @@ public struct OpenRouterOpenAIResponsesCodeInterpreterCallInProgress: Codable, S
   public var itemId: String
   public var outputIndex: Int
   public var sequenceNumber: Int
-  public var kind: OpenRouterOpenAIResponsesCodeInterpreterCallInProgressKind
+  public var kind: OpenRouterOpenAICodeInterpreterInProgressKind
 
   public init(
     itemId: String,
     outputIndex: Int,
     sequenceNumber: Int,
-    kind: OpenRouterOpenAIResponsesCodeInterpreterCallInProgressKind
+    kind: OpenRouterOpenAICodeInterpreterInProgressKind
   ) {
     self.itemId = itemId
     self.outputIndex = outputIndex

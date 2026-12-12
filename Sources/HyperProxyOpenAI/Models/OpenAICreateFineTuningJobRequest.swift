@@ -190,11 +190,11 @@ public struct OpenAICreateFineTuningJobRequest: Codable, Sendable {
   }
 
   public struct IntegrationsElement: Codable, Sendable {
-    public var kind: OpenAICreateFineTuningJobRequestIntegrationsItemKindWandb
+    public var kind: OpenAICreateFineTuningJobWandbIntegration
     public var wandb: OpenAICreateFineTuningJobRequest.IntegrationsElement.Wandb
 
     public init(
-      kind: OpenAICreateFineTuningJobRequestIntegrationsItemKindWandb,
+      kind: OpenAICreateFineTuningJobWandbIntegration,
       wandb: OpenAICreateFineTuningJobRequest.IntegrationsElement.Wandb
     ) {
       self.kind = kind

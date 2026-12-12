@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct AnthropicBetaExternalKeyCreateParams: Codable, Sendable {
   public var displayName: String?
   public var geo: AnthropicBetaExternalKeyCreateParams.Geo?
-  public var providerConfig: AnthropicBetaOrganizationExternalKeyCreateParamsProviderConfig
+  public var providerConfig: AnthropicBetaOrgExternalKeyCreateParamsProviderConfig
   public var userProfileId: String?
 
   public init(
-    providerConfig: AnthropicBetaOrganizationExternalKeyCreateParamsProviderConfig,
+    providerConfig: AnthropicBetaOrgExternalKeyCreateParamsProviderConfig,
     displayName: String? = nil,
     geo: AnthropicBetaExternalKeyCreateParams.Geo? = nil,
     userProfileId: String? = nil

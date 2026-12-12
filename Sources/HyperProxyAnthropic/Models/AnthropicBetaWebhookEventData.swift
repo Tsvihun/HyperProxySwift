@@ -29,8 +29,8 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
   case betaWebhookSessionThreadIdledEventData(AnthropicBetaWebhookSessionThreadIdledEventData)
   case betaWebhookSessionThreadTerminatedEventData(
     AnthropicBetaWebhookSessionThreadTerminatedEventData)
-  case betaWebhookSessionOutcomeEvaluationEndedEventData(
-    AnthropicBetaWebhookSessionOutcomeEvaluationEndedEventData)
+  case betaWebhookSessionOutcomeEvaluationEndedData(
+    AnthropicBetaWebhookSessionOutcomeEvaluationEndedData)
   case betaWebhookVaultCreatedEventData(AnthropicBetaWebhookVaultCreatedEventData)
   case betaWebhookVaultArchivedEventData(AnthropicBetaWebhookVaultArchivedEventData)
   case betaWebhookVaultDeletedEventData(AnthropicBetaWebhookVaultDeletedEventData)
@@ -40,8 +40,8 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
     AnthropicBetaWebhookVaultCredentialArchivedEventData)
   case betaWebhookVaultCredentialDeletedEventData(
     AnthropicBetaWebhookVaultCredentialDeletedEventData)
-  case betaWebhookVaultCredentialRefreshFailedEventData(
-    AnthropicBetaWebhookVaultCredentialRefreshFailedEventData)
+  case betaWebhookVaultCredentialRefreshFailedData(
+    AnthropicBetaWebhookVaultCredentialRefreshFailedData)
   case betaWebhookSessionUpdatedEventData(AnthropicBetaWebhookSessionUpdatedEventData)
   case betaWebhookAgentCreatedEventData(AnthropicBetaWebhookAgentCreatedEventData)
   case betaWebhookAgentArchivedEventData(AnthropicBetaWebhookAgentArchivedEventData)
@@ -65,12 +65,12 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
   case betaWebhookMemoryStoreArchivedEventData(AnthropicBetaWebhookMemoryStoreArchivedEventData)
   case betaWebhookMemoryStoreDeletedEventData(AnthropicBetaWebhookMemoryStoreDeletedEventData)
   case betaWebhookSessionBudgetReachedEventData(AnthropicBetaWebhookSessionBudgetReachedEventData)
-  case betaWebhookUserProfileEnforcementActionOpenedEventData(
-    AnthropicBetaWebhookUserProfileEnforcementActionOpenedEventData)
-  case betaWebhookUserProfileEnforcementActionResolvedEventData(
-    AnthropicBetaWebhookUserProfileEnforcementActionResolvedEventData)
-  case betaWebhookUserProfileProgramStatusUpdatedEventData(
-    AnthropicBetaWebhookUserProfileProgramStatusUpdatedEventData)
+  case betaProfileHookEnforcementActionOpenedEventData(
+    AnthropicBetaProfileHookEnforcementActionOpenedEventData)
+  case betaProfileHookEnforcementActionResolvedData(
+    AnthropicBetaProfileHookEnforcementActionResolvedData)
+  case betaProfileHookProgramStatusUpdatedEventData(
+    AnthropicBetaProfileHookProgramStatusUpdatedEventData)
   case betaWebhookExternalKeyFailedEventData(AnthropicBetaWebhookExternalKeyFailedEventData)
   case betaWebhookExternalKeyRecoveredEventData(AnthropicBetaWebhookExternalKeyRecoveredEventData)
   case betaWebhookExternalStorageFailedEventData(AnthropicBetaWebhookExternalStorageFailedEventData)
@@ -140,9 +140,9 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaWebhookSessionOutcomeEvaluationEndedEventData.self)
+      AnthropicBetaWebhookSessionOutcomeEvaluationEndedData.self)
     {
-      self = .betaWebhookSessionOutcomeEvaluationEndedEventData(value)
+      self = .betaWebhookSessionOutcomeEvaluationEndedData(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaWebhookVaultCreatedEventData.self) {
@@ -171,9 +171,9 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaWebhookVaultCredentialRefreshFailedEventData.self)
+      AnthropicBetaWebhookVaultCredentialRefreshFailedData.self)
     {
-      self = .betaWebhookVaultCredentialRefreshFailedEventData(value)
+      self = .betaWebhookVaultCredentialRefreshFailedData(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaWebhookSessionUpdatedEventData.self) {
@@ -265,21 +265,21 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaWebhookUserProfileEnforcementActionOpenedEventData.self)
+      AnthropicBetaProfileHookEnforcementActionOpenedEventData.self)
     {
-      self = .betaWebhookUserProfileEnforcementActionOpenedEventData(value)
+      self = .betaProfileHookEnforcementActionOpenedEventData(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaWebhookUserProfileEnforcementActionResolvedEventData.self)
+      AnthropicBetaProfileHookEnforcementActionResolvedData.self)
     {
-      self = .betaWebhookUserProfileEnforcementActionResolvedEventData(value)
+      self = .betaProfileHookEnforcementActionResolvedData(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaWebhookUserProfileProgramStatusUpdatedEventData.self)
+      AnthropicBetaProfileHookProgramStatusUpdatedEventData.self)
     {
-      self = .betaWebhookUserProfileProgramStatusUpdatedEventData(value)
+      self = .betaProfileHookProgramStatusUpdatedEventData(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaWebhookExternalKeyFailedEventData.self) {
@@ -329,7 +329,7 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       try container.encode(value)
     case .betaWebhookSessionThreadTerminatedEventData(let value):
       try container.encode(value)
-    case .betaWebhookSessionOutcomeEvaluationEndedEventData(let value):
+    case .betaWebhookSessionOutcomeEvaluationEndedData(let value):
       try container.encode(value)
     case .betaWebhookVaultCreatedEventData(let value):
       try container.encode(value)
@@ -343,7 +343,7 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       try container.encode(value)
     case .betaWebhookVaultCredentialDeletedEventData(let value):
       try container.encode(value)
-    case .betaWebhookVaultCredentialRefreshFailedEventData(let value):
+    case .betaWebhookVaultCredentialRefreshFailedData(let value):
       try container.encode(value)
     case .betaWebhookSessionUpdatedEventData(let value):
       try container.encode(value)
@@ -389,11 +389,11 @@ public enum AnthropicBetaWebhookEventData: Codable, Sendable {
       try container.encode(value)
     case .betaWebhookSessionBudgetReachedEventData(let value):
       try container.encode(value)
-    case .betaWebhookUserProfileEnforcementActionOpenedEventData(let value):
+    case .betaProfileHookEnforcementActionOpenedEventData(let value):
       try container.encode(value)
-    case .betaWebhookUserProfileEnforcementActionResolvedEventData(let value):
+    case .betaProfileHookEnforcementActionResolvedData(let value):
       try container.encode(value)
-    case .betaWebhookUserProfileProgramStatusUpdatedEventData(let value):
+    case .betaProfileHookProgramStatusUpdatedEventData(let value):
       try container.encode(value)
     case .betaWebhookExternalKeyFailedEventData(let value):
       try container.encode(value)

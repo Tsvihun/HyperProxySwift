@@ -13,8 +13,7 @@ import HyperProxyCore
 public struct PerplexityOrchestratorChatChatCompletionResponseMessage: Codable, Sendable {
   public var annotations:
     [PerplexityOrchestratorChatChatCompletionResponseMessage.AnnotationsElement]?
-  public var audio:
-    PerplexityOrchestratorChatChatCompletionResponseMessageAudioWithDataAndExpiresAtAndId?
+  public var audio: PerplexityOrchestratorChatResponseMessageAudio?
   public var content: String?
   public var functionCall: PerplexityOrchestratorChatChatCompletionResponseMessage.FunctionCall?
   public var reasoningContent: String?
@@ -28,8 +27,7 @@ public struct PerplexityOrchestratorChatChatCompletionResponseMessage: Codable, 
     role: PerplexityOrchestratorChatChatCompletionResponseMessage.Role,
     annotations: [PerplexityOrchestratorChatChatCompletionResponseMessage.AnnotationsElement]? =
       nil,
-    audio: PerplexityOrchestratorChatChatCompletionResponseMessageAudioWithDataAndExpiresAtAndId? =
-      nil,
+    audio: PerplexityOrchestratorChatResponseMessageAudio? = nil,
     functionCall: PerplexityOrchestratorChatChatCompletionResponseMessage.FunctionCall? = nil,
     reasoningContent: String? = nil,
     toolCalls: PerplexityOrchestratorChatChatCompletionMessageToolCalls? = nil

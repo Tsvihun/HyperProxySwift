@@ -16,7 +16,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelInput: Codable, Sendable {
   public var edgeOrder: [String]?
   public var label: String?
   public var position: ElevenLabsPositionInput?
-  public var postDialDigits: ElevenLabsWorkflowPhoneNumberNodeModelInputPostDialDigitsVariant?
+  public var postDialDigits: ElevenLabsWorkflowPhoneNumberNodeInputPostDialDigits?
   public var providerConfigs: [ElevenLabsWorkflowPhoneNumberNodeModelInput.ProviderConfigsElement]?
   public var sipReferPlayDialtone: Bool?
   public var transferDestination: ElevenLabsWorkflowPhoneNumberNodeModelInput.TransferDestination
@@ -30,7 +30,7 @@ public struct ElevenLabsWorkflowPhoneNumberNodeModelInput: Codable, Sendable {
     edgeOrder: [String]? = nil,
     label: String? = nil,
     position: ElevenLabsPositionInput? = nil,
-    postDialDigits: ElevenLabsWorkflowPhoneNumberNodeModelInputPostDialDigitsVariant? = nil,
+    postDialDigits: ElevenLabsWorkflowPhoneNumberNodeInputPostDialDigits? = nil,
     providerConfigs: [ElevenLabsWorkflowPhoneNumberNodeModelInput.ProviderConfigsElement]? = nil,
     sipReferPlayDialtone: Bool? = nil,
     transferType: ElevenLabsTransferTypeEnum? = nil,

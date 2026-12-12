@@ -1,0 +1,57 @@
+//
+//  OpenAIModifyAssistantRequestToolResources.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public struct OpenAIModifyAssistantRequestToolResources: Codable, Sendable {
+  public var codeInterpreter: OpenAIModifyAssistantRequestToolResources.CodeInterpreter?
+  public var fileSearch: OpenAIModifyAssistantRequestToolResources.FileSearch?
+
+  public init(
+    codeInterpreter: OpenAIModifyAssistantRequestToolResources.CodeInterpreter? = nil,
+    fileSearch: OpenAIModifyAssistantRequestToolResources.FileSearch? = nil
+  ) {
+    self.codeInterpreter = codeInterpreter
+    self.fileSearch = fileSearch
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case codeInterpreter = "code_interpreter"
+    case fileSearch = "file_search"
+  }
+
+  public struct CodeInterpreter: Codable, Sendable {
+    public var fileIds: [String]?
+
+    public init(
+      fileIds: [String]? = nil
+    ) {
+      self.fileIds = fileIds
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case fileIds = "file_ids"
+    }
+  }
+
+  public struct FileSearch: Codable, Sendable {
+    public var vectorStoreIds: [String]?
+
+    public init(
+      vectorStoreIds: [String]? = nil
+    ) {
+      self.vectorStoreIds = vectorStoreIds
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case vectorStoreIds = "vector_store_ids"
+    }
+  }
+}

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct AnthropicBetaMemoryStoresMemoriesUpdateRequest: Codable, Sendable {
   public var content: String?
   public var path: String?
-  public var precondition: AnthropicBetaManagedAgentsPreconditionParam?
+  public var precondition: AnthropicAgentPreconditionParam?
 
   public init(
     content: String? = nil,
     path: String? = nil,
-    precondition: AnthropicBetaManagedAgentsPreconditionParam? = nil
+    precondition: AnthropicAgentPreconditionParam? = nil
   ) {
     self.content = content
     self.path = path

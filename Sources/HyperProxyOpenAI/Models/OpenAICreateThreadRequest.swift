@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAICreateThreadRequest: Codable, Sendable {
   public var messages: [OpenAICreateMessageRequest]?
   public var metadata: OpenAIMetadata?
-  public var toolResources: OpenAICreateThreadRequestToolResourcesWithCodeInterpreterAndFileSearch?
+  public var toolResources: OpenAICreateThreadRequestToolResources?
 
   public init(
     messages: [OpenAICreateMessageRequest]? = nil,
     metadata: OpenAIMetadata? = nil,
-    toolResources: OpenAICreateThreadRequestToolResourcesWithCodeInterpreterAndFileSearch? = nil
+    toolResources: OpenAICreateThreadRequestToolResources? = nil
   ) {
     self.messages = messages
     self.metadata = metadata

@@ -75,7 +75,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func audioNativeUpdateContentFromUrl(
-    _ body: ElevenLabsBodyUpdateAudioNativeContentFromURLV1AudioNativeContentPost,
+    _ body: ElevenLabsUpdateAudioNativeContentFromURLRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -115,7 +115,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func agentTestingBulkMoveRoute(
-    _ body: ElevenLabsBodyBulkMoveTestsToFolderV1ConvaiAgentTestingBulkMovePost,
+    _ body: ElevenLabsBulkMoveTestsToFolderRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -143,7 +143,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createAgentTestFolderRoute(
-    _ body: ElevenLabsBodyCreateAgentTestFolderV1ConvaiAgentTestingFoldersPost,
+    _ body: ElevenLabsCreateAgentTestFolderRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -171,7 +171,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updateAgentTestFolderRoute(
-    _ body: ElevenLabsBodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch,
+    _ body: ElevenLabsUpdateAgentTestFolderRequest,
     folderId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -287,7 +287,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func conversationalAIAgentsCreate(
-    _ body: ElevenLabsBodyCreateAgentV1ConvaiAgentsCreatePost,
+    _ body: ElevenLabsCreateAgentRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -327,7 +327,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func conversationalAIAgentsUpdate(
-    _ body: ElevenLabsBodyPatchesAnAgentSettingsV1ConvaiAgentsAgentIdPatch,
+    _ body: ElevenLabsPatchAgentSettingsRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -357,7 +357,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createBranchRoute(
-    _ body: ElevenLabsBodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost,
+    _ body: ElevenLabsCreateBranchRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -389,7 +389,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updateBranchRoute(
-    _ body: ElevenLabsBodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch,
+    _ body: ElevenLabsUpdateAgentBranchRequest,
     agentId: String,
     branchId: String,
     query: [URLQueryItem] = [],
@@ -569,7 +569,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func rebaseBranchRoute(
-    _ body: ElevenLabsBodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost,
+    _ body: ElevenLabsRebaseBranchOntoMainRequest,
     agentId: String,
     branchId: String,
     query: [URLQueryItem] = [],
@@ -603,8 +603,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func mergeBranchIntoTarget(
-    _ body:
-      ElevenLabsBodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost,
+    _ body: ElevenLabsMergeBranchRequest,
     agentId: String,
     sourceBranchId: String,
     query: [URLQueryItem] = [],
@@ -652,7 +651,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createAgentDeploymentRoute(
-    _ body: ElevenLabsBodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIdDeploymentsPost,
+    _ body: ElevenLabsCreateOrUpdateDeploymentsRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -668,7 +667,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createAgentDraftRoute(
-    _ body: ElevenLabsBodyCreateAgentDraftV1ConvaiAgentsAgentIdDraftsPost,
+    _ body: ElevenLabsCreateAgentDraftRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -698,7 +697,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func duplicateAgentRoute(
-    _ body: ElevenLabsBodyDuplicateAgentV1ConvaiAgentsAgentIdDuplicatePost,
+    _ body: ElevenLabsDuplicateAgentRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -816,7 +815,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createMergeProposalRoute(
-    _ body: ElevenLabsBodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost,
+    _ body: ElevenLabsCreateMergeProposalRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -848,8 +847,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updateMergeProposalRoute(
-    _ body:
-      ElevenLabsBodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch,
+    _ body: ElevenLabsUpdateMergeProposalRequest,
     agentId: String,
     mergeProposalId: String,
     query: [URLQueryItem] = [],
@@ -867,8 +865,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func addMergeProposalCommentRoute(
-    _ body:
-      ElevenLabsBodyCommentOnAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdCommentsPost,
+    _ body: ElevenLabsCommentOnMergeProposalRequest,
     agentId: String,
     mergeProposalId: String,
     query: [URLQueryItem] = [],
@@ -886,8 +883,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func acceptMergeProposalRoute(
-    _ body:
-      ElevenLabsBodyMergeAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdMergePost,
+    _ body: ElevenLabsAcceptMergeProposalRequest,
     agentId: String,
     mergeProposalId: String,
     query: [URLQueryItem] = [],
@@ -905,8 +901,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func submitMergeProposalReviewRoute(
-    _ body:
-      ElevenLabsBodyReviewAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdReviewsPost,
+    _ body: ElevenLabsReviewMergeProposalRequest,
     agentId: String,
     mergeProposalId: String,
     query: [URLQueryItem] = [],
@@ -940,7 +935,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func runConversationSimulationRoute(
-    _ body: ElevenLabsBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost,
+    _ body: ElevenLabsSimulateConversationRequest,
     agentId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1230,7 +1225,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createBatchCall(
-    _ body: ElevenLabsBodySubmitABatchCallRequestV1ConvaiBatchCallingSubmitPost,
+    _ body: ElevenLabsSubmitBatchCallRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1690,7 +1685,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func handleExotelOutboundCall(
-    _ body: ElevenLabsBodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPost,
+    _ body: ElevenLabsCreateExotelOutboundCallRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1820,7 +1815,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func postKnowledgeBaseBulkDeleteRoute(
-    _ body: ElevenLabsBodyBulkDeleteKnowledgeBaseDocumentsV1ConvaiKnowledgeBaseBulkDeletePost,
+    _ body: ElevenLabsBulkDeleteKnowledgeBaseDocumentsRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1846,7 +1841,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createCrawlJobRoute(
-    _ body: ElevenLabsBodyCreateCrawlJobV1ConvaiKnowledgeBaseCrawlPost,
+    _ body: ElevenLabsCreateCrawlJobRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1888,8 +1883,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func getKnowledgeBaseBulkDependentAgentsRoute(
-    _ body:
-      ElevenLabsBodyGetDependentAgentsForMultipleDocumentsV1ConvaiKnowledgeBaseDependentAgentsPost,
+    _ body: ElevenLabsGetDocumentDependentAgentsRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1903,7 +1897,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createFolderRoute(
-    _ body: ElevenLabsBodyCreateFolderV1ConvaiKnowledgeBaseFolderPost,
+    _ body: ElevenLabsCreateFolderRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1929,7 +1923,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func getOrCreateRagIndexes(
-    _ body: ElevenLabsBodyComputeRAGIndexesInBatchV1ConvaiKnowledgeBaseRagIndexPost,
+    _ body: ElevenLabsComputeRAGIndexesInBatchRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1967,7 +1961,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createTextDocumentRoute(
-    _ body: ElevenLabsBodyCreateTextDocumentV1ConvaiKnowledgeBaseTextPost,
+    _ body: ElevenLabsCreateTextDocumentRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1981,7 +1975,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createUrlDocumentRoute(
-    _ body: ElevenLabsBodyCreateURLDocumentV1ConvaiKnowledgeBaseUrlPost,
+    _ body: ElevenLabsCreateURLDocumentRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -2009,7 +2003,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updateDocumentRoute(
-    _ body: ElevenLabsBodyUpdateDocumentV1ConvaiKnowledgeBaseDocumentationIdPatch,
+    _ body: ElevenLabsUpdateDocumentRequest,
     documentationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3039,7 +3033,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func handleSipTrunkOutboundCall(
-    _ body: ElevenLabsBodyHandleAnOutboundCallViaSIPTrunkV1ConvaiSipTrunkOutboundCallPost,
+    _ body: ElevenLabsCreateSIPTrunkOutboundCallRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -3369,7 +3363,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func handleTwilioOutboundCall(
-    _ body: ElevenLabsBodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost,
+    _ body: ElevenLabsCreateTwilioOutboundCallRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -3383,7 +3377,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func registerTwilioCall(
-    _ body: ElevenLabsBodyRegisterATwilioCallAndReturnTwiMLV1ConvaiTwilioRegisterCallPost,
+    _ body: ElevenLabsRegisterTwilioCallRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -3491,7 +3485,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func whatsappOutboundCall(
-    _ body: ElevenLabsBodyMakeAnOutboundCallViaWhatsAppV1ConvaiWhatsappOutboundCallPost,
+    _ body: ElevenLabsCreateWhatsAppOutboundCallRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -3505,7 +3499,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func whatsappOutboundMessage(
-    _ body: ElevenLabsBodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePost,
+    _ body: ElevenLabsSendWhatsAppOutboundMessageRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -3571,7 +3565,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func dubbingLanguageCreate(
-    _ body: ElevenLabsBodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost,
+    _ body: ElevenLabsCreateDubbingLanguageTargetRequest,
     projectId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3619,8 +3613,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func dubbingTargetTranscriptRegenerate(
-    _ body:
-      ElevenLabsBodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
+    _ body: ElevenLabsRegenerateDubbingTargetRequest,
     projectId: String,
     languageId: String,
     query: [URLQueryItem] = [],
@@ -3770,7 +3763,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func dub(
-    _ body: ElevenLabsBodyDubsAllOrSomeSegmentsAndLanguagesV1DubbingResourceDubbingIdDubPost,
+    _ body: ElevenLabsDubSegmentsRequest,
     dubbingId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3786,7 +3779,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func addLanguage(
-    _ body: ElevenLabsBodyAddALanguageToTheResourceV1DubbingResourceDubbingIdLanguagePost,
+    _ body: ElevenLabsAddDubbingLanguageRequest,
     dubbingId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3802,7 +3795,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func migrateSegments(
-    _ body: ElevenLabsBodyMoveSegmentsBetweenSpeakersV1DubbingResourceDubbingIdMigrateSegmentsPost,
+    _ body: ElevenLabsMoveSegmentsBetweenSpeakersRequest,
     dubbingId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3818,8 +3811,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func render(
-    _ body:
-      ElevenLabsBodyRenderAudioOrVideoForTheGivenLanguageV1DubbingResourceDubbingIdRenderLanguagePost,
+    _ body: ElevenLabsRenderDubbingLanguageRequest,
     dubbingId: String,
     language: String,
     query: [URLQueryItem] = [],
@@ -3873,7 +3865,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createSpeaker(
-    _ body: ElevenLabsBodyCreateANewSpeakerV1DubbingResourceDubbingIdSpeakerPost,
+    _ body: ElevenLabsCreateSpeakerRequest,
     dubbingId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3889,7 +3881,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updateSpeaker(
-    _ body: ElevenLabsBodyUpdateMetadataForASpeakerV1DubbingResourceDubbingIdSpeakerSpeakerIdPatch,
+    _ body: ElevenLabsUpdateSpeakerMetadataRequest,
     dubbingId: String,
     speakerId: String,
     query: [URLQueryItem] = [],
@@ -3941,7 +3933,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func transcribe(
-    _ body: ElevenLabsBodyTranscribesSegmentsV1DubbingResourceDubbingIdTranscribePost,
+    _ body: ElevenLabsTranscribeSegmentsRequest,
     dubbingId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -3957,8 +3949,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func translate(
-    _ body:
-      ElevenLabsBodyTranslatesAllOrSomeSegmentsAndLanguagesV1DubbingResourceDubbingIdTranslatePost,
+    _ body: ElevenLabsTranslateSegmentsRequest,
     dubbingId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4310,7 +4301,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func musicCreate(
-    _ body: ElevenLabsBodyComposeMusicV1MusicPost,
+    _ body: ElevenLabsComposeMusicRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -4324,7 +4315,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func composeDetailedStream(
-    _ body: ElevenLabsBodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost,
+    _ body: ElevenLabsStreamDetailedMusicRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -4394,7 +4385,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func composePlan(
-    _ body: ElevenLabsBodyGenerateCompositionPlanV1MusicPlanPost,
+    _ body: ElevenLabsGenerateCompositionPlanRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -4408,7 +4399,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func streamCompose(
-    _ body: ElevenLabsBodyStreamComposedMusicV1MusicStreamPost,
+    _ body: ElevenLabsStreamComposedMusicRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -4476,7 +4467,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func publicUpdateOrder(
-    _ body: ElevenLabsBodyUpdateOrderV1ProductionsOrdersOrderIdPatch,
+    _ body: ElevenLabsUpdateProductionOrderRequest,
     orderId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4506,7 +4497,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func publicUpsertOrderItem(
-    _ body: ElevenLabsBodyUpsertOrderItemV1ProductionsOrdersOrderIdItemsPost,
+    _ body: ElevenLabsUpsertProductionOrderItemRequest,
     orderId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4571,16 +4562,16 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsGetPronunciationDictionariesMetadataResponseModel {
+  ) async throws -> ElevenLabsGetPronunciationDictionariesMetadataResponse {
     let call = self.call(.getPronunciationDictionariesMetadata)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(ElevenLabsGetPronunciationDictionariesMetadataResponseModel.self)
+    return try await call.decoded(ElevenLabsGetPronunciationDictionariesMetadataResponse.self)
   }
 
   public func addFromRules(
-    _ body: ElevenLabsBodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPost,
+    _ body: ElevenLabsAddPronunciationDictionaryFromRulesRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -4614,36 +4605,33 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsGetPronunciationDictionaryWithRulesResponseModel {
+  ) async throws -> ElevenLabsGetPronunciationDictionaryWithRulesResponse {
     let call = self.call(.getPronunciationDictionaryMetadata)
       .path("pronunciation_dictionary_id", pronunciationDictionaryId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(ElevenLabsGetPronunciationDictionaryWithRulesResponseModel.self)
+    return try await call.decoded(ElevenLabsGetPronunciationDictionaryWithRulesResponse.self)
   }
 
   public func patchPronunciationDictionary(
-    _ body:
-      ElevenLabsBodyUpdatePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdPatch,
+    _ body: ElevenLabsUpdatePronunciationDictionaryRequest,
     pronunciationDictionaryId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsGetPronunciationDictionaryMetadataResponseModel {
+  ) async throws -> ElevenLabsGetPronunciationDictionaryMetadataResponse {
     let call = self.call(.patchPronunciationDictionary)
       .path("pronunciation_dictionary_id", pronunciationDictionaryId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      ElevenLabsGetPronunciationDictionaryMetadataResponseModel.self)
+    return try await prepared.decoded(ElevenLabsGetPronunciationDictionaryMetadataResponse.self)
   }
 
   public func addRules(
-    _ body:
-      ElevenLabsBodyAddRulesToThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdAddRulesPost,
+    _ body: ElevenLabsAddPronunciationRulesRequest,
     pronunciationDictionaryId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4659,8 +4647,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func removeRules(
-    _ body:
-      ElevenLabsBodyRemoveRulesFromThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdRemoveRulesPost,
+    _ body: ElevenLabsRemovePronunciationRulesRequest,
     pronunciationDictionaryId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4676,8 +4663,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func setRules(
-    _ body:
-      ElevenLabsBodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRulesPost,
+    _ body: ElevenLabsSetPronunciationRulesRequest,
     pronunciationDictionaryId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -5595,7 +5581,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func soundGenerationCreate(
-    _ body: ElevenLabsBodySoundGenerationV1SoundGenerationPost,
+    _ body: ElevenLabsSoundGenerationRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -5709,7 +5695,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createPodcast(
-    _ body: ElevenLabsBodyCreatePodcastV1StudioPodcastsPost,
+    _ body: ElevenLabsCreatePodcastRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -5749,7 +5735,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func editProject(
-    _ body: ElevenLabsBodyUpdateStudioProjectV1StudioProjectsProjectIdPost,
+    _ body: ElevenLabsUpdateStudioProjectRequest,
     projectId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -5793,7 +5779,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func addChapter(
-    _ body: ElevenLabsBodyCreateChapterV1StudioProjectsProjectIdChaptersPost,
+    _ body: ElevenLabsCreateChapterRequest,
     projectId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -5825,7 +5811,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func editChapter(
-    _ body: ElevenLabsBodyUpdateChapterV1StudioProjectsProjectIdChaptersChapterIdPost,
+    _ body: ElevenLabsUpdateChapterRequest,
     projectId: String,
     chapterId: String,
     query: [URLQueryItem] = [],
@@ -5909,8 +5895,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func streamChapterSnapshotAudio(
-    _ body:
-      ElevenLabsBodyStreamChapterAudioV1StudioProjectsProjectIdChaptersChapterIdSnapshotsChapterSnapshotIdStreamPost,
+    _ body: ElevenLabsStreamChapterAudioRequest,
     projectId: String,
     chapterId: String,
     chapterSnapshotId: String,
@@ -5958,8 +5943,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updatePronunciationDictionaries(
-    _ body:
-      ElevenLabsBodyCreatePronunciationDictionariesV1StudioProjectsProjectIdPronunciationDictionariesPost,
+    _ body: ElevenLabsCreatePronunciationDictionariesRequest,
     projectId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -6201,7 +6185,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func textToDialogue(
-    _ body: ElevenLabsBodyTextToDialogueMultiVoiceV1TextToDialoguePost,
+    _ body: ElevenLabsTextToDialogueMultiVoiceRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6215,7 +6199,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func textToDialogueStream(
-    _ body: ElevenLabsBodyTextToDialogueMultiVoiceStreamingV1TextToDialogueStreamPost,
+    _ body: ElevenLabsTextToDialogueMultiVoiceStreamingRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6233,14 +6217,13 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsStreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel {
+  ) async throws -> ElevenLabsTimedVoiceSegmentAudioChunkResponse {
     let call = self.call(.textToDialogueStreamWithTimestamps)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      ElevenLabsStreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel.self)
+    return try await prepared.decoded(ElevenLabsTimedVoiceSegmentAudioChunkResponse.self)
   }
 
   public func textToDialogueFullWithTimestamps(
@@ -6248,14 +6231,13 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsAudioWithTimestampsAndVoiceSegmentsResponseModel {
+  ) async throws -> ElevenLabsAudioWithTimestampsAndVoiceSegmentsResponse {
     let call = self.call(.textToDialogueFullWithTimestamps)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      ElevenLabsAudioWithTimestampsAndVoiceSegmentsResponseModel.self)
+    return try await prepared.decoded(ElevenLabsAudioWithTimestampsAndVoiceSegmentsResponse.self)
   }
 
   public func textToSpeechCreate(
@@ -6323,7 +6305,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createVoice(
-    _ body: ElevenLabsBodyCreateANewVoiceFromVoicePreviewV1TextToVoicePost,
+    _ body: ElevenLabsCreateVoiceFromPreviewRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6455,7 +6437,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func addSharingVoice(
-    _ body: ElevenLabsBodyAddSharedVoiceV1VoicesAddPublicUserIdVoiceIdPost,
+    _ body: ElevenLabsAddSharedVoiceRequest,
     publicUserId: String,
     voiceId: String,
     query: [URLQueryItem] = [],
@@ -6485,7 +6467,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createOrUpdateUserVoiceCollection(
-    _ body: ElevenLabsBodyCreateVoiceCollectionV1VoicesCollectionsPost,
+    _ body: ElevenLabsCreateVoiceCollectionRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6513,7 +6495,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func updateUserVoiceCollection(
-    _ body: ElevenLabsBodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIdPatch,
+    _ body: ElevenLabsUpdateVoiceCollectionRequest,
     collectionId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -6564,18 +6546,18 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsRemoveVoiceFromUserVoiceCollectionResponseModel {
+  ) async throws -> ElevenLabsRemoveVoiceFromUserVoiceCollectionResponse {
     let call = self.call(.removeVoiceFromUserVoiceCollection)
       .path("collection_id", collectionId)
       .path("voice_id", voiceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(ElevenLabsRemoveVoiceFromUserVoiceCollectionResponseModel.self)
+    return try await call.decoded(ElevenLabsRemoveVoiceFromUserVoiceCollectionResponse.self)
   }
 
   public func createPvcVoice(
-    _ body: ElevenLabsBodyCreatePVCVoiceV1VoicesPvcPost,
+    _ body: ElevenLabsCreatePVCVoiceRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6589,7 +6571,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func editPvcVoice(
-    _ body: ElevenLabsBodyEditPVCVoiceV1VoicesPvcVoiceIdPost,
+    _ body: ElevenLabsEditPVCVoiceRequest,
     voiceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -6619,7 +6601,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func editPvcVoiceSample(
-    _ body: ElevenLabsBodyUpdatePVCVoiceSampleV1VoicesPvcVoiceIdSamplesSampleIdPost,
+    _ body: ElevenLabsUpdatePVCVoiceSampleRequest,
     voiceId: String,
     sampleId: String,
     query: [URLQueryItem] = [],
@@ -6735,7 +6717,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func runPvcVoiceTraining(
-    _ body: ElevenLabsBodyRunPVCTrainingV1VoicesPvcVoiceIdTrainPost,
+    _ body: ElevenLabsRunPVCTrainingRequest,
     voiceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -6791,20 +6773,19 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func replicateVoiceToIsolatedEnvironment(
-    _ body: ElevenLabsReplicateVoiceToIsolatedEnvironmentRequestModel,
+    _ body: ElevenLabsReplicateVoiceToIsolatedEnvironmentRequest,
     voiceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsReplicateVoiceToIsolatedEnvironmentResponseModel {
+  ) async throws -> ElevenLabsReplicateVoiceToIsolatedEnvironmentResponse {
     let call = self.call(.replicateVoiceToIsolatedEnvironment)
       .path("voice_id", voiceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      ElevenLabsReplicateVoiceToIsolatedEnvironmentResponseModel.self)
+    return try await prepared.decoded(ElevenLabsReplicateVoiceToIsolatedEnvironmentResponse.self)
   }
 
   public func deleteSample(
@@ -6854,7 +6835,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func usageByProductOverTime(
-    _ body: ElevenLabsBodyGetWorkspaceUsageV1WorkspaceAnalyticsQueryUsageByProductOverTimePost,
+    _ body: ElevenLabsGetWorkspaceUsageRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6868,7 +6849,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func requestsList(
-    _ body: ElevenLabsBodyListAPIRequestsV1WorkspaceAnalyticsRequestsPost,
+    _ body: ElevenLabsQueryWorkspaceAPIUsageRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6882,7 +6863,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func workspaceUsage(
-    _ body: ElevenLabsBodyGetWorkspaceCostUsageV1WorkspaceAnalyticsUsagePost,
+    _ body: ElevenLabsGetWorkspaceCostUsageRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6910,7 +6891,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func shareResourceEndpoint(
-    _ body: ElevenLabsBodyShareWorkspaceResourceV1WorkspaceResourcesResourceIdSharePost,
+    _ body: ElevenLabsShareWorkspaceResourceRequest,
     resourceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -6926,7 +6907,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func unshareResourceEndpoint(
-    _ body: ElevenLabsBodyUnshareWorkspaceResourceV1WorkspaceResourcesResourceIdUnsharePost,
+    _ body: ElevenLabsUnshareWorkspaceResourceRequest,
     resourceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -6954,7 +6935,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func createWorkspaceWebhookRoute(
-    _ body: ElevenLabsBodyCreateWorkspaceWebhookV1WorkspaceWebhooksPost,
+    _ body: ElevenLabsCreateWorkspaceWebhookRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -6968,7 +6949,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func editWorkspaceWebhookRoute(
-    _ body: ElevenLabsBodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPatch,
+    _ body: ElevenLabsUpdateWorkspaceWebhookRequest,
     webhookId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -7014,7 +6995,7 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
   }
 
   public func sendTestWebhookEventRoute(
-    _ body: ElevenLabsBodySendTestWebhookEventV1WorkspaceWebhooksWebhookIdTestPost,
+    _ body: ElevenLabsSendTestWebhookEventRequest,
     webhookId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

@@ -11,62 +11,62 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaData: Codable, Sendable {
-  case betaManagedAgentsUserMessageEvent(AnthropicBetaManagedAgentsUserMessageEvent)
-  case betaManagedAgentsUserInterruptEvent(AnthropicBetaManagedAgentsUserInterruptEvent)
-  case betaManagedAgentsUserToolConfirmationEvent(
-    AnthropicBetaManagedAgentsUserToolConfirmationEvent)
-  case betaManagedAgentsUserCustomToolResultEvent(
-    AnthropicBetaManagedAgentsUserCustomToolResultEvent)
-  case betaManagedAgentsUserDefineOutcomeEvent(AnthropicBetaManagedAgentsUserDefineOutcomeEvent)
-  case betaManagedAgentsUserToolResultEvent(AnthropicBetaManagedAgentsUserToolResultEvent)
-  case betaManagedAgentsSystemMessageEvent(AnthropicBetaManagedAgentsSystemMessageEvent)
+  case agentUserMessageEvent(AnthropicAgentUserMessageEvent)
+  case agentUserInterruptEvent(AnthropicAgentUserInterruptEvent)
+  case agentUserToolConfirmationEvent(
+    AnthropicAgentUserToolConfirmationEvent)
+  case agentUserCustomToolResultEvent(
+    AnthropicAgentUserCustomToolResultEvent)
+  case agentUserDefineOutcomeEvent(AnthropicAgentUserDefineOutcomeEvent)
+  case agentUserToolResultEvent(AnthropicAgentUserToolResultEvent)
+  case agentSystemMessageEvent(AnthropicAgentSystemMessageEvent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUserMessageEvent.self) {
-      self = .betaManagedAgentsUserMessageEvent(value)
+    if let value = try? container.decode(AnthropicAgentUserMessageEvent.self) {
+      self = .agentUserMessageEvent(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUserInterruptEvent.self) {
-      self = .betaManagedAgentsUserInterruptEvent(value)
+    if let value = try? container.decode(AnthropicAgentUserInterruptEvent.self) {
+      self = .agentUserInterruptEvent(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUserToolConfirmationEvent.self) {
-      self = .betaManagedAgentsUserToolConfirmationEvent(value)
+    if let value = try? container.decode(AnthropicAgentUserToolConfirmationEvent.self) {
+      self = .agentUserToolConfirmationEvent(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUserCustomToolResultEvent.self) {
-      self = .betaManagedAgentsUserCustomToolResultEvent(value)
+    if let value = try? container.decode(AnthropicAgentUserCustomToolResultEvent.self) {
+      self = .agentUserCustomToolResultEvent(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUserDefineOutcomeEvent.self) {
-      self = .betaManagedAgentsUserDefineOutcomeEvent(value)
+    if let value = try? container.decode(AnthropicAgentUserDefineOutcomeEvent.self) {
+      self = .agentUserDefineOutcomeEvent(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsUserToolResultEvent.self) {
-      self = .betaManagedAgentsUserToolResultEvent(value)
+    if let value = try? container.decode(AnthropicAgentUserToolResultEvent.self) {
+      self = .agentUserToolResultEvent(value)
       return
     }
-    self = .betaManagedAgentsSystemMessageEvent(
-      try container.decode(AnthropicBetaManagedAgentsSystemMessageEvent.self))
+    self = .agentSystemMessageEvent(
+      try container.decode(AnthropicAgentSystemMessageEvent.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsUserMessageEvent(let value):
+    case .agentUserMessageEvent(let value):
       try container.encode(value)
-    case .betaManagedAgentsUserInterruptEvent(let value):
+    case .agentUserInterruptEvent(let value):
       try container.encode(value)
-    case .betaManagedAgentsUserToolConfirmationEvent(let value):
+    case .agentUserToolConfirmationEvent(let value):
       try container.encode(value)
-    case .betaManagedAgentsUserCustomToolResultEvent(let value):
+    case .agentUserCustomToolResultEvent(let value):
       try container.encode(value)
-    case .betaManagedAgentsUserDefineOutcomeEvent(let value):
+    case .agentUserDefineOutcomeEvent(let value):
       try container.encode(value)
-    case .betaManagedAgentsUserToolResultEvent(let value):
+    case .agentUserToolResultEvent(let value):
       try container.encode(value)
-    case .betaManagedAgentsSystemMessageEvent(let value):
+    case .agentSystemMessageEvent(let value):
       try container.encode(value)
     }
   }

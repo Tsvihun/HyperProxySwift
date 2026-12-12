@@ -18,7 +18,7 @@ public struct AnthropicBetaFederationIssuer: Codable, Sendable {
   public var createdByActorId: String?
   public var id: String
   public var issuerUrl: String
-  public var jwks: AnthropicBetaOrganizationFederationFederationIssuerJWKS
+  public var jwks: AnthropicBetaOrgFederationIssuerJWKS
   public var jwksPollingDisabledAt: String?
   public var maxJwtLifetimeSeconds: Int
   public var name: String
@@ -32,7 +32,7 @@ public struct AnthropicBetaFederationIssuer: Codable, Sendable {
     createdAt: String,
     id: String,
     issuerUrl: String,
-    jwks: AnthropicBetaOrganizationFederationFederationIssuerJWKS,
+    jwks: AnthropicBetaOrgFederationIssuerJWKS,
     maxJwtLifetimeSeconds: Int,
     name: String,
     kind: AnthropicBetaFederationIssuer.Kind,

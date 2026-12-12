@@ -11,21 +11,21 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenRouterAnthropicTextEditorCodeExecutionContent: Codable, Sendable {
-  case anthropicTextEditorCodeExecutionToolResultError(
-    OpenRouterAnthropicTextEditorCodeExecutionToolResultError)
+  case anthropicTextEditorToolResultError(
+    OpenRouterAnthropicTextEditorToolResultError)
   case anthropicTextEditorCodeExecutionViewResult(
     OpenRouterAnthropicTextEditorCodeExecutionViewResult)
   case anthropicTextEditorCodeExecutionCreateResult(
     OpenRouterAnthropicTextEditorCodeExecutionCreateResult)
-  case anthropicTextEditorCodeExecutionStrReplaceResult(
-    OpenRouterAnthropicTextEditorCodeExecutionStrReplaceResult)
+  case anthropicTextEditorStrReplaceResult(
+    OpenRouterAnthropicTextEditorStrReplaceResult)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      OpenRouterAnthropicTextEditorCodeExecutionToolResultError.self)
+      OpenRouterAnthropicTextEditorToolResultError.self)
     {
-      self = .anthropicTextEditorCodeExecutionToolResultError(value)
+      self = .anthropicTextEditorToolResultError(value)
       return
     }
     if let value = try? container.decode(OpenRouterAnthropicTextEditorCodeExecutionViewResult.self)
@@ -39,20 +39,20 @@ public enum OpenRouterAnthropicTextEditorCodeExecutionContent: Codable, Sendable
       self = .anthropicTextEditorCodeExecutionCreateResult(value)
       return
     }
-    self = .anthropicTextEditorCodeExecutionStrReplaceResult(
-      try container.decode(OpenRouterAnthropicTextEditorCodeExecutionStrReplaceResult.self))
+    self = .anthropicTextEditorStrReplaceResult(
+      try container.decode(OpenRouterAnthropicTextEditorStrReplaceResult.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .anthropicTextEditorCodeExecutionToolResultError(let value):
+    case .anthropicTextEditorToolResultError(let value):
       try container.encode(value)
     case .anthropicTextEditorCodeExecutionViewResult(let value):
       try container.encode(value)
     case .anthropicTextEditorCodeExecutionCreateResult(let value):
       try container.encode(value)
-    case .anthropicTextEditorCodeExecutionStrReplaceResult(let value):
+    case .anthropicTextEditorStrReplaceResult(let value):
       try container.encode(value)
     }
   }

@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaMemoryStoresListResponse: Codable, Sendable {
-  public var data: [AnthropicBetaManagedAgentsBedrockMemoryStoreListItem]
+  public var data: [AnthropicAgentBedrockMemoryStoreListItem]
   public var nextPage: String?
 
   public init(
-    data: [AnthropicBetaManagedAgentsBedrockMemoryStoreListItem],
+    data: [AnthropicAgentBedrockMemoryStoreListItem],
     nextPage: String? = nil
   ) {
     self.data = data

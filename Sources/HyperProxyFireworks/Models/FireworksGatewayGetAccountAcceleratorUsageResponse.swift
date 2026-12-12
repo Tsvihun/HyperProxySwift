@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayGetAccountAcceleratorUsageResponse: Codable, Sendable {
-  public var usageByType: [FireworksGetAccountAcceleratorUsageResponseAcceleratorUsageByType]?
+  public var usageByType: [FireworksAccountAcceleratorUsageByType]?
 
   public init(
-    usageByType: [FireworksGetAccountAcceleratorUsageResponseAcceleratorUsageByType]? = nil
+    usageByType: [FireworksAccountAcceleratorUsageByType]? = nil
   ) {
     self.usageByType = usageByType
   }

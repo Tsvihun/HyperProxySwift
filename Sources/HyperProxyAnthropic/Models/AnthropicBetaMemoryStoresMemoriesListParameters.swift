@@ -16,7 +16,7 @@ public struct AnthropicBetaMemoryStoresMemoriesListParameters: Codable, Sendable
   public var memoryStoreId: String
   public var page: String?
   public var pathPrefix: String?
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
 
   public init(
     memoryStoreId: String,
@@ -24,7 +24,7 @@ public struct AnthropicBetaMemoryStoresMemoriesListParameters: Codable, Sendable
     limit: Int? = nil,
     page: String? = nil,
     pathPrefix: String? = nil,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil
+    view: AnthropicAgentMemoryView? = nil
   ) {
     self.depth = depth
     self.limit = limit

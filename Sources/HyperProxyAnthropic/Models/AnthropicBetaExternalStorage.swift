@@ -14,9 +14,9 @@ public struct AnthropicBetaExternalStorage: Codable, Sendable {
   public var createdAt: String
   public var displayName: String?
   public var id: String
-  public var providerConfig: AnthropicBetaOrganizationExternalStorageProviderConfig
+  public var providerConfig: AnthropicBetaOrgExternalStorageProviderConfig
   public var setupTemplateVersion: String?
-  public var status: AnthropicBetaOrganizationExternalStorageStatus
+  public var status: AnthropicBetaOrgExternalStorageStatus
   public var kind: AnthropicBetaExternalStorage.Kind
   public var updatedAt: String
   public var userProfileId: String?
@@ -24,8 +24,8 @@ public struct AnthropicBetaExternalStorage: Codable, Sendable {
   public init(
     createdAt: String,
     id: String,
-    providerConfig: AnthropicBetaOrganizationExternalStorageProviderConfig,
-    status: AnthropicBetaOrganizationExternalStorageStatus,
+    providerConfig: AnthropicBetaOrgExternalStorageProviderConfig,
+    status: AnthropicBetaOrgExternalStorageStatus,
     kind: AnthropicBetaExternalStorage.Kind,
     updatedAt: String,
     displayName: String? = nil,

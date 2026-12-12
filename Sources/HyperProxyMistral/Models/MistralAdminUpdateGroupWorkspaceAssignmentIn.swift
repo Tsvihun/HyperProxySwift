@@ -11,21 +11,21 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralAdminUpdateGroupWorkspaceAssignmentIn: Codable, Sendable {
-  public var addRoleNames: [MistralAdminUpdateGroupWorkspaceAssignmentInAddRoleNamesItem]?
+  public var addRoleNames: [MistralAdminGroupWorkspaceAddRoleName]?
   public var addRoles: [MistralStaticWorkspaceRoles]?
-  public var removeRoleNames: [MistralAdminUpdateGroupWorkspaceAssignmentInRemoveRoleNamesItem]?
+  public var removeRoleNames: [MistralAdminGroupWorkspaceRemoveRoleName]?
   public var removeRoles: [MistralStaticWorkspaceRoles]?
   public var role: MistralAdminUpdateGroupWorkspaceAssignmentIn.Role?
-  public var roleNames: [MistralAdminUpdateGroupWorkspaceAssignmentInRoleNamesItem]?
+  public var roleNames: [MistralAdminGroupWorkspaceRoleName]?
   public var roles: [MistralAdminUpdateGroupWorkspaceAssignmentInRolesItem]?
 
   public init(
-    addRoleNames: [MistralAdminUpdateGroupWorkspaceAssignmentInAddRoleNamesItem]? = nil,
+    addRoleNames: [MistralAdminGroupWorkspaceAddRoleName]? = nil,
     addRoles: [MistralStaticWorkspaceRoles]? = nil,
-    removeRoleNames: [MistralAdminUpdateGroupWorkspaceAssignmentInRemoveRoleNamesItem]? = nil,
+    removeRoleNames: [MistralAdminGroupWorkspaceRemoveRoleName]? = nil,
     removeRoles: [MistralStaticWorkspaceRoles]? = nil,
     role: MistralAdminUpdateGroupWorkspaceAssignmentIn.Role? = nil,
-    roleNames: [MistralAdminUpdateGroupWorkspaceAssignmentInRoleNamesItem]? = nil,
+    roleNames: [MistralAdminGroupWorkspaceRoleName]? = nil,
     roles: [MistralAdminUpdateGroupWorkspaceAssignmentInRolesItem]? = nil
   ) {
     self.addRoleNames = addRoleNames

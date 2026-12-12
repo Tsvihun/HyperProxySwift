@@ -11,35 +11,35 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaSessionCreateParamsResource: Codable, Sendable {
-  case betaManagedAgentsGitHubRepositoryResourceParams(
-    AnthropicBetaManagedAgentsGitHubRepositoryResourceParams)
-  case betaManagedAgentsFileResourceParams(AnthropicBetaManagedAgentsFileResourceParams)
-  case betaManagedAgentsMemoryStoreResourceParam(AnthropicBetaManagedAgentsMemoryStoreResourceParam)
+  case agentGitHubRepositoryResourceParams(
+    AnthropicAgentGitHubRepositoryResourceParams)
+  case agentFileResourceParams(AnthropicAgentFileResourceParams)
+  case agentMemoryStoreResourceParam(AnthropicAgentMemoryStoreResourceParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      AnthropicBetaManagedAgentsGitHubRepositoryResourceParams.self)
+      AnthropicAgentGitHubRepositoryResourceParams.self)
     {
-      self = .betaManagedAgentsGitHubRepositoryResourceParams(value)
+      self = .agentGitHubRepositoryResourceParams(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsFileResourceParams.self) {
-      self = .betaManagedAgentsFileResourceParams(value)
+    if let value = try? container.decode(AnthropicAgentFileResourceParams.self) {
+      self = .agentFileResourceParams(value)
       return
     }
-    self = .betaManagedAgentsMemoryStoreResourceParam(
-      try container.decode(AnthropicBetaManagedAgentsMemoryStoreResourceParam.self))
+    self = .agentMemoryStoreResourceParam(
+      try container.decode(AnthropicAgentMemoryStoreResourceParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsGitHubRepositoryResourceParams(let value):
+    case .agentGitHubRepositoryResourceParams(let value):
       try container.encode(value)
-    case .betaManagedAgentsFileResourceParams(let value):
+    case .agentFileResourceParams(let value):
       try container.encode(value)
-    case .betaManagedAgentsMemoryStoreResourceParam(let value):
+    case .agentMemoryStoreResourceParam(let value):
       try container.encode(value)
     }
   }

@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenRouterCreateModelAvailabilityGuardrailPolicyRequest: Codable, Sendable {
   public var apiKeyHashes: [String]?
-  public var config: OpenRouterGuardrailModelAvailabilityPolicyAuthoringConfig
+  public var config: OpenRouterGuardrailModelAvailabilityPolicy
   public var isWorkspaceDefault: Bool?
   public var memberIds: [String]?
   public var moveExistingAssignments: Bool?
@@ -23,7 +23,7 @@ public struct OpenRouterCreateModelAvailabilityGuardrailPolicyRequest: Codable, 
   public var workspaceId: String?
 
   public init(
-    config: OpenRouterGuardrailModelAvailabilityPolicyAuthoringConfig,
+    config: OpenRouterGuardrailModelAvailabilityPolicy,
     name: String,
     policyType: OpenRouterCreateModelAvailabilityGuardrailPolicyRequest.PolicyType,
     apiKeyHashes: [String]? = nil,

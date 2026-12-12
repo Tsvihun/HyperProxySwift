@@ -13,13 +13,13 @@ import HyperProxyCore
 public struct AnthropicBetaPluginShare: Codable, Sendable {
   public var grantedAt: String
   public var pluginId: String
-  public var target: AnthropicBetaOrganizationPluginsPluginShareTarget
+  public var target: AnthropicBetaOrgPluginsPluginShareTarget
   public var kind: AnthropicBetaPluginShare.Kind
 
   public init(
     grantedAt: String,
     pluginId: String,
-    target: AnthropicBetaOrganizationPluginsPluginShareTarget,
+    target: AnthropicBetaOrgPluginsPluginShareTarget,
     kind: AnthropicBetaPluginShare.Kind
   ) {
     self.grantedAt = grantedAt

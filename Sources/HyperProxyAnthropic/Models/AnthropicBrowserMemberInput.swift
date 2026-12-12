@@ -21,7 +21,7 @@ public enum AnthropicBrowserMemberInput: Codable, Sendable {
   case browserReadConsoleInput(AnthropicBrowserReadConsoleInput)
   case browserReadNetworkInput(AnthropicBrowserReadNetworkInput)
   case browserFindInput(AnthropicBrowserFindInput)
-  case browserFormInputInput(AnthropicBrowserFormInputInput)
+  case browserFormInput(AnthropicBrowserFormInput)
   case browserFileUploadInput(AnthropicBrowserFileUploadInput)
   case browserScrollToInput(AnthropicBrowserScrollToInput)
   case browserScreenshotInput(AnthropicBrowserScreenshotInput)
@@ -85,8 +85,8 @@ public enum AnthropicBrowserMemberInput: Codable, Sendable {
       self = .browserFindInput(value)
       return
     }
-    if let value = try? container.decode(AnthropicBrowserFormInputInput.self) {
-      self = .browserFormInputInput(value)
+    if let value = try? container.decode(AnthropicBrowserFormInput.self) {
+      self = .browserFormInput(value)
       return
     }
     if let value = try? container.decode(AnthropicBrowserFileUploadInput.self) {
@@ -192,7 +192,7 @@ public enum AnthropicBrowserMemberInput: Codable, Sendable {
       try container.encode(value)
     case .browserFindInput(let value):
       try container.encode(value)
-    case .browserFormInputInput(let value):
+    case .browserFormInput(let value):
       try container.encode(value)
     case .browserFileUploadInput(let value):
       try container.encode(value)

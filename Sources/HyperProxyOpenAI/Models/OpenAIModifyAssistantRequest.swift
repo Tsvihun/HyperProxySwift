@@ -19,8 +19,7 @@ public struct OpenAIModifyAssistantRequest: Codable, Sendable {
   public var reasoningEffort: OpenAIReasoningEffort?
   public var responseFormat: OpenAIAssistantsApiResponseFormatOption?
   public var temperature: Double?
-  public var toolResources:
-    OpenAIModifyAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch?
+  public var toolResources: OpenAIModifyAssistantRequestToolResources?
   public var tools: [OpenAIModifyAssistantRequest.ToolsElement]?
   public var topP: Double?
 
@@ -33,7 +32,7 @@ public struct OpenAIModifyAssistantRequest: Codable, Sendable {
     reasoningEffort: OpenAIReasoningEffort? = nil,
     responseFormat: OpenAIAssistantsApiResponseFormatOption? = nil,
     temperature: Double? = nil,
-    toolResources: OpenAIModifyAssistantRequestToolResourcesWithCodeInterpreterAndFileSearch? = nil,
+    toolResources: OpenAIModifyAssistantRequestToolResources? = nil,
     tools: [OpenAIModifyAssistantRequest.ToolsElement]? = nil,
     topP: Double? = nil
   ) {

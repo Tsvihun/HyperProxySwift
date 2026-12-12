@@ -10,5 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public typealias OpenAIChatCompletionStreamOptions =
-  OpenAIChatCompletionStreamOptionsWithIncludeObfuscationAndIncludeUsage?
+public typealias OpenAIChatCompletionStreamOptions = OpenAIChatCompletionStreamSettings?

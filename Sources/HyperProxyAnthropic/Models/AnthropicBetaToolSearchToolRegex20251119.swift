@@ -11,7 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaToolSearchToolRegex20251119: Codable, Sendable {
-  public var allowedCallers: [AnthropicBetaToolSearchToolRegex20251119AllowedCallersItem]?
+  public var allowedCallers: [AnthropicBetaToolSearchToolRegex20251119Caller]?
   public var cacheControl: AnthropicBetaCacheControlEphemeral?
   public var deferLoading: Bool?
   public var name: AnthropicBetaToolSearchToolRegex20251119.Name
@@ -21,7 +21,7 @@ public struct AnthropicBetaToolSearchToolRegex20251119: Codable, Sendable {
   public init(
     name: AnthropicBetaToolSearchToolRegex20251119.Name,
     kind: AnthropicBetaToolSearchToolRegex20251119.Kind,
-    allowedCallers: [AnthropicBetaToolSearchToolRegex20251119AllowedCallersItem]? = nil,
+    allowedCallers: [AnthropicBetaToolSearchToolRegex20251119Caller]? = nil,
     cacheControl: AnthropicBetaCacheControlEphemeral? = nil,
     deferLoading: Bool? = nil,
     strict: Bool? = nil

@@ -13,8 +13,8 @@ import HyperProxyCore
 public enum OpenAISessionRequiredActionResource: Codable, Sendable {
   case sessionRequiredActionResourceMcpApprovalRequest(
     OpenAISessionRequiredActionResourceMcpApprovalRequest)
-  case sessionRequiredActionResourceComputerUseApprovalRequest(
-    OpenAISessionRequiredActionResourceComputerUseApprovalRequest)
+  case sessionActionComputerUseApprovalRequest(
+    OpenAISessionActionComputerUseApprovalRequest)
   case sessionRequiredActionResourceFunctionCall(OpenAISessionRequiredActionResourceFunctionCall)
   case sessionRequiredActionResourceEnvironmentConnection(
     OpenAISessionRequiredActionResourceEnvironmentConnection)
@@ -27,9 +27,9 @@ public enum OpenAISessionRequiredActionResource: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAISessionRequiredActionResourceComputerUseApprovalRequest.self)
+      OpenAISessionActionComputerUseApprovalRequest.self)
     {
-      self = .sessionRequiredActionResourceComputerUseApprovalRequest(value)
+      self = .sessionActionComputerUseApprovalRequest(value)
       return
     }
     if let value = try? container.decode(OpenAISessionRequiredActionResourceFunctionCall.self) {
@@ -45,7 +45,7 @@ public enum OpenAISessionRequiredActionResource: Codable, Sendable {
     switch self {
     case .sessionRequiredActionResourceMcpApprovalRequest(let value):
       try container.encode(value)
-    case .sessionRequiredActionResourceComputerUseApprovalRequest(let value):
+    case .sessionActionComputerUseApprovalRequest(let value):
       try container.encode(value)
     case .sessionRequiredActionResourceFunctionCall(let value):
       try container.encode(value)

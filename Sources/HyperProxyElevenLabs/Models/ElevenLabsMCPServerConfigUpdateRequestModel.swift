@@ -19,9 +19,8 @@ public struct ElevenLabsMCPServerConfigUpdateRequestModel: Codable, Sendable {
   public var forcePreToolSpeech: Bool?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
-  public var requestHeaders:
-    [String: ElevenLabsMCPServerConfigUpdateRequestModelRequestHeadersValue]?
-  public var requestMeta: [String: ElevenLabsMCPServerConfigUpdateRequestModelRequestMetaValue]?
+  public var requestHeaders: [String: ElevenLabsMCPServerConfigUpdateRequestHeadersValue]?
+  public var requestMeta: [String: ElevenLabsMCPServerConfigUpdateRequestMetaValue]?
   public var responseTimeoutSecs: Int?
   public var secretToken: ElevenLabsConvAISecretLocator?
   public var toolCallSound: ElevenLabsToolCallSoundType?
@@ -37,8 +36,8 @@ public struct ElevenLabsMCPServerConfigUpdateRequestModel: Codable, Sendable {
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     requestHeaders: [String:
-      ElevenLabsMCPServerConfigUpdateRequestModelRequestHeadersValue]? = nil,
-    requestMeta: [String: ElevenLabsMCPServerConfigUpdateRequestModelRequestMetaValue]? = nil,
+      ElevenLabsMCPServerConfigUpdateRequestHeadersValue]? = nil,
+    requestMeta: [String: ElevenLabsMCPServerConfigUpdateRequestMetaValue]? = nil,
     responseTimeoutSecs: Int? = nil,
     secretToken: ElevenLabsConvAISecretLocator? = nil,
     toolCallSound: ElevenLabsToolCallSoundType? = nil,

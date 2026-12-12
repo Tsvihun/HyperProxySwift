@@ -11,5 +11,5 @@ import Foundation
 @_exported import HyperProxyCore
 @_exported import HyperProxyProviders
 
-/// Semantic name for `OpenAICreateResponse`; the provider wire format is unchanged.
+/// Semantic name for `OpenAICreateResponse` with the same wire format.
 public typealias OpenAIResponseRequest = OpenAICreateResponse

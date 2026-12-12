@@ -15,14 +15,14 @@ public struct MistralAdminOrganizationMemberUpdate: Codable, Sendable {
   public var roleName: MistralAdminOrganizationMemberUpdate.RoleName?
   public var roleNames: [MistralAdminOrganizationMemberUpdateRoleNamesItem]?
   public var roles: MistralAdminOrganizationMemberUpdate.Roles?
-  public var subscriptionTypes: [MistralAdminOrganizationMemberUpdateSubscriptionTypesItem]?
+  public var subscriptionTypes: [MistralAdminMemberUpdateSubscriptionType]?
 
   public init(
     role: MistralAdminOrganizationMemberUpdate.Role? = nil,
     roleName: MistralAdminOrganizationMemberUpdate.RoleName? = nil,
     roleNames: [MistralAdminOrganizationMemberUpdateRoleNamesItem]? = nil,
     roles: MistralAdminOrganizationMemberUpdate.Roles? = nil,
-    subscriptionTypes: [MistralAdminOrganizationMemberUpdateSubscriptionTypesItem]? = nil
+    subscriptionTypes: [MistralAdminMemberUpdateSubscriptionType]? = nil
   ) {
     self.role = role
     self.roleName = roleName

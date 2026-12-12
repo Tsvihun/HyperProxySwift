@@ -20,7 +20,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
   public var promptCacheKey: String?
   public var promptCacheOptions: PerplexityOrchestratorChatPromptCacheOptionsParam?
   public var reasoningEffort: PerplexityOrchestratorChatReasoningEffort?
-  public var responseFormat: PerplexityOrchestratorChatCreateChatCompletionRequestResponseFormat?
+  public var responseFormat: PerplexityCreateChatRequestResponseFormat?
   public var routing: PerplexityOrchestratorChatCreateChatCompletionRequest.Routing?
   public var safetyIdentifier: String?
   public var serviceTier: PerplexityOrchestratorChatServiceTier?
@@ -29,7 +29,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
   public var streamOptions: PerplexityOrchestratorChatChatCompletionStreamOptions?
   public var temperature: Double?
   public var toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption?
-  public var tools: [PerplexityOrchestratorChatCreateChatCompletionRequestToolsItem]?
+  public var tools: [PerplexityCreateChatRequestToolsItem]?
   public var topP: Double?
   public var user: String?
 
@@ -43,7 +43,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     promptCacheKey: String? = nil,
     promptCacheOptions: PerplexityOrchestratorChatPromptCacheOptionsParam? = nil,
     reasoningEffort: PerplexityOrchestratorChatReasoningEffort? = nil,
-    responseFormat: PerplexityOrchestratorChatCreateChatCompletionRequestResponseFormat? =
+    responseFormat: PerplexityCreateChatRequestResponseFormat? =
       nil,
     routing: PerplexityOrchestratorChatCreateChatCompletionRequest.Routing? = nil,
     safetyIdentifier: String? = nil,
@@ -53,7 +53,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     streamOptions: PerplexityOrchestratorChatChatCompletionStreamOptions? = nil,
     temperature: Double? = nil,
     toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption? = nil,
-    tools: [PerplexityOrchestratorChatCreateChatCompletionRequestToolsItem]? = nil,
+    tools: [PerplexityCreateChatRequestToolsItem]? = nil,
     topP: Double? = nil,
     user: String? = nil
   ) {
@@ -111,12 +111,12 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     public var model: String
     public var parallelToolCalls: Bool?
     public var reasoningEffort: PerplexityOrchestratorChatReasoningEffort?
-    public var responseFormat: PerplexityOrchestratorChatCreateChatCompletionRequestResponseFormat?
+    public var responseFormat: PerplexityCreateChatRequestResponseFormat?
     public var stop: PerplexityOrchestratorChatStopConfiguration?
     public var stream: Bool?
     public var streamOptions: PerplexityOrchestratorChatChatCompletionStreamOptions?
     public var toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption?
-    public var tools: [PerplexityOrchestratorChatCreateChatCompletionRequestToolsItem]?
+    public var tools: [PerplexityCreateChatRequestToolsItem]?
 
     public init(
       messages: [PerplexityOrchestratorChatChatCompletionRequestMessage],
@@ -125,13 +125,13 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
       maxTokens: Int? = nil,
       parallelToolCalls: Bool? = nil,
       reasoningEffort: PerplexityOrchestratorChatReasoningEffort? = nil,
-      responseFormat: PerplexityOrchestratorChatCreateChatCompletionRequestResponseFormat? =
+      responseFormat: PerplexityCreateChatRequestResponseFormat? =
         nil,
       stop: PerplexityOrchestratorChatStopConfiguration? = nil,
       stream: Bool? = nil,
       streamOptions: PerplexityOrchestratorChatChatCompletionStreamOptions? = nil,
       toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption? = nil,
-      tools: [PerplexityOrchestratorChatCreateChatCompletionRequestToolsItem]? = nil
+      tools: [PerplexityCreateChatRequestToolsItem]? = nil
     ) {
       self.maxCompletionTokens = maxCompletionTokens
       self.maxTokens = maxTokens
@@ -165,8 +165,8 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
 
   public enum Routing: Codable, Sendable {
     case orchestratorRouting(PerplexityOrchestratorRouting)
-    case perplexityOrchestratorChatCreateChatCompletionRequestRoutingObject(
-      PerplexityOrchestratorChatCreateChatCompletionRequestRoutingObject)
+    case createChatRequestRoutingObject(
+      PerplexityCreateChatRequestRoutingObject)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -174,9 +174,9 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
         self = .orchestratorRouting(value)
         return
       }
-      self = .perplexityOrchestratorChatCreateChatCompletionRequestRoutingObject(
+      self = .createChatRequestRoutingObject(
         try container.decode(
-          PerplexityOrchestratorChatCreateChatCompletionRequestRoutingObject.self))
+          PerplexityCreateChatRequestRoutingObject.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -184,7 +184,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
       switch self {
       case .orchestratorRouting(let value):
         try container.encode(value)
-      case .perplexityOrchestratorChatCreateChatCompletionRequestRoutingObject(let value):
+      case .createChatRequestRoutingObject(let value):
         try container.encode(value)
       }
     }

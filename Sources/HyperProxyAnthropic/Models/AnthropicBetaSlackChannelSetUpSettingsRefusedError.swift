@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSlackChannelSetUpSettingsRefusedError: Codable, Sendable {
-  public var details: AnthropicBetaSlackChannelSetUpSettingsRefusedErrorDetails
+  public var details: AnthropicBetaSlackChannelSetUpSettingsRefusedFailure
   public var errorCode: AnthropicBetaSlackChannelSetUpSettingsRefusedError.ErrorCode
 
   public init(
-    details: AnthropicBetaSlackChannelSetUpSettingsRefusedErrorDetails,
+    details: AnthropicBetaSlackChannelSetUpSettingsRefusedFailure,
     errorCode: AnthropicBetaSlackChannelSetUpSettingsRefusedError.ErrorCode
   ) {
     self.details = details

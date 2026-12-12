@@ -11,13 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaListResponseInviteSchema: Codable, Sendable {
-  public var data: [AnthropicBetaOrganizationInvite]
+  public var data: [AnthropicBetaOrgInvite]
   public var firstId: String?
   public var hasMore: Bool?
   public var lastId: String?
 
   public init(
-    data: [AnthropicBetaOrganizationInvite],
+    data: [AnthropicBetaOrgInvite],
     firstId: String? = nil,
     hasMore: Bool? = nil,
     lastId: String? = nil

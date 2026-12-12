@@ -68,8 +68,8 @@ public struct PerplexityOrchestratorResponsesUserMessageItemParam: Codable, Send
     public enum Variant: Codable, Sendable {
       case orchestratorResponsesInputTextContentParam(
         PerplexityOrchestratorResponsesInputTextContentParam)
-      case orchestratorResponsesInputImageContentParamAutoParam(
-        PerplexityOrchestratorResponsesInputImageContentParamAutoParam)
+      case responsesInputImageContentParamAutoParam(
+        PerplexityResponsesInputImageContentParamAutoParam)
 
       public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -79,8 +79,8 @@ public struct PerplexityOrchestratorResponsesUserMessageItemParam: Codable, Send
           self = .orchestratorResponsesInputTextContentParam(value)
           return
         }
-        self = .orchestratorResponsesInputImageContentParamAutoParam(
-          try container.decode(PerplexityOrchestratorResponsesInputImageContentParamAutoParam.self))
+        self = .responsesInputImageContentParamAutoParam(
+          try container.decode(PerplexityResponsesInputImageContentParamAutoParam.self))
       }
 
       public func encode(to encoder: any Encoder) throws {
@@ -88,7 +88,7 @@ public struct PerplexityOrchestratorResponsesUserMessageItemParam: Codable, Send
         switch self {
         case .orchestratorResponsesInputTextContentParam(let value):
           try container.encode(value)
-        case .orchestratorResponsesInputImageContentParamAutoParam(let value):
+        case .responsesInputImageContentParamAutoParam(let value):
           try container.encode(value)
         }
       }

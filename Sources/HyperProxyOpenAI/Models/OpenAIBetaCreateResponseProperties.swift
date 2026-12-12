@@ -159,7 +159,7 @@ public struct OpenAIBetaCreateResponseProperties: Codable, Sendable {
     case user
   }
 
-  public struct WithAccessProgramsAndBackgroundOptionsAndContextManagement: Codable, Sendable {
+  public struct Options: Codable, Sendable {
     public var accessPrograms: OpenAIBetaAccessProgramsParam?
     public var backgroundOptions: OpenAIBetaBackgroundOptionsParam?
     public var contextManagement: [OpenAIBetaContextManagementParam]?

@@ -18,12 +18,12 @@ public enum OpenAIRealtimeTranslationServerEvent: Codable, Sendable {
     OpenAIRealtimeTranslationServerEventSessionUpdated)
   case realtimeTranslationServerEventSessionClosed(
     OpenAIRealtimeTranslationServerEventSessionClosed)
-  case realtimeTranslationServerEventSessionInputTranscriptDelta(
-    OpenAIRealtimeTranslationServerEventSessionInputTranscriptDelta)
-  case realtimeTranslationServerEventSessionOutputTranscriptDelta(
-    OpenAIRealtimeTranslationServerEventSessionOutputTranscriptDelta)
-  case realtimeTranslationServerEventSessionOutputAudioDelta(
-    OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta)
+  case realtimeTranslationInputTranscriptDelta(
+    OpenAIRealtimeTranslationInputTranscriptDelta)
+  case realtimeTranslationOutputTranscriptDelta(
+    OpenAIRealtimeTranslationOutputTranscriptDelta)
+  case realtimeTranslationOutputAudioDelta(
+    OpenAIRealtimeTranslationOutputAudioDelta)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -44,19 +44,19 @@ public enum OpenAIRealtimeTranslationServerEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeTranslationServerEventSessionInputTranscriptDelta.self)
+      OpenAIRealtimeTranslationInputTranscriptDelta.self)
     {
-      self = .realtimeTranslationServerEventSessionInputTranscriptDelta(value)
+      self = .realtimeTranslationInputTranscriptDelta(value)
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeTranslationServerEventSessionOutputTranscriptDelta.self)
+      OpenAIRealtimeTranslationOutputTranscriptDelta.self)
     {
-      self = .realtimeTranslationServerEventSessionOutputTranscriptDelta(value)
+      self = .realtimeTranslationOutputTranscriptDelta(value)
       return
     }
-    self = .realtimeTranslationServerEventSessionOutputAudioDelta(
-      try container.decode(OpenAIRealtimeTranslationServerEventSessionOutputAudioDelta.self))
+    self = .realtimeTranslationOutputAudioDelta(
+      try container.decode(OpenAIRealtimeTranslationOutputAudioDelta.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -70,11 +70,11 @@ public enum OpenAIRealtimeTranslationServerEvent: Codable, Sendable {
       try container.encode(value)
     case .realtimeTranslationServerEventSessionClosed(let value):
       try container.encode(value)
-    case .realtimeTranslationServerEventSessionInputTranscriptDelta(let value):
+    case .realtimeTranslationInputTranscriptDelta(let value):
       try container.encode(value)
-    case .realtimeTranslationServerEventSessionOutputTranscriptDelta(let value):
+    case .realtimeTranslationOutputTranscriptDelta(let value):
       try container.encode(value)
-    case .realtimeTranslationServerEventSessionOutputAudioDelta(let value):
+    case .realtimeTranslationOutputAudioDelta(let value):
       try container.encode(value)
     }
   }

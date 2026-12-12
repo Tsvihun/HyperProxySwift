@@ -11,52 +11,44 @@ import Foundation
 import HyperProxyCore
 
 public enum TogetherPostV1FineTunesEstimatePriceResponse: Codable, Sendable {
-  case withAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice(
-    TogetherPostV1FineTunesEstimatePriceResponse
-      .WithAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice)
-  case withEstimationAvailableAndUnavailableReason(
-    TogetherPostV1FineTunesEstimatePriceResponse.WithEstimationAvailableAndUnavailableReason)
+  case estimate(
+    TogetherPostV1FineTunesEstimatePriceResponse.Estimate)
+  case unavailable(
+    TogetherPostV1FineTunesEstimatePriceResponse.Unavailable)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(
-      TogetherPostV1FineTunesEstimatePriceResponse
-        .WithAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice.self)
+    if let value = try? container.decode(TogetherPostV1FineTunesEstimatePriceResponse.Estimate.self)
     {
-      self = .withAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice(value)
+      self = .estimate(value)
       return
     }
-    self = .withEstimationAvailableAndUnavailableReason(
-      try container.decode(
-        TogetherPostV1FineTunesEstimatePriceResponse.WithEstimationAvailableAndUnavailableReason
-          .self))
+    self = .unavailable(
+      try container.decode(TogetherPostV1FineTunesEstimatePriceResponse.Unavailable.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .withAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice(let value):
+    case .estimate(let value):
       try container.encode(value)
-    case .withEstimationAvailableAndUnavailableReason(let value):
+    case .unavailable(let value):
       try container.encode(value)
     }
   }
 
-  public struct WithAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice: Codable,
-    Sendable
-  {
+  public struct Estimate: Codable, Sendable {
     public var allowedToProceed: Bool?
     public var estimatedEvalTokenCount: Double?
     public var estimatedTotalPrice: Double?
     public var estimatedTrainTokenCount: Double?
     public var estimationAvailable:
-      TogetherPostV1FineTunesEstimatePriceResponse
-        .WithAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice.EstimationAvailable
+      TogetherPostV1FineTunesEstimatePriceResponse.Estimate.EstimationAvailable
     public var userLimit: Double?
 
     public init(
-      estimationAvailable: TogetherPostV1FineTunesEstimatePriceResponse
-        .WithAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice.EstimationAvailable,
+      estimationAvailable: TogetherPostV1FineTunesEstimatePriceResponse.Estimate
+        .EstimationAvailable,
       allowedToProceed: Bool? = nil,
       estimatedEvalTokenCount: Double? = nil,
       estimatedTotalPrice: Double? = nil,
@@ -97,7 +89,7 @@ public enum TogetherPostV1FineTunesEstimatePriceResponse: Codable, Sendable {
         throw DecodingError.dataCorruptedError(
           in: container,
           debugDescription:
-            "Expected a documented TogetherPostV1FineTunesEstimatePriceResponse.WithAllowedToProceedAndEstimatedEvalTokenCountAndEstimatedTotalPrice.EstimationAvailable value."
+            "Expected a documented TogetherPostV1FineTunesEstimatePriceResponse.Estimate.EstimationAvailable value."
         )
       }
 
@@ -111,19 +103,16 @@ public enum TogetherPostV1FineTunesEstimatePriceResponse: Codable, Sendable {
     }
   }
 
-  public struct WithEstimationAvailableAndUnavailableReason: Codable, Sendable {
+  public struct Unavailable: Codable, Sendable {
     public var estimationAvailable:
-      TogetherPostV1FineTunesEstimatePriceResponse.WithEstimationAvailableAndUnavailableReason
-        .EstimationAvailable
+      TogetherPostV1FineTunesEstimatePriceResponse.Unavailable.EstimationAvailable
     public var unavailableReason:
-      TogetherPostV1FineTunesEstimatePriceResponse.WithEstimationAvailableAndUnavailableReason
-        .UnavailableReason
+      TogetherPostV1FineTunesEstimatePriceResponse.Unavailable.UnavailableReason
 
     public init(
-      estimationAvailable: TogetherPostV1FineTunesEstimatePriceResponse
-        .WithEstimationAvailableAndUnavailableReason.EstimationAvailable,
-      unavailableReason: TogetherPostV1FineTunesEstimatePriceResponse
-        .WithEstimationAvailableAndUnavailableReason.UnavailableReason
+      estimationAvailable: TogetherPostV1FineTunesEstimatePriceResponse.Unavailable
+        .EstimationAvailable,
+      unavailableReason: TogetherPostV1FineTunesEstimatePriceResponse.Unavailable.UnavailableReason
     ) {
       self.estimationAvailable = estimationAvailable
       self.unavailableReason = unavailableReason
@@ -151,7 +140,7 @@ public enum TogetherPostV1FineTunesEstimatePriceResponse: Codable, Sendable {
         throw DecodingError.dataCorruptedError(
           in: container,
           debugDescription:
-            "Expected a documented TogetherPostV1FineTunesEstimatePriceResponse.WithEstimationAvailableAndUnavailableReason.EstimationAvailable value."
+            "Expected a documented TogetherPostV1FineTunesEstimatePriceResponse.Unavailable.EstimationAvailable value."
         )
       }
 

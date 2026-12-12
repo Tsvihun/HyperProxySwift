@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSessionsThreadsEventsStreamParameters: Codable, Sendable {
-  public var eventDeltas: [AnthropicBetaManagedAgentsBedrockDeltaType]?
+  public var eventDeltas: [AnthropicAgentBedrockDeltaType]?
   public var sessionId: String
   public var threadId: String
 
   public init(
     sessionId: String,
     threadId: String,
-    eventDeltas: [AnthropicBetaManagedAgentsBedrockDeltaType]? = nil
+    eventDeltas: [AnthropicAgentBedrockDeltaType]? = nil
   ) {
     self.eventDeltas = eventDeltas
     self.sessionId = sessionId

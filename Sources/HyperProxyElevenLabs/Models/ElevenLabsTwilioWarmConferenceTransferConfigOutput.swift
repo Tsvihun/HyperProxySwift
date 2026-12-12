@@ -11,14 +11,13 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsTwilioWarmConferenceTransferConfigOutput: Codable, Sendable {
-  public var postDialDigits:
-    ElevenLabsTwilioWarmConferenceTransferConfigOutputPostDialDigitsVariant?
+  public var postDialDigits: ElevenLabsTwilioWarmTransferOutputPostDialDigits?
   public var transferDestination:
     ElevenLabsTwilioWarmConferenceTransferConfigOutput.TransferDestination
   public var kind: ElevenLabsTwilioWarmConferenceTransferKind
 
   public init(
-    postDialDigits: ElevenLabsTwilioWarmConferenceTransferConfigOutputPostDialDigitsVariant?,
+    postDialDigits: ElevenLabsTwilioWarmTransferOutputPostDialDigits?,
     transferDestination: ElevenLabsTwilioWarmConferenceTransferConfigOutput.TransferDestination,
     kind: ElevenLabsTwilioWarmConferenceTransferKind = .twilioWarmConferenceTransfer
   ) {

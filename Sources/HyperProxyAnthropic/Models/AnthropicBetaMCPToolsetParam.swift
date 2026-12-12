@@ -15,7 +15,7 @@ public struct AnthropicBetaMCPToolsetParam: Codable, Sendable {
   public var configs: [String: AnthropicBetaMCPToolConfigParam]?
   public var defaultConfig: AnthropicBetaMCPToolDefaultConfigParam?
   public var mcpServerName: String
-  public var tools: [AnthropicBetaMCPToolParamParam]?
+  public var tools: [AnthropicBetaMCPToolInput]?
   public var kind: AnthropicBetaMCPToolsetParam.Kind
 
   public init(
@@ -24,7 +24,7 @@ public struct AnthropicBetaMCPToolsetParam: Codable, Sendable {
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,
     configs: [String: AnthropicBetaMCPToolConfigParam]? = nil,
     defaultConfig: AnthropicBetaMCPToolDefaultConfigParam? = nil,
-    tools: [AnthropicBetaMCPToolParamParam]? = nil
+    tools: [AnthropicBetaMCPToolInput]? = nil
   ) {
     self.cacheControl = cacheControl
     self.configs = configs

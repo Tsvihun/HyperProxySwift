@@ -11,30 +11,30 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIComputerUseApprovalResponseKindResource: Codable, Sendable {
-  case computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
-    OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource)
-  case computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
-    OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource)
+  case computerUseBrowserAuthenticationSubmitResource(
+    OpenAIComputerUseBrowserAuthenticationSubmitResource)
+  case computerUseBrowserAuthenticationCancelResource(
+    OpenAIComputerUseBrowserAuthenticationCancelResource)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.self)
+      OpenAIComputerUseBrowserAuthenticationSubmitResource.self)
     {
-      self = .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(value)
+      self = .computerUseBrowserAuthenticationSubmitResource(value)
       return
     }
-    self = .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
+    self = .computerUseBrowserAuthenticationCancelResource(
       try container.decode(
-        OpenAIComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.self))
+        OpenAIComputerUseBrowserAuthenticationCancelResource.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(let value):
+    case .computerUseBrowserAuthenticationSubmitResource(let value):
       try container.encode(value)
-    case .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(let value):
+    case .computerUseBrowserAuthenticationCancelResource(let value):
       try container.encode(value)
     }
   }

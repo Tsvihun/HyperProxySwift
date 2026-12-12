@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct AnthropicBetaRBACRolePermission: Codable, Sendable {
   public var action: String
-  public var resource: AnthropicBetaOrganizationRbacRolesRbacRolePermissionResource
+  public var resource: AnthropicBetaOrgRBACRolePermissionResource
   public var kind: AnthropicBetaRBACRolePermission.Kind
 
   public init(
     action: String,
-    resource: AnthropicBetaOrganizationRbacRolesRbacRolePermissionResource,
+    resource: AnthropicBetaOrgRBACRolePermissionResource,
     kind: AnthropicBetaRBACRolePermission.Kind
   ) {
     self.action = action

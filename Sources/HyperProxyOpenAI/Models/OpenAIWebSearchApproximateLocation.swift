@@ -10,5 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public typealias OpenAIWebSearchApproximateLocation =
-  OpenAIWebSearchApproximateLocationWebSearchApproximateLocation?
+public typealias OpenAIWebSearchApproximateLocation = OpenAIWebSearchApproximateLocationDetails?

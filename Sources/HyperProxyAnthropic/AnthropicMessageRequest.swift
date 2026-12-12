@@ -11,5 +11,5 @@ import Foundation
 @_exported import HyperProxyCore
 @_exported import HyperProxyProviders
 
-/// Semantic name for `AnthropicCreateMessageParams`; the provider wire format is unchanged.
+/// Semantic name for `AnthropicCreateMessageParams` with the same wire format.
 public typealias AnthropicMessageRequest = AnthropicCreateMessageParams

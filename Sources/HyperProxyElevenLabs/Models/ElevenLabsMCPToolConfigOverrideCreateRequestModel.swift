@@ -15,8 +15,7 @@ public struct ElevenLabsMCPToolConfigOverrideCreateRequestModel: Codable, Sendab
   public var disableInterruptions: Bool?
   public var executionMode: ElevenLabsToolExecutionMode?
   public var forcePreToolSpeech: Bool?
-  public var inputOverrides:
-    [String: ElevenLabsMCPToolConfigOverrideCreateRequestModelInputOverridesValue]?
+  public var inputOverrides: [String: ElevenLabsMCPToolCreateInputOverrideValue]?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
   public var responseMocks: [ElevenLabsToolResponseMockConfigInput]?
@@ -32,7 +31,7 @@ public struct ElevenLabsMCPToolConfigOverrideCreateRequestModel: Codable, Sendab
     executionMode: ElevenLabsToolExecutionMode? = nil,
     forcePreToolSpeech: Bool? = nil,
     inputOverrides: [String:
-      ElevenLabsMCPToolConfigOverrideCreateRequestModelInputOverridesValue]? = nil,
+      ElevenLabsMCPToolCreateInputOverrideValue]? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     responseMocks: [ElevenLabsToolResponseMockConfigInput]? = nil,

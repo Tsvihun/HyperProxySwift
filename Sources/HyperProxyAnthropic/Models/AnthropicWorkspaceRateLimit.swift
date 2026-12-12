@@ -11,7 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicWorkspaceRateLimit: Codable, Sendable {
-  public var group: AnthropicOrganizationWorkspacesWorkspaceRateLimitGroup
+  public var group: AnthropicOrgWorkspaceRateLimitGroup
   public var limits: [AnthropicWorkspaceRateLimitValue]
   public var models: [String]?
   public var rateLimitId: String
@@ -19,7 +19,7 @@ public struct AnthropicWorkspaceRateLimit: Codable, Sendable {
   public var workspaceId: String
 
   public init(
-    group: AnthropicOrganizationWorkspacesWorkspaceRateLimitGroup,
+    group: AnthropicOrgWorkspaceRateLimitGroup,
     limits: [AnthropicWorkspaceRateLimitValue],
     rateLimitId: String,
     kind: AnthropicWorkspaceRateLimit.Kind,

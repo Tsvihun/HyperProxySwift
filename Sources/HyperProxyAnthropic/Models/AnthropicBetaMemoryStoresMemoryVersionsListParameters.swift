@@ -17,12 +17,12 @@ public struct AnthropicBetaMemoryStoresMemoryVersionsListParameters: Codable, Se
   public var limit: Int?
   public var memoryId: String?
   public var memoryStoreId: String
-  public var operation: AnthropicBetaManagedAgentsMemoryVersionOperation?
+  public var operation: AnthropicAgentMemoryVersionOperation?
   public var page: String?
   public var sessionId: String?
   public var sessionThreadId: String?
   public var toolUseId: String?
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
 
   public init(
     memoryStoreId: String,
@@ -31,12 +31,12 @@ public struct AnthropicBetaMemoryStoresMemoryVersionsListParameters: Codable, Se
     createdByMe: Bool? = nil,
     limit: Int? = nil,
     memoryId: String? = nil,
-    operation: AnthropicBetaManagedAgentsMemoryVersionOperation? = nil,
+    operation: AnthropicAgentMemoryVersionOperation? = nil,
     page: String? = nil,
     sessionId: String? = nil,
     sessionThreadId: String? = nil,
     toolUseId: String? = nil,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil
+    view: AnthropicAgentMemoryView? = nil
   ) {
     self.createdAtGte = createdAtGte
     self.createdAtLte = createdAtLte

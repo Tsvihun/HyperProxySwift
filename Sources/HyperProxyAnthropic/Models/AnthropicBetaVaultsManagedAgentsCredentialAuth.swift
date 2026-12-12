@@ -11,33 +11,33 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaVaultsManagedAgentsCredentialAuth: Codable, Sendable {
-  case betaManagedAgentsMcpoAuthAuthResponse(AnthropicBetaManagedAgentsMCPOAuthAuthResponse)
-  case betaManagedAgentsStaticBearerAuthResponse(AnthropicBetaManagedAgentsStaticBearerAuthResponse)
-  case betaManagedAgentsEnvironmentVariableAuthResponse(
-    AnthropicBetaManagedAgentsEnvironmentVariableAuthResponse)
+  case agentMcpoAuthResponse(AnthropicAgentMCPOAuthResponse)
+  case agentStaticBearerAuthResponse(AnthropicAgentStaticBearerAuthResponse)
+  case agentEnvironmentVariableAuthResponse(
+    AnthropicAgentEnvironmentVariableAuthResponse)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaManagedAgentsMCPOAuthAuthResponse.self) {
-      self = .betaManagedAgentsMcpoAuthAuthResponse(value)
+    if let value = try? container.decode(AnthropicAgentMCPOAuthResponse.self) {
+      self = .agentMcpoAuthResponse(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsStaticBearerAuthResponse.self) {
-      self = .betaManagedAgentsStaticBearerAuthResponse(value)
+    if let value = try? container.decode(AnthropicAgentStaticBearerAuthResponse.self) {
+      self = .agentStaticBearerAuthResponse(value)
       return
     }
-    self = .betaManagedAgentsEnvironmentVariableAuthResponse(
-      try container.decode(AnthropicBetaManagedAgentsEnvironmentVariableAuthResponse.self))
+    self = .agentEnvironmentVariableAuthResponse(
+      try container.decode(AnthropicAgentEnvironmentVariableAuthResponse.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsMcpoAuthAuthResponse(let value):
+    case .agentMcpoAuthResponse(let value):
       try container.encode(value)
-    case .betaManagedAgentsStaticBearerAuthResponse(let value):
+    case .agentStaticBearerAuthResponse(let value):
       try container.encode(value)
-    case .betaManagedAgentsEnvironmentVariableAuthResponse(let value):
+    case .agentEnvironmentVariableAuthResponse(let value):
       try container.encode(value)
     }
   }

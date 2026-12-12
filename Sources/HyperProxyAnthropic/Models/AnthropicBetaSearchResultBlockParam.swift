@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct AnthropicBetaSearchResultBlockParam: Codable, Sendable {
   public var cacheControl: AnthropicBetaCacheControlEphemeralParam?
-  public var citations: AnthropicBetaCitationsConfigParamParam?
+  public var citations: AnthropicBetaCitationsConfigInput?
   public var content: [AnthropicBetaTextBlockParam]
   public var source: String
   public var title: String
@@ -24,7 +24,7 @@ public struct AnthropicBetaSearchResultBlockParam: Codable, Sendable {
     title: String,
     kind: AnthropicBetaSearchResultBlockParam.Kind,
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,
-    citations: AnthropicBetaCitationsConfigParamParam? = nil
+    citations: AnthropicBetaCitationsConfigInput? = nil
   ) {
     self.cacheControl = cacheControl
     self.citations = citations

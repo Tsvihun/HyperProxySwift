@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
   public var annotations: [OpenAIChatCompletionResponseMessage.AnnotationsElement]?
-  public var audio: OpenAIChatCompletionResponseMessageAudioWithDataAndExpiresAtAndId?
+  public var audio: OpenAIChatCompletionResponseMessageAudio?
   public var content: String?
   public var functionCall: OpenAIChatCompletionResponseMessage.FunctionCall?
   public var refusal: String?
@@ -23,7 +23,7 @@ public struct OpenAIChatCompletionResponseMessage: Codable, Sendable {
     content: String?,
     role: OpenAIAssistantRole = .assistant,
     annotations: [OpenAIChatCompletionResponseMessage.AnnotationsElement]? = nil,
-    audio: OpenAIChatCompletionResponseMessageAudioWithDataAndExpiresAtAndId? = nil,
+    audio: OpenAIChatCompletionResponseMessageAudio? = nil,
     functionCall: OpenAIChatCompletionResponseMessage.FunctionCall? = nil,
     refusal: String? = nil,
     toolCalls: OpenAIChatCompletionMessageToolCalls? = nil

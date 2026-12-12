@@ -12,14 +12,14 @@ import HyperProxyCore
 
 public struct ElevenLabsGetPhoneNumberSIPTrunkResponseModel: Codable, Sendable {
   public var assignedAgent: ElevenLabsPhoneNumberAgentInfo?
-  public var inboundTrunk: ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponseModel?
+  public var inboundTrunk: ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponse?
   public var label: String
   public var livekitStack: ElevenLabsLivekitStackType
-  public var outboundTrunk: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponseModel?
+  public var outboundTrunk: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponse?
   public var phoneNumber: String
   public var phoneNumberId: String
   public var provider: ElevenLabsSipTrunkProvider?
-  public var providerConfig: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponseModel?
+  public var providerConfig: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponse?
   public var storeSipMessages: Bool?
   public var supportsInbound: Bool?
   public var supportsOutbound: Bool?
@@ -30,10 +30,10 @@ public struct ElevenLabsGetPhoneNumberSIPTrunkResponseModel: Codable, Sendable {
     phoneNumber: String,
     phoneNumberId: String,
     assignedAgent: ElevenLabsPhoneNumberAgentInfo? = nil,
-    inboundTrunk: ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponseModel? = nil,
-    outboundTrunk: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponseModel? = nil,
+    inboundTrunk: ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponse? = nil,
+    outboundTrunk: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponse? = nil,
     provider: ElevenLabsSipTrunkProvider? = nil,
-    providerConfig: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponseModel? = nil,
+    providerConfig: ElevenLabsGetPhoneNumberOutboundSIPTrunkConfigResponse? = nil,
     storeSipMessages: Bool? = nil,
     supportsInbound: Bool? = nil,
     supportsOutbound: Bool? = nil

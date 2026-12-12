@@ -22,7 +22,7 @@ public struct AnthropicBetaListEventsParameters: Codable, Sendable {
   public var order: AnthropicBetaListEventsParameters.Order?
   public var page: String?
   public var sessionId: String
-  public var types: [AnthropicBetaManagedAgentsSessionEventType]?
+  public var types: [AnthropicAgentSessionEventType]?
   public var xApiKey: String?
 
   public init(
@@ -37,7 +37,7 @@ public struct AnthropicBetaListEventsParameters: Codable, Sendable {
     limit: Int? = nil,
     order: AnthropicBetaListEventsParameters.Order? = nil,
     page: String? = nil,
-    types: [AnthropicBetaManagedAgentsSessionEventType]? = nil,
+    types: [AnthropicAgentSessionEventType]? = nil,
     xApiKey: String? = nil
   ) {
     self.anthropicBeta = anthropicBeta

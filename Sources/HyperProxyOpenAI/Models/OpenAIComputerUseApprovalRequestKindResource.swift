@@ -11,29 +11,29 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIComputerUseApprovalRequestKindResource: Codable, Sendable {
-  case computerUseApprovalRequestKindResourceBrowserAuthentication(
-    OpenAIComputerUseApprovalRequestKindResourceBrowserAuthentication)
-  case computerUseApprovalRequestKindResourceBrowserOriginAccess(
-    OpenAIComputerUseApprovalRequestKindResourceBrowserOriginAccess)
+  case computerUseApprovalBrowserAuthentication(
+    OpenAIComputerUseApprovalBrowserAuthentication)
+  case computerUseApprovalBrowserOriginAccess(
+    OpenAIComputerUseApprovalBrowserOriginAccess)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      OpenAIComputerUseApprovalRequestKindResourceBrowserAuthentication.self)
+      OpenAIComputerUseApprovalBrowserAuthentication.self)
     {
-      self = .computerUseApprovalRequestKindResourceBrowserAuthentication(value)
+      self = .computerUseApprovalBrowserAuthentication(value)
       return
     }
-    self = .computerUseApprovalRequestKindResourceBrowserOriginAccess(
-      try container.decode(OpenAIComputerUseApprovalRequestKindResourceBrowserOriginAccess.self))
+    self = .computerUseApprovalBrowserOriginAccess(
+      try container.decode(OpenAIComputerUseApprovalBrowserOriginAccess.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .computerUseApprovalRequestKindResourceBrowserAuthentication(let value):
+    case .computerUseApprovalBrowserAuthentication(let value):
       try container.encode(value)
-    case .computerUseApprovalRequestKindResourceBrowserOriginAccess(let value):
+    case .computerUseApprovalBrowserOriginAccess(let value):
       try container.encode(value)
     }
   }

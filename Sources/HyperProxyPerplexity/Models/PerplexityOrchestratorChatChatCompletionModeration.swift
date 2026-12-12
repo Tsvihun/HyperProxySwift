@@ -28,17 +28,17 @@ public struct PerplexityOrchestratorChatChatCompletionModeration: Codable, Senda
   }
 
   public enum Input: Codable, Sendable {
-    case orchestratorChatChatCompletionModerationResults(
-      PerplexityOrchestratorChatChatCompletionModerationResults)
+    case orchestratorChatModerationResults(
+      PerplexityOrchestratorChatModerationResults)
     case orchestratorChatChatCompletionModerationError(
       PerplexityOrchestratorChatChatCompletionModerationError)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
       if let value = try? container.decode(
-        PerplexityOrchestratorChatChatCompletionModerationResults.self)
+        PerplexityOrchestratorChatModerationResults.self)
       {
-        self = .orchestratorChatChatCompletionModerationResults(value)
+        self = .orchestratorChatModerationResults(value)
         return
       }
       self = .orchestratorChatChatCompletionModerationError(
@@ -48,7 +48,7 @@ public struct PerplexityOrchestratorChatChatCompletionModeration: Codable, Senda
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .orchestratorChatChatCompletionModerationResults(let value):
+      case .orchestratorChatModerationResults(let value):
         try container.encode(value)
       case .orchestratorChatChatCompletionModerationError(let value):
         try container.encode(value)
@@ -57,17 +57,17 @@ public struct PerplexityOrchestratorChatChatCompletionModeration: Codable, Senda
   }
 
   public enum Output: Codable, Sendable {
-    case orchestratorChatChatCompletionModerationResults(
-      PerplexityOrchestratorChatChatCompletionModerationResults)
+    case orchestratorChatModerationResults(
+      PerplexityOrchestratorChatModerationResults)
     case orchestratorChatChatCompletionModerationError(
       PerplexityOrchestratorChatChatCompletionModerationError)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
       if let value = try? container.decode(
-        PerplexityOrchestratorChatChatCompletionModerationResults.self)
+        PerplexityOrchestratorChatModerationResults.self)
       {
-        self = .orchestratorChatChatCompletionModerationResults(value)
+        self = .orchestratorChatModerationResults(value)
         return
       }
       self = .orchestratorChatChatCompletionModerationError(
@@ -77,7 +77,7 @@ public struct PerplexityOrchestratorChatChatCompletionModeration: Codable, Senda
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .orchestratorChatChatCompletionModerationResults(let value):
+      case .orchestratorChatModerationResults(let value):
         try container.encode(value)
       case .orchestratorChatChatCompletionModerationError(let value):
         try container.encode(value)

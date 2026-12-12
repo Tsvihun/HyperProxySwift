@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct OpenAILiveHostedShellContainerAutoParam: Codable, Sendable {
   public var fileIds: [String]?
   public var memoryLimit: OpenAILiveContainerMemoryLimit?
-  public var networkPolicy: OpenAILiveHostedShellContainerAutoParamNetworkPolicyVariant?
+  public var networkPolicy: OpenAILiveHostedShellAutoNetworkPolicyVariant?
   public var skills: [OpenAILiveHostedShellContainerAutoParamSkillsItem]?
   public var kind: OpenAILiveHostedShellContainerAutoParam.Kind
 
@@ -21,7 +21,7 @@ public struct OpenAILiveHostedShellContainerAutoParam: Codable, Sendable {
     kind: OpenAILiveHostedShellContainerAutoParam.Kind,
     fileIds: [String]? = nil,
     memoryLimit: OpenAILiveContainerMemoryLimit? = nil,
-    networkPolicy: OpenAILiveHostedShellContainerAutoParamNetworkPolicyVariant? = nil,
+    networkPolicy: OpenAILiveHostedShellAutoNetworkPolicyVariant? = nil,
     skills: [OpenAILiveHostedShellContainerAutoParamSkillsItem]? = nil
   ) {
     self.fileIds = fileIds

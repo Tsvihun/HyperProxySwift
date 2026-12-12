@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledError: Codable, Sendable {
-  public var details: AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
+  public var details: AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledFailure
   public var errorCode: AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledError.ErrorCode
 
   public init(
-    details: AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails,
+    details: AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledFailure,
     errorCode: AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledError.ErrorCode
   ) {
     self.details = details

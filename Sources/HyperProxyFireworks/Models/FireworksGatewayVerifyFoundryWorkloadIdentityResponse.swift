@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayVerifyFoundryWorkloadIdentityResponse: Codable, Sendable {
-  public var checks: [FireworksVerifyFoundryWorkloadIdentityResponseCheckResult]?
-  public var deployments: [FireworksGatewayVerifyFoundryWorkloadIdentityResponseDeployment]?
+  public var checks: [FireworksFoundryWorkloadIdentityCheckResult]?
+  public var deployments: [FireworksFoundryWorkloadIdentityDeployment]?
 
   public init(
-    checks: [FireworksVerifyFoundryWorkloadIdentityResponseCheckResult]? = nil,
-    deployments: [FireworksGatewayVerifyFoundryWorkloadIdentityResponseDeployment]? = nil
+    checks: [FireworksFoundryWorkloadIdentityCheckResult]? = nil,
+    deployments: [FireworksFoundryWorkloadIdentityDeployment]? = nil
   ) {
     self.checks = checks
     self.deployments = deployments

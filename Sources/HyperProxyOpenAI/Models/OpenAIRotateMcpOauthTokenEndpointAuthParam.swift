@@ -11,29 +11,29 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAIRotateMcpOauthTokenEndpointAuthParam: Codable, Sendable {
-  case rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
-    OpenAIRotateMcpOauthTokenEndpointAuthParamClientSecretBasic)
-  case rotateMcpOauthTokenEndpointAuthParamClientSecretPost(
-    OpenAIRotateMcpOauthTokenEndpointAuthParamClientSecretPost)
+  case rotateMcpoAuthTokenClientSecretBasic(
+    OpenAIRotateMCPOAuthTokenClientSecretBasic)
+  case rotateMcpoAuthTokenClientSecretPost(
+    OpenAIRotateMCPOAuthTokenClientSecretPost)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      OpenAIRotateMcpOauthTokenEndpointAuthParamClientSecretBasic.self)
+      OpenAIRotateMCPOAuthTokenClientSecretBasic.self)
     {
-      self = .rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(value)
+      self = .rotateMcpoAuthTokenClientSecretBasic(value)
       return
     }
-    self = .rotateMcpOauthTokenEndpointAuthParamClientSecretPost(
-      try container.decode(OpenAIRotateMcpOauthTokenEndpointAuthParamClientSecretPost.self))
+    self = .rotateMcpoAuthTokenClientSecretPost(
+      try container.decode(OpenAIRotateMCPOAuthTokenClientSecretPost.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(let value):
+    case .rotateMcpoAuthTokenClientSecretBasic(let value):
       try container.encode(value)
-    case .rotateMcpOauthTokenEndpointAuthParamClientSecretPost(let value):
+    case .rotateMcpoAuthTokenClientSecretPost(let value):
       try container.encode(value)
     }
   }

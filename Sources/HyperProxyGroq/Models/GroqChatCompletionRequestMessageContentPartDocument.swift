@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct GroqChatCompletionRequestMessageContentPartDocument: Codable, Sendable {
-  public var document: GroqChatCompletionRequestMessageContentPartDocumentDocument
+  public var document: GroqChatMessageDocument
   public var kind: GroqChatCompletionRequestMessageContentPartDocument.Kind
 
   public init(
-    document: GroqChatCompletionRequestMessageContentPartDocumentDocument,
+    document: GroqChatMessageDocument,
     kind: GroqChatCompletionRequestMessageContentPartDocument.Kind
   ) {
     self.document = document

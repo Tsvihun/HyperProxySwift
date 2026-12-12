@@ -18,7 +18,7 @@ public struct AnthropicBetaNewOrganizationWebhookEndpoint: Codable, Sendable {
   public var id: String
   public var name: String
   public var signingSecret: String
-  public var state: AnthropicBetaOrganizationWebhookEndpointState
+  public var state: AnthropicBetaOrgWebhookEndpointState
   public var updatedAt: String
   public var url: String
 
@@ -30,7 +30,7 @@ public struct AnthropicBetaNewOrganizationWebhookEndpoint: Codable, Sendable {
     id: String,
     name: String,
     signingSecret: String,
-    state: AnthropicBetaOrganizationWebhookEndpointState,
+    state: AnthropicBetaOrgWebhookEndpointState,
     updatedAt: String,
     url: String
   ) {

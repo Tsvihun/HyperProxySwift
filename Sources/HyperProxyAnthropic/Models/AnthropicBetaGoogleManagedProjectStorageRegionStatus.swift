@@ -11,8 +11,8 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaGoogleManagedProjectStorageRegionStatus: Codable, Sendable {
-  case betaGoogleManagedProjectStorageRegionNotConfigured(
-    AnthropicBetaGoogleManagedProjectStorageRegionNotConfigured)
+  case betaGoogleProjectStorageRegionNotConfigured(
+    AnthropicBetaGoogleProjectStorageRegionNotConfigured)
   case betaGoogleManagedProjectStorageRegionPending(
     AnthropicBetaGoogleManagedProjectStorageRegionPending)
   case betaGoogleManagedProjectStorageRegionActive(
@@ -25,9 +25,9 @@ public enum AnthropicBetaGoogleManagedProjectStorageRegionStatus: Codable, Senda
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      AnthropicBetaGoogleManagedProjectStorageRegionNotConfigured.self)
+      AnthropicBetaGoogleProjectStorageRegionNotConfigured.self)
     {
-      self = .betaGoogleManagedProjectStorageRegionNotConfigured(value)
+      self = .betaGoogleProjectStorageRegionNotConfigured(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaGoogleManagedProjectStorageRegionPending.self)
@@ -52,7 +52,7 @@ public enum AnthropicBetaGoogleManagedProjectStorageRegionStatus: Codable, Senda
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaGoogleManagedProjectStorageRegionNotConfigured(let value):
+    case .betaGoogleProjectStorageRegionNotConfigured(let value):
       try container.encode(value)
     case .betaGoogleManagedProjectStorageRegionPending(let value):
       try container.encode(value)

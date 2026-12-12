@@ -49,17 +49,17 @@ public struct OpenAIMessageDeltaContentTextObject: Codable, Sendable {
     }
 
     public enum AnnotationsElement: Codable, Sendable {
-      case messageDeltaContentTextAnnotationsFileCitationObject(
-        OpenAIMessageDeltaContentTextAnnotationsFileCitationObject)
+      case messageDeltaFileCitation(
+        OpenAIMessageDeltaFileCitation)
       case messageDeltaContentTextAnnotationsFilePathObject(
         OpenAIMessageDeltaContentTextAnnotationsFilePathObject)
 
       public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
-          OpenAIMessageDeltaContentTextAnnotationsFileCitationObject.self)
+          OpenAIMessageDeltaFileCitation.self)
         {
-          self = .messageDeltaContentTextAnnotationsFileCitationObject(value)
+          self = .messageDeltaFileCitation(value)
           return
         }
         self = .messageDeltaContentTextAnnotationsFilePathObject(
@@ -69,7 +69,7 @@ public struct OpenAIMessageDeltaContentTextObject: Codable, Sendable {
       public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case .messageDeltaContentTextAnnotationsFileCitationObject(let value):
+        case .messageDeltaFileCitation(let value):
           try container.encode(value)
         case .messageDeltaContentTextAnnotationsFilePathObject(let value):
           try container.encode(value)

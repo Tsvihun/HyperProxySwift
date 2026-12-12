@@ -21,7 +21,7 @@ public struct OpenAIAssistantObject: Codable, Sendable {
   public var object: OpenAIAssistantObject.Object
   public var responseFormat: OpenAIAssistantsApiResponseFormatOption?
   public var temperature: Double?
-  public var toolResources: OpenAIAssistantObjectToolResourcesWithCodeInterpreterAndFileSearch?
+  public var toolResources: OpenAIAssistantObjectToolResources?
   public var tools: [OpenAIAssistantObject.ToolsElement]
   public var topP: Double?
 
@@ -37,7 +37,7 @@ public struct OpenAIAssistantObject: Codable, Sendable {
     object: OpenAIAssistantObject.Object = .assistant,
     responseFormat: OpenAIAssistantsApiResponseFormatOption? = nil,
     temperature: Double? = nil,
-    toolResources: OpenAIAssistantObjectToolResourcesWithCodeInterpreterAndFileSearch? = nil,
+    toolResources: OpenAIAssistantObjectToolResources? = nil,
     topP: Double? = nil
   ) {
     self.createdAt = createdAt

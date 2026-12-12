@@ -29,8 +29,8 @@ public struct PerplexityOrchestratorChatPredictionContent: Codable, Sendable {
 
   public enum Content: Codable, Sendable {
     case string(String)
-    case orchestratorChatChatCompletionRequestMessageContentPartTextArray(
-      [PerplexityOrchestratorChatChatCompletionRequestMessageContentPartText])
+    case orchestratorChatMessagePartTextArray(
+      [PerplexityOrchestratorChatMessagePartText])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -38,9 +38,9 @@ public struct PerplexityOrchestratorChatPredictionContent: Codable, Sendable {
         self = .string(value)
         return
       }
-      self = .orchestratorChatChatCompletionRequestMessageContentPartTextArray(
+      self = .orchestratorChatMessagePartTextArray(
         try container.decode(
-          [PerplexityOrchestratorChatChatCompletionRequestMessageContentPartText].self))
+          [PerplexityOrchestratorChatMessagePartText].self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -48,7 +48,7 @@ public struct PerplexityOrchestratorChatPredictionContent: Codable, Sendable {
       switch self {
       case .string(let value):
         try container.encode(value)
-      case .orchestratorChatChatCompletionRequestMessageContentPartTextArray(let value):
+      case .orchestratorChatMessagePartTextArray(let value):
         try container.encode(value)
       }
     }
@@ -67,8 +67,8 @@ extension PerplexityOrchestratorChatPredictionContent.Content: ExpressibleByStri
 
 extension PerplexityOrchestratorChatPredictionContent.Content: ExpressibleByArrayLiteral {
   public init(
-    arrayLiteral elements: PerplexityOrchestratorChatChatCompletionRequestMessageContentPartText...
+    arrayLiteral elements: PerplexityOrchestratorChatMessagePartText...
   ) {
-    self = .orchestratorChatChatCompletionRequestMessageContentPartTextArray(elements)
+    self = .orchestratorChatMessagePartTextArray(elements)
   }
 }

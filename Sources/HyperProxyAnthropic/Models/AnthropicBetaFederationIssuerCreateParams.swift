@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct AnthropicBetaFederationIssuerCreateParams: Codable, Sendable {
   public var checkJti: Bool?
   public var issuerUrl: String
-  public var jwks: AnthropicBetaOrganizationFederationIssuerCreateParamsJWKS?
+  public var jwks: AnthropicBetaOrgFederationIssuerCreateParamsJWKS?
   public var maxJwtLifetimeSeconds: Int?
   public var name: String
 
@@ -21,7 +21,7 @@ public struct AnthropicBetaFederationIssuerCreateParams: Codable, Sendable {
     issuerUrl: String,
     name: String,
     checkJti: Bool? = nil,
-    jwks: AnthropicBetaOrganizationFederationIssuerCreateParamsJWKS? = nil,
+    jwks: AnthropicBetaOrgFederationIssuerCreateParamsJWKS? = nil,
     maxJwtLifetimeSeconds: Int? = nil
   ) {
     self.checkJti = checkJti

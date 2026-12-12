@@ -14,7 +14,7 @@ public struct ElevenLabsSpeechToTextChunkResponseModel: Codable, Sendable {
   public var additionalFormats: [ElevenLabsAdditionalFormatResponseModel?]?
   public var audioDurationSecs: Double?
   public var channelIndex: Int?
-  public var editedTranscript: ElevenLabsSpeechToTextChunkResponseModelEditedTranscriptVariant?
+  public var editedTranscript: ElevenLabsSpeechToTextChunkResponseEditedTranscript?
   public var entities: [ElevenLabsDetectedEntity]?
   public var languageCode: String
   public var languageProbability: Double
@@ -31,7 +31,7 @@ public struct ElevenLabsSpeechToTextChunkResponseModel: Codable, Sendable {
     additionalFormats: [ElevenLabsAdditionalFormatResponseModel?]? = nil,
     audioDurationSecs: Double? = nil,
     channelIndex: Int? = nil,
-    editedTranscript: ElevenLabsSpeechToTextChunkResponseModelEditedTranscriptVariant? = nil,
+    editedTranscript: ElevenLabsSpeechToTextChunkResponseEditedTranscript? = nil,
     entities: [ElevenLabsDetectedEntity]? = nil,
     speakerNames: [String: String]? = nil,
     transcriptionId: String? = nil

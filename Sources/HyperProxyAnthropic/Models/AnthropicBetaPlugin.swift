@@ -14,7 +14,7 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
   public var components: [AnthropicBetaPluginComponent]?
   public var contentScan: AnthropicBetaPluginContentScan?
   public var createdAt: String
-  public var createdBy: AnthropicBetaOrganizationPluginCreatedBy?
+  public var createdBy: AnthropicBetaOrgPluginCreatedBy?
   public var description: String?
   public var displayName: String?
   public var id: String
@@ -25,7 +25,7 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
   public var organizationInstallationPreference:
     AnthropicBetaPlugin.OrganizationInstallationPreference?
   public var organizationInstallationPreferenceInherited: Bool?
-  public var owner: AnthropicBetaOrganizationPluginOwner
+  public var owner: AnthropicBetaOrgPluginOwner
   public var reach: AnthropicBetaPlugin.Reach?
   public var servedVersionId: String
   public var servedVersionPinned: Bool
@@ -38,14 +38,14 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
     latestVersionId: String,
     marketplaceId: String,
     name: String,
-    owner: AnthropicBetaOrganizationPluginOwner,
+    owner: AnthropicBetaOrgPluginOwner,
     servedVersionId: String,
     servedVersionPinned: Bool,
     kind: AnthropicBetaPlugin.Kind,
     updatedAt: String,
     components: [AnthropicBetaPluginComponent]? = nil,
     contentScan: AnthropicBetaPluginContentScan? = nil,
-    createdBy: AnthropicBetaOrganizationPluginCreatedBy? = nil,
+    createdBy: AnthropicBetaOrgPluginCreatedBy? = nil,
     description: String? = nil,
     displayName: String? = nil,
     manifestVersion: String? = nil,

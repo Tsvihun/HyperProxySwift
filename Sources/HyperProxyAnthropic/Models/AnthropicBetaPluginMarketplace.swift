@@ -18,7 +18,7 @@ public struct AnthropicBetaPluginMarketplace: Codable, Sendable {
   public var lastSyncEndedAt: String?
   public var lastSyncReadSha: String?
   public var name: String
-  public var owner: AnthropicBetaOrganizationPluginMarketplaceOwner
+  public var owner: AnthropicBetaOrgPluginMarketplaceOwner
   public var source: AnthropicBetaPluginMarketplace.Source
   public var syncStatus: AnthropicBetaPluginMarketplace.SyncStatus?
   public var kind: AnthropicBetaPluginMarketplace.Kind
@@ -27,7 +27,7 @@ public struct AnthropicBetaPluginMarketplace: Codable, Sendable {
     createdAt: String,
     id: String,
     name: String,
-    owner: AnthropicBetaOrganizationPluginMarketplaceOwner,
+    owner: AnthropicBetaOrgPluginMarketplaceOwner,
     source: AnthropicBetaPluginMarketplace.Source,
     kind: AnthropicBetaPluginMarketplace.Kind,
     defaultInstallationPreference: AnthropicBetaPluginMarketplace.DefaultInstallationPreference? =

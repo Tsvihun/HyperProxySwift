@@ -14,14 +14,14 @@ public struct PerplexityOrchestratorResponsesFunctionCallOutput: Codable, Sendab
   public var callId: String
   public var id: String
   public var output: PerplexityOrchestratorResponsesFunctionCallOutput.Output
-  public var status: PerplexityOrchestratorResponsesFunctionCallOutputStatusEnum
+  public var status: PerplexityResponsesFunctionCallOutputStatusEnum
   public var kind: PerplexityOrchestratorResponsesFunctionCallOutput.Kind
 
   public init(
     callId: String,
     id: String,
     output: PerplexityOrchestratorResponsesFunctionCallOutput.Output,
-    status: PerplexityOrchestratorResponsesFunctionCallOutputStatusEnum,
+    status: PerplexityResponsesFunctionCallOutputStatusEnum,
     kind: PerplexityOrchestratorResponsesFunctionCallOutput.Kind
   ) {
     self.callId = callId

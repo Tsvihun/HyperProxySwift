@@ -11,29 +11,29 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaClaudeCodeManagedSettingsModeParam: Codable, Sendable {
-  case betaClaudeCodeManagedSettingsOrganizationModeParam(
-    AnthropicBetaClaudeCodeManagedSettingsOrganizationModeParam)
-  case betaClaudeCodeManagedSettingsRbacGroupsModeParam(
-    AnthropicBetaClaudeCodeManagedSettingsRBACGroupsModeParam)
+  case betaCodeSettingsOrganizationModeParam(
+    AnthropicBetaCodeSettingsOrganizationModeParam)
+  case betaCodeSettingsRbacGroupsModeParam(
+    AnthropicBetaCodeSettingsRBACGroupsModeParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      AnthropicBetaClaudeCodeManagedSettingsOrganizationModeParam.self)
+      AnthropicBetaCodeSettingsOrganizationModeParam.self)
     {
-      self = .betaClaudeCodeManagedSettingsOrganizationModeParam(value)
+      self = .betaCodeSettingsOrganizationModeParam(value)
       return
     }
-    self = .betaClaudeCodeManagedSettingsRbacGroupsModeParam(
-      try container.decode(AnthropicBetaClaudeCodeManagedSettingsRBACGroupsModeParam.self))
+    self = .betaCodeSettingsRbacGroupsModeParam(
+      try container.decode(AnthropicBetaCodeSettingsRBACGroupsModeParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaClaudeCodeManagedSettingsOrganizationModeParam(let value):
+    case .betaCodeSettingsOrganizationModeParam(let value):
       try container.encode(value)
-    case .betaClaudeCodeManagedSettingsRbacGroupsModeParam(let value):
+    case .betaCodeSettingsRbacGroupsModeParam(let value):
       try container.encode(value)
     }
   }

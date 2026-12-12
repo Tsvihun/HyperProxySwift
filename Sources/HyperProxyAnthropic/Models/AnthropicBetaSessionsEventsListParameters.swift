@@ -19,7 +19,7 @@ public struct AnthropicBetaSessionsEventsListParameters: Codable, Sendable {
   public var order: AnthropicBetaSessionsEventsListParameters.Order?
   public var page: String?
   public var sessionId: String
-  public var types: [AnthropicBetaManagedAgentsBedrockSessionEventType]?
+  public var types: [AnthropicAgentBedrockSessionEventType]?
 
   public init(
     sessionId: String,
@@ -30,7 +30,7 @@ public struct AnthropicBetaSessionsEventsListParameters: Codable, Sendable {
     limit: Int? = nil,
     order: AnthropicBetaSessionsEventsListParameters.Order? = nil,
     page: String? = nil,
-    types: [AnthropicBetaManagedAgentsBedrockSessionEventType]? = nil
+    types: [AnthropicAgentBedrockSessionEventType]? = nil
   ) {
     self.createdAtGt = createdAtGt
     self.createdAtGte = createdAtGte

@@ -14,7 +14,7 @@ public struct ElevenLabsWorkflowSayNodeModelInput: Codable, Sendable {
   public var additionalKnowledgeBase: [ElevenLabsKnowledgeBaseLocator]?
   public var additionalPrompt: String?
   public var additionalToolIds: [String]?
-  public var conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideInput?
+  public var conversationConfig: ElevenLabsConversationalConfigAPIWorkflowOverrideInput?
   public var edgeOrder: [String]?
   public var label: String?
   public var message: ElevenLabsWorkflowSayNodeModelInput.Message
@@ -28,7 +28,7 @@ public struct ElevenLabsWorkflowSayNodeModelInput: Codable, Sendable {
     additionalKnowledgeBase: [ElevenLabsKnowledgeBaseLocator]? = nil,
     additionalPrompt: String? = nil,
     additionalToolIds: [String]? = nil,
-    conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideInput? = nil,
+    conversationConfig: ElevenLabsConversationalConfigAPIWorkflowOverrideInput? = nil,
     edgeOrder: [String]? = nil,
     label: String? = nil,
     position: ElevenLabsPositionInput? = nil,

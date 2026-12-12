@@ -97,14 +97,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateFlux2Klein9bKvV1Flux2Klein9bPreviewPostResponse {
+  ) async throws -> BFLGenerateFlux2Klein9bPreviewResponse {
     let call = self.call(.imagesFlux2Klein9BPreview)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateFlux2Klein9bKvV1Flux2Klein9bPreviewPostResponse.self)
+    return try await prepared.decoded(BFLGenerateFlux2Klein9bPreviewResponse.self)
   }
 
   public func imagesFlux2Max(
@@ -322,14 +321,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateBigblueFinetunedV1FluxPro11UltraFinetunedPostResponse {
+  ) async throws -> BFLGenerateFluxPro11UltraFinetunedResponse {
     let call = self.call(.fineTuningGenerateUltra)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateBigblueFinetunedV1FluxPro11UltraFinetunedPostResponse.self)
+    return try await prepared.decoded(BFLGenerateFluxPro11UltraFinetunedResponse.self)
   }
 
   public func toolsDeblur(
@@ -337,14 +335,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateFluxToolsDeblurV1V1FluxToolsDeblurV1PostResponse {
+  ) async throws -> BFLGenerateFluxToolsDeblurV1Response {
     let call = self.call(.toolsDeblur)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateFluxToolsDeblurV1V1FluxToolsDeblurV1PostResponse.self)
+    return try await prepared.decoded(BFLGenerateFluxToolsDeblurV1Response.self)
   }
 
   public func toolsErase(
@@ -352,14 +349,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateFluxToolsEraseV1V1FluxToolsEraseV1PostResponse {
+  ) async throws -> BFLGenerateFluxToolsEraseV1Response {
     let call = self.call(.toolsErase)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateFluxToolsEraseV1V1FluxToolsEraseV1PostResponse.self)
+    return try await prepared.decoded(BFLGenerateFluxToolsEraseV1Response.self)
   }
 
   public func toolsOutpaint(
@@ -367,14 +363,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateFluxToolsOutpaintingV1V1FluxToolsOutpaintingV1PostResponse {
+  ) async throws -> BFLGenerateFluxToolsOutpaintingV1Response {
     let call = self.call(.toolsOutpaint)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateFluxToolsOutpaintingV1V1FluxToolsOutpaintingV1PostResponse.self)
+    return try await prepared.decoded(BFLGenerateFluxToolsOutpaintingV1Response.self)
   }
 
   public func generateFluxToolsVideoEditV1V1FluxToolsVideoEditV1Post(
@@ -382,14 +377,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateFluxToolsVideoEditV1V1FluxToolsVideoEditV1PostResponse {
+  ) async throws -> BFLGenerateFluxToolsVideoEditV1Response {
     let call = self.call(.generateFluxToolsVideoEditV1V1FluxToolsVideoEditV1Post)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateFluxToolsVideoEditV1V1FluxToolsVideoEditV1PostResponse.self)
+    return try await prepared.decoded(BFLGenerateFluxToolsVideoEditV1Response.self)
   }
 
   public func generateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post(
@@ -397,14 +391,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLGenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostResponse {
+  ) async throws -> BFLGenerateFluxToolsVideoUpscaleV1Response {
     let call = self.call(.generateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLGenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostResponse.self)
+    return try await prepared.decoded(BFLGenerateFluxToolsVideoUpscaleV1Response.self)
   }
 
   public func toolsVirtualTryOn(

@@ -57,14 +57,12 @@ public struct OpenAIRealtimeTranslationSession: Codable, Sendable {
     }
 
     public struct Input: Codable, Sendable {
-      public var noiseReduction:
-        OpenAIRealtimeTranslationSessionAudioInputNoiseReductionWithStrengthAndValueType?
-      public var transcription: OpenAIRealtimeTranslationSessionAudioInputTranscriptionWithModel?
+      public var noiseReduction: OpenAIRealtimeTranslationNoiseReduction?
+      public var transcription: OpenAIRealtimeTranslationTranscription?
 
       public init(
-        noiseReduction:
-          OpenAIRealtimeTranslationSessionAudioInputNoiseReductionWithStrengthAndValueType? = nil,
-        transcription: OpenAIRealtimeTranslationSessionAudioInputTranscriptionWithModel? = nil
+        noiseReduction: OpenAIRealtimeTranslationNoiseReduction? = nil,
+        transcription: OpenAIRealtimeTranslationTranscription? = nil
       ) {
         self.noiseReduction = noiseReduction
         self.transcription = transcription

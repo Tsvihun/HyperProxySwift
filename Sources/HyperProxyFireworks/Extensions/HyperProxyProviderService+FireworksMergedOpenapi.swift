@@ -1394,14 +1394,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayGetEvaluationJobExecutionLogEndpointResponse {
+  ) async throws -> FireworksGetEvaluationLogEndpointResponse {
     let call = self.call(.gatewayGetEvaluationJobExecutionLogEndpoint)
       .path("account_id", accountId)
       .path("evaluation_job_id", evaluationJobId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayGetEvaluationJobExecutionLogEndpointResponse.self)
+    return try await call.decoded(FireworksGetEvaluationLogEndpointResponse.self)
   }
 
   public func gatewayListEvaluations(
@@ -2593,7 +2593,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayCancelReinforcementFineTuningJob(
-    _ body: FireworksGatewayGatewayCancelReinforcementFineTuningJobBody,
+    _ body: FireworksCancelReinforcementFineTuningJobBody,
     accountId: String,
     reinforcementFineTuningJobId: String,
     query: [URLQueryItem] = [],
@@ -2611,7 +2611,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayDebugReinforcementFineTuningJob(
-    _ body: FireworksGatewayGatewayDebugReinforcementFineTuningJobBody,
+    _ body: FireworksDebugReinforcementFineTuningJobBody,
     accountId: String,
     reinforcementFineTuningJobId: String,
     query: [URLQueryItem] = [],
@@ -2634,19 +2634,18 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayGetReinforcementFineTuningJobMetricsFileResponse {
+  ) async throws -> FireworksGetReinforcementTuningMetricsResponse {
     let call = self.call(.gatewayGetReinforcementFineTuningJobMetricsFileEndpoint)
       .path("account_id", accountId)
       .path("reinforcement_fine_tuning_job_id", reinforcementFineTuningJobId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      FireworksGatewayGetReinforcementFineTuningJobMetricsFileResponse.self)
+    return try await call.decoded(FireworksGetReinforcementTuningMetricsResponse.self)
   }
 
   public func gatewayResumeReinforcementFineTuningJob(
-    _ body: FireworksGatewayGatewayResumeReinforcementFineTuningJobBody,
+    _ body: FireworksResumeReinforcementFineTuningJobBody,
     accountId: String,
     reinforcementFineTuningJobId: String,
     query: [URLQueryItem] = [],
@@ -2712,13 +2711,13 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListAccountReservedThroughputMetricsResponse {
+  ) async throws -> FireworksListReservedThroughputMetricsResponse {
     let call = self.call(.gatewayListAccountReservedThroughputMetrics)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListAccountReservedThroughputMetricsResponse.self)
+    return try await call.decoded(FireworksListReservedThroughputMetricsResponse.self)
   }
 
   public func gatewayListRewardGuidedFineTuningJobs(
@@ -2768,7 +2767,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayCancelRewardGuidedFineTuningJob(
-    _ body: FireworksGatewayGatewayCancelRewardGuidedFineTuningJobBody,
+    _ body: FireworksCancelRewardGuidedFineTuningJobBody,
     accountId: String,
     rewardGuidedFineTuningJobId: String,
     query: [URLQueryItem] = [],
@@ -3067,14 +3066,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayGetRlorTrainerJobMetricsFileEndpointResponse {
+  ) async throws -> FireworksGetRlorTrainerMetricsEndpointResponse {
     let call = self.call(.gatewayGetRlorTrainerJobMetricsFileEndpoint)
       .path("account_id", accountId)
       .path("rlor_trainer_job_id", rlorTrainerJobId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayGetRlorTrainerJobMetricsFileEndpointResponse.self)
+    return try await call.decoded(FireworksGetRlorTrainerMetricsEndpointResponse.self)
   }
 
   public func gatewayLogRlorTrainerJobMetrics(
@@ -3467,15 +3466,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayEstimateSupervisedFineTuningJobCostResponse {
+  ) async throws -> FireworksEstimateSupervisedFineTuningJobCostResponse {
     let call = self.call(.gatewayEstimateSupervisedFineTuningJobCost)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      FireworksGatewayEstimateSupervisedFineTuningJobCostResponse.self)
+    return try await prepared.decoded(FireworksEstimateSupervisedFineTuningJobCostResponse.self)
   }
 
   public func gatewayListThirdPartyModels(
@@ -3513,13 +3511,13 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListThroughputReservationContractsResponse {
+  ) async throws -> FireworksListThroughputReservationContractsResponse {
     let call = self.call(.gatewayListThroughputReservationContracts)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListThroughputReservationContractsResponse.self)
+    return try await call.decoded(FireworksListThroughputReservationContractsResponse.self)
   }
 
   public func gatewayListThroughputReservationRequests(
@@ -3527,13 +3525,13 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListThroughputReservationRequestsResponse {
+  ) async throws -> FireworksListThroughputReservationRequestsResponse {
     let call = self.call(.gatewayListThroughputReservationRequests)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListThroughputReservationRequestsResponse.self)
+    return try await call.decoded(FireworksListThroughputReservationRequestsResponse.self)
   }
 
   public func gatewayCreateThroughputReservationRequest(
@@ -3569,7 +3567,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayCancelThroughputReservationRequest(
-    _ body: FireworksGatewayGatewayCancelThroughputReservationRequestBody,
+    _ body: FireworksCancelThroughputReservationRequestBody,
     accountId: String,
     throughputReservationRequestId: String,
     query: [URLQueryItem] = [],
@@ -3608,15 +3606,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListDedicatedThroughputReservationPerformanceMetricsResponse {
+  ) async throws -> FireworksListDedicatedThroughputMetricsResponse {
     let call = self.call(.gatewayListDedicatedThroughputReservationPerformanceMetrics)
       .path("account_id", accountId)
       .path("throughput_reservation_id", throughputReservationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      FireworksGatewayListDedicatedThroughputReservationPerformanceMetricsResponse.self)
+    return try await call.decoded(FireworksListDedicatedThroughputMetricsResponse.self)
   }
 
   public func gatewayLoadThroughputReservationLora(
@@ -3638,7 +3635,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayUnloadThroughputReservationLora(
-    _ body: FireworksGatewayGatewayUnloadThroughputReservationLoraBody,
+    _ body: FireworksUnloadThroughputReservationLoraBody,
     accountId: String,
     throughputReservationId: String,
     query: [URLQueryItem] = [],
@@ -3734,7 +3731,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayAbortTrainingRunMaterialization(
-    _ body: FireworksGatewayGatewayAbortTrainingRunMaterializationBody,
+    _ body: FireworksAbortTrainingRunMaterializationBody,
     accountId: String,
     trainingRunId: String,
     query: [URLQueryItem] = [],
@@ -3752,7 +3749,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayFinalizeTrainingRunMaterialization(
-    _ body: FireworksGatewayGatewayFinalizeTrainingRunMaterializationBody,
+    _ body: FireworksFinalizeTrainingRunMaterializationBody,
     accountId: String,
     trainingRunId: String,
     query: [URLQueryItem] = [],
@@ -3848,7 +3845,7 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
   }
 
   public func gatewayPromoteTrainingSessionCheckpoint(
-    _ body: FireworksGatewayGatewayPromoteTrainingSessionCheckpointBody,
+    _ body: FireworksPromoteTrainingSessionCheckpointBody,
     accountId: String,
     trainingSessionId: String,
     checkpointId: String,
@@ -3907,14 +3904,14 @@ extension HyperProxyProviderService where Operation == FireworksOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListTrainingSessionTrainingCurvesResponse {
+  ) async throws -> FireworksListTrainingSessionCurvesResponse {
     let call = self.call(.gatewayListTrainingSessionTrainingCurves)
       .path("account_id", accountId)
       .path("training_session_id", trainingSessionId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListTrainingSessionTrainingCurvesResponse.self)
+    return try await call.decoded(FireworksListTrainingSessionCurvesResponse.self)
   }
 
   public func gatewayLoadTrainingSessionState(

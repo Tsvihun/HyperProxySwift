@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct AnthropicWorkspaceRateLimitValue: Codable, Sendable {
   public var orgLimit: Int?
-  public var source: AnthropicOrganizationWorkspacesWorkspaceRateLimitValueSource
+  public var source: AnthropicOrgWorkspaceRateLimitValueSource
   public var kind: String
   public var value: Int
 
   public init(
-    source: AnthropicOrganizationWorkspacesWorkspaceRateLimitValueSource,
+    source: AnthropicOrgWorkspaceRateLimitValueSource,
     kind: String,
     value: Int,
     orgLimit: Int? = nil

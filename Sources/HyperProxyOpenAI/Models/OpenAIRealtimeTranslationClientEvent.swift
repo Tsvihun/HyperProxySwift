@@ -13,8 +13,8 @@ import HyperProxyCore
 public enum OpenAIRealtimeTranslationClientEvent: Codable, Sendable {
   case realtimeTranslationClientEventSessionUpdate(
     OpenAIRealtimeTranslationClientEventSessionUpdate)
-  case realtimeTranslationClientEventInputAudioBufferAppend(
-    OpenAIRealtimeTranslationClientEventInputAudioBufferAppend)
+  case realtimeTranslationInputAudioBufferAppend(
+    OpenAIRealtimeTranslationInputAudioBufferAppend)
   case realtimeTranslationClientEventSessionClose(OpenAIRealtimeTranslationClientEventSessionClose)
 
   public init(from decoder: any Decoder) throws {
@@ -24,9 +24,9 @@ public enum OpenAIRealtimeTranslationClientEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeTranslationClientEventInputAudioBufferAppend.self)
+      OpenAIRealtimeTranslationInputAudioBufferAppend.self)
     {
-      self = .realtimeTranslationClientEventInputAudioBufferAppend(value)
+      self = .realtimeTranslationInputAudioBufferAppend(value)
       return
     }
     self = .realtimeTranslationClientEventSessionClose(
@@ -38,7 +38,7 @@ public enum OpenAIRealtimeTranslationClientEvent: Codable, Sendable {
     switch self {
     case .realtimeTranslationClientEventSessionUpdate(let value):
       try container.encode(value)
-    case .realtimeTranslationClientEventInputAudioBufferAppend(let value):
+    case .realtimeTranslationInputAudioBufferAppend(let value):
       try container.encode(value)
     case .realtimeTranslationClientEventSessionClose(let value):
       try container.encode(value)

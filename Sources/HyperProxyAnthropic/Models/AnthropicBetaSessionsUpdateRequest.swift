@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSessionsUpdateRequest: Codable, Sendable {
-  public var agent: AnthropicBetaManagedAgentsBedrockSessionAgentUpdateParam?
-  public var budget: AnthropicBetaManagedAgentsBudgetLimitParam?
+  public var agent: AnthropicAgentBedrockSessionAgentUpdateParam?
+  public var budget: AnthropicAgentBudgetLimitParam?
   public var metadata: [String: String?]?
   public var title: String?
 
   public init(
-    agent: AnthropicBetaManagedAgentsBedrockSessionAgentUpdateParam? = nil,
-    budget: AnthropicBetaManagedAgentsBudgetLimitParam? = nil,
+    agent: AnthropicAgentBedrockSessionAgentUpdateParam? = nil,
+    budget: AnthropicAgentBudgetLimitParam? = nil,
     metadata: [String: String?]? = nil,
     title: String? = nil
   ) {

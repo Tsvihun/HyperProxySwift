@@ -15,13 +15,13 @@ public struct OpenAIThreadObject: Codable, Sendable {
   public var id: String
   public var metadata: OpenAIMetadata?
   public var object: OpenAIThreadObject.Object
-  public var toolResources: OpenAIThreadObjectToolResourcesWithCodeInterpreterAndFileSearch?
+  public var toolResources: OpenAIThreadObjectToolResources?
 
   public init(
     createdAt: Int,
     id: String,
     metadata: OpenAIMetadata?,
-    toolResources: OpenAIThreadObjectToolResourcesWithCodeInterpreterAndFileSearch?,
+    toolResources: OpenAIThreadObjectToolResources?,
     object: OpenAIThreadObject.Object = .thread
   ) {
     self.createdAt = createdAt

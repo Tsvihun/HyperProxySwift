@@ -12,26 +12,26 @@ import HyperProxyCore
 
 public struct AnthropicBetaAgentsUpdateRequest: Codable, Sendable {
   public var description: String?
-  public var mcpServers: [AnthropicBetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?
+  public var mcpServers: [AnthropicAgentAWSAgentCoreGatewayMCPServerParams]?
   public var metadata: [String: String?]?
-  public var model: AnthropicBetaBedrockBedrockAgentUpdateParamsModel?
-  public var multiagent: AnthropicBetaManagedAgentsBedrockMultiagentCoordinatorParams?
+  public var model: AnthropicBetaBedrockAgentUpdateParamsModel?
+  public var multiagent: AnthropicAgentBedrockMultiagentCoordinatorParams?
   public var name: String?
-  public var skills: [AnthropicBetaManagedAgentsSandboxSkillParams]?
+  public var skills: [AnthropicAgentSandboxSkillParams]?
   public var system: String?
-  public var tools: [AnthropicBetaManagedAgentsBedrockAgentToolParams]?
+  public var tools: [AnthropicAgentBedrockAgentToolParams]?
   public var version: Int?
 
   public init(
     description: String? = nil,
-    mcpServers: [AnthropicBetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]? = nil,
+    mcpServers: [AnthropicAgentAWSAgentCoreGatewayMCPServerParams]? = nil,
     metadata: [String: String?]? = nil,
-    model: AnthropicBetaBedrockBedrockAgentUpdateParamsModel? = nil,
-    multiagent: AnthropicBetaManagedAgentsBedrockMultiagentCoordinatorParams? = nil,
+    model: AnthropicBetaBedrockAgentUpdateParamsModel? = nil,
+    multiagent: AnthropicAgentBedrockMultiagentCoordinatorParams? = nil,
     name: String? = nil,
-    skills: [AnthropicBetaManagedAgentsSandboxSkillParams]? = nil,
+    skills: [AnthropicAgentSandboxSkillParams]? = nil,
     system: String? = nil,
-    tools: [AnthropicBetaManagedAgentsBedrockAgentToolParams]? = nil,
+    tools: [AnthropicAgentBedrockAgentToolParams]? = nil,
     version: Int? = nil
   ) {
     self.description = description

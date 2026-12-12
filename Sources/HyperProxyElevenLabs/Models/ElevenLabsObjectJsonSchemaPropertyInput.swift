@@ -11,8 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public final class ElevenLabsObjectJsonSchemaPropertyInput: Codable, @unchecked Sendable {
-  public var additionalProperties:
-    ElevenLabsObjectJsonSchemaPropertyInputAdditionalPropertiesVariant?
+  public var additionalProperties: ElevenLabsJSONSchemaPropertyInputAdditionalProperties?
   public var constantValue: [String: HyperProxyJSONValue]?
   public var description: String?
   public var dynamicVariable: String?
@@ -24,7 +23,7 @@ public final class ElevenLabsObjectJsonSchemaPropertyInput: Codable, @unchecked 
   public var kind: ElevenLabsObjectKind?
 
   public init(
-    additionalProperties: ElevenLabsObjectJsonSchemaPropertyInputAdditionalPropertiesVariant? = nil,
+    additionalProperties: ElevenLabsJSONSchemaPropertyInputAdditionalProperties? = nil,
     constantValue: [String: HyperProxyJSONValue]? = nil,
     description: String? = nil,
     dynamicVariable: String? = nil,

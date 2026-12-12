@@ -11,33 +11,33 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaVaultsCredentialCreateParamsAuth: Codable, Sendable {
-  case betaManagedAgentsMcpoAuthCreateParams(AnthropicBetaManagedAgentsMCPOAuthCreateParams)
-  case betaManagedAgentsStaticBearerCreateParams(AnthropicBetaManagedAgentsStaticBearerCreateParams)
-  case betaManagedAgentsEnvironmentVariableCreateParams(
-    AnthropicBetaManagedAgentsEnvironmentVariableCreateParams)
+  case agentMcpoAuthCreateParams(AnthropicAgentMCPOAuthCreateParams)
+  case agentStaticBearerCreateParams(AnthropicAgentStaticBearerCreateParams)
+  case agentEnvironmentVariableCreateParams(
+    AnthropicAgentEnvironmentVariableCreateParams)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaManagedAgentsMCPOAuthCreateParams.self) {
-      self = .betaManagedAgentsMcpoAuthCreateParams(value)
+    if let value = try? container.decode(AnthropicAgentMCPOAuthCreateParams.self) {
+      self = .agentMcpoAuthCreateParams(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsStaticBearerCreateParams.self) {
-      self = .betaManagedAgentsStaticBearerCreateParams(value)
+    if let value = try? container.decode(AnthropicAgentStaticBearerCreateParams.self) {
+      self = .agentStaticBearerCreateParams(value)
       return
     }
-    self = .betaManagedAgentsEnvironmentVariableCreateParams(
-      try container.decode(AnthropicBetaManagedAgentsEnvironmentVariableCreateParams.self))
+    self = .agentEnvironmentVariableCreateParams(
+      try container.decode(AnthropicAgentEnvironmentVariableCreateParams.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsMcpoAuthCreateParams(let value):
+    case .agentMcpoAuthCreateParams(let value):
       try container.encode(value)
-    case .betaManagedAgentsStaticBearerCreateParams(let value):
+    case .agentStaticBearerCreateParams(let value):
       try container.encode(value)
-    case .betaManagedAgentsEnvironmentVariableCreateParams(let value):
+    case .agentEnvironmentVariableCreateParams(let value):
       try container.encode(value)
     }
   }

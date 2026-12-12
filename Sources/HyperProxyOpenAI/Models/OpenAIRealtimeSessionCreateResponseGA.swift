@@ -24,7 +24,7 @@ public struct OpenAIRealtimeSessionCreateResponseGA: Codable, Sendable {
   public var reasoning: OpenAIRealtimeReasoning?
   public var toolChoice: OpenAIRealtimeSessionCreateResponseGA.ToolChoice?
   public var tools: [OpenAIRealtimeSessionCreateResponseGA.ToolsElement]?
-  public var tracing: OpenAIRealtimeSessionCreateResponseGATracingTracingConfiguration?
+  public var tracing: OpenAIRealtimeSessionTracingConfiguration?
   public var truncation: OpenAIRealtimeTruncation?
   public var kind: OpenAIRealtimeKind
 
@@ -43,7 +43,7 @@ public struct OpenAIRealtimeSessionCreateResponseGA: Codable, Sendable {
     reasoning: OpenAIRealtimeReasoning? = nil,
     toolChoice: OpenAIRealtimeSessionCreateResponseGA.ToolChoice? = nil,
     tools: [OpenAIRealtimeSessionCreateResponseGA.ToolsElement]? = nil,
-    tracing: OpenAIRealtimeSessionCreateResponseGATracingTracingConfiguration? = nil,
+    tracing: OpenAIRealtimeSessionTracingConfiguration? = nil,
     truncation: OpenAIRealtimeTruncation? = nil
   ) {
     self.audio = audio

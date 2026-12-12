@@ -11,25 +11,25 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSessionsCreateRequest: Codable, Sendable {
-  public var agent: AnthropicBetaBedrockBedrockSessionCreateParamsAgent
-  public var budget: AnthropicBetaManagedAgentsBudgetLimitParam?
+  public var agent: AnthropicBetaBedrockSessionCreateParamsAgent
+  public var budget: AnthropicAgentBudgetLimitParam?
   public var environmentId: String
-  public var executionIdentity: AnthropicBetaManagedAgentsAWSRoleExecutionIdentityParams?
-  public var initialEvents: [AnthropicBetaManagedAgentsBedrockUserMessageEventParams]?
+  public var executionIdentity: AnthropicAgentAWSRoleExecutionIdentityParams?
+  public var initialEvents: [AnthropicAgentBedrockUserMessageEventParams]?
   public var metadata: [String: String]?
-  public var resources: [AnthropicBetaManagedAgentsBedrockSessionResourceParams]?
+  public var resources: [AnthropicAgentBedrockSessionResourceParams]?
   public var roleArn: String?
   public var title: String?
   public var workingDirectory: String?
 
   public init(
-    agent: AnthropicBetaBedrockBedrockSessionCreateParamsAgent,
+    agent: AnthropicBetaBedrockSessionCreateParamsAgent,
     environmentId: String,
-    budget: AnthropicBetaManagedAgentsBudgetLimitParam? = nil,
-    executionIdentity: AnthropicBetaManagedAgentsAWSRoleExecutionIdentityParams? = nil,
-    initialEvents: [AnthropicBetaManagedAgentsBedrockUserMessageEventParams]? = nil,
+    budget: AnthropicAgentBudgetLimitParam? = nil,
+    executionIdentity: AnthropicAgentAWSRoleExecutionIdentityParams? = nil,
+    initialEvents: [AnthropicAgentBedrockUserMessageEventParams]? = nil,
     metadata: [String: String]? = nil,
-    resources: [AnthropicBetaManagedAgentsBedrockSessionResourceParams]? = nil,
+    resources: [AnthropicAgentBedrockSessionResourceParams]? = nil,
     roleArn: String? = nil,
     title: String? = nil,
     workingDirectory: String? = nil

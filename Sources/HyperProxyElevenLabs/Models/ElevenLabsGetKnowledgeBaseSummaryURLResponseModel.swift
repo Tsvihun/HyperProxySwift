@@ -17,7 +17,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryURLResponseModel: Codable, Sendab
   public var dependentAgents:
     [ElevenLabsGetKnowledgeBaseSummaryURLResponseModel.DependentAgentsElement]
   public var folderParentId: String?
-  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]?
+  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]?
   public var id: String
   public var metadata: ElevenLabsKnowledgeBaseDocumentMetadataResponseModel
   public var name: String
@@ -37,7 +37,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryURLResponseModel: Codable, Sendab
     autoSyncInfo: ElevenLabsAutoSyncInfo? = nil,
     chunkingOverride: ElevenLabsChunkingOverride? = nil,
     folderParentId: String? = nil,
-    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil
+    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]? = nil
   ) {
     self.accessInfo = accessInfo
     self.autoSyncInfo = autoSyncInfo

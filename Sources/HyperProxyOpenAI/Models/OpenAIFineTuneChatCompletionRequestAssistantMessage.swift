@@ -12,25 +12,23 @@ import HyperProxyCore
 
 public struct OpenAIFineTuneChatCompletionRequestAssistantMessage: Codable, Sendable {
   public var audio: OpenAIChatCompletionRequestAssistantMessageAudioWithId?
-  public var content: OpenAIChatCompletionRequestAssistantMessageContentVariant?
-  public var functionCall:
-    OpenAIChatCompletionRequestAssistantMessageFunctionCallWithArgumentsAndName?
+  public var content: OpenAIChatAssistantMessageContentVariant?
+  public var functionCall: OpenAIChatAssistantMessageFunctionCall?
   public var name: String?
   public var refusal: String?
   public var role: OpenAIAssistantRole
   public var toolCalls: OpenAIChatCompletionMessageToolCalls?
-  public var weight: OpenAIFineTuneChatCompletionRequestAssistantMessageWeight?
+  public var weight: OpenAIFineTuneChatAssistantMessageWeight?
 
   public init(
     role: OpenAIAssistantRole = .assistant,
     audio: OpenAIChatCompletionRequestAssistantMessageAudioWithId? = nil,
-    content: OpenAIChatCompletionRequestAssistantMessageContentVariant? = nil,
-    functionCall: OpenAIChatCompletionRequestAssistantMessageFunctionCallWithArgumentsAndName? =
-      nil,
+    content: OpenAIChatAssistantMessageContentVariant? = nil,
+    functionCall: OpenAIChatAssistantMessageFunctionCall? = nil,
     name: String? = nil,
     refusal: String? = nil,
     toolCalls: OpenAIChatCompletionMessageToolCalls? = nil,
-    weight: OpenAIFineTuneChatCompletionRequestAssistantMessageWeight? = nil
+    weight: OpenAIFineTuneChatAssistantMessageWeight? = nil
   ) {
     self.audio = audio
     self.content = content
@@ -54,10 +52,10 @@ public struct OpenAIFineTuneChatCompletionRequestAssistantMessage: Codable, Send
   }
 
   public struct AssistantMessage: Codable, Sendable {
-    public var weight: OpenAIFineTuneChatCompletionRequestAssistantMessageWeight?
+    public var weight: OpenAIFineTuneChatAssistantMessageWeight?
 
     public init(
-      weight: OpenAIFineTuneChatCompletionRequestAssistantMessageWeight? = nil
+      weight: OpenAIFineTuneChatAssistantMessageWeight? = nil
     ) {
       self.weight = weight
     }

@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSessionsEventsSendRequest: Codable, Sendable {
-  public var events: [AnthropicBetaManagedAgentsBedrockEventParams]
+  public var events: [AnthropicAgentBedrockEventParams]
 
   public init(
-    events: [AnthropicBetaManagedAgentsBedrockEventParams]
+    events: [AnthropicAgentBedrockEventParams]
   ) {
     self.events = events
   }

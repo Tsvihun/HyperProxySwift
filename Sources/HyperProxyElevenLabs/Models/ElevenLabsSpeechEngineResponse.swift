@@ -20,7 +20,7 @@ public struct ElevenLabsSpeechEngineResponse: Codable, Sendable {
   public var language: String
   public var metadata: ElevenLabsAgentMetadataDBModel
   public var name: String
-  public var overrides: ElevenLabsSpeechEngineConversationInitiationClientDataConfig
+  public var overrides: ElevenLabsSpeechEngineInitialClientDataConfig
   public var privacy: ElevenLabsPrivacyConfigOutput
   public var speechEngine: ElevenLabsSpeechEngineConfig
   public var speechEngineId: String
@@ -39,7 +39,7 @@ public struct ElevenLabsSpeechEngineResponse: Codable, Sendable {
     language: String,
     metadata: ElevenLabsAgentMetadataDBModel,
     name: String,
-    overrides: ElevenLabsSpeechEngineConversationInitiationClientDataConfig,
+    overrides: ElevenLabsSpeechEngineInitialClientDataConfig,
     privacy: ElevenLabsPrivacyConfigOutput,
     speechEngine: ElevenLabsSpeechEngineConfig,
     speechEngineId: String,

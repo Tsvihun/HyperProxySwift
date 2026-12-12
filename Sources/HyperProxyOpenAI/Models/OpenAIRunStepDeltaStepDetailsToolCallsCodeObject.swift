@@ -57,29 +57,29 @@ public struct OpenAIRunStepDeltaStepDetailsToolCallsCodeObject: Codable, Sendabl
     public enum OutputsElement: Codable,
       Sendable
     {
-      case runStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
-        OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputLogsObject)
-      case runStepDeltaStepDetailsToolCallsCodeOutputImageObject(
-        OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject)
+      case runStepDeltaCodeOutputLogsObject(
+        OpenAIRunStepDeltaCodeOutputLogsObject)
+      case runStepDeltaCodeOutputImageObject(
+        OpenAIRunStepDeltaCodeOutputImageObject)
 
       public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
-          OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.self)
+          OpenAIRunStepDeltaCodeOutputLogsObject.self)
         {
-          self = .runStepDeltaStepDetailsToolCallsCodeOutputLogsObject(value)
+          self = .runStepDeltaCodeOutputLogsObject(value)
           return
         }
-        self = .runStepDeltaStepDetailsToolCallsCodeOutputImageObject(
-          try container.decode(OpenAIRunStepDeltaStepDetailsToolCallsCodeOutputImageObject.self))
+        self = .runStepDeltaCodeOutputImageObject(
+          try container.decode(OpenAIRunStepDeltaCodeOutputImageObject.self))
       }
 
       public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case .runStepDeltaStepDetailsToolCallsCodeOutputLogsObject(let value):
+        case .runStepDeltaCodeOutputLogsObject(let value):
           try container.encode(value)
-        case .runStepDeltaStepDetailsToolCallsCodeOutputImageObject(let value):
+        case .runStepDeltaCodeOutputImageObject(let value):
           try container.encode(value)
         }
       }

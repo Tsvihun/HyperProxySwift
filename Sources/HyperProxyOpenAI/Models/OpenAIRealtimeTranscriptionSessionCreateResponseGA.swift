@@ -61,8 +61,7 @@ public struct OpenAIRealtimeTranscriptionSessionCreateResponseGA: Codable, Senda
       public var noiseReduction:
         OpenAIRealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction?
       public var transcription: OpenAIAudioTranscriptionResponse?
-      public var turnDetection:
-        OpenAIRealtimeTranscriptionSessionCreateResponseGAAudioInputTurnDetectionWithPrefixPaddingMsAndSilenceDurationMsAndThreshold?
+      public var turnDetection: OpenAIRealtimeTranscriptionTurnDetection?
 
       public init(
         format: OpenAIRealtimeAudioFormats? = nil,
@@ -71,8 +70,7 @@ public struct OpenAIRealtimeTranscriptionSessionCreateResponseGA: Codable, Senda
           nil,
         transcription: OpenAIAudioTranscriptionResponse? = nil,
         turnDetection:
-          OpenAIRealtimeTranscriptionSessionCreateResponseGAAudioInputTurnDetectionWithPrefixPaddingMsAndSilenceDurationMsAndThreshold? =
-          nil
+          OpenAIRealtimeTranscriptionTurnDetection? = nil
       ) {
         self.format = format
         self.noiseReduction = noiseReduction

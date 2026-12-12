@@ -16,8 +16,8 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
   public var conversationTurnMetrics: ElevenLabsConversationTurnMetrics?
   public var createdAtUnixMs: Int?
   public var feedback: ElevenLabsUserFeedback?
-  public var fileInput: ElevenLabsConversationHistoryTranscriptFileInputResponseModel?
-  public var fileInputs: [ElevenLabsConversationHistoryTranscriptFileInputResponseModel]?
+  public var fileInput: ElevenLabsTranscriptFileInputResponse?
+  public var fileInputs: [ElevenLabsTranscriptFileInputResponse]?
   public var id: String?
   public var ignoredAsBackchannel: Bool?
   public var interrupted: Bool?
@@ -35,7 +35,7 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
   public var sourceEventId: Int?
   public var sourceMedium: ElevenLabsChatSourceMedium?
   public var timeInCallSecs: Int
-  public var toolCalls: [ElevenLabsConversationHistoryTranscriptToolCallCommonModelOutput]?
+  public var toolCalls: [ElevenLabsTranscriptToolCallOutput]?
   public var toolResults: [ElevenLabsConversationHistoryTranscriptResponseModel.ToolResultsElement]?
   public var triggeredGuardrails: [ElevenLabsTriggeredGuardrailCommonModel]?
   public var usedStaticKbDocumentIds: [String]?
@@ -49,8 +49,8 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
     conversationTurnMetrics: ElevenLabsConversationTurnMetrics? = nil,
     createdAtUnixMs: Int? = nil,
     feedback: ElevenLabsUserFeedback? = nil,
-    fileInput: ElevenLabsConversationHistoryTranscriptFileInputResponseModel? = nil,
-    fileInputs: [ElevenLabsConversationHistoryTranscriptFileInputResponseModel]? = nil,
+    fileInput: ElevenLabsTranscriptFileInputResponse? = nil,
+    fileInputs: [ElevenLabsTranscriptFileInputResponse]? = nil,
     id: String? = nil,
     ignoredAsBackchannel: Bool? = nil,
     interrupted: Bool? = nil,
@@ -66,7 +66,7 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
     reasoning: [ElevenLabsConversationReasoningModel]? = nil,
     sourceEventId: Int? = nil,
     sourceMedium: ElevenLabsChatSourceMedium? = nil,
-    toolCalls: [ElevenLabsConversationHistoryTranscriptToolCallCommonModelOutput]? = nil,
+    toolCalls: [ElevenLabsTranscriptToolCallOutput]? = nil,
     toolResults: [ElevenLabsConversationHistoryTranscriptResponseModel.ToolResultsElement]? = nil,
     triggeredGuardrails: [ElevenLabsTriggeredGuardrailCommonModel]? = nil,
     usedStaticKbDocumentIds: [String]? = nil,
@@ -143,53 +143,50 @@ public struct ElevenLabsConversationHistoryTranscriptResponseModel: Codable, Sen
   }
 
   public enum ToolResultsElement: Codable, Sendable {
-    case conversationHistoryTranscriptOtherToolsResultCommonModel(
-      ElevenLabsConversationHistoryTranscriptOtherToolsResultCommonModel)
-    case conversationHistoryTranscriptSystemToolResultCommonModelOutput(
-      ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelOutput)
-    case conversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelOutput(
-      ElevenLabsConversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelOutput)
-    case conversationHistoryTranscriptWorkflowToolsResultCommonModelOutput(
-      ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonModelOutput)
+    case transcriptOtherToolsResult(
+      ElevenLabsTranscriptOtherToolsResult)
+    case transcriptSystemToolResultOutput(
+      ElevenLabsTranscriptSystemToolResultOutput)
+    case transcriptAPIWebhookToolsResultOutput(
+      ElevenLabsTranscriptAPIWebhookToolsResultOutput)
+    case transcriptWorkflowToolsResultOutput(
+      ElevenLabsTranscriptWorkflowToolsResultOutput)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
       if let value = try? container.decode(
-        ElevenLabsConversationHistoryTranscriptOtherToolsResultCommonModel.self)
+        ElevenLabsTranscriptOtherToolsResult.self)
       {
-        self = .conversationHistoryTranscriptOtherToolsResultCommonModel(value)
+        self = .transcriptOtherToolsResult(value)
         return
       }
       if let value = try? container.decode(
-        ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelOutput.self)
+        ElevenLabsTranscriptSystemToolResultOutput.self)
       {
-        self = .conversationHistoryTranscriptSystemToolResultCommonModelOutput(value)
+        self = .transcriptSystemToolResultOutput(value)
         return
       }
       if let value = try? container.decode(
-        ElevenLabsConversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelOutput
-          .self)
+        ElevenLabsTranscriptAPIWebhookToolsResultOutput.self)
       {
-        self = .conversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelOutput(
-          value)
+        self = .transcriptAPIWebhookToolsResultOutput(value)
         return
       }
-      self = .conversationHistoryTranscriptWorkflowToolsResultCommonModelOutput(
+      self = .transcriptWorkflowToolsResultOutput(
         try container.decode(
-          ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonModelOutput.self))
+          ElevenLabsTranscriptWorkflowToolsResultOutput.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .conversationHistoryTranscriptOtherToolsResultCommonModel(let value):
+      case .transcriptOtherToolsResult(let value):
         try container.encode(value)
-      case .conversationHistoryTranscriptSystemToolResultCommonModelOutput(let value):
+      case .transcriptSystemToolResultOutput(let value):
         try container.encode(value)
-      case .conversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelOutput(
-        let value):
+      case .transcriptAPIWebhookToolsResultOutput(let value):
         try container.encode(value)
-      case .conversationHistoryTranscriptWorkflowToolsResultCommonModelOutput(let value):
+      case .transcriptWorkflowToolsResultOutput(let value):
         try container.encode(value)
       }
     }

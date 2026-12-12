@@ -83,10 +83,10 @@ public enum TogetherDEShadowExperimentSamplingResponse: Codable, Sendable {
   }
 
   public struct WithAdaptiveUniform: Codable, Sendable {
-    public var adaptiveUniform: TogetherDEShadowExperimentAdaptiveUniformSamplingResponse
+    public var adaptiveUniform: TogetherShadowAdaptiveUniformSamplingResponse
 
     public init(
-      adaptiveUniform: TogetherDEShadowExperimentAdaptiveUniformSamplingResponse
+      adaptiveUniform: TogetherShadowAdaptiveUniformSamplingResponse
     ) {
       self.adaptiveUniform = adaptiveUniform
     }
@@ -97,10 +97,10 @@ public enum TogetherDEShadowExperimentSamplingResponse: Codable, Sendable {
   }
 
   public struct WithAdaptiveKeyBased: Codable, Sendable {
-    public var adaptiveKeyBased: TogetherDEShadowExperimentAdaptiveKeyBasedSamplingResponse
+    public var adaptiveKeyBased: TogetherShadowAdaptiveKeyBasedSamplingResponse
 
     public init(
-      adaptiveKeyBased: TogetherDEShadowExperimentAdaptiveKeyBasedSamplingResponse
+      adaptiveKeyBased: TogetherShadowAdaptiveKeyBasedSamplingResponse
     ) {
       self.adaptiveKeyBased = adaptiveKeyBased
     }

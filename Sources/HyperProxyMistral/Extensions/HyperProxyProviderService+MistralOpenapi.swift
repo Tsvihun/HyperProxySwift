@@ -299,7 +299,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralSpeechV1AudioSpeechPostResponse200JSON {
+  ) async throws -> MistralSpeechResponse200JSON {
     let call = self.call(.audioSpeech)
       .query(query)
       .headers(headers)
@@ -311,7 +311,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
       )
     }
     let prepared = try call.json(body)
-    return try await prepared.decoded(MistralSpeechV1AudioSpeechPostResponse200JSON.self)
+    return try await prepared.decoded(MistralSpeechResponse200JSON.self)
   }
 
   public func audioSpeechStream(
@@ -319,7 +319,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) throws -> AsyncThrowingStream<MistralSpeechV1AudioSpeechPostResponse200Text, Error> {
+  ) throws -> AsyncThrowingStream<MistralSpeechResponse200Text, Error> {
     let call = self.call(.audioSpeech)
       .query(query)
       .headers(headers)
@@ -327,7 +327,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     var streamingBody = body
     streamingBody.stream = true
     let prepared = try call.json(streamingBody)
-    return try prepared.events(decoding: MistralSpeechV1AudioSpeechPostResponse200Text.self)
+    return try prepared.events(decoding: MistralSpeechResponse200Text.self)
   }
 
   public func listVoicesV1AudioVoicesGet(
@@ -561,7 +561,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   }
 
   public func createClientSessionV1ClientSessionsPost(
-    _ body: MistralCreateClientSessionV1ClientSessionsPostRequest,
+    _ body: MistralCreateClientSessionRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -935,7 +935,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   }
 
   public func updateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch(
-    _ body: MistralUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest,
+    _ body: MistralUpdateIndexDocumentRequest,
     indexName: String,
     documentId: String,
     query: [URLQueryItem] = [],
@@ -1041,10 +1041,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
       query: [URLQueryItem] = [],
       headers: [String: String] = [:],
       timeout: TimeInterval? = nil
-    ) throws -> AsyncThrowingStream<
-      MistralGenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostResponse,
-      Error
-    >
+    ) throws -> AsyncThrowingStream<MistralGenerateManagedIndexSummaryResponse, Error>
   {
     let call = self.call(
       .generateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePost
@@ -1054,10 +1051,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     .query(query)
     .headers(headers)
     .timeout(timeout)
-    return try call.jsonLines(
-      decoding:
-        MistralGenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostResponse
-        .self)
+    return try call.jsonLines(decoding: MistralGenerateManagedIndexSummaryResponse.self)
   }
 
   public func setManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePut(
@@ -1067,9 +1061,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws
-    -> MistralSetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutResponse
-  {
+  ) async throws -> MistralSetManagedIndexSummaryResponse {
     let call = self.call(
       .setManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePut
     )
@@ -1079,9 +1071,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     .headers(headers)
     .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      MistralSetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutResponse
-        .self)
+    return try await prepared.decoded(MistralSetManagedIndexSummaryResponse.self)
   }
 
   public func agentsApiV1ConversationsList(
@@ -1308,15 +1298,14 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralJobsApiRoutesFineTuningUpdateFineTunedModelResponse {
+  ) async throws -> MistralUpdateFineTunedModelResponse {
     let call = self.call(.jobsApiRoutesFineTuningUpdateFineTunedModel)
       .path("model_id", modelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      MistralJobsApiRoutesFineTuningUpdateFineTunedModelResponse.self)
+    return try await prepared.decoded(MistralUpdateFineTunedModelResponse.self)
   }
 
   public func jobsApiRoutesFineTuningArchiveFineTunedModel(
@@ -1626,13 +1615,13 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralRetrieveModelV1ModelsModelIdGetResponse {
+  ) async throws -> MistralRetrieveModelResponse {
     let call = self.call(.modelsRetrieve)
       .path("model_id", modelId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(MistralRetrieveModelV1ModelsModelIdGetResponse.self)
+    return try await call.decoded(MistralRetrieveModelResponse.self)
   }
 
   public func deleteModelV1ModelsModelIdDelete(
@@ -1878,7 +1867,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   }
 
   public func searchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPost(
-    _ body: MistralSearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest,
+    _ body: MistralSearchAllEvaluationRunsV2Request,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -1906,8 +1895,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   }
 
   public func searchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPost(
-    _ body:
-      MistralSearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostRequest,
+    _ body: MistralSearchEvaluationRunRecordsV2Request,
     runId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1960,8 +1948,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
 
   public func
     computeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePost(
-      _ body:
-        MistralComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostRequest,
+      _ body: MistralComputeFilteredRunStatisticsV2Request,
       runId: String,
       query: [URLQueryItem] = [],
       headers: [String: String] = [:],
@@ -1994,8 +1981,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   }
 
   public func searchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPost(
-    _ body:
-      MistralSearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostRequest,
+    _ body: MistralSearchEvaluationRunsV2Request,
     evaluationSlug: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -2514,13 +2500,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralGetConfigsV1RagIngestionPipelineConfigurationsGetResponse {
+  ) async throws -> MistralGetIngestionPipelineConfigsResponse {
     let call = self.call(.getConfigsV1RagIngestionPipelineConfigurationsGet)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      MistralGetConfigsV1RagIngestionPipelineConfigurationsGetResponse.self)
+    return try await call.decoded(MistralGetIngestionPipelineConfigsResponse.self)
   }
 
   public func registerConfigV1RagIngestionPipelineConfigurationsPut(
@@ -2607,12 +2592,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralListTriggersV1TriggersGetResponse {
+  ) async throws -> MistralListTriggersResponse {
     let call = self.call(.listTriggersV1TriggersGet)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(MistralListTriggersV1TriggersGetResponse.self)
+    return try await call.decoded(MistralListTriggersResponse.self)
   }
 
   public func createTriggerV1TriggersPost(
@@ -2682,7 +2667,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   }
 
   public func detectionsV1WatermarkingDetectPost(
-    _ body: MistralDetectionsV1WatermarkingDetectPostRequestJSON,
+    _ body: MistralDetectWatermarkRequestJSON,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -2699,12 +2684,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralListWebhooksV1WebhooksGetResponse {
+  ) async throws -> MistralListWebhooksResponse {
     let call = self.call(.listWebhooksV1WebhooksGet)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(MistralListWebhooksV1WebhooksGetResponse.self)
+    return try await call.decoded(MistralListWebhooksResponse.self)
   }
 
   public func createWebhookV1WebhooksPost(
@@ -2985,12 +2970,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) throws -> AsyncThrowingStream<MistralGetStreamEventsV1WorkflowsEventsStreamGetResponse, Error> {
+  ) throws -> AsyncThrowingStream<MistralGetWorkflowEventStreamResponse, Error> {
     let call = self.call(.getStreamEventsV1WorkflowsEventsStreamGet)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try call.events(decoding: MistralGetStreamEventsV1WorkflowsEventsStreamGetResponse.self)
+    return try call.events(decoding: MistralGetWorkflowEventStreamResponse.self)
   }
 
   public func batchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPost(
@@ -3040,16 +3025,13 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws
-    -> MistralGetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetResponse
-  {
+  ) async throws -> MistralGetWorkflowExecutionHistoryResponse {
     let call = self.call(.getWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGet)
       .path("execution_id", executionId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(
-      MistralGetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetResponse.self)
+    return try await call.decoded(MistralGetWorkflowExecutionHistoryResponse.self)
   }
 
   public func getWorkflowExecutionLogs(
@@ -3117,16 +3099,13 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) throws -> AsyncThrowingStream<
-    MistralStreamV1WorkflowsExecutionsExecutionIdStreamGetResponse, Error
-  > {
+  ) throws -> AsyncThrowingStream<MistralStreamWorkflowExecutionResponse, Error> {
     let call = self.call(.streamV1WorkflowsExecutionsExecutionIdStreamGet)
       .path("execution_id", executionId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try call.events(
-      decoding: MistralStreamV1WorkflowsExecutionsExecutionIdStreamGetResponse.self)
+    return try call.events(decoding: MistralStreamWorkflowExecutionResponse.self)
   }
 
   public func getWorkflowExecutionTraceEvents(
@@ -3233,9 +3212,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws
-    -> MistralExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse
-  {
+  ) async throws -> MistralExecuteWorkflowRegistrationResponse {
     let call = self.call(
       .executeWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePost
     )
@@ -3244,9 +3221,7 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     .headers(headers)
     .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      MistralExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse
-        .self)
+    return try await prepared.decoded(MistralExecuteWorkflowRegistrationResponse.self)
   }
 
   public func listRunsV1WorkflowsRunsGet(
@@ -3280,13 +3255,13 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralGetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse {
+  ) async throws -> MistralGetRunHistoryResponse {
     let call = self.call(.getRunHistoryV1WorkflowsRunsRunIdHistoryGet)
       .path("run_id", runId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(MistralGetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse.self)
+    return try await call.decoded(MistralGetRunHistoryResponse.self)
   }
 
   public func getSchedulesV1WorkflowsSchedulesGet(
@@ -3409,15 +3384,14 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> MistralExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse {
+  ) async throws -> MistralExecuteWorkflowResponse {
     let call = self.call(.executeWorkflowV1WorkflowsWorkflowIdentifierExecutePost)
       .path("workflow_identifier", workflowIdentifier)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      MistralExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse.self)
+    return try await prepared.decoded(MistralExecuteWorkflowResponse.self)
   }
 
   public func unarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePut(

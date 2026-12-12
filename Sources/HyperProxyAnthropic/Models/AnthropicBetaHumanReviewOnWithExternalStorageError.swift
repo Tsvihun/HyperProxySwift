@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaHumanReviewOnWithExternalStorageError: Codable, Sendable {
-  public var details: AnthropicBetaHumanReviewOnWithExternalStorageErrorDetails
+  public var details: AnthropicBetaHumanReviewOnWithExternalStorageFailure
   public var errorCode: AnthropicBetaHumanReviewOnWithExternalStorageError.ErrorCode
 
   public init(
-    details: AnthropicBetaHumanReviewOnWithExternalStorageErrorDetails,
+    details: AnthropicBetaHumanReviewOnWithExternalStorageFailure,
     errorCode: AnthropicBetaHumanReviewOnWithExternalStorageError.ErrorCode
   ) {
     self.details = details

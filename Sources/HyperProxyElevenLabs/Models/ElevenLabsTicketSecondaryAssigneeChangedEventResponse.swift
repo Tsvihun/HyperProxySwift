@@ -11,18 +11,18 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsTicketSecondaryAssigneeChangedEventResponse: Codable, Sendable {
-  public var after: ElevenLabsTicketSecondaryAssigneeChangedEventResponseAfterVariant?
+  public var after: ElevenLabsTicketSecondaryAssigneeChangedAfter?
   public var author: ElevenLabsTicketSecondaryAssigneeChangedEventResponse.Author
-  public var before: ElevenLabsTicketSecondaryAssigneeChangedEventResponseBeforeVariant?
+  public var before: ElevenLabsTicketSecondaryAssigneeChangedBefore?
   public var createdAtUnixSecs: Int
   public var id: String
   public var kind: ElevenLabsTicketSecondaryAssigneeChangedEventResponse.Kind
   public var visibility: ElevenLabsTicketEventVisibility
 
   public init(
-    after: ElevenLabsTicketSecondaryAssigneeChangedEventResponseAfterVariant?,
+    after: ElevenLabsTicketSecondaryAssigneeChangedAfter?,
     author: ElevenLabsTicketSecondaryAssigneeChangedEventResponse.Author,
-    before: ElevenLabsTicketSecondaryAssigneeChangedEventResponseBeforeVariant?,
+    before: ElevenLabsTicketSecondaryAssigneeChangedBefore?,
     createdAtUnixSecs: Int,
     id: String,
     visibility: ElevenLabsTicketEventVisibility,

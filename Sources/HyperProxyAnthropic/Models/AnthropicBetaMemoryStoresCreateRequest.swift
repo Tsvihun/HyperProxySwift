@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaMemoryStoresCreateRequest: Codable, Sendable {
-  public var backend: AnthropicBetaManagedAgentsManagedMemoryStoreBackendParam?
+  public var backend: AnthropicAgentManagedMemoryStoreBackendParam?
   public var description: String?
   public var metadata: [String: String]?
   public var name: String
 
   public init(
     name: String,
-    backend: AnthropicBetaManagedAgentsManagedMemoryStoreBackendParam? = nil,
+    backend: AnthropicAgentManagedMemoryStoreBackendParam? = nil,
     description: String? = nil,
     metadata: [String: String]? = nil
   ) {

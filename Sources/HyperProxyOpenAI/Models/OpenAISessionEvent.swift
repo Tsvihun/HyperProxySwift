@@ -49,14 +49,14 @@ public enum OpenAISessionEvent: Codable, Sendable {
   case sessionEventAgentSessionTurnOutputTextDelta(
     OpenAISessionEventAgentSessionTurnOutputTextDelta)
   case sessionEventAgentSessionTurnOutputTextDone(OpenAISessionEventAgentSessionTurnOutputTextDone)
-  case sessionEventAgentSessionTurnReasoningSummaryPartAdded(
-    OpenAISessionEventAgentSessionTurnReasoningSummaryPartAdded)
-  case sessionEventAgentSessionTurnReasoningSummaryPartDone(
-    OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone)
-  case sessionEventAgentSessionTurnReasoningSummaryTextDelta(
-    OpenAISessionEventAgentSessionTurnReasoningSummaryTextDelta)
-  case sessionEventAgentSessionTurnReasoningSummaryTextDone(
-    OpenAISessionEventAgentSessionTurnReasoningSummaryTextDone)
+  case agentTurnReasoningSummaryPartAdded(
+    OpenAIAgentTurnReasoningSummaryPartAdded)
+  case agentTurnReasoningSummaryPartDone(
+    OpenAIAgentTurnReasoningSummaryPartDone)
+  case agentTurnReasoningSummaryTextDelta(
+    OpenAIAgentTurnReasoningSummaryTextDelta)
+  case agentTurnReasoningSummaryTextDone(
+    OpenAIAgentTurnReasoningSummaryTextDone)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -188,25 +188,25 @@ public enum OpenAISessionEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAISessionEventAgentSessionTurnReasoningSummaryPartAdded.self)
+      OpenAIAgentTurnReasoningSummaryPartAdded.self)
     {
-      self = .sessionEventAgentSessionTurnReasoningSummaryPartAdded(value)
+      self = .agentTurnReasoningSummaryPartAdded(value)
       return
     }
     if let value = try? container.decode(
-      OpenAISessionEventAgentSessionTurnReasoningSummaryPartDone.self)
+      OpenAIAgentTurnReasoningSummaryPartDone.self)
     {
-      self = .sessionEventAgentSessionTurnReasoningSummaryPartDone(value)
+      self = .agentTurnReasoningSummaryPartDone(value)
       return
     }
     if let value = try? container.decode(
-      OpenAISessionEventAgentSessionTurnReasoningSummaryTextDelta.self)
+      OpenAIAgentTurnReasoningSummaryTextDelta.self)
     {
-      self = .sessionEventAgentSessionTurnReasoningSummaryTextDelta(value)
+      self = .agentTurnReasoningSummaryTextDelta(value)
       return
     }
-    self = .sessionEventAgentSessionTurnReasoningSummaryTextDone(
-      try container.decode(OpenAISessionEventAgentSessionTurnReasoningSummaryTextDone.self))
+    self = .agentTurnReasoningSummaryTextDone(
+      try container.decode(OpenAIAgentTurnReasoningSummaryTextDone.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -274,13 +274,13 @@ public enum OpenAISessionEvent: Codable, Sendable {
       try container.encode(value)
     case .sessionEventAgentSessionTurnOutputTextDone(let value):
       try container.encode(value)
-    case .sessionEventAgentSessionTurnReasoningSummaryPartAdded(let value):
+    case .agentTurnReasoningSummaryPartAdded(let value):
       try container.encode(value)
-    case .sessionEventAgentSessionTurnReasoningSummaryPartDone(let value):
+    case .agentTurnReasoningSummaryPartDone(let value):
       try container.encode(value)
-    case .sessionEventAgentSessionTurnReasoningSummaryTextDelta(let value):
+    case .agentTurnReasoningSummaryTextDelta(let value):
       try container.encode(value)
-    case .sessionEventAgentSessionTurnReasoningSummaryTextDone(let value):
+    case .agentTurnReasoningSummaryTextDone(let value):
       try container.encode(value)
     }
   }

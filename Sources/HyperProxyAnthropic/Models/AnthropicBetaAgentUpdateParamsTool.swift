@@ -11,34 +11,33 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaAgentUpdateParamsTool: Codable, Sendable {
-  case betaManagedAgentsAgentToolset20260401Params(
-    AnthropicBetaManagedAgentsAgentToolset20260401Params)
-  case betaManagedAgentsMCPToolsetParams(AnthropicBetaManagedAgentsMCPToolsetParams)
-  case betaManagedAgentsCustomToolParams(AnthropicBetaManagedAgentsCustomToolParams)
+  case agentToolset20260401Params(
+    AnthropicAgentToolset20260401Params)
+  case agentMCPToolsetParams(AnthropicAgentMCPToolsetParams)
+  case agentCustomToolParams(AnthropicAgentCustomToolParams)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
-    if let value = try? container.decode(AnthropicBetaManagedAgentsAgentToolset20260401Params.self)
-    {
-      self = .betaManagedAgentsAgentToolset20260401Params(value)
+    if let value = try? container.decode(AnthropicAgentToolset20260401Params.self) {
+      self = .agentToolset20260401Params(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsMCPToolsetParams.self) {
-      self = .betaManagedAgentsMCPToolsetParams(value)
+    if let value = try? container.decode(AnthropicAgentMCPToolsetParams.self) {
+      self = .agentMCPToolsetParams(value)
       return
     }
-    self = .betaManagedAgentsCustomToolParams(
-      try container.decode(AnthropicBetaManagedAgentsCustomToolParams.self))
+    self = .agentCustomToolParams(
+      try container.decode(AnthropicAgentCustomToolParams.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaManagedAgentsAgentToolset20260401Params(let value):
+    case .agentToolset20260401Params(let value):
       try container.encode(value)
-    case .betaManagedAgentsMCPToolsetParams(let value):
+    case .agentMCPToolsetParams(let value):
       try container.encode(value)
-    case .betaManagedAgentsCustomToolParams(let value):
+    case .agentCustomToolParams(let value):
       try container.encode(value)
     }
   }

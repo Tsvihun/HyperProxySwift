@@ -32,7 +32,7 @@ public struct ElevenLabsPromptAgentAPIModelWorkflowOverrideInput: Codable, Senda
   public var timezone: String?
   public var toolIds: [String]?
   public var toolIdsStrict: Bool?
-  public var tools: [ElevenLabsPromptAgentAPIModelWorkflowOverrideInputToolsItem]?
+  public var tools: [ElevenLabsPromptAgentAPIWorkflowOverrideInputToolsItem]?
 
   public init(
     backupLlmConfig: ElevenLabsPromptAgentAPIModelWorkflowOverrideInput.BackupLlmConfig? = nil,
@@ -56,7 +56,7 @@ public struct ElevenLabsPromptAgentAPIModelWorkflowOverrideInput: Codable, Senda
     timezone: String? = nil,
     toolIds: [String]? = nil,
     toolIdsStrict: Bool? = nil,
-    tools: [ElevenLabsPromptAgentAPIModelWorkflowOverrideInputToolsItem]? = nil
+    tools: [ElevenLabsPromptAgentAPIWorkflowOverrideInputToolsItem]? = nil
   ) {
     self.backupLlmConfig = backupLlmConfig
     self.builtInTools = builtInTools

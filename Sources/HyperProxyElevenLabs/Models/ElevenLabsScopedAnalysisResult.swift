@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsScopedAnalysisResult: Codable, Sendable {
   public var dataCollectionResults: [String: ElevenLabsDataCollectionResultCommonModel]?
   public var evaluationCriteriaResults:
-    [String: ElevenLabsConversationHistoryEvaluationCriteriaResultCommonModel]?
+    [String: ElevenLabsConversationHistoryEvaluationCriteriaResult]?
   public var scope: ElevenLabsAnalysisScope
   public var sourceAgentId: String
   public var sourceBranchId: String?
@@ -26,7 +26,7 @@ public struct ElevenLabsScopedAnalysisResult: Codable, Sendable {
     successful: ElevenLabsEvaluationSuccessResult,
     dataCollectionResults: [String: ElevenLabsDataCollectionResultCommonModel]? = nil,
     evaluationCriteriaResults: [String:
-      ElevenLabsConversationHistoryEvaluationCriteriaResultCommonModel]? = nil,
+      ElevenLabsConversationHistoryEvaluationCriteriaResult]? = nil,
     sourceBranchId: String? = nil,
     successScore: Double? = nil
   ) {

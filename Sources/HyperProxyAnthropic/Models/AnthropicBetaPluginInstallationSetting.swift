@@ -14,7 +14,7 @@ public struct AnthropicBetaPluginInstallationSetting: Codable, Sendable {
   public var createdAt: String
   public var installationPreference: AnthropicBetaPluginInstallationSetting.InstallationPreference
   public var pluginId: String
-  public var target: AnthropicBetaOrganizationPluginsPluginInstallationSettingTarget
+  public var target: AnthropicBetaOrgPluginsPluginInstallationSettingTarget
   public var kind: AnthropicBetaPluginInstallationSetting.Kind
   public var updatedAt: String
 
@@ -22,7 +22,7 @@ public struct AnthropicBetaPluginInstallationSetting: Codable, Sendable {
     createdAt: String,
     installationPreference: AnthropicBetaPluginInstallationSetting.InstallationPreference,
     pluginId: String,
-    target: AnthropicBetaOrganizationPluginsPluginInstallationSettingTarget,
+    target: AnthropicBetaOrgPluginsPluginInstallationSettingTarget,
     kind: AnthropicBetaPluginInstallationSetting.Kind,
     updatedAt: String
   ) {

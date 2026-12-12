@@ -17,7 +17,7 @@ public struct AnthropicSpendLimit: Codable, Sendable {
   public var id: String
   public var isEnabled: Bool
   public var period: AnthropicSpendLimitPeriod
-  public var scope: AnthropicOrganizationSpendLimitScope
+  public var scope: AnthropicOrgSpendLimitScope
   public var kind: AnthropicSpendLimit.Kind
   public var updatedAt: String
 
@@ -27,7 +27,7 @@ public struct AnthropicSpendLimit: Codable, Sendable {
     id: String,
     isEnabled: Bool,
     period: AnthropicSpendLimitPeriod,
-    scope: AnthropicOrganizationSpendLimitScope,
+    scope: AnthropicOrgSpendLimitScope,
     kind: AnthropicSpendLimit.Kind,
     updatedAt: String,
     amount: String? = nil

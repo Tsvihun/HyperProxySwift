@@ -18,7 +18,7 @@ public struct ElevenLabsCreateSpeechEngineRequest: Codable, Sendable {
   public var conversation: ElevenLabsConversationConfigInput?
   public var language: String?
   public var name: String?
-  public var overrides: ElevenLabsSpeechEngineConversationInitiationClientDataConfig?
+  public var overrides: ElevenLabsSpeechEngineInitialClientDataConfig?
   public var privacy: ElevenLabsPrivacyConfigInput?
   public var speechEngine: ElevenLabsSpeechEngineConfig
   public var tags: [String]?
@@ -35,7 +35,7 @@ public struct ElevenLabsCreateSpeechEngineRequest: Codable, Sendable {
     conversation: ElevenLabsConversationConfigInput? = nil,
     language: String? = nil,
     name: String? = nil,
-    overrides: ElevenLabsSpeechEngineConversationInitiationClientDataConfig? = nil,
+    overrides: ElevenLabsSpeechEngineInitialClientDataConfig? = nil,
     privacy: ElevenLabsPrivacyConfigInput? = nil,
     tags: [String]? = nil,
     tts: ElevenLabsTTSConversationalConfigInput? = nil,

@@ -20,7 +20,7 @@ public struct ElevenLabsAsyncConversationMetadata: Codable, Sendable {
   public var integrationTriggerId: String?
   public var lastProcessedExternalMessageId: String?
   public var lastRetryTimestamp: Int?
-  public var platformMetadata: ElevenLabsAsyncConversationMetadataPlatformMetadataVariant?
+  public var platformMetadata: ElevenLabsAsyncConversationPlatformMetadata?
   public var retryCount: Int?
 
   public init(
@@ -33,7 +33,7 @@ public struct ElevenLabsAsyncConversationMetadata: Codable, Sendable {
     integrationTriggerId: String? = nil,
     lastProcessedExternalMessageId: String? = nil,
     lastRetryTimestamp: Int? = nil,
-    platformMetadata: ElevenLabsAsyncConversationMetadataPlatformMetadataVariant? = nil,
+    platformMetadata: ElevenLabsAsyncConversationPlatformMetadata? = nil,
     retryCount: Int? = nil
   ) {
     self.deliveryError = deliveryError

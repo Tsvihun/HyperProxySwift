@@ -281,7 +281,7 @@ public struct OpenRouterToolSearchOutputItem: Codable, Sendable {
     }
 
     public struct Variant: Codable, Sendable {
-      public var allowedCallers: [OpenRouterToolSearchOutputItemToolsItemAllowedCallersItem]?
+      public var allowedCallers: [OpenRouterToolSearchAllowedCaller]?
       public var async: Bool?
       public var deferLoading: Bool?
       public var description: String?
@@ -295,7 +295,7 @@ public struct OpenRouterToolSearchOutputItem: Codable, Sendable {
         name: String,
         parameters: [String: HyperProxyJSONValue],
         kind: OpenRouterFunctionToolKind,
-        allowedCallers: [OpenRouterToolSearchOutputItemToolsItemAllowedCallersItem]? = nil,
+        allowedCallers: [OpenRouterToolSearchAllowedCaller]? = nil,
         async: Bool? = nil,
         deferLoading: Bool? = nil,
         description: String? = nil,
@@ -326,13 +326,13 @@ public struct OpenRouterToolSearchOutputItem: Codable, Sendable {
       }
 
       public struct WithAllowedCallersAndAsyncAndDeferLoading: Codable, Sendable {
-        public var allowedCallers: [OpenRouterToolSearchOutputItemToolsItemAllowedCallersItem]?
+        public var allowedCallers: [OpenRouterToolSearchAllowedCaller]?
         public var async: Bool?
         public var deferLoading: Bool?
         public var outputSchema: [String: HyperProxyJSONValue]?
 
         public init(
-          allowedCallers: [OpenRouterToolSearchOutputItemToolsItemAllowedCallersItem]? = nil,
+          allowedCallers: [OpenRouterToolSearchAllowedCaller]? = nil,
           async: Bool? = nil,
           deferLoading: Bool? = nil,
           outputSchema: [String: HyperProxyJSONValue]? = nil

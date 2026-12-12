@@ -66,13 +66,13 @@ public struct OpenAICreateChatCompletionResponse: Codable, Sendable {
   public struct ChoicesElement: Codable, Sendable {
     public var finishReason: OpenAICreateChatCompletionResponse.ChoicesElement.FinishReason
     public var index: Int
-    public var logprobs: OpenAICreateChatCompletionResponseChoicesItemLogprobsWithContentAndRefusal?
+    public var logprobs: OpenAICreateChatCompletionResponseChoiceLogprobs?
     public var message: OpenAIChatCompletionResponseMessage
 
     public init(
       finishReason: OpenAICreateChatCompletionResponse.ChoicesElement.FinishReason,
       index: Int,
-      logprobs: OpenAICreateChatCompletionResponseChoicesItemLogprobsWithContentAndRefusal?,
+      logprobs: OpenAICreateChatCompletionResponseChoiceLogprobs?,
       message: OpenAIChatCompletionResponseMessage
     ) {
       self.finishReason = finishReason

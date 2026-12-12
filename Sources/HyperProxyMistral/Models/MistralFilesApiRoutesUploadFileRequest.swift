@@ -14,13 +14,13 @@ public struct MistralFilesApiRoutesUploadFileRequest: Codable, Sendable {
   public var expiry: Int?
   public var file: MistralFile
   public var purpose: MistralFilePurpose?
-  public var visibility: MistralFilesApiRoutesUploadFileRequestVisibilityFileVisibility?
+  public var visibility: MistralUploadFileVisibility?
 
   public init(
     file: MistralFile,
     expiry: Int? = nil,
     purpose: MistralFilePurpose? = nil,
-    visibility: MistralFilesApiRoutesUploadFileRequestVisibilityFileVisibility? = nil
+    visibility: MistralUploadFileVisibility? = nil
   ) {
     self.expiry = expiry
     self.file = file

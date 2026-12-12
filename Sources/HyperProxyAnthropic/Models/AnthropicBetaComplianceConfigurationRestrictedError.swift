@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaComplianceConfigurationRestrictedError: Codable, Sendable {
-  public var details: AnthropicBetaComplianceConfigurationRestrictedErrorDetails
+  public var details: AnthropicBetaComplianceConfigurationRestrictedFailure
   public var errorCode: AnthropicBetaComplianceConfigurationRestrictedError.ErrorCode
 
   public init(
-    details: AnthropicBetaComplianceConfigurationRestrictedErrorDetails,
+    details: AnthropicBetaComplianceConfigurationRestrictedFailure,
     errorCode: AnthropicBetaComplianceConfigurationRestrictedError.ErrorCode
   ) {
     self.details = details

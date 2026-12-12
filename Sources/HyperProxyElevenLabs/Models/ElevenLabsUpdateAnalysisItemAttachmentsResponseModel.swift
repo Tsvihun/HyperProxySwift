@@ -24,16 +24,16 @@ public struct ElevenLabsUpdateAnalysisItemAttachmentsResponseModel: Codable, Sen
   }
 
   public enum ResultsElement: Codable, Sendable {
-    case batchSuccessResponseModelAnalysisItemAttachmentResultData(
-      ElevenLabsBatchSuccessResponseModelAnalysisItemAttachmentResultData)
+    case batchAnalysisAttachmentResultData(
+      ElevenLabsBatchAnalysisAttachmentResultData)
     case batchFailureResponseModel(ElevenLabsBatchFailureResponseModel)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
       if let value = try? container.decode(
-        ElevenLabsBatchSuccessResponseModelAnalysisItemAttachmentResultData.self)
+        ElevenLabsBatchAnalysisAttachmentResultData.self)
       {
-        self = .batchSuccessResponseModelAnalysisItemAttachmentResultData(value)
+        self = .batchAnalysisAttachmentResultData(value)
         return
       }
       self = .batchFailureResponseModel(
@@ -43,7 +43,7 @@ public struct ElevenLabsUpdateAnalysisItemAttachmentsResponseModel: Codable, Sen
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .batchSuccessResponseModelAnalysisItemAttachmentResultData(let value):
+      case .batchAnalysisAttachmentResultData(let value):
         try container.encode(value)
       case .batchFailureResponseModel(let value):
         try container.encode(value)

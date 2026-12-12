@@ -50,15 +50,13 @@ public struct OpenAICreateCompletionResponse: Codable, Sendable {
   public struct ChoicesElement: Codable, Sendable {
     public var finishReason: OpenAICreateCompletionResponse.ChoicesElement.FinishReason?
     public var index: Int
-    public var logprobs:
-      OpenAICreateCompletionResponseChoicesItemLogprobsWithTextOffsetAndTokenLogprobsAndTokens?
+    public var logprobs: OpenAICreateCompletionResponseChoiceLogprobs?
     public var text: String
 
     public init(
       finishReason: OpenAICreateCompletionResponse.ChoicesElement.FinishReason?,
       index: Int,
-      logprobs:
-        OpenAICreateCompletionResponseChoicesItemLogprobsWithTextOffsetAndTokenLogprobsAndTokens?,
+      logprobs: OpenAICreateCompletionResponseChoiceLogprobs?,
       text: String
     ) {
       self.finishReason = finishReason

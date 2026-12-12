@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaAnalyticsConnectorChatCoworkUnifiedMetrics: Codable, Sendable {
-  public var chat: AnthropicBetaAnalyticsConnectorChatCoworkUnifiedChatMetrics
-  public var sessions: AnthropicBetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics
+  public var chat: AnthropicBetaAnalyticsConnectorUnifiedChatMetrics
+  public var sessions: AnthropicBetaAnalyticsConnectorUnifiedSessionsMetrics
 
   public init(
-    chat: AnthropicBetaAnalyticsConnectorChatCoworkUnifiedChatMetrics,
-    sessions: AnthropicBetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics
+    chat: AnthropicBetaAnalyticsConnectorUnifiedChatMetrics,
+    sessions: AnthropicBetaAnalyticsConnectorUnifiedSessionsMetrics
   ) {
     self.chat = chat
     self.sessions = sessions

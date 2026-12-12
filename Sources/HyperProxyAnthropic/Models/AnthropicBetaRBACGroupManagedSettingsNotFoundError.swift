@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaRBACGroupManagedSettingsNotFoundError: Codable, Sendable {
-  public var details: AnthropicBetaRBACGroupManagedSettingsNotFoundErrorDetails
+  public var details: AnthropicBetaRBACGroupManagedSettingsNotFoundFailure
   public var errorCode: AnthropicBetaRBACGroupManagedSettingsNotFoundError.ErrorCode
 
   public init(
-    details: AnthropicBetaRBACGroupManagedSettingsNotFoundErrorDetails,
+    details: AnthropicBetaRBACGroupManagedSettingsNotFoundFailure,
     errorCode: AnthropicBetaRBACGroupManagedSettingsNotFoundError.ErrorCode
   ) {
     self.details = details

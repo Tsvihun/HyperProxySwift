@@ -125,19 +125,19 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     }
 
     public enum DateFormat: String, Codable, Hashable, Sendable {
-      case useDdPeriodMmPeriodYyWithLeadingZerosForSingleDigitDaysAndMonths =
+      case paddedDdPeriodMmPeriodYy =
         "use_dd_period_mm_period_yy_with_leading_zeros_for_single_digit_days_and_months"
       case useDdPeriodMmPeriodYyyy = "use_dd_period_mm_period_yyyy"
-      case useDdPeriodMmPeriodYyyyWithLeadingZerosForSingleDigitDaysAndMonths =
+      case paddedDdPeriodMmPeriodYyyy =
         "use_dd_period_mm_period_yyyy_with_leading_zeros_for_single_digit_days_and_months"
       case dayShortGermanMonthYear =
         "use_dd_period_space_abbreviated_month_yyyy_with_abbreviations_jan_period_feb_period_mrz_period_apr_period_mai_jun_period_jul_period_aug_period_sep_period_okt_period_nov_period_dez_period_without_leading_zeros_for_single_digit_days"
       case dayExtendedGermanMonthYear =
         "use_dd_period_space_abbreviated_month_yyyy_with_abbreviations_jan_period_febr_period_maerz_apr_period_mai_juni_juli_aug_period_sept_period_okt_period_nov_period_dez_period_without_leading_zeros_for_single_digit_days"
-      case useDdPeriodSpaceMonthYyyyWithoutLeadingZerosForSingleDigitDays =
+      case dayPeriodMonthYearWithoutLeadingZero =
         "use_dd_period_space_month_yyyy_without_leading_zeros_for_single_digit_days"
       case useDdSlashMmSlashYyyy = "use_dd_slash_mm_slash_yyyy"
-      case useDdSlashMmSlashYyyyWithLeadingZerosForSingleDigitDaysAndMonths =
+      case paddedDdSlashMmSlashYyyy =
         "use_dd_slash_mm_slash_yyyy_with_leading_zeros_for_single_digit_days_and_months"
       case useDdSpaceSpelledOutMonthSpaceYyyy = "use_dd_space_spelled_out_month_space_yyyy"
       case dayMonthYearSeptiembre =
@@ -148,7 +148,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
         "use_dd_space_spelled_out_month_space_yyyy_without_leading_zeros_for_single_digit_days"
       case chineseHistoricalEraArabicYear =
         "use_historical_eras_and_write_numbers_in_chinese_followed_by_chinese_word_公元前_or_公元后_with_arabic_numerals_in_parentheses"
-      case useMmSlashDdSlashYyyyWithLeadingZerosForSingleDigitDaysAndMonths =
+      case paddedMmSlashDdSlashYyyy =
         "use_mm_slash_dd_slash_yyyy_with_leading_zeros_for_single_digit_days_and_months"
       case useNumeralsOnlyWithLeadingZeroForSingleDigits =
         "use_numerals_only_with_leading_zero_for_single_digits"
@@ -160,13 +160,13 @@ public struct DeepLConfiguredRules: Codable, Sendable {
         "use_spelled_out_month_space_dd_comma_space_yyyy_without_leading_zeros_for_single_digit_days"
       case useTraditionalCalendarSystemWithChineseNumbers =
         "use_traditional_calendar_system_with_chinese_numbers"
-      case useYyyyChineseWordMmChineseWordDdChineseWordWithChineseNumbers =
+      case chineseYearMonthDayWithChineseNumerals =
         "use_yyyy_chinese_word_年_mm_chinese_word_月_dd_chinese_word_日_with_chinese_numbers"
       case chineseYearMonthDayWithoutLeadingZeros =
         "use_yyyy_chinese_word_年_mm_chinese_word_月_dd_chinese_word_日_without_leading_zero_for_single_digit_months_and_days"
-      case useYyyyHyphenMmHyphenDdWithLeadingZeroForSingleDigitDaysAndMonths =
+      case yearMonthDayHyphensWithLeadingZero =
         "use_yyyy_hyphen_mm_hyphen_dd_with_leading_zero_for_single_digit_days_and_months"
-      case useYyyyHyphenMmHyphenDdWithLeadingZerosForSingleDigitDaysAndMonths =
+      case yearMonthDayHyphensWithLeadingZeros =
         "use_yyyy_hyphen_mm_hyphen_dd_with_leading_zeros_for_single_digit_days_and_months"
       case koreanYearMonthDayWithoutLeadingZeros =
         "use_yyyy_korean word_년_space_mm_korean word_월_space_dd_korean word_일_without_leading_zero_for_single_digit_days_and_months"
@@ -174,7 +174,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case yearMonthDayPeriodsWithoutLeadingZeros =
         "use_yyyy_period_space_mm_period_space_dd_period_space_without_leading_zero_for_single_digit_days_and_months"
       case useYyyySlashMmSlashDd = "use_yyyy_slash_mm_slash_dd"
-      case useYyyySlashMmSlashDdWithLeadingZeroForSingleDigitDaysAndMonths =
+      case yearMonthDaySlashesWithLeadingZero =
         "use_yyyy_slash_mm_slash_dd_with_leading_zero_for_single_digit_days_and_months"
     }
 
@@ -272,13 +272,13 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case use24HourClockWithColonAsSeparator = "use_24_hour_clock_with_colon_as_separator"
       case use24HourClockWithKoreanWordsAnd = "use_24_hour_clock_with_korean_words_시_and_분"
       case use24HourClockWithPeriodAsSeparator = "use_24_hour_clock_with_period_as_separator"
-      case useHhColonMmGermanWordUhrWithLeadingZerosForSingleDigitHours =
+      case germanUhrColonWithLeadingZero =
         "use_hh_colon_mm_german_word_uhr_with_leading_zeros_for_single_digit_hours"
-      case useHhColonMmGermanWordUhrWithoutLeadingZerosForSingleDigitHours =
+      case germanUhrColonWithoutLeadingZero =
         "use_hh_colon_mm_german_word_uhr_without_leading_zeros_for_single_digit_hours"
-      case useHhPeriodMmGermanWordUhrWithLeadingZerosForSingleDigitHours =
+      case germanUhrPeriodWithLeadingZero =
         "use_hh_period_mm_german_word_uhr_with_leading_zeros_for_single_digit_hours"
-      case useHhPeriodMmGermanWordUhrWithoutLeadingZerosForSingleDigitHours =
+      case germanUhrPeriodWithoutLeadingZero =
         "use_hh_period_mm_german_word_uhr_without_leading_zeros_for_single_digit_hours"
       case germanUhrOmitFullHourMinutes =
         "use_hh_period_mm_german_word_uhr_without_leading_zeros_for_single_digit_hours_and_for_full_hours_state_hour_only"
@@ -345,9 +345,9 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case placeDomainInParentheses = "place_domain_in_parentheses"
       case obfuscatedAtAndDot =
         "replace_at_symbol_with_english_word_at_in_brackets_and_replace_periods_with_english_word_dot_in_brackets"
-      case replaceAtSymbolWithEnglishWordAtInBracketsWithSpaceOnEitherSide =
+      case spacedBracketedAt =
         "replace_at_symbol_with_english_word_at_in_brackets_with_space_on_either_side"
-      case replaceAtSymbolWithEnglishWordAtInParenthesesWithSpaceOnEitherSide =
+      case spacedParenthesizedAt =
         "replace_at_symbol_with_english_word_at_in_parentheses_with_space_on_either_side"
       case replaceAtSymbolWithEnglishWordAtWithSpaceOnEitherSide =
         "replace_at_symbol_with_english_word_at_with_space_on_either_side"
@@ -363,8 +363,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
 
     public enum PhoneNumberFormat: String, Codable, Hashable, Sendable {
       case doNotUseSpaces = "do_not_use_spaces"
-      case doNotUseSpacesOrSpecialCharactersBetweenDigitsOfPhoneNumber =
-        "do_not_use_spaces_or_special_characters_between_digits_of_phone_number"
+      case digitsOnly = "do_not_use_spaces_or_special_characters_between_digits_of_phone_number"
       case keepOriginalFormat = "keep_original_format"
       case placeAreaCodeInParenthesesFollowedBySpace =
         "place_area_code_in_parentheses_followed_by_space"
@@ -372,11 +371,11 @@ public struct DeepLConfiguredRules: Codable, Sendable {
         "separate_area_code_and_phone_number_with_slash"
       case separateAreaCodeAndPhoneNumberWithSpace =
         "separate_area_code_and_phone_number_with_space"
-      case separateCountryCodeAreaCodeLocalPrefixAndLastFourDigitsWithHyphens =
+      case groupPhonePartsWithHyphens =
         "separate_country_code_area_code_local_prefix_and_last_four_digits_with_hyphens"
-      case separateCountryCodeAreaCodeLocalPrefixAndLastFourDigitsWithPeriods =
+      case groupPhonePartsWithPeriods =
         "separate_country_code_area_code_local_prefix_and_last_four_digits_with_periods"
-      case separateCountryCodeAreaCodeLocalPrefixAndLastFourDigitsWithSpaces =
+      case groupPhonePartsWithSpaces =
         "separate_country_code_area_code_local_prefix_and_last_four_digits_with_spaces"
       case useNorthAmericanNumberingPlanFormat = "use_north_american_numbering_plan_format"
       case useSpaceAfterCountryCode = "use_space_after_country_code"
@@ -519,7 +518,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
 
     public enum CurrencyFormat: String, Codable, Hashable, Sendable {
       case spellOut = "spell_out"
-      case spellOutCurrencyNameFollowedByAmountInArabicNumeralsWithoutSpace =
+      case currencyNameThenArabicNumeralsWithoutSpace =
         "spell_out_currency_name_followed_by_amount_in_arabic_numerals_without_space"
       case spellOutCurrencyNameFollowedByAmountInChinese =
         "spell_out_currency_name_followed_by_amount_in_chinese"
@@ -530,9 +529,9 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case useAmountFollowedBySpaceThenIsoCode = "use_amount_followed_by_space_then_iso_code"
       case useAmountFollowedBySpaceThenSpellOutCurrencyName =
         "use_amount_followed_by_space_then_spell_out_currency_name"
-      case useAmountFollowedBySpaceThenSpellOutCurrencyNameInLowercase =
+      case amountThenSpacedLowercaseCurrencyName =
         "use_amount_followed_by_space_then_spell_out_currency_name_in_lowercase"
-      case useAmountFollowedBySpelledOutCurrencyNameInJapaneseWithoutSpace =
+      case amountThenJapaneseCurrencyNameWithoutSpace =
         "use_amount_followed_by_spelled_out_currency_name_in_japanese_without_space"
       case useAmountFollowedBySpelledOutCurrencyNameWithoutSpace =
         "use_amount_followed_by_spelled_out_currency_name_without_space"
@@ -540,13 +539,13 @@ public struct DeepLConfiguredRules: Codable, Sendable {
         "use_currency_symbol_but_spell_out_if_no_symbol_exists"
       case useCurrencySymbolButUseIsoCodeIfNoSymbolExists =
         "use_currency_symbol_but_use_iso_code_if_no_symbol_exists"
-      case useCurrencySymbolFollowedByAmountInArabicNumeralsWithoutSpace =
+      case currencySymbolThenArabicNumeralsWithoutSpace =
         "use_currency_symbol_followed_by_amount_in_arabic_numerals_without_space"
       case useCurrencySymbolFollowedByAmountWithoutSpace =
         "use_currency_symbol_followed_by_amount_without_space"
       case useCurrencySymbolFollowedBySpaceThenAmount =
         "use_currency_symbol_followed_by_space_then_amount"
-      case useCurrencySymbolFollowedBySpaceThenAmountInArabicNumerals =
+      case currencySymbolThenSpacedArabicNumerals =
         "use_currency_symbol_followed_by_space_then_amount_in_arabic_numerals"
       case useFullWidthCurrencySymbolFollowedByAmountWithoutSpace =
         "use_full_width_currency_symbol_followed_by_amount_without_space"
@@ -569,16 +568,16 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum DecimalSeparator: String, Codable, Hashable, Sendable {
       case useCommaAndDoNotUseThousandsSeparator = "use_comma_and_do_not_use_thousands_separator"
       case useCommaAsDecimalSeparator = "use_comma_as_decimal_separator"
-      case useCommaDoNotUseThousandsSeparatorAndUsePeriodOnlyForRadioStations =
+      case commaDecimalNoGroupingRadioPeriod =
         "use_comma_do_not_use_thousands_separator_and_use_period_only_for_radio_stations"
       case usePeriodAndDoNotUseThousandsSeparator = "use_period_and_do_not_use_thousands_separator"
       case usePeriodAsDecimalSeparator = "use_period_as_decimal_separator"
     }
 
     public enum DimensionsSeparator: String, Codable, Hashable, Sendable {
-      case useMultiplicationSignBetweenDimensionsWithSpaceOnEitherSide =
+      case spacedMultiplicationSign =
         "use_multiplication_sign_between_dimensions_with_space_on_either_side"
-      case useMultiplicationSignBetweenDimensionsWithoutSpaceOnEitherSide =
+      case unspacedMultiplicationSign =
         "use_multiplication_sign_between_dimensions_without_space_on_either_side"
       case useXBetweenDimensionsWithSpaceOnEitherSide =
         "use_x_between_dimensions_with_space_on_either_side"
@@ -587,7 +586,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     }
 
     public enum EquationFormulaReference: String, Codable, Hashable, Sendable {
-      case alwaysUseArabicNumeralsToNumberEquationsOrFormulasReferencedInText =
+      case numberReferencesWithArabicNumerals =
         "always_use_arabic_numerals_to_number_equations_or_formulas_referenced_in_text"
     }
 
@@ -602,7 +601,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case useAbbreviationsForLargeNumbers = "use_abbreviations_for_large_numbers"
       case useChineseCharactersForTenThousandsAndHundredMillions =
         "use_chinese_characters_for_ten_thousands_and_hundred_millions"
-      case useCommaToSeparateLargeNumbersIntoUnitsOfThreeExceptForCalendarYears =
+      case groupThousandsWithCommasExceptYears =
         "use_comma_to_separate_large_numbers_into_units_of_three_except_for_calendar_years"
       case useKanjiForTrillionsHundredMillionsAndTenThousands =
         "use_kanji_for_trillions_hundred_millions_and_ten_thousands"
@@ -612,14 +611,14 @@ public struct DeepLConfiguredRules: Codable, Sendable {
 
     public enum LargeSumsOfMoney: String, Codable, Hashable, Sendable {
       case spellOutItalianWordsMilioneAndMiliardo = "spell_out_italian_words_milione_and_miliardo"
-      case useItalianWordsMioAndMrdInsteadOfItalianWordsMilioneAndMiliardo =
+      case italianMioAndMrd =
         "use_italian_words_mio_and_mrd_instead_of_italian_words_milione_and_miliardo"
     }
 
     public enum LargeSumsOfMoneyFormat: String, Codable, Hashable, Sendable {
-      case useAmountFollowedByAbbreviationForMillionOrBillionWithoutSpace =
+      case amountThenMillionOrBillionAbbreviationWithoutSpace =
         "use_amount_followed_by_abbreviation_for_million_or_billion_without_space"
-      case useAmountFollowedBySpaceThenAbbreviationForMillionOrBillion =
+      case amountThenSpacedMillionOrBillionAbbreviation =
         "use_amount_followed_by_space_then_abbreviation_for_million_or_billion"
       case useAmountFollowedBySpaceThenEnglishWordMillionOrBillion =
         "use_amount_followed_by_space_then_english_word_million_or_billion"
@@ -634,7 +633,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum MathematicalExpressionSpacing: String, Codable, Hashable,
       Sendable
     {
-      case useSpaceBetweenElementsOfMathematicalExpressionOrEquation =
+      case spaceBetweenMathElements =
         "use_space_between_elements_of_mathematical_expression_or_equation"
     }
 
@@ -644,7 +643,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     }
 
     public enum NumberSeparator: String, Codable, Hashable, Sendable {
-      case doNotUseChineseCommaToSeparateNumbersIndicatingApproximateValue =
+      case omitChineseCommaForApproximateNumbers =
         "do_not_use_chinese_comma_to_separate_numbers_indicating_approximate_value"
       case useChineseCommaToSeparateNumbersInAbbreviations =
         "use_chinese_comma_to_separate_numbers_in_abbreviations"
@@ -1075,7 +1074,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum AmpersandAbbreviationSpacing: String, Codable, Hashable,
       Sendable
     {
-      case doNotUseSpacesBeforeAndAfterAmpersandAsPartOfAbbreviation =
+      case unspacedAmpersandInAbbreviations =
         "do_not_use_spaces_before_and_after_ampersand_as_part_of_abbreviation"
       case useSpacesBeforeAndAfterAmpersandAsPartOfAbbreviation =
         "use_spaces_before_and_after_ampersand_as_part_of_abbreviation"
@@ -1099,7 +1098,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case useHexagonalBrackets = "use_hexagonal_brackets"
       case useLenticularBrackets = "use_lenticular_brackets"
       case useParentheses = "use_parentheses"
-      case useSquareBracketsForNationalityAndHexagonalBracketsForHistoricalPeriod =
+      case squareForNationalityHexagonalForPeriod =
         "use_square_brackets_for_nationality_and_hexagonal_brackets_for_historical_period"
     }
 
@@ -1165,7 +1164,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum CornerBracketsAndPeriods: String, Codable, Hashable,
       Sendable
     {
-      case doNotAddPeriodBeforeClosingCornerBracketWhenSentenceContinues =
+      case omitPeriodBeforeClosingBracketMidSentence =
         "do_not_add_period_before_closing_corner_bracket_when_sentence_continues"
     }
 
@@ -1246,7 +1245,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
         "use_full_width_japanese_periods_and_full_width_non_japanese_commas"
       case useFullWidthNonJapanesePeriodsAndFullWidthJapaneseCommas =
         "use_full_width_non_japanese_periods_and_full_width_japanese_commas"
-      case useFullWidthNonJapanesePeriodsAndFullWidthNonJapaneseCommas =
+      case fullWidthNonJapanesePeriodsAndCommas =
         "use_full_width_non_japanese_periods_and_full_width_non_japanese_commas"
     }
 
@@ -1271,7 +1270,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     }
 
     public enum PlusSignUsage: String, Codable, Hashable, Sendable {
-      case doNotUsePlusSignToSymbolizeEnglishWordAndUnlessItIsPartOfAProperNoun =
+      case plusForAndOnlyInProperNouns =
         "do_not_use_plus_sign_to_symbolize_english_word_and_unless_it_is_part_of_a_proper_noun"
     }
 
@@ -1296,7 +1295,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       case useCurlyQuotationMarksAndApostrophes = "use_curly_quotation_marks_and_apostrophes"
       case useDoubleAndSingleCurlyQuotationMarksAndCurlyApostrophes =
         "use_double_and_single_curly_quotation_marks_and_curly_apostrophes"
-      case useDoubleAndSingleStraightQuotationMarksAndStraightApostrophes =
+      case straightDoubleAndSingleQuotesAndApostrophes =
         "use_double_and_single_straight_quotation_marks_and_straight_apostrophes"
       case useGuillemetsAndCurlyApostrophes = "use_guillemets_and_curly_apostrophes"
       case useGuillemetsAndStraightApostrophes = "use_guillemets_and_straight_apostrophes"
@@ -1697,10 +1696,10 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       Sendable
     {
       case useEquivalentExpressionsInChinese = "use_equivalent_expressions_in_chinese"
-      case useForeignFormsOrAbbreviationsForTechnicalTermsOrBrandNames =
+      case foreignFormsOrAbbreviationsForTermsAndBrands =
         "use_foreign_forms_or_abbreviations_for_technical_terms_or_brand_names"
       case useLiteralTranslation = "use_literal_translation"
-      case useLocalizedNamesForBrandsWithOfficialChineseTranslations =
+      case useOfficialChineseBrandNames =
         "use_localized_names_for_brands_with_official_chinese_translations"
       case useMixtureOfTransliterationAndTranslation =
         "use_mixture_of_transliteration_and_translation"
@@ -1718,7 +1717,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum IAndUWithCircumflexAccents: String, Codable,
       Hashable, Sendable
     {
-      case doNotUseCircumflexAccentsExceptInVerbsAndToDistinguishHomophones =
+      case circumflexOnlyForVerbsAndHomophones =
         "do_not_use_circumflex_accents_except_in_verbs_and_to_distinguish_homophones"
       case useCircumflexAccents = "use_circumflex_accents"
     }
@@ -1788,7 +1787,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
       Sendable
     {
       case useHyphens = "use_hyphens"
-      case useHyphensBetweenElementsUnder100AndNotSeparatedByFrenchWordEt =
+      case hyphenateUnder100ExceptFrenchEt =
         "use_hyphens_between_elements_under_100_and_not_separated_by_french_word_et"
     }
 
@@ -1997,9 +1996,9 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum BinaryRepresentationOfGender: String, Codable, Hashable,
       Sendable
     {
-      case avoidBinaryRepresentationOfGenderWhenGenderNeutralLanguageCanBeUsed =
+      case preferGenderNeutralLanguage =
         "avoid_binary_representation_of_gender_when_gender_neutral_language_can_be_used"
-      case replaceBinaryRepresentationsOfGenderWithGenderNeutralLanguage =
+      case replaceBinaryGenderWithNeutralLanguage =
         "replace_binary_representations_of_gender_with_gender_neutral_language"
       case useNeutralPronouns = "use_neutral_pronouns"
     }
@@ -2054,7 +2053,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum GenderNeutralLanguageReadability: String, Codable,
       Hashable, Sendable
     {
-      case useGenericMasculineForCommonCompoundNounsIfItIncreasesReadability =
+      case genericMasculineForReadableCompounds =
         "use_generic_masculine_for_common_compound_nouns_if_it_increases_readability"
     }
 
@@ -2156,7 +2155,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum SimpleWordsAndSentences: String, Codable, Hashable,
       Sendable
     {
-      case useSimpleWordsAndSentencesAvoidHardToTranslateWordsAndFiguresOfSpeech =
+      case usePlainLanguageWithoutFiguresOfSpeech =
         "use_simple_words_and_sentences_avoid_hard_to_translate_words_and_figures_of_speech"
     }
 
@@ -2207,7 +2206,7 @@ public struct DeepLConfiguredRules: Codable, Sendable {
     public enum Loanwords: String, Codable, Hashable, Sendable {
       case addExplanationToLoanwordIfDifficultToRephrase =
         "add_explanation_to_loanword_if_difficult_to_rephrase"
-      case rephraseLoanwordInDailyUseChineseOrJapaneseWordsIfPossible =
+      case preferEverydayChineseOrJapaneseWords =
         "rephrase_loanword_in_daily_use_chinese_or_japanese_words_if_possible"
       case rephraseLoanwordWithAnotherExpressionIfNotEstablished =
         "rephrase_loanword_with_another_expression_if_not_established"

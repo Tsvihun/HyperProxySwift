@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsAddKnowledgeBaseResponseModel: Codable, Sendable {
-  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]?
+  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]?
   public var id: String
   public var name: String
 
   public init(
     id: String,
     name: String,
-    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil
+    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]? = nil
   ) {
     self.folderPath = folderPath
     self.id = id

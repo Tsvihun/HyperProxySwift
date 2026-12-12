@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsCreateCrawlJobResponseModel: Codable, Sendable {
   public var createdAt: Int
-  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]?
+  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]?
   public var id: String
   public var rootFolderId: String
   public var status: String
@@ -24,7 +24,7 @@ public struct ElevenLabsCreateCrawlJobResponseModel: Codable, Sendable {
     rootFolderId: String,
     status: String,
     kind: ElevenLabsCrawlType,
-    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil
+    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]? = nil
   ) {
     self.createdAt = createdAt
     self.folderPath = folderPath

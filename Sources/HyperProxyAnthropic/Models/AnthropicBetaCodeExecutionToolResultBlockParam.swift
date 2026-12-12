@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct AnthropicBetaCodeExecutionToolResultBlockParam: Codable, Sendable {
   public var cacheControl: AnthropicBetaCacheControlEphemeralParam?
-  public var content: AnthropicBetaCodeExecutionToolResultBlockParamContentParam
+  public var content: AnthropicBetaExecutionToolResultBlockParamContentParam
   public var toolUseId: String
   public var kind: AnthropicBetaCodeExecutionToolResultBlockParam.Kind
 
   public init(
-    content: AnthropicBetaCodeExecutionToolResultBlockParamContentParam,
+    content: AnthropicBetaExecutionToolResultBlockParamContentParam,
     toolUseId: String,
     kind: AnthropicBetaCodeExecutionToolResultBlockParam.Kind,
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil

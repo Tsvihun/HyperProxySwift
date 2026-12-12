@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaRateLimitListResponse: Codable, Sendable {
-  public var data: [AnthropicBetaOrganizationRateLimit]
+  public var data: [AnthropicBetaOrgRateLimit]
   public var nextPage: String?
 
   public init(
-    data: [AnthropicBetaOrganizationRateLimit],
+    data: [AnthropicBetaOrgRateLimit],
     nextPage: String? = nil
   ) {
     self.data = data

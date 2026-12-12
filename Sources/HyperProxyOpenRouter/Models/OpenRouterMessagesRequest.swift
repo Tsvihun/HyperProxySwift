@@ -393,7 +393,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
       public struct Compact20260112: Codable, Sendable {
         public var instructions: String?
         public var pauseAfterCompaction: Bool?
-        public var trigger: OpenRouterMessagesRequestContextManagementEditsItemTriggerVariant?
+        public var trigger: OpenRouterMessageContextEditTriggerVariant?
         public var kind:
           OpenRouterMessagesRequest.ContextManagement.EditsElement.Compact20260112.Kind
 
@@ -401,7 +401,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
           kind: OpenRouterMessagesRequest.ContextManagement.EditsElement.Compact20260112.Kind,
           instructions: String? = nil,
           pauseAfterCompaction: Bool? = nil,
-          trigger: OpenRouterMessagesRequestContextManagementEditsItemTriggerVariant? = nil
+          trigger: OpenRouterMessageContextEditTriggerVariant? = nil
         ) {
           self.instructions = instructions
           self.pauseAfterCompaction = pauseAfterCompaction

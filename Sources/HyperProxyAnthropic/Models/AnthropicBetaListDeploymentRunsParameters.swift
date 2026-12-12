@@ -22,7 +22,7 @@ public struct AnthropicBetaListDeploymentRunsParameters: Codable, Sendable {
   public var hasError: Bool?
   public var limit: Int?
   public var page: String?
-  public var triggerType: AnthropicBetaManagedAgentsTriggerType?
+  public var triggerType: AnthropicAgentTriggerType?
   public var xApiKey: String?
 
   public init(
@@ -37,7 +37,7 @@ public struct AnthropicBetaListDeploymentRunsParameters: Codable, Sendable {
     hasError: Bool? = nil,
     limit: Int? = nil,
     page: String? = nil,
-    triggerType: AnthropicBetaManagedAgentsTriggerType? = nil,
+    triggerType: AnthropicAgentTriggerType? = nil,
     xApiKey: String? = nil
   ) {
     self.anthropicBeta = anthropicBeta

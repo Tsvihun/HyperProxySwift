@@ -12,9 +12,8 @@ import HyperProxyCore
 
 public struct OpenAIChatCompletionRequestAssistantMessage: Codable, Sendable {
   public var audio: OpenAIChatCompletionRequestAssistantMessageAudioWithId?
-  public var content: OpenAIChatCompletionRequestAssistantMessageContentVariant?
-  public var functionCall:
-    OpenAIChatCompletionRequestAssistantMessageFunctionCallWithArgumentsAndName?
+  public var content: OpenAIChatAssistantMessageContentVariant?
+  public var functionCall: OpenAIChatAssistantMessageFunctionCall?
   public var name: String?
   public var refusal: String?
   public var role: OpenAIAssistantRole
@@ -23,9 +22,8 @@ public struct OpenAIChatCompletionRequestAssistantMessage: Codable, Sendable {
   public init(
     role: OpenAIAssistantRole = .assistant,
     audio: OpenAIChatCompletionRequestAssistantMessageAudioWithId? = nil,
-    content: OpenAIChatCompletionRequestAssistantMessageContentVariant? = nil,
-    functionCall: OpenAIChatCompletionRequestAssistantMessageFunctionCallWithArgumentsAndName? =
-      nil,
+    content: OpenAIChatAssistantMessageContentVariant? = nil,
+    functionCall: OpenAIChatAssistantMessageFunctionCall? = nil,
     name: String? = nil,
     refusal: String? = nil,
     toolCalls: OpenAIChatCompletionMessageToolCalls? = nil

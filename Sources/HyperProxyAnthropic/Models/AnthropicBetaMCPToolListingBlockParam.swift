@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct AnthropicBetaMCPToolListingBlockParam: Codable, Sendable {
   public var mcpServerName: String
-  public var tools: [AnthropicBetaMCPToolParamParam]
+  public var tools: [AnthropicBetaMCPToolInput]
   public var kind: AnthropicBetaMCPToolListingBlockParam.Kind
 
   public init(
     mcpServerName: String,
-    tools: [AnthropicBetaMCPToolParamParam],
+    tools: [AnthropicBetaMCPToolInput],
     kind: AnthropicBetaMCPToolListingBlockParam.Kind
   ) {
     self.mcpServerName = mcpServerName

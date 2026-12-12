@@ -24,7 +24,7 @@ public struct FireworksGatewayReinforcementFineTuningJob: Codable, Sendable {
   public var evalAutoCarveout: Bool?
   public var evaluationDataset: String?
   public var evaluator: String
-  public var inferenceParameters: FireworksGatewayReinforcementFineTuningJobInferenceParameters?
+  public var inferenceParameters: FireworksReinforcementFineTuningJobInferenceParameters?
   public var jobProgress: FireworksGatewayJobProgress?
   public var lossConfig: FireworksGatewayReinforcementLearningLossConfig?
   public var maxConcurrentEvaluations: Int?
@@ -57,7 +57,7 @@ public struct FireworksGatewayReinforcementFineTuningJob: Codable, Sendable {
     encryptionState: FireworksGatewayEncryptionState? = nil,
     evalAutoCarveout: Bool? = nil,
     evaluationDataset: String? = nil,
-    inferenceParameters: FireworksGatewayReinforcementFineTuningJobInferenceParameters? = nil,
+    inferenceParameters: FireworksReinforcementFineTuningJobInferenceParameters? = nil,
     jobProgress: FireworksGatewayJobProgress? = nil,
     lossConfig: FireworksGatewayReinforcementLearningLossConfig? = nil,
     maxConcurrentEvaluations: Int? = nil,

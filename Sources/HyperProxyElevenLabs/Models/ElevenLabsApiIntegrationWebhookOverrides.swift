@@ -11,18 +11,17 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsApiIntegrationWebhookOverrides: Codable, Sendable {
-  public var requestHeaders: [String: ElevenLabsApiIntegrationWebhookOverridesRequestHeadersValue]?
+  public var requestHeaders: [String: ElevenLabsAPIWebhookOverridesRequestHeadersValue]?
   public var responseFilterMode: ElevenLabsResponseFilterMode?
   public var responseFilters: [String]?
-  public var schemaOverrides:
-    [String: ElevenLabsApiIntegrationWebhookOverridesSchemaOverridesValue]?
+  public var schemaOverrides: [String: ElevenLabsAPIWebhookOverridesSchemaOverridesValue]?
 
   public init(
-    requestHeaders: [String: ElevenLabsApiIntegrationWebhookOverridesRequestHeadersValue]? =
+    requestHeaders: [String: ElevenLabsAPIWebhookOverridesRequestHeadersValue]? =
       nil,
     responseFilterMode: ElevenLabsResponseFilterMode? = nil,
     responseFilters: [String]? = nil,
-    schemaOverrides: [String: ElevenLabsApiIntegrationWebhookOverridesSchemaOverridesValue]? =
+    schemaOverrides: [String: ElevenLabsAPIWebhookOverridesSchemaOverridesValue]? =
       nil
   ) {
     self.requestHeaders = requestHeaders

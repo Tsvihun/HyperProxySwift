@@ -13,10 +13,10 @@ import HyperProxyCore
 public enum AnthropicBetaTelemetryDestinationDisabledReason: Codable, Sendable {
   case betaTelemetryDestinationDisabledReasonCaller(
     AnthropicBetaTelemetryDestinationDisabledReasonCaller)
-  case betaTelemetryDestinationDisabledReasonSustainedFailure(
-    AnthropicBetaTelemetryDestinationDisabledReasonSustainedFailure)
-  case betaTelemetryDestinationDisabledReasonInvalidAddress(
-    AnthropicBetaTelemetryDestinationDisabledReasonInvalidAddress)
+  case betaTelemetryDisabledSustainedFailure(
+    AnthropicBetaTelemetryDisabledSustainedFailure)
+  case betaTelemetryDisabledInvalidAddress(
+    AnthropicBetaTelemetryDisabledInvalidAddress)
   case betaTelemetryDestinationDisabledReasonRedirect(
     AnthropicBetaTelemetryDestinationDisabledReasonRedirect)
 
@@ -28,15 +28,15 @@ public enum AnthropicBetaTelemetryDestinationDisabledReason: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaTelemetryDestinationDisabledReasonSustainedFailure.self)
+      AnthropicBetaTelemetryDisabledSustainedFailure.self)
     {
-      self = .betaTelemetryDestinationDisabledReasonSustainedFailure(value)
+      self = .betaTelemetryDisabledSustainedFailure(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaTelemetryDestinationDisabledReasonInvalidAddress.self)
+      AnthropicBetaTelemetryDisabledInvalidAddress.self)
     {
-      self = .betaTelemetryDestinationDisabledReasonInvalidAddress(value)
+      self = .betaTelemetryDisabledInvalidAddress(value)
       return
     }
     self = .betaTelemetryDestinationDisabledReasonRedirect(
@@ -48,9 +48,9 @@ public enum AnthropicBetaTelemetryDestinationDisabledReason: Codable, Sendable {
     switch self {
     case .betaTelemetryDestinationDisabledReasonCaller(let value):
       try container.encode(value)
-    case .betaTelemetryDestinationDisabledReasonSustainedFailure(let value):
+    case .betaTelemetryDisabledSustainedFailure(let value):
       try container.encode(value)
-    case .betaTelemetryDestinationDisabledReasonInvalidAddress(let value):
+    case .betaTelemetryDisabledInvalidAddress(let value):
       try container.encode(value)
     case .betaTelemetryDestinationDisabledReasonRedirect(let value):
       try container.encode(value)

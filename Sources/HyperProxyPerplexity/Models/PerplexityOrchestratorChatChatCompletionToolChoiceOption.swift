@@ -13,12 +13,12 @@ import HyperProxyCore
 public enum PerplexityOrchestratorChatChatCompletionToolChoiceOption: Codable, Sendable {
   case toolChoiceMode(
     PerplexityOrchestratorChatChatCompletionToolChoiceOption.ToolChoiceMode)
-  case orchestratorChatChatCompletionAllowedToolsChoice(
-    PerplexityOrchestratorChatChatCompletionAllowedToolsChoice)
+  case orchestratorChatAllowedToolsChoice(
+    PerplexityOrchestratorChatAllowedToolsChoice)
   case orchestratorChatChatCompletionNamedToolChoice(
     PerplexityOrchestratorChatChatCompletionNamedToolChoice)
-  case orchestratorChatChatCompletionNamedToolChoiceCustom(
-    PerplexityOrchestratorChatChatCompletionNamedToolChoiceCustom)
+  case orchestratorChatNamedToolChoiceCustom(
+    PerplexityOrchestratorChatNamedToolChoiceCustom)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -29,9 +29,9 @@ public enum PerplexityOrchestratorChatChatCompletionToolChoiceOption: Codable, S
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorChatChatCompletionAllowedToolsChoice.self)
+      PerplexityOrchestratorChatAllowedToolsChoice.self)
     {
-      self = .orchestratorChatChatCompletionAllowedToolsChoice(value)
+      self = .orchestratorChatAllowedToolsChoice(value)
       return
     }
     if let value = try? container.decode(
@@ -40,8 +40,8 @@ public enum PerplexityOrchestratorChatChatCompletionToolChoiceOption: Codable, S
       self = .orchestratorChatChatCompletionNamedToolChoice(value)
       return
     }
-    self = .orchestratorChatChatCompletionNamedToolChoiceCustom(
-      try container.decode(PerplexityOrchestratorChatChatCompletionNamedToolChoiceCustom.self))
+    self = .orchestratorChatNamedToolChoiceCustom(
+      try container.decode(PerplexityOrchestratorChatNamedToolChoiceCustom.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -49,11 +49,11 @@ public enum PerplexityOrchestratorChatChatCompletionToolChoiceOption: Codable, S
     switch self {
     case .toolChoiceMode(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionAllowedToolsChoice(let value):
+    case .orchestratorChatAllowedToolsChoice(let value):
       try container.encode(value)
     case .orchestratorChatChatCompletionNamedToolChoice(let value):
       try container.encode(value)
-    case .orchestratorChatChatCompletionNamedToolChoiceCustom(let value):
+    case .orchestratorChatNamedToolChoiceCustom(let value):
       try container.encode(value)
     }
   }

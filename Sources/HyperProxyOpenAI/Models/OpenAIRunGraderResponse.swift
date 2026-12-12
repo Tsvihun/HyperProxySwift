@@ -41,8 +41,7 @@ public struct OpenAIRunGraderResponse: Codable, Sendable {
     public var name: String
     public var sampledModelName: String?
     public var scores: [String: HyperProxyJSONValue]
-    public var tokenUsage:
-      OpenAIRunGraderResponseMetadataTokenUsageWithCachedTokensAndCompletionTokensAndPromptTokens?
+    public var tokenUsage: OpenAIRunGraderTokenUsage?
     public var kind: String
 
     public init(
@@ -51,8 +50,7 @@ public struct OpenAIRunGraderResponse: Codable, Sendable {
       name: String,
       sampledModelName: String?,
       scores: [String: HyperProxyJSONValue],
-      tokenUsage:
-        OpenAIRunGraderResponseMetadataTokenUsageWithCachedTokensAndCompletionTokensAndPromptTokens?,
+      tokenUsage: OpenAIRunGraderTokenUsage?,
       kind: String
     ) {
       self.errors = errors

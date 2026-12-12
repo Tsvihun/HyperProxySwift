@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public enum OpenAICreateMcpOauthTokenEndpointAuthParam: Codable, Sendable {
   case createMcpOauthTokenEndpointAuthParamNone(OpenAICreateMcpOauthTokenEndpointAuthParamNone)
-  case createMcpOauthTokenEndpointAuthParamClientSecretBasic(
-    OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretBasic)
-  case createMcpOauthTokenEndpointAuthParamClientSecretPost(
-    OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretPost)
+  case createMcpoAuthTokenClientSecretBasic(
+    OpenAICreateMCPOAuthTokenClientSecretBasic)
+  case createMcpoAuthTokenClientSecretPost(
+    OpenAICreateMCPOAuthTokenClientSecretPost)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -24,13 +24,13 @@ public enum OpenAICreateMcpOauthTokenEndpointAuthParam: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretBasic.self)
+      OpenAICreateMCPOAuthTokenClientSecretBasic.self)
     {
-      self = .createMcpOauthTokenEndpointAuthParamClientSecretBasic(value)
+      self = .createMcpoAuthTokenClientSecretBasic(value)
       return
     }
-    self = .createMcpOauthTokenEndpointAuthParamClientSecretPost(
-      try container.decode(OpenAICreateMcpOauthTokenEndpointAuthParamClientSecretPost.self))
+    self = .createMcpoAuthTokenClientSecretPost(
+      try container.decode(OpenAICreateMCPOAuthTokenClientSecretPost.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -38,9 +38,9 @@ public enum OpenAICreateMcpOauthTokenEndpointAuthParam: Codable, Sendable {
     switch self {
     case .createMcpOauthTokenEndpointAuthParamNone(let value):
       try container.encode(value)
-    case .createMcpOauthTokenEndpointAuthParamClientSecretBasic(let value):
+    case .createMcpoAuthTokenClientSecretBasic(let value):
       try container.encode(value)
-    case .createMcpOauthTokenEndpointAuthParamClientSecretPost(let value):
+    case .createMcpoAuthTokenClientSecretPost(let value):
       try container.encode(value)
     }
   }

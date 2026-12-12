@@ -22,7 +22,7 @@ public struct ElevenLabsBodyTextToSpeechStreamWithTimestamps: Codable, Sendable 
   public var previousRequestIds: [String]?
   public var previousText: String?
   public var pronunciationDictionaryLocators:
-    [ElevenLabsPronunciationDictionaryVersionLocatorRequestModel]?
+    [ElevenLabsPronunciationDictionaryVersionLocatorRequest]?
   public var seed: Int?
   public var text: String
   public var usePvcAsIvc: Bool?
@@ -41,7 +41,7 @@ public struct ElevenLabsBodyTextToSpeechStreamWithTimestamps: Codable, Sendable 
     previousRequestIds: [String]? = nil,
     previousText: String? = nil,
     pronunciationDictionaryLocators:
-      [ElevenLabsPronunciationDictionaryVersionLocatorRequestModel]? = nil,
+      [ElevenLabsPronunciationDictionaryVersionLocatorRequest]? = nil,
     seed: Int? = nil,
     usePvcAsIvc: Bool? = nil,
     voiceSettings: ElevenLabsVoiceSettingsResponseModel? = nil

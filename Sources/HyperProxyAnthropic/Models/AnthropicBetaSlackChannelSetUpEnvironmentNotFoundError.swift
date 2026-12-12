@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSlackChannelSetUpEnvironmentNotFoundError: Codable, Sendable {
-  public var details: AnthropicBetaSlackChannelSetUpEnvironmentNotFoundErrorDetails
+  public var details: AnthropicBetaSlackChannelSetUpEnvironmentNotFoundFailure
   public var errorCode: AnthropicBetaSlackChannelSetUpEnvironmentNotFoundError.ErrorCode
 
   public init(
-    details: AnthropicBetaSlackChannelSetUpEnvironmentNotFoundErrorDetails,
+    details: AnthropicBetaSlackChannelSetUpEnvironmentNotFoundFailure,
     errorCode: AnthropicBetaSlackChannelSetUpEnvironmentNotFoundError.ErrorCode
   ) {
     self.details = details

@@ -18,14 +18,13 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> BFLLicensesReportModelUsageV1LicensesModelsModelSlugUsagePostResponse {
+  ) async throws -> BFLReportLicensedModelUsageResponse {
     let call = self.call(.licensesUsageReport)
       .path("model_slug", modelSlug)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(
-      BFLLicensesReportModelUsageV1LicensesModelsModelSlugUsagePostResponse.self)
+    return try await prepared.decoded(BFLReportLicensedModelUsageResponse.self)
   }
 }

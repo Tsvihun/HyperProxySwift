@@ -44,10 +44,10 @@ public enum OpenAIBetaResponseStreamEvent: Codable, Sendable {
     OpenAIBetaResponseShellCallCommandDeltaStreamingEvent)
   case betaResponseShellCallCommandDoneStreamingEvent(
     OpenAIBetaResponseShellCallCommandDoneStreamingEvent)
-  case betaResponseShellCallOutputContentDeltaStreamingEvent(
-    OpenAIBetaResponseShellCallOutputContentDeltaStreamingEvent)
-  case betaResponseShellCallOutputContentDoneStreamingEvent(
-    OpenAIBetaResponseShellCallOutputContentDoneStreamingEvent)
+  case betaResponseShellCallOutputContentDeltaEvent(
+    OpenAIBetaResponseShellCallOutputContentDeltaEvent)
+  case betaResponseShellCallOutputContentDoneEvent(
+    OpenAIBetaResponseShellCallOutputContentDoneEvent)
   case betaResponseInProgressEvent(OpenAIBetaResponseInProgressEvent)
   case betaResponseFailedEvent(OpenAIBetaResponseFailedEvent)
   case betaResponseIncompleteEvent(OpenAIBetaResponseIncompleteEvent)
@@ -185,15 +185,15 @@ public enum OpenAIBetaResponseStreamEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIBetaResponseShellCallOutputContentDeltaStreamingEvent.self)
+      OpenAIBetaResponseShellCallOutputContentDeltaEvent.self)
     {
-      self = .betaResponseShellCallOutputContentDeltaStreamingEvent(value)
+      self = .betaResponseShellCallOutputContentDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      OpenAIBetaResponseShellCallOutputContentDoneStreamingEvent.self)
+      OpenAIBetaResponseShellCallOutputContentDoneEvent.self)
     {
-      self = .betaResponseShellCallOutputContentDoneStreamingEvent(value)
+      self = .betaResponseShellCallOutputContentDoneEvent(value)
       return
     }
     if let value = try? container.decode(OpenAIBetaResponseInProgressEvent.self) {
@@ -381,9 +381,9 @@ public enum OpenAIBetaResponseStreamEvent: Codable, Sendable {
       try container.encode(value)
     case .betaResponseShellCallCommandDoneStreamingEvent(let value):
       try container.encode(value)
-    case .betaResponseShellCallOutputContentDeltaStreamingEvent(let value):
+    case .betaResponseShellCallOutputContentDeltaEvent(let value):
       try container.encode(value)
-    case .betaResponseShellCallOutputContentDoneStreamingEvent(let value):
+    case .betaResponseShellCallOutputContentDoneEvent(let value):
       try container.encode(value)
     case .betaResponseInProgressEvent(let value):
       try container.encode(value)

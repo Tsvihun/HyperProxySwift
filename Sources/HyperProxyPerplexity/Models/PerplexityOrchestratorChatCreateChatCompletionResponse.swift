@@ -59,16 +59,14 @@ public struct PerplexityOrchestratorChatCreateChatCompletionResponse: Codable, S
     public var finishReason:
       PerplexityOrchestratorChatCreateChatCompletionResponse.ChoicesElement.FinishReason
     public var index: Int
-    public var logprobs:
-      PerplexityOrchestratorChatCreateChatCompletionResponseChoicesItemLogprobsWithContentAndRefusal?
+    public var logprobs: PerplexityCreateChatResponseChoiceLogprobs?
     public var message: PerplexityOrchestratorChatChatCompletionResponseMessage
 
     public init(
       finishReason: PerplexityOrchestratorChatCreateChatCompletionResponse.ChoicesElement
         .FinishReason,
       index: Int,
-      logprobs:
-        PerplexityOrchestratorChatCreateChatCompletionResponseChoicesItemLogprobsWithContentAndRefusal?,
+      logprobs: PerplexityCreateChatResponseChoiceLogprobs?,
       message: PerplexityOrchestratorChatChatCompletionResponseMessage
     ) {
       self.finishReason = finishReason

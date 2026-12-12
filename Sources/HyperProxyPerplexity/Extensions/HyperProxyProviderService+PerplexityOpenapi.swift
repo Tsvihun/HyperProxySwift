@@ -37,9 +37,7 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) throws -> AsyncThrowingStream<
-    PerplexityOrchestratorChatCreateChatCompletionStreamResponse, Error
-  > {
+  ) throws -> AsyncThrowingStream<PerplexityCreateChatStreamResponse, Error> {
     let call = self.call(.gatewayCreateChatCompletion)
       .query(query)
       .headers(headers)
@@ -47,8 +45,7 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
     var streamingBody = body
     streamingBody.stream = true
     let prepared = try call.json(streamingBody)
-    return try prepared.events(
-      decoding: PerplexityOrchestratorChatCreateChatCompletionStreamResponse.self)
+    return try prepared.events(decoding: PerplexityCreateChatStreamResponse.self)
   }
 
   public func gatewayCreateMessage(

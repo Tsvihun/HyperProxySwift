@@ -15,7 +15,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelOutput: Codable, Sendable 
   public var additionalPrompt: String
   public var additionalToolIds: [String]
   public var allowInterruptionsOnEntry: Bool
-  public var conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideOutput
+  public var conversationConfig: ElevenLabsConversationalConfigAPIWorkflowOverrideOutput
   public var edgeOrder: [String]
   public var entryBehavior: ElevenLabsEntryBehavior
   public var label: String?
@@ -27,7 +27,7 @@ public struct ElevenLabsWorkflowOverrideAgentNodeModelOutput: Codable, Sendable 
     additionalPrompt: String,
     additionalToolIds: [String],
     allowInterruptionsOnEntry: Bool,
-    conversationConfig: ElevenLabsConversationalConfigAPIModelWorkflowOverrideOutput,
+    conversationConfig: ElevenLabsConversationalConfigAPIWorkflowOverrideOutput,
     edgeOrder: [String],
     entryBehavior: ElevenLabsEntryBehavior,
     label: String?,

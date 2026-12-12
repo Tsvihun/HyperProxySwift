@@ -10,6 +10,7 @@ import Foundation
 import HyperProxyAnthropic
 import HyperProxyBFL
 import HyperProxyGemini
+import HyperProxyGroq
 import HyperProxyMistral
 import HyperProxyOpenAI
 import HyperProxyOpenRouter
@@ -18,14 +19,52 @@ import Testing
 
 @Suite("Generated model layout contracts")
 struct GeneratedModelLayoutTests {
+  @Test("Agent failures share retry status and retain the tagged JSON object")
+  func agentRetryStatus() throws {
+    let decoder = JSONDecoder()
+    let encoder = JSONEncoder()
+    for status in [AnthropicAgentRetryStatus.retrying, .exhausted, .terminal] {
+      let data = Data(
+        #"{"type":"s3_access_denied_error","message":"denied","retry_status":{"type":"\#(status.rawValue)"}}"#
+          .utf8)
+      let failure = try decoder.decode(AnthropicAgentS3AccessDeniedFailure.self, from: data)
+      #expect(failure.retryStatus == status)
+      let output = try JSONSerialization.jsonObject(with: encoder.encode(failure)) as? NSDictionary
+      let input = try JSONSerialization.jsonObject(with: data) as? NSDictionary
+      #expect(output == input)
+      let billing = AnthropicAgentBillingFailure(
+        message: "billing", retryStatus: status, kind: .billingError)
+      let copy = try decoder.decode(
+        AnthropicAgentBillingFailure.self, from: encoder.encode(billing))
+      #expect(copy.retryStatus == failure.retryStatus)
+    }
+    for invalid in [#"{"type":"another_state"}"#, #""retrying""#, "{}"] {
+      #expect(throws: DecodingError.self) {
+        try decoder.decode(AnthropicAgentRetryStatus.self, from: Data(invalid.utf8))
+      }
+    }
+  }
+
+  @Test("Groq message documents retain their nested wire keys")
+  func chatMessageDocument() throws {
+    let part = GroqChatCompletionRequestMessageContentPartDocument(
+      document: GroqChatMessageDocument(data: [:], id: "file_123"), kind: .document)
+    let encoded = try JSONEncoder().encode(part)
+    let json = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+    #expect(json["type"] as? String == "document")
+    let payload = try #require(json["document"] as? [String: Any])
+    #expect(payload["id"] as? String == "file_123")
+    #expect((payload["data"] as? [String: Any])?.isEmpty == true)
+  }
+
   @Test("Anthropic workspace filters retain their array query wire representation")
   func workspaceIDFilters() throws {
-    let parameters = AnthropicOrganizationWorkspacesListParameters(ids: ["wrkspc_a", "wrkspc_b"])
+    let parameters = AnthropicOrgWorkspacesListParameters(ids: ["wrkspc_a", "wrkspc_b"])
     let encoded = try JSONEncoder().encode(parameters)
     let value = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: [String]])
     #expect(value["ids"] == ["wrkspc_a", "wrkspc_b"])
     let decoded = try JSONDecoder().decode(
-      AnthropicOrganizationWorkspacesListParameters.self, from: encoded)
+      AnthropicOrgWorkspacesListParameters.self, from: encoded)
     #expect(decoded.ids == parameters.ids)
   }
 

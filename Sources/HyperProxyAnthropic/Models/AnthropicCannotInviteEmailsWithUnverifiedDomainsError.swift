@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicCannotInviteEmailsWithUnverifiedDomainsError: Codable, Sendable {
-  public var details: AnthropicCannotInviteEmailsWithUnverifiedDomainsErrorDetails
+  public var details: AnthropicCannotInviteEmailsWithUnverifiedDomainsFailure
   public var errorCode: AnthropicCannotInviteEmailsWithUnverifiedDomainsError.ErrorCode
 
   public init(
-    details: AnthropicCannotInviteEmailsWithUnverifiedDomainsErrorDetails,
+    details: AnthropicCannotInviteEmailsWithUnverifiedDomainsFailure,
     errorCode: AnthropicCannotInviteEmailsWithUnverifiedDomainsError.ErrorCode
   ) {
     self.details = details

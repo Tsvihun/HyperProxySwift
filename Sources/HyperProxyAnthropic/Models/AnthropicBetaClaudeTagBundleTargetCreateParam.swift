@@ -11,29 +11,29 @@ import Foundation
 import HyperProxyCore
 
 public enum AnthropicBetaClaudeTagBundleTargetCreateParam: Codable, Sendable {
-  case betaClaudeTagSlackChannelBundleTargetCreateParam(
-    AnthropicBetaClaudeTagSlackChannelBundleTargetCreateParam)
-  case betaClaudeTagSlackWorkspaceBundleTargetCreateParam(
-    AnthropicBetaClaudeTagSlackWorkspaceBundleTargetCreateParam)
+  case betaSlackChannelBundleTargetCreateParam(
+    AnthropicBetaSlackChannelBundleTargetCreateParam)
+  case betaSlackWorkspaceBundleTargetCreateParam(
+    AnthropicBetaSlackWorkspaceBundleTargetCreateParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      AnthropicBetaClaudeTagSlackChannelBundleTargetCreateParam.self)
+      AnthropicBetaSlackChannelBundleTargetCreateParam.self)
     {
-      self = .betaClaudeTagSlackChannelBundleTargetCreateParam(value)
+      self = .betaSlackChannelBundleTargetCreateParam(value)
       return
     }
-    self = .betaClaudeTagSlackWorkspaceBundleTargetCreateParam(
-      try container.decode(AnthropicBetaClaudeTagSlackWorkspaceBundleTargetCreateParam.self))
+    self = .betaSlackWorkspaceBundleTargetCreateParam(
+      try container.decode(AnthropicBetaSlackWorkspaceBundleTargetCreateParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .betaClaudeTagSlackChannelBundleTargetCreateParam(let value):
+    case .betaSlackChannelBundleTargetCreateParam(let value):
       try container.encode(value)
-    case .betaClaudeTagSlackWorkspaceBundleTargetCreateParam(let value):
+    case .betaSlackWorkspaceBundleTargetCreateParam(let value):
       try container.encode(value)
     }
   }

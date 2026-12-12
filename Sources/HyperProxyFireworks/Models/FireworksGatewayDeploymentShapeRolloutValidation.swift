@@ -15,7 +15,7 @@ public struct FireworksGatewayDeploymentShapeRolloutValidation: Codable, Sendabl
   public var candidateCreateTime: String?
   public var cleanupComplete: Bool
   public var finalizationRunUrl: String?
-  public var formatterSummary: FireworksDeploymentShapeRolloutValidationFormatterSummary?
+  public var formatterSummary: FireworksDeploymentRolloutValidationFormatterSummary?
   public var gates: [FireworksDeploymentShapeRolloutValidationGateSummary]
   public var kldSummary: FireworksDeploymentShapeRolloutValidationKldSummary?
   public var manifest: FireworksDeploymentShapeRolloutValidationManifestRef?
@@ -35,7 +35,7 @@ public struct FireworksGatewayDeploymentShapeRolloutValidation: Codable, Sendabl
     status: FireworksGatewayDeploymentShapeRolloutValidationStatus,
     candidateCreateTime: String? = nil,
     finalizationRunUrl: String? = nil,
-    formatterSummary: FireworksDeploymentShapeRolloutValidationFormatterSummary? = nil,
+    formatterSummary: FireworksDeploymentRolloutValidationFormatterSummary? = nil,
     kldSummary: FireworksDeploymentShapeRolloutValidationKldSummary? = nil,
     manifest: FireworksDeploymentShapeRolloutValidationManifestRef? = nil,
     mergeOutcome: FireworksDeploymentShapeRolloutValidationMergeOutcome? = nil,

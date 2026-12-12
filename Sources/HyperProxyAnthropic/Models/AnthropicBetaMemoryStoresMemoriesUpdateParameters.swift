@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct AnthropicBetaMemoryStoresMemoriesUpdateParameters: Codable, Sendable {
   public var memoryId: String
   public var memoryStoreId: String
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
 
   public init(
     memoryId: String,
     memoryStoreId: String,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil
+    view: AnthropicAgentMemoryView? = nil
   ) {
     self.memoryId = memoryId
     self.memoryStoreId = memoryStoreId

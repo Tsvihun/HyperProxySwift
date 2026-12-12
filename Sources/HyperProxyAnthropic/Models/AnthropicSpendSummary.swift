@@ -16,8 +16,8 @@ public struct AnthropicSpendSummary: Codable, Sendable {
   public var currency: String
   public var period: AnthropicSpendLimitPeriod
   public var periodToDateSpend: String
-  public var scope: AnthropicOrganizationSpendSummaryScope
-  public var source: AnthropicOrganizationSpendSummarySource
+  public var scope: AnthropicOrgSpendSummaryScope
+  public var source: AnthropicOrgSpendSummarySource
   public var spendLimitId: String
 
   public init(
@@ -25,8 +25,8 @@ public struct AnthropicSpendSummary: Codable, Sendable {
     currency: String,
     period: AnthropicSpendLimitPeriod,
     periodToDateSpend: String,
-    scope: AnthropicOrganizationSpendSummaryScope,
-    source: AnthropicOrganizationSpendSummarySource,
+    scope: AnthropicOrgSpendSummaryScope,
+    source: AnthropicOrgSpendSummarySource,
     spendLimitId: String,
     amount: String? = nil
   ) {

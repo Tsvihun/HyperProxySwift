@@ -28,7 +28,7 @@ public struct FireworksDeploymentShapeRolloutValidationOrigin: Codable, Sendable
   public var requestedResourceSchema: String
   public var sourceBlobSha: String
   public var sourcePath: String
-  public var visibilityIntent: FireworksDeploymentShapeRolloutValidationVisibilityIntent
+  public var visibilityIntent: FireworksDeploymentRolloutValidationVisibilityIntent
 
   public init(
     baseSha: String,
@@ -44,7 +44,7 @@ public struct FireworksDeploymentShapeRolloutValidationOrigin: Codable, Sendable
     requestedResourceSchema: String,
     sourceBlobSha: String,
     sourcePath: String,
-    visibilityIntent: FireworksDeploymentShapeRolloutValidationVisibilityIntent,
+    visibilityIntent: FireworksDeploymentRolloutValidationVisibilityIntent,
     candidateDsv: String? = nil,
     expectedPredecessorDsv: String? = nil,
     observedSnapshotHash: String? = nil,

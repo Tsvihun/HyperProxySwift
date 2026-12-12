@@ -16,7 +16,7 @@ public struct AnthropicBetaExternalKey: Codable, Sendable {
   public var displayName: String?
   public var geo: String
   public var id: String
-  public var providerConfig: AnthropicBetaOrganizationExternalKeyProviderConfig
+  public var providerConfig: AnthropicBetaOrgExternalKeyProviderConfig
   public var kind: AnthropicBetaExternalKey.Kind
   public var updatedAt: String
   public var userProfileId: String?
@@ -26,7 +26,7 @@ public struct AnthropicBetaExternalKey: Codable, Sendable {
     createdAt: String,
     geo: String,
     id: String,
-    providerConfig: AnthropicBetaOrganizationExternalKeyProviderConfig,
+    providerConfig: AnthropicBetaOrgExternalKeyProviderConfig,
     kind: AnthropicBetaExternalKey.Kind,
     updatedAt: String,
     displayName: String? = nil,

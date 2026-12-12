@@ -11,22 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSpendSummary: Codable, Sendable {
-  public var actor: AnthropicBetaOrganizationSpendSummaryActor
+  public var actor: AnthropicBetaOrgSpendSummaryActor
   public var amount: String?
   public var currency: String
   public var period: AnthropicBetaSpendLimitPeriod
   public var periodToDateSpend: String
-  public var scope: AnthropicBetaOrganizationSpendSummaryScope
-  public var source: AnthropicBetaOrganizationSpendSummarySource
+  public var scope: AnthropicBetaOrgSpendSummaryScope
+  public var source: AnthropicBetaOrgSpendSummarySource
   public var spendLimitId: String
 
   public init(
-    actor: AnthropicBetaOrganizationSpendSummaryActor,
+    actor: AnthropicBetaOrgSpendSummaryActor,
     currency: String,
     period: AnthropicBetaSpendLimitPeriod,
     periodToDateSpend: String,
-    scope: AnthropicBetaOrganizationSpendSummaryScope,
-    source: AnthropicBetaOrganizationSpendSummarySource,
+    scope: AnthropicBetaOrgSpendSummaryScope,
+    source: AnthropicBetaOrgSpendSummarySource,
     spendLimitId: String,
     amount: String? = nil
   ) {

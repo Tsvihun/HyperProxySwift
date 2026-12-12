@@ -20,7 +20,7 @@ public struct AnthropicBetaListDeploymentsParameters: Codable, Sendable {
   public var includeArchived: Bool?
   public var limit: Int?
   public var page: String?
-  public var status: AnthropicBetaManagedAgentsDeploymentStatus?
+  public var status: AnthropicAgentDeploymentStatus?
   public var xApiKey: String?
 
   public init(
@@ -33,7 +33,7 @@ public struct AnthropicBetaListDeploymentsParameters: Codable, Sendable {
     includeArchived: Bool? = nil,
     limit: Int? = nil,
     page: String? = nil,
-    status: AnthropicBetaManagedAgentsDeploymentStatus? = nil,
+    status: AnthropicAgentDeploymentStatus? = nil,
     xApiKey: String? = nil
   ) {
     self.agentId = agentId

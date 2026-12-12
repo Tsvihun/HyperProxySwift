@@ -29,8 +29,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case inferenceGeoRequiredErrorDetails(AnthropicInferenceGeoRequiredErrorDetails)
   case mediaDownloadFailedErrorDetails(AnthropicMediaDownloadFailedErrorDetails)
   case mediaProcessingFailedErrorDetails(AnthropicMediaProcessingFailedErrorDetails)
-  case organizationOnHoldErrorDetails(AnthropicOrganizationOnHoldErrorDetails)
-  case organizationURLFetchDisabledErrorDetails(AnthropicOrganizationURLFetchDisabledErrorDetails)
+  case orgOnHoldErrorDetails(AnthropicOrgOnHoldErrorDetails)
+  case orgURLFetchDisabledErrorDetails(AnthropicOrgURLFetchDisabledErrorDetails)
   case requestBodyEncodingInvalidErrorDetails(AnthropicRequestBodyEncodingInvalidErrorDetails)
   case requestBodyEncodingUnsupportedErrorDetails(
     AnthropicRequestBodyEncodingUnsupportedErrorDetails)
@@ -43,8 +43,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case toolNameConflictErrorDetails(AnthropicToolNameConflictErrorDetails)
   case toolReferenceUnresolvedErrorDetails(AnthropicToolReferenceUnresolvedErrorDetails)
   case userProfileRequiredErrorDetails(AnthropicUserProfileRequiredErrorDetails)
-  case linkedOrganizationBillingUnavailableErrorDetails(
-    AnthropicLinkedOrganizationBillingUnavailableErrorDetails)
+  case linkedOrgBillingUnavailableErrorDetails(
+    AnthropicLinkedOrgBillingUnavailableErrorDetails)
   case linkedOrganizationSpendLimitReachedErrorDetails(
     AnthropicLinkedOrganizationSpendLimitReachedErrorDetails)
   case linkedBillingRequiredErrorDetails(AnthropicLinkedBillingRequiredErrorDetails)
@@ -74,8 +74,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case userProfileNotFoundErrorDetails(AnthropicUserProfileNotFoundErrorDetails)
   case externalKeyInWorkspacePolicyErrorDetails(AnthropicExternalKeyInWorkspacePolicyErrorDetails)
   case alreadyMemberErrorDetails(AnthropicAlreadyMemberErrorDetails)
-  case cannotInviteEmailsWithUnverifiedDomainsErrorDetails(
-    AnthropicCannotInviteEmailsWithUnverifiedDomainsErrorDetails)
+  case cannotInviteEmailsWithUnverifiedDomainsFailure(
+    AnthropicCannotInviteEmailsWithUnverifiedDomainsFailure)
   case emailDomainNotAllowedErrorDetails(AnthropicEmailDomainNotAllowedErrorDetails)
   case inviteAlreadyExistsErrorDetails(AnthropicInviteAlreadyExistsErrorDetails)
   case orgMemberLimitExceededErrorDetails(AnthropicOrgMemberLimitExceededErrorDetails)
@@ -97,7 +97,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case storageAttachedDuringArchiveErrorDetails(AnthropicStorageAttachedDuringArchiveErrorDetails)
   case workspaceMemberLimitExceededErrorDetails(AnthropicWorkspaceMemberLimitExceededErrorDetails)
   case complianceAPIInUseErrorDetails(AnthropicComplianceAPIInUseErrorDetails)
-  case organizationTypeNotSupportedErrorDetails(AnthropicOrganizationTypeNotSupportedErrorDetails)
+  case orgTypeNotSupportedErrorDetails(AnthropicOrgTypeNotSupportedErrorDetails)
   case parentOrganizationRequiredErrorDetails(AnthropicParentOrganizationRequiredErrorDetails)
   case rbacRoleNotFoundErrorDetails(AnthropicRBACRoleNotFoundErrorDetails)
   case betaEnvironmentCreateDisabledErrorDetails(AnthropicBetaEnvironmentCreateDisabledErrorDetails)
@@ -113,14 +113,14 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case betaEligibilityListFileRetiredErrorDetails(
     AnthropicBetaEligibilityListFileRetiredErrorDetails)
   case betaGrantRequiredErrorDetails(AnthropicBetaGrantRequiredErrorDetails)
-  case betaOrganizationNotEligibleErrorDetails(AnthropicBetaOrganizationNotEligibleErrorDetails)
+  case betaOrgNotEligibleErrorDetails(AnthropicBetaOrgNotEligibleErrorDetails)
   case betaProviderNotAllowedErrorDetails(AnthropicBetaProviderNotAllowedErrorDetails)
   case betaUnsupportedRegionErrorDetails(AnthropicBetaUnsupportedRegionErrorDetails)
   case betaStorageAlreadyRegisteredErrorDetails(AnthropicBetaStorageAlreadyRegisteredErrorDetails)
   case betaInvalidStorageArnErrorDetails(AnthropicBetaInvalidStorageARNErrorDetails)
   case betaExternalStorageInUseErrorDetails(AnthropicBetaExternalStorageInUseErrorDetails)
-  case betaExternalStorageInWorkspacePolicyErrorDetails(
-    AnthropicBetaExternalStorageInWorkspacePolicyErrorDetails)
+  case betaExternalStorageInWorkspacePolicyFailure(
+    AnthropicBetaExternalStorageInWorkspacePolicyFailure)
   case betaStorageVerificationFailedErrorDetails(AnthropicBetaStorageVerificationFailedErrorDetails)
   case betaCmekNotApprovedErrorDetails(AnthropicBetaCMEKNotApprovedErrorDetails)
   case betaExternalKeyNotFoundErrorDetails(AnthropicBetaExternalKeyNotFoundErrorDetails)
@@ -129,13 +129,13 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case betaGcpProjectNotVerifiedErrorDetails(AnthropicBetaGCPProjectNotVerifiedErrorDetails)
   case betaRegionNotSupportedErrorDetails(AnthropicBetaRegionNotSupportedErrorDetails)
   case betaStorageNotApprovedErrorDetails(AnthropicBetaStorageNotApprovedErrorDetails)
-  case betaGcpProjectControlledByAnotherOrganizationErrorDetails(
-    AnthropicBetaGCPProjectControlledByAnotherOrganizationErrorDetails)
+  case betaGcpProjectControlledByAnotherOrgFailure(
+    AnthropicBetaGCPProjectControlledByAnotherOrgFailure)
   case betaStorageInUseErrorDetails(AnthropicBetaStorageInUseErrorDetails)
   case betaCannotSignOutPrimaryOwnerErrorDetails(AnthropicBetaCannotSignOutPrimaryOwnerErrorDetails)
   case betaCannotSignOutSelfErrorDetails(AnthropicBetaCannotSignOutSelfErrorDetails)
-  case betaOrganizationNotEnrolledInBetaErrorDetails(
-    AnthropicBetaOrganizationNotEnrolledInBetaErrorDetails)
+  case betaOrgNotEnrolledInBetaErrorDetails(
+    AnthropicBetaOrgNotEnrolledInBetaErrorDetails)
   case betaCannotSignOutManagedMemberErrorDetails(
     AnthropicBetaCannotSignOutManagedMemberErrorDetails)
   case betaCannotSignOutMembershipAdminErrorDetails(
@@ -147,8 +147,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case betaExternalStorageNotAvailableErrorDetails(
     AnthropicBetaExternalStorageNotAvailableErrorDetails)
   case betaHumanReviewNotAvailableErrorDetails(AnthropicBetaHumanReviewNotAvailableErrorDetails)
-  case betaHumanReviewOnWithExternalStorageErrorDetails(
-    AnthropicBetaHumanReviewOnWithExternalStorageErrorDetails)
+  case betaHumanReviewOnWithExternalStorageFailure(
+    AnthropicBetaHumanReviewOnWithExternalStorageFailure)
   case betaStorageCapacityReachedErrorDetails(AnthropicBetaStorageCapacityReachedErrorDetails)
   case betaStorageNotAttachableErrorDetails(AnthropicBetaStorageNotAttachableErrorDetails)
   case betaTranscriptsStorageRequiredErrorDetails(
@@ -161,8 +161,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case betaWorkspaceChangedConcurrentlyErrorDetails(
     AnthropicBetaWorkspaceChangedConcurrentlyErrorDetails)
   case betaIPNotInAllowedRangeErrorDetails(AnthropicBetaIPNotInAllowedRangeErrorDetails)
-  case betaIPAllowlistCannotRemoveLastRangeErrorDetails(
-    AnthropicBetaIPAllowlistCannotRemoveLastRangeErrorDetails)
+  case betaIPAllowlistCannotRemoveLastRangeFailure(
+    AnthropicBetaIPAllowlistCannotRemoveLastRangeFailure)
   case betaIPAllowlistDuplicateRangeErrorDetails(AnthropicBetaIPAllowlistDuplicateRangeErrorDetails)
   case betaIPAllowlistRangeTooBroadErrorDetails(AnthropicBetaIPAllowlistRangeTooBroadErrorDetails)
   case betaIPAllowlistTooManyChangesErrorDetails(AnthropicBetaIPAllowlistTooManyChangesErrorDetails)
@@ -175,8 +175,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
     AnthropicBetaIPAllowlistVersionMismatchErrorDetails)
   case betaReportPageTooLargeErrorDetails(AnthropicBetaReportPageTooLargeErrorDetails)
   case betaTooManyReportGroupsErrorDetails(AnthropicBetaTooManyReportGroupsErrorDetails)
-  case betaSpendLimitsAdminAPIWritesNotEnabledErrorDetails(
-    AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails)
+  case betaSpendLimitsAdminAPIWritesNotEnabledFailure(
+    AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledFailure)
   case betaUnsupportedCharsetErrorDetails(AnthropicBetaUnsupportedCharsetErrorDetails)
   case betaPluginNameTakenErrorDetails(AnthropicBetaPluginNameTakenErrorDetails)
   case betaSkillNameTakenErrorDetails(AnthropicBetaSkillNameTakenErrorDetails)
@@ -208,24 +208,24 @@ public enum AnthropicErrorDetails: Codable, Sendable {
   case betaSettingsHistoryLimitExceededErrorDetails(
     AnthropicBetaSettingsHistoryLimitExceededErrorDetails)
   case betaCmekFeatureUnsupportedErrorDetails(AnthropicBetaCMEKFeatureUnsupportedErrorDetails)
-  case betaRbacGroupManagedSettingsNotFoundErrorDetails(
-    AnthropicBetaRBACGroupManagedSettingsNotFoundErrorDetails)
+  case betaRbacGroupManagedSettingsNotFoundFailure(
+    AnthropicBetaRBACGroupManagedSettingsNotFoundFailure)
   case betaRbacGroupOrderLimitExceededErrorDetails(
     AnthropicBetaRBACGroupOrderLimitExceededErrorDetails)
   case betaRbacGroupNotFoundErrorDetails(AnthropicBetaRBACGroupNotFoundErrorDetails)
-  case betaSlackChannelSetUpSettingsRefusedErrorDetails(
-    AnthropicBetaSlackChannelSetUpSettingsRefusedErrorDetails)
+  case betaSlackChannelSetUpSettingsRefusedFailure(
+    AnthropicBetaSlackChannelSetUpSettingsRefusedFailure)
   case betaAPIKeyScopeMissingErrorDetails(AnthropicBetaAPIKeyScopeMissingErrorDetails)
   case betaClaudeTagWritesNotEnabledErrorDetails(AnthropicBetaClaudeTagWritesNotEnabledErrorDetails)
-  case betaComplianceConfigurationRestrictedErrorDetails(
-    AnthropicBetaComplianceConfigurationRestrictedErrorDetails)
-  case betaOrganizationLevelScopedAPIKeyRequiredErrorDetails(
-    AnthropicBetaOrganizationLevelScopedAPIKeyRequiredErrorDetails)
+  case betaComplianceConfigurationRestrictedFailure(
+    AnthropicBetaComplianceConfigurationRestrictedFailure)
+  case betaOrgLevelScopedAPIKeyRequiredErrorDetails(
+    AnthropicBetaOrgLevelScopedAPIKeyRequiredErrorDetails)
   case betaEnvironmentNotFoundErrorDetails(AnthropicBetaEnvironmentNotFoundErrorDetails)
-  case betaSlackChannelSetUpEnvironmentNotFoundErrorDetails(
-    AnthropicBetaSlackChannelSetUpEnvironmentNotFoundErrorDetails)
-  case betaSlackChannelSetUpSettingsConflictErrorDetails(
-    AnthropicBetaSlackChannelSetUpSettingsConflictErrorDetails)
+  case betaSlackChannelSetUpEnvironmentNotFoundFailure(
+    AnthropicBetaSlackChannelSetUpEnvironmentNotFoundFailure)
+  case betaSlackChannelSetUpSettingsConflictFailure(
+    AnthropicBetaSlackChannelSetUpSettingsConflictFailure)
   case betaBundleAttachmentNotSupportedErrorDetails(
     AnthropicBetaBundleAttachmentNotSupportedErrorDetails)
   case betaBundleOnCallErrorDetails(AnthropicBetaBundleOnCallErrorDetails)
@@ -310,12 +310,12 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       self = .mediaProcessingFailedErrorDetails(value)
       return
     }
-    if let value = try? container.decode(AnthropicOrganizationOnHoldErrorDetails.self) {
-      self = .organizationOnHoldErrorDetails(value)
+    if let value = try? container.decode(AnthropicOrgOnHoldErrorDetails.self) {
+      self = .orgOnHoldErrorDetails(value)
       return
     }
-    if let value = try? container.decode(AnthropicOrganizationURLFetchDisabledErrorDetails.self) {
-      self = .organizationURLFetchDisabledErrorDetails(value)
+    if let value = try? container.decode(AnthropicOrgURLFetchDisabledErrorDetails.self) {
+      self = .orgURLFetchDisabledErrorDetails(value)
       return
     }
     if let value = try? container.decode(AnthropicRequestBodyEncodingInvalidErrorDetails.self) {
@@ -359,9 +359,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicLinkedOrganizationBillingUnavailableErrorDetails.self)
+      AnthropicLinkedOrgBillingUnavailableErrorDetails.self)
     {
-      self = .linkedOrganizationBillingUnavailableErrorDetails(value)
+      self = .linkedOrgBillingUnavailableErrorDetails(value)
       return
     }
     if let value = try? container.decode(
@@ -473,9 +473,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicCannotInviteEmailsWithUnverifiedDomainsErrorDetails.self)
+      AnthropicCannotInviteEmailsWithUnverifiedDomainsFailure.self)
     {
-      self = .cannotInviteEmailsWithUnverifiedDomainsErrorDetails(value)
+      self = .cannotInviteEmailsWithUnverifiedDomainsFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicEmailDomainNotAllowedErrorDetails.self) {
@@ -559,8 +559,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       self = .complianceAPIInUseErrorDetails(value)
       return
     }
-    if let value = try? container.decode(AnthropicOrganizationTypeNotSupportedErrorDetails.self) {
-      self = .organizationTypeNotSupportedErrorDetails(value)
+    if let value = try? container.decode(AnthropicOrgTypeNotSupportedErrorDetails.self) {
+      self = .orgTypeNotSupportedErrorDetails(value)
       return
     }
     if let value = try? container.decode(AnthropicParentOrganizationRequiredErrorDetails.self) {
@@ -614,8 +614,8 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       self = .betaGrantRequiredErrorDetails(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaOrganizationNotEligibleErrorDetails.self) {
-      self = .betaOrganizationNotEligibleErrorDetails(value)
+    if let value = try? container.decode(AnthropicBetaOrgNotEligibleErrorDetails.self) {
+      self = .betaOrgNotEligibleErrorDetails(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaProviderNotAllowedErrorDetails.self) {
@@ -639,9 +639,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaExternalStorageInWorkspacePolicyErrorDetails.self)
+      AnthropicBetaExternalStorageInWorkspacePolicyFailure.self)
     {
-      self = .betaExternalStorageInWorkspacePolicyErrorDetails(value)
+      self = .betaExternalStorageInWorkspacePolicyFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaStorageVerificationFailedErrorDetails.self) {
@@ -674,9 +674,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaGCPProjectControlledByAnotherOrganizationErrorDetails.self)
+      AnthropicBetaGCPProjectControlledByAnotherOrgFailure.self)
     {
-      self = .betaGcpProjectControlledByAnotherOrganizationErrorDetails(value)
+      self = .betaGcpProjectControlledByAnotherOrgFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaStorageInUseErrorDetails.self) {
@@ -692,9 +692,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaOrganizationNotEnrolledInBetaErrorDetails.self)
+      AnthropicBetaOrgNotEnrolledInBetaErrorDetails.self)
     {
-      self = .betaOrganizationNotEnrolledInBetaErrorDetails(value)
+      self = .betaOrgNotEnrolledInBetaErrorDetails(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaCannotSignOutManagedMemberErrorDetails.self) {
@@ -730,9 +730,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaHumanReviewOnWithExternalStorageErrorDetails.self)
+      AnthropicBetaHumanReviewOnWithExternalStorageFailure.self)
     {
-      self = .betaHumanReviewOnWithExternalStorageErrorDetails(value)
+      self = .betaHumanReviewOnWithExternalStorageFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaStorageCapacityReachedErrorDetails.self) {
@@ -770,9 +770,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaIPAllowlistCannotRemoveLastRangeErrorDetails.self)
+      AnthropicBetaIPAllowlistCannotRemoveLastRangeFailure.self)
     {
-      self = .betaIPAllowlistCannotRemoveLastRangeErrorDetails(value)
+      self = .betaIPAllowlistCannotRemoveLastRangeFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaIPAllowlistDuplicateRangeErrorDetails.self) {
@@ -816,9 +816,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails.self)
+      AnthropicBetaSpendLimitsAdminAPIWritesNotEnabledFailure.self)
     {
-      self = .betaSpendLimitsAdminAPIWritesNotEnabledErrorDetails(value)
+      self = .betaSpendLimitsAdminAPIWritesNotEnabledFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaUnsupportedCharsetErrorDetails.self) {
@@ -937,9 +937,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaRBACGroupManagedSettingsNotFoundErrorDetails.self)
+      AnthropicBetaRBACGroupManagedSettingsNotFoundFailure.self)
     {
-      self = .betaRbacGroupManagedSettingsNotFoundErrorDetails(value)
+      self = .betaRbacGroupManagedSettingsNotFoundFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaRBACGroupOrderLimitExceededErrorDetails.self)
@@ -952,9 +952,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaSlackChannelSetUpSettingsRefusedErrorDetails.self)
+      AnthropicBetaSlackChannelSetUpSettingsRefusedFailure.self)
     {
-      self = .betaSlackChannelSetUpSettingsRefusedErrorDetails(value)
+      self = .betaSlackChannelSetUpSettingsRefusedFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaAPIKeyScopeMissingErrorDetails.self) {
@@ -966,15 +966,15 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaComplianceConfigurationRestrictedErrorDetails.self)
+      AnthropicBetaComplianceConfigurationRestrictedFailure.self)
     {
-      self = .betaComplianceConfigurationRestrictedErrorDetails(value)
+      self = .betaComplianceConfigurationRestrictedFailure(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaOrganizationLevelScopedAPIKeyRequiredErrorDetails.self)
+      AnthropicBetaOrgLevelScopedAPIKeyRequiredErrorDetails.self)
     {
-      self = .betaOrganizationLevelScopedAPIKeyRequiredErrorDetails(value)
+      self = .betaOrgLevelScopedAPIKeyRequiredErrorDetails(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaEnvironmentNotFoundErrorDetails.self) {
@@ -982,15 +982,15 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaSlackChannelSetUpEnvironmentNotFoundErrorDetails.self)
+      AnthropicBetaSlackChannelSetUpEnvironmentNotFoundFailure.self)
     {
-      self = .betaSlackChannelSetUpEnvironmentNotFoundErrorDetails(value)
+      self = .betaSlackChannelSetUpEnvironmentNotFoundFailure(value)
       return
     }
     if let value = try? container.decode(
-      AnthropicBetaSlackChannelSetUpSettingsConflictErrorDetails.self)
+      AnthropicBetaSlackChannelSetUpSettingsConflictFailure.self)
     {
-      self = .betaSlackChannelSetUpSettingsConflictErrorDetails(value)
+      self = .betaSlackChannelSetUpSettingsConflictFailure(value)
       return
     }
     if let value = try? container.decode(AnthropicBetaBundleAttachmentNotSupportedErrorDetails.self)
@@ -1075,9 +1075,9 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .mediaProcessingFailedErrorDetails(let value):
       try container.encode(value)
-    case .organizationOnHoldErrorDetails(let value):
+    case .orgOnHoldErrorDetails(let value):
       try container.encode(value)
-    case .organizationURLFetchDisabledErrorDetails(let value):
+    case .orgURLFetchDisabledErrorDetails(let value):
       try container.encode(value)
     case .requestBodyEncodingInvalidErrorDetails(let value):
       try container.encode(value)
@@ -1099,7 +1099,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .userProfileRequiredErrorDetails(let value):
       try container.encode(value)
-    case .linkedOrganizationBillingUnavailableErrorDetails(let value):
+    case .linkedOrgBillingUnavailableErrorDetails(let value):
       try container.encode(value)
     case .linkedOrganizationSpendLimitReachedErrorDetails(let value):
       try container.encode(value)
@@ -1153,7 +1153,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .alreadyMemberErrorDetails(let value):
       try container.encode(value)
-    case .cannotInviteEmailsWithUnverifiedDomainsErrorDetails(let value):
+    case .cannotInviteEmailsWithUnverifiedDomainsFailure(let value):
       try container.encode(value)
     case .emailDomainNotAllowedErrorDetails(let value):
       try container.encode(value)
@@ -1195,7 +1195,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .complianceAPIInUseErrorDetails(let value):
       try container.encode(value)
-    case .organizationTypeNotSupportedErrorDetails(let value):
+    case .orgTypeNotSupportedErrorDetails(let value):
       try container.encode(value)
     case .parentOrganizationRequiredErrorDetails(let value):
       try container.encode(value)
@@ -1221,7 +1221,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaGrantRequiredErrorDetails(let value):
       try container.encode(value)
-    case .betaOrganizationNotEligibleErrorDetails(let value):
+    case .betaOrgNotEligibleErrorDetails(let value):
       try container.encode(value)
     case .betaProviderNotAllowedErrorDetails(let value):
       try container.encode(value)
@@ -1233,7 +1233,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaExternalStorageInUseErrorDetails(let value):
       try container.encode(value)
-    case .betaExternalStorageInWorkspacePolicyErrorDetails(let value):
+    case .betaExternalStorageInWorkspacePolicyFailure(let value):
       try container.encode(value)
     case .betaStorageVerificationFailedErrorDetails(let value):
       try container.encode(value)
@@ -1249,7 +1249,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaStorageNotApprovedErrorDetails(let value):
       try container.encode(value)
-    case .betaGcpProjectControlledByAnotherOrganizationErrorDetails(let value):
+    case .betaGcpProjectControlledByAnotherOrgFailure(let value):
       try container.encode(value)
     case .betaStorageInUseErrorDetails(let value):
       try container.encode(value)
@@ -1257,7 +1257,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaCannotSignOutSelfErrorDetails(let value):
       try container.encode(value)
-    case .betaOrganizationNotEnrolledInBetaErrorDetails(let value):
+    case .betaOrgNotEnrolledInBetaErrorDetails(let value):
       try container.encode(value)
     case .betaCannotSignOutManagedMemberErrorDetails(let value):
       try container.encode(value)
@@ -1273,7 +1273,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaHumanReviewNotAvailableErrorDetails(let value):
       try container.encode(value)
-    case .betaHumanReviewOnWithExternalStorageErrorDetails(let value):
+    case .betaHumanReviewOnWithExternalStorageFailure(let value):
       try container.encode(value)
     case .betaStorageCapacityReachedErrorDetails(let value):
       try container.encode(value)
@@ -1291,7 +1291,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaIPNotInAllowedRangeErrorDetails(let value):
       try container.encode(value)
-    case .betaIPAllowlistCannotRemoveLastRangeErrorDetails(let value):
+    case .betaIPAllowlistCannotRemoveLastRangeFailure(let value):
       try container.encode(value)
     case .betaIPAllowlistDuplicateRangeErrorDetails(let value):
       try container.encode(value)
@@ -1313,7 +1313,7 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaTooManyReportGroupsErrorDetails(let value):
       try container.encode(value)
-    case .betaSpendLimitsAdminAPIWritesNotEnabledErrorDetails(let value):
+    case .betaSpendLimitsAdminAPIWritesNotEnabledFailure(let value):
       try container.encode(value)
     case .betaUnsupportedCharsetErrorDetails(let value):
       try container.encode(value)
@@ -1371,27 +1371,27 @@ public enum AnthropicErrorDetails: Codable, Sendable {
       try container.encode(value)
     case .betaCmekFeatureUnsupportedErrorDetails(let value):
       try container.encode(value)
-    case .betaRbacGroupManagedSettingsNotFoundErrorDetails(let value):
+    case .betaRbacGroupManagedSettingsNotFoundFailure(let value):
       try container.encode(value)
     case .betaRbacGroupOrderLimitExceededErrorDetails(let value):
       try container.encode(value)
     case .betaRbacGroupNotFoundErrorDetails(let value):
       try container.encode(value)
-    case .betaSlackChannelSetUpSettingsRefusedErrorDetails(let value):
+    case .betaSlackChannelSetUpSettingsRefusedFailure(let value):
       try container.encode(value)
     case .betaAPIKeyScopeMissingErrorDetails(let value):
       try container.encode(value)
     case .betaClaudeTagWritesNotEnabledErrorDetails(let value):
       try container.encode(value)
-    case .betaComplianceConfigurationRestrictedErrorDetails(let value):
+    case .betaComplianceConfigurationRestrictedFailure(let value):
       try container.encode(value)
-    case .betaOrganizationLevelScopedAPIKeyRequiredErrorDetails(let value):
+    case .betaOrgLevelScopedAPIKeyRequiredErrorDetails(let value):
       try container.encode(value)
     case .betaEnvironmentNotFoundErrorDetails(let value):
       try container.encode(value)
-    case .betaSlackChannelSetUpEnvironmentNotFoundErrorDetails(let value):
+    case .betaSlackChannelSetUpEnvironmentNotFoundFailure(let value):
       try container.encode(value)
-    case .betaSlackChannelSetUpSettingsConflictErrorDetails(let value):
+    case .betaSlackChannelSetUpSettingsConflictFailure(let value):
       try container.encode(value)
     case .betaBundleAttachmentNotSupportedErrorDetails(let value):
       try container.encode(value)

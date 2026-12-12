@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct AnthropicBrowserFormInputToolUseBlock: Codable, Sendable {
   public var caller: AnthropicToolUseCaller
   public var id: String
-  public var input: AnthropicBrowserFormInputInput
+  public var input: AnthropicBrowserFormInput
   public var name: AnthropicBrowserFormInputToolUseBlock.Name
   public var toolsetName: AnthropicBrowserFormInputToolUseBlock.ToolsetName
   public var kind: AnthropicBrowserFormInputToolUseBlock.Kind
@@ -21,7 +21,7 @@ public struct AnthropicBrowserFormInputToolUseBlock: Codable, Sendable {
   public init(
     caller: AnthropicToolUseCaller,
     id: String,
-    input: AnthropicBrowserFormInputInput,
+    input: AnthropicBrowserFormInput,
     name: AnthropicBrowserFormInputToolUseBlock.Name,
     toolsetName: AnthropicBrowserFormInputToolUseBlock.ToolsetName,
     kind: AnthropicBrowserFormInputToolUseBlock.Kind

@@ -16,7 +16,7 @@ public struct AnthropicBetaUpdateMemoryParameters: Codable, Sendable {
   public var anthropicWorkspaceId: String?
   public var memoryId: String
   public var memoryStoreId: String
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
 
   public init(
     memoryId: String,
@@ -24,7 +24,7 @@ public struct AnthropicBetaUpdateMemoryParameters: Codable, Sendable {
     anthropicBeta: String? = nil,
     anthropicVersion: String? = nil,
     anthropicWorkspaceId: String? = nil,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil
+    view: AnthropicAgentMemoryView? = nil
   ) {
     self.anthropicBeta = anthropicBeta
     self.anthropicVersion = anthropicVersion

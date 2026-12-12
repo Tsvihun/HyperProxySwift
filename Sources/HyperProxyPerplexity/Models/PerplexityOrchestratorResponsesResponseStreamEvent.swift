@@ -11,208 +11,208 @@ import Foundation
 import HyperProxyCore
 
 public enum PerplexityOrchestratorResponsesResponseStreamEvent: Codable, Sendable {
-  case orchestratorResponsesResponseCreatedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseCreatedStreamingEvent)
-  case orchestratorResponsesResponseQueuedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseQueuedStreamingEvent)
-  case orchestratorResponsesResponseInProgressStreamingEvent(
-    PerplexityOrchestratorResponsesResponseInProgressStreamingEvent)
-  case orchestratorResponsesResponseCompletedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseCompletedStreamingEvent)
-  case orchestratorResponsesResponseFailedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseFailedStreamingEvent)
-  case orchestratorResponsesResponseIncompleteStreamingEvent(
-    PerplexityOrchestratorResponsesResponseIncompleteStreamingEvent)
-  case orchestratorResponsesResponseOutputItemAddedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseOutputItemAddedStreamingEvent)
-  case orchestratorResponsesResponseOutputItemDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseOutputItemDoneStreamingEvent)
-  case orchestratorResponsesResponseReasoningSummaryPartAddedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseReasoningSummaryPartAddedStreamingEvent)
-  case orchestratorResponsesResponseReasoningSummaryPartDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseReasoningSummaryPartDoneStreamingEvent)
-  case orchestratorResponsesResponseContentPartAddedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseContentPartAddedStreamingEvent)
-  case orchestratorResponsesResponseContentPartDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseContentPartDoneStreamingEvent)
-  case orchestratorResponsesResponseOutputTextDeltaStreamingEvent(
-    PerplexityOrchestratorResponsesResponseOutputTextDeltaStreamingEvent)
-  case orchestratorResponsesResponseOutputTextDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseOutputTextDoneStreamingEvent)
-  case orchestratorResponsesResponseRefusalDeltaStreamingEvent(
-    PerplexityOrchestratorResponsesResponseRefusalDeltaStreamingEvent)
-  case orchestratorResponsesResponseRefusalDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseRefusalDoneStreamingEvent)
-  case orchestratorResponsesResponseReasoningDeltaStreamingEvent(
-    PerplexityOrchestratorResponsesResponseReasoningDeltaStreamingEvent)
-  case orchestratorResponsesResponseReasoningDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseReasoningDoneStreamingEvent)
-  case orchestratorResponsesResponseReasoningSummaryDeltaStreamingEvent(
-    PerplexityOrchestratorResponsesResponseReasoningSummaryDeltaStreamingEvent)
-  case orchestratorResponsesResponseReasoningSummaryDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseReasoningSummaryDoneStreamingEvent)
-  case orchestratorResponsesResponseOutputTextAnnotationAddedStreamingEvent(
-    PerplexityOrchestratorResponsesResponseOutputTextAnnotationAddedStreamingEvent)
-  case orchestratorResponsesResponseFunctionCallArgumentsDeltaStreamingEvent(
-    PerplexityOrchestratorResponsesResponseFunctionCallArgumentsDeltaStreamingEvent)
-  case orchestratorResponsesResponseFunctionCallArgumentsDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseFunctionCallArgumentsDoneStreamingEvent)
-  case orchestratorResponsesResponseCustomToolCallInputDeltaStreamingEvent(
-    PerplexityOrchestratorResponsesResponseCustomToolCallInputDeltaStreamingEvent)
-  case orchestratorResponsesResponseCustomToolCallInputDoneStreamingEvent(
-    PerplexityOrchestratorResponsesResponseCustomToolCallInputDoneStreamingEvent)
+  case orchestratorCreatedEvent(
+    PerplexityOrchestratorCreatedEvent)
+  case orchestratorQueuedEvent(
+    PerplexityOrchestratorQueuedEvent)
+  case orchestratorInProgressEvent(
+    PerplexityOrchestratorInProgressEvent)
+  case orchestratorCompletedEvent(
+    PerplexityOrchestratorCompletedEvent)
+  case orchestratorFailedEvent(
+    PerplexityOrchestratorFailedEvent)
+  case orchestratorIncompleteEvent(
+    PerplexityOrchestratorIncompleteEvent)
+  case orchestratorOutputItemAddedEvent(
+    PerplexityOrchestratorOutputItemAddedEvent)
+  case orchestratorOutputItemDoneEvent(
+    PerplexityOrchestratorOutputItemDoneEvent)
+  case orchestratorReasoningSummaryPartAddedEvent(
+    PerplexityOrchestratorReasoningSummaryPartAddedEvent)
+  case orchestratorReasoningSummaryPartDoneEvent(
+    PerplexityOrchestratorReasoningSummaryPartDoneEvent)
+  case orchestratorContentPartAddedEvent(
+    PerplexityOrchestratorContentPartAddedEvent)
+  case orchestratorContentPartDoneEvent(
+    PerplexityOrchestratorContentPartDoneEvent)
+  case orchestratorOutputTextDeltaEvent(
+    PerplexityOrchestratorOutputTextDeltaEvent)
+  case orchestratorOutputTextDoneEvent(
+    PerplexityOrchestratorOutputTextDoneEvent)
+  case orchestratorRefusalDeltaEvent(
+    PerplexityOrchestratorRefusalDeltaEvent)
+  case orchestratorRefusalDoneEvent(
+    PerplexityOrchestratorRefusalDoneEvent)
+  case orchestratorReasoningDeltaEvent(
+    PerplexityOrchestratorReasoningDeltaEvent)
+  case orchestratorReasoningDoneEvent(
+    PerplexityOrchestratorReasoningDoneEvent)
+  case orchestratorReasoningSummaryDeltaEvent(
+    PerplexityOrchestratorReasoningSummaryDeltaEvent)
+  case orchestratorReasoningSummaryDoneEvent(
+    PerplexityOrchestratorReasoningSummaryDoneEvent)
+  case orchestratorOutputTextAnnotationAddedEvent(
+    PerplexityOrchestratorOutputTextAnnotationAddedEvent)
+  case orchestratorFunctionCallArgumentsDeltaEvent(
+    PerplexityOrchestratorFunctionCallArgumentsDeltaEvent)
+  case orchestratorFunctionCallArgumentsDoneEvent(
+    PerplexityOrchestratorFunctionCallArgumentsDoneEvent)
+  case orchestratorCustomToolCallInputDeltaEvent(
+    PerplexityOrchestratorCustomToolCallInputDeltaEvent)
+  case orchestratorCustomToolCallInputDoneEvent(
+    PerplexityOrchestratorCustomToolCallInputDoneEvent)
   case orchestratorResponsesErrorStreamingEvent(PerplexityOrchestratorResponsesErrorStreamingEvent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseCreatedStreamingEvent.self)
+      PerplexityOrchestratorCreatedEvent.self)
     {
-      self = .orchestratorResponsesResponseCreatedStreamingEvent(value)
+      self = .orchestratorCreatedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseQueuedStreamingEvent.self)
+      PerplexityOrchestratorQueuedEvent.self)
     {
-      self = .orchestratorResponsesResponseQueuedStreamingEvent(value)
+      self = .orchestratorQueuedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseInProgressStreamingEvent.self)
+      PerplexityOrchestratorInProgressEvent.self)
     {
-      self = .orchestratorResponsesResponseInProgressStreamingEvent(value)
+      self = .orchestratorInProgressEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseCompletedStreamingEvent.self)
+      PerplexityOrchestratorCompletedEvent.self)
     {
-      self = .orchestratorResponsesResponseCompletedStreamingEvent(value)
+      self = .orchestratorCompletedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseFailedStreamingEvent.self)
+      PerplexityOrchestratorFailedEvent.self)
     {
-      self = .orchestratorResponsesResponseFailedStreamingEvent(value)
+      self = .orchestratorFailedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseIncompleteStreamingEvent.self)
+      PerplexityOrchestratorIncompleteEvent.self)
     {
-      self = .orchestratorResponsesResponseIncompleteStreamingEvent(value)
+      self = .orchestratorIncompleteEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseOutputItemAddedStreamingEvent.self)
+      PerplexityOrchestratorOutputItemAddedEvent.self)
     {
-      self = .orchestratorResponsesResponseOutputItemAddedStreamingEvent(value)
+      self = .orchestratorOutputItemAddedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseOutputItemDoneStreamingEvent.self)
+      PerplexityOrchestratorOutputItemDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseOutputItemDoneStreamingEvent(value)
+      self = .orchestratorOutputItemDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseReasoningSummaryPartAddedStreamingEvent.self)
+      PerplexityOrchestratorReasoningSummaryPartAddedEvent.self)
     {
-      self = .orchestratorResponsesResponseReasoningSummaryPartAddedStreamingEvent(value)
+      self = .orchestratorReasoningSummaryPartAddedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseReasoningSummaryPartDoneStreamingEvent.self)
+      PerplexityOrchestratorReasoningSummaryPartDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseReasoningSummaryPartDoneStreamingEvent(value)
+      self = .orchestratorReasoningSummaryPartDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseContentPartAddedStreamingEvent.self)
+      PerplexityOrchestratorContentPartAddedEvent.self)
     {
-      self = .orchestratorResponsesResponseContentPartAddedStreamingEvent(value)
+      self = .orchestratorContentPartAddedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseContentPartDoneStreamingEvent.self)
+      PerplexityOrchestratorContentPartDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseContentPartDoneStreamingEvent(value)
+      self = .orchestratorContentPartDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseOutputTextDeltaStreamingEvent.self)
+      PerplexityOrchestratorOutputTextDeltaEvent.self)
     {
-      self = .orchestratorResponsesResponseOutputTextDeltaStreamingEvent(value)
+      self = .orchestratorOutputTextDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseOutputTextDoneStreamingEvent.self)
+      PerplexityOrchestratorOutputTextDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseOutputTextDoneStreamingEvent(value)
+      self = .orchestratorOutputTextDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseRefusalDeltaStreamingEvent.self)
+      PerplexityOrchestratorRefusalDeltaEvent.self)
     {
-      self = .orchestratorResponsesResponseRefusalDeltaStreamingEvent(value)
+      self = .orchestratorRefusalDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseRefusalDoneStreamingEvent.self)
+      PerplexityOrchestratorRefusalDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseRefusalDoneStreamingEvent(value)
+      self = .orchestratorRefusalDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseReasoningDeltaStreamingEvent.self)
+      PerplexityOrchestratorReasoningDeltaEvent.self)
     {
-      self = .orchestratorResponsesResponseReasoningDeltaStreamingEvent(value)
+      self = .orchestratorReasoningDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseReasoningDoneStreamingEvent.self)
+      PerplexityOrchestratorReasoningDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseReasoningDoneStreamingEvent(value)
+      self = .orchestratorReasoningDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseReasoningSummaryDeltaStreamingEvent.self)
+      PerplexityOrchestratorReasoningSummaryDeltaEvent.self)
     {
-      self = .orchestratorResponsesResponseReasoningSummaryDeltaStreamingEvent(value)
+      self = .orchestratorReasoningSummaryDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseReasoningSummaryDoneStreamingEvent.self)
+      PerplexityOrchestratorReasoningSummaryDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseReasoningSummaryDoneStreamingEvent(value)
+      self = .orchestratorReasoningSummaryDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseOutputTextAnnotationAddedStreamingEvent.self)
+      PerplexityOrchestratorOutputTextAnnotationAddedEvent.self)
     {
-      self = .orchestratorResponsesResponseOutputTextAnnotationAddedStreamingEvent(value)
+      self = .orchestratorOutputTextAnnotationAddedEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseFunctionCallArgumentsDeltaStreamingEvent.self)
+      PerplexityOrchestratorFunctionCallArgumentsDeltaEvent.self)
     {
-      self = .orchestratorResponsesResponseFunctionCallArgumentsDeltaStreamingEvent(value)
+      self = .orchestratorFunctionCallArgumentsDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseFunctionCallArgumentsDoneStreamingEvent.self)
+      PerplexityOrchestratorFunctionCallArgumentsDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseFunctionCallArgumentsDoneStreamingEvent(value)
+      self = .orchestratorFunctionCallArgumentsDoneEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseCustomToolCallInputDeltaStreamingEvent.self)
+      PerplexityOrchestratorCustomToolCallInputDeltaEvent.self)
     {
-      self = .orchestratorResponsesResponseCustomToolCallInputDeltaStreamingEvent(value)
+      self = .orchestratorCustomToolCallInputDeltaEvent(value)
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesResponseCustomToolCallInputDoneStreamingEvent.self)
+      PerplexityOrchestratorCustomToolCallInputDoneEvent.self)
     {
-      self = .orchestratorResponsesResponseCustomToolCallInputDoneStreamingEvent(value)
+      self = .orchestratorCustomToolCallInputDoneEvent(value)
       return
     }
     self = .orchestratorResponsesErrorStreamingEvent(
@@ -222,55 +222,55 @@ public enum PerplexityOrchestratorResponsesResponseStreamEvent: Codable, Sendabl
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
-    case .orchestratorResponsesResponseCreatedStreamingEvent(let value):
+    case .orchestratorCreatedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseQueuedStreamingEvent(let value):
+    case .orchestratorQueuedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseInProgressStreamingEvent(let value):
+    case .orchestratorInProgressEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseCompletedStreamingEvent(let value):
+    case .orchestratorCompletedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseFailedStreamingEvent(let value):
+    case .orchestratorFailedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseIncompleteStreamingEvent(let value):
+    case .orchestratorIncompleteEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseOutputItemAddedStreamingEvent(let value):
+    case .orchestratorOutputItemAddedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseOutputItemDoneStreamingEvent(let value):
+    case .orchestratorOutputItemDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseReasoningSummaryPartAddedStreamingEvent(let value):
+    case .orchestratorReasoningSummaryPartAddedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseReasoningSummaryPartDoneStreamingEvent(let value):
+    case .orchestratorReasoningSummaryPartDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseContentPartAddedStreamingEvent(let value):
+    case .orchestratorContentPartAddedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseContentPartDoneStreamingEvent(let value):
+    case .orchestratorContentPartDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseOutputTextDeltaStreamingEvent(let value):
+    case .orchestratorOutputTextDeltaEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseOutputTextDoneStreamingEvent(let value):
+    case .orchestratorOutputTextDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseRefusalDeltaStreamingEvent(let value):
+    case .orchestratorRefusalDeltaEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseRefusalDoneStreamingEvent(let value):
+    case .orchestratorRefusalDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseReasoningDeltaStreamingEvent(let value):
+    case .orchestratorReasoningDeltaEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseReasoningDoneStreamingEvent(let value):
+    case .orchestratorReasoningDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseReasoningSummaryDeltaStreamingEvent(let value):
+    case .orchestratorReasoningSummaryDeltaEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseReasoningSummaryDoneStreamingEvent(let value):
+    case .orchestratorReasoningSummaryDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseOutputTextAnnotationAddedStreamingEvent(let value):
+    case .orchestratorOutputTextAnnotationAddedEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseFunctionCallArgumentsDeltaStreamingEvent(let value):
+    case .orchestratorFunctionCallArgumentsDeltaEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseFunctionCallArgumentsDoneStreamingEvent(let value):
+    case .orchestratorFunctionCallArgumentsDoneEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseCustomToolCallInputDeltaStreamingEvent(let value):
+    case .orchestratorCustomToolCallInputDeltaEvent(let value):
       try container.encode(value)
-    case .orchestratorResponsesResponseCustomToolCallInputDoneStreamingEvent(let value):
+    case .orchestratorCustomToolCallInputDoneEvent(let value):
       try container.encode(value)
     case .orchestratorResponsesErrorStreamingEvent(let value):
       try container.encode(value)

@@ -3,7 +3,12 @@
 ## Unreleased — 2026-12-12
 
 - Refresh 65 sources across 18 providers. The development snapshot includes
-  2,988 routes, 26,831 generated types and 2,759 typed operations.
+  2,988 routes, 26,800 generated types and 2,759 typed operations.
+- **Breaking Swift API change.** Generated models and union cases now use shorter
+  names. Repeated route fragments and schema paths have been removed, with no
+  compatibility aliases. Anthropic agent failures share `AnthropicAgentRetryStatus`.
+  Use `failure.retryStatus == .retrying` or switch over `.retrying`, `.exhausted`
+  and `.terminal`. The JSON field remains a tagged object.
 - Add OpenAI GPT-6.3 Astra identifiers, BFL FLUX 3.1 image and video routes,
   and DeepSeek deferred tool loading. DeepSeek Responses callers now wrap
   function arguments in `.string(...)` and tool search arguments in

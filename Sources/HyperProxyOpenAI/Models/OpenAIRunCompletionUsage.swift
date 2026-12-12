@@ -10,5 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public typealias OpenAIRunCompletionUsage =
-  OpenAIRunCompletionUsageWithCompletionTokensAndPromptTokensAndTotalTokens?
+public typealias OpenAIRunCompletionUsage = OpenAIRunCompletionTokenUsage?

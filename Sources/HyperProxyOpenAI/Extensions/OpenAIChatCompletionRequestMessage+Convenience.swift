@@ -32,7 +32,7 @@ extension OpenAIChatCompletionRequestMessage {
 
   /// Creates an assistant message; content may be absent for tool-call responses.
   public static func assistant(
-    _ content: OpenAIChatCompletionRequestAssistantMessageContentVariant? = nil, name: String? = nil
+    _ content: OpenAIChatAssistantMessageContentVariant? = nil, name: String? = nil
   ) -> Self {
     .chatCompletionRequestAssistantMessage(.init(role: .assistant, content: content, name: name))
   }

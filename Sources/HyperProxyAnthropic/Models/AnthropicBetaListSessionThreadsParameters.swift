@@ -17,7 +17,7 @@ public struct AnthropicBetaListSessionThreadsParameters: Codable, Sendable {
   public var limit: Int?
   public var page: String?
   public var sessionId: String
-  public var statuses: [AnthropicBetaManagedAgentsSessionThreadStatus]?
+  public var statuses: [AnthropicAgentSessionThreadStatus]?
   public var xApiKey: String?
 
   public init(
@@ -27,7 +27,7 @@ public struct AnthropicBetaListSessionThreadsParameters: Codable, Sendable {
     anthropicWorkspaceId: String? = nil,
     limit: Int? = nil,
     page: String? = nil,
-    statuses: [AnthropicBetaManagedAgentsSessionThreadStatus]? = nil,
+    statuses: [AnthropicAgentSessionThreadStatus]? = nil,
     xApiKey: String? = nil
   ) {
     self.anthropicBeta = anthropicBeta

@@ -1307,7 +1307,7 @@
   "modules": [
     {
       "module": "HyperProxyAnthropic",
-      "artifactSha256": "fced365823aa980f04b475db7c95c584142b62420f5c61d9b4b9e8136b880bce",
+      "artifactSha256": "65dffa3e10870b5a7d884cbda39a3a60f941cb4ed872fd57c56c19077d09224c",
       "reviewStatus": "pending",
       "sourceIDs": [
         "anthropic/official-sdk-openapi"
@@ -1391,7 +1391,7 @@
     },
     {
       "module": "HyperProxyBFL",
-      "artifactSha256": "ed18e9344b4fda2f2fae905c8d6ba8a3ae78b31359431d3139534b2e16ec47b2",
+      "artifactSha256": "af6bbcff497ab30260e424f1391771f7bec7fe2533e0332b27d30dad89884619",
       "reviewStatus": "pending",
       "sourceIDs": [
         "bfl/licenses-openapi",
@@ -1484,7 +1484,7 @@
     },
     {
       "module": "HyperProxyDeepL",
-      "artifactSha256": "98813f5e56b657296628970d046c243f1ab91252fa91f5b90e22ae9bf83dec36",
+      "artifactSha256": "07588965a760e5c96dda8ba52a8394d347b500cf0edffd16d5747adb2a853830",
       "reviewStatus": "pending",
       "sourceIDs": [
         "deepl/openapi",
@@ -1694,7 +1694,7 @@
     },
     {
       "module": "HyperProxyElevenLabs",
-      "artifactSha256": "9c8c4fa230d43c1aadcd69fda9b1d20d4a51457ab86aa4ded7d1765227a05c6f",
+      "artifactSha256": "47230522e1966e51770a0aeaad2810a3ff3fba98e52b6c604891cd4d67abec92",
       "reviewStatus": "pending",
       "sourceIDs": [
         "elevenlabs/openapi"
@@ -1815,7 +1815,7 @@
     },
     {
       "module": "HyperProxyFireworks",
-      "artifactSha256": "b023099aa192d71f044973e3da4d3e6c46a2cb869c7e795314f82436b326142e",
+      "artifactSha256": "af1db5819bf23396b790bdc8d0873fa7a5fd8da04c75e6ef1c4138b1042ba2fd",
       "reviewStatus": "pending",
       "sourceIDs": [
         "fireworks/merged-openapi"
@@ -1888,7 +1888,7 @@
     },
     {
       "module": "HyperProxyGemini",
-      "artifactSha256": "6c1db9038ce3ead0e7ce9736be4217e8a9069a73f66791856c0f7a0acd7a7881",
+      "artifactSha256": "cd705a7150356b2f63013c1947f0073f3440e4384f36a83674c5d1d01748be06",
       "reviewStatus": "pending",
       "sourceIDs": [
         "gemini/discovery-v1beta"
@@ -1959,13 +1959,13 @@
     },
     {
       "module": "HyperProxyGroq",
-      "artifactSha256": "f6244d958bc18589c33bf359b94306b7e16bd4aef500f45eee3c558d354d4abf",
+      "artifactSha256": "711840dc9155c45e14561b8500e4bd36e32e759be9285f672b30e09e8a1b1fc0",
       "reviewStatus": "approved",
       "sourceIDs": [
         "groq/official-sdk-openapi"
       ],
-      "artifactReviewedBy": "Codex (generated Swift diff, local compilation and contract tests)",
-      "artifactReviewedAt": "2026-10-25",
+      "artifactReviewedBy": "Codex (Swift rename diff, compilation and document wire contract test)",
+      "artifactReviewedAt": "2026-12-12",
       "artifactReviewHistory": [
         {
           "artifactSha256": "c34ecc757c08da63d7a174b0a33f3cd6a98c0713df7a1fb9d1ce3628d3e41a84",
@@ -1993,6 +1993,18 @@
           "reviewedAt": "2026-09-20",
           "artifactReviewedBy": "Codex (generated Swift diff, local compilation and contract tests)",
           "artifactReviewedAt": "2026-10-25"
+        },
+        {
+          "module": "HyperProxyGroq",
+          "artifactSha256": "f6244d958bc18589c33bf359b94306b7e16bd4aef500f45eee3c558d354d4abf",
+          "reviewStatus": "approved",
+          "sourceIDs": [
+            "groq/official-sdk-openapi"
+          ],
+          "artifactReviewedBy": "Codex (generated Swift diff, local compilation and contract tests)",
+          "artifactReviewedAt": "2026-10-25",
+          "reviewedBy": "Pavel Tsvihun (maintainer)",
+          "reviewedAt": "2026-10-25"
         }
       ],
       "reviewedBy": "Pavel Tsvihun (maintainer)",
@@ -2000,7 +2012,7 @@
     },
     {
       "module": "HyperProxyMistral",
-      "artifactSha256": "52c4e799f5e40ab00de270ba59a69802bc89a27998172fccf0aa2fe11ddf126b",
+      "artifactSha256": "c35c861bcd7020ce354c011532bca94a108cced3be4e53f3e49bc0be39549d54",
       "reviewStatus": "pending",
       "sourceIDs": [
         "mistral/openapi"
@@ -2076,7 +2088,7 @@
     },
     {
       "module": "HyperProxyOpenAI",
-      "artifactSha256": "a2bb51e38289249019062792e57700e60bc383d5e02f7d8f29de5ea931ad0ae9",
+      "artifactSha256": "f9c823e54f1576d43ceffae4d00d4ad1a7ea09115554fe85a782106b58b525f6",
       "reviewStatus": "pending",
       "sourceIDs": [
         "openai/openapi"
@@ -2152,7 +2164,7 @@
     },
     {
       "module": "HyperProxyOpenRouter",
-      "artifactSha256": "67125ee2cbd02e97f6dca81c4b5a0f6244d1f3507bdd836fb202c4fdb9541848",
+      "artifactSha256": "7105266e64be36eb46fd97887769ba228cf4d65b95688d6d0b80701e7d5d8f05",
       "reviewStatus": "pending",
       "sourceIDs": [
         "openrouter/openapi"
@@ -2228,7 +2240,7 @@
     },
     {
       "module": "HyperProxyPerplexity",
-      "artifactSha256": "058bce1d09be7378cb711eecc0005f4d92eadac8cfae3b45f1815a11e706287f",
+      "artifactSha256": "f709a2145b814636437622d5b7c06267630b838661999d4a36b1ddea0648f508",
       "reviewStatus": "pending",
       "sourceIDs": [
         "perplexity/openapi"
@@ -2493,7 +2505,7 @@
     },
     {
       "module": "HyperProxyStability",
-      "artifactSha256": "af9a31846e08b56d88d85f5248b5b37e84b2af4cf1e5fb3040b0ae21149f4694",
+      "artifactSha256": "e7335f2d006c9990dbe9e0cf0fa12707acb90a7898fc6ad3474505a04b393bc5",
       "reviewStatus": "pending",
       "sourceIDs": [
         "stability/openapi-v2beta"
@@ -2526,7 +2538,7 @@
     },
     {
       "module": "HyperProxyTogether",
-      "artifactSha256": "a6d1e29a3ec7989697da138b529d811128cc1f78d1c792ec7009eb52bd13675d",
+      "artifactSha256": "f7d63be60750b6a8cf6a66f88547f1a07594a580d58e5d0c9e5ebea302cb1346",
       "reviewStatus": "pending",
       "sourceIDs": [
         "together/openapi"

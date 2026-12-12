@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaTextEditorCodeExecutionToolResultBlock: Codable, Sendable {
-  public var content: AnthropicBetaTextEditorCodeExecutionToolResultBlockContent
+  public var content: AnthropicBetaTextEditorToolResultBlockContent
   public var toolUseId: String
   public var kind: AnthropicBetaTextEditorCodeExecutionToolResultBlock.Kind
 
   public init(
-    content: AnthropicBetaTextEditorCodeExecutionToolResultBlockContent,
+    content: AnthropicBetaTextEditorToolResultBlockContent,
     toolUseId: String,
     kind: AnthropicBetaTextEditorCodeExecutionToolResultBlock.Kind
   ) {

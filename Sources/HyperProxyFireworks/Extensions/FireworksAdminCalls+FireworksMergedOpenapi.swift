@@ -291,13 +291,13 @@ extension FireworksAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> FireworksGatewayListUserUsageLimitIncreaseRequestsResponse {
+  ) async throws -> FireworksListUserUsageLimitIncreaseRequestsResponse {
     let call = self.service.call(.gatewayListUserUsageLimitIncreaseRequests)
       .path("account_id", accountId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(FireworksGatewayListUserUsageLimitIncreaseRequestsResponse.self)
+    return try await call.decoded(FireworksListUserUsageLimitIncreaseRequestsResponse.self)
   }
 
   public func gatewayCreateUserUsageLimitIncreaseRequest(
@@ -317,7 +317,7 @@ extension FireworksAdminCalls {
   }
 
   public func gatewayApproveUserUsageLimitIncreaseRequest(
-    _ body: FireworksGatewayGatewayApproveUserUsageLimitIncreaseRequestBody,
+    _ body: FireworksApproveUserUsageLimitIncreaseRequestBody,
     accountId: String,
     usageLimitIncreaseRequestId: String,
     query: [URLQueryItem] = [],
@@ -335,7 +335,7 @@ extension FireworksAdminCalls {
   }
 
   public func gatewayRejectUserUsageLimitIncreaseRequest(
-    _ body: FireworksGatewayGatewayRejectUserUsageLimitIncreaseRequestBody,
+    _ body: FireworksRejectUserUsageLimitIncreaseRequestBody,
     accountId: String,
     usageLimitIncreaseRequestId: String,
     query: [URLQueryItem] = [],

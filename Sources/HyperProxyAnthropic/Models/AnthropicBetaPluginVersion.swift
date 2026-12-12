@@ -14,7 +14,7 @@ public struct AnthropicBetaPluginVersion: Codable, Sendable {
   public var components: [AnthropicBetaPluginComponent]?
   public var contentScan: AnthropicBetaPluginContentScan?
   public var createdAt: String
-  public var createdBy: AnthropicBetaOrganizationPluginsPluginVersionCreatedBy?
+  public var createdBy: AnthropicBetaOrgPluginsPluginVersionCreatedBy?
   public var description: String?
   public var displayName: String?
   public var id: String
@@ -31,7 +31,7 @@ public struct AnthropicBetaPluginVersion: Codable, Sendable {
     kind: AnthropicBetaPluginVersion.Kind,
     components: [AnthropicBetaPluginComponent]? = nil,
     contentScan: AnthropicBetaPluginContentScan? = nil,
-    createdBy: AnthropicBetaOrganizationPluginsPluginVersionCreatedBy? = nil,
+    createdBy: AnthropicBetaOrgPluginsPluginVersionCreatedBy? = nil,
     description: String? = nil,
     displayName: String? = nil,
     manifestVersion: String? = nil,

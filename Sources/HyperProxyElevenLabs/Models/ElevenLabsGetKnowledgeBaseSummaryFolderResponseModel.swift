@@ -20,7 +20,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel: Codable, Sen
   public var documentCount: Int
   public var externalSyncInfo: ElevenLabsExternalFolderSyncInfo?
   public var folderParentId: String?
-  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]?
+  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]?
   public var id: String
   public var isFrozen: Bool?
   public var metadata: ElevenLabsKnowledgeBaseDocumentMetadataResponseModel
@@ -42,7 +42,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFolderResponseModel: Codable, Sen
     chunkingOverride: ElevenLabsChunkingOverride? = nil,
     externalSyncInfo: ElevenLabsExternalFolderSyncInfo? = nil,
     folderParentId: String? = nil,
-    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil,
+    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]? = nil,
     isFrozen: Bool? = nil
   ) {
     self.accessInfo = accessInfo

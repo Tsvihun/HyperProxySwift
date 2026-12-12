@@ -13,8 +13,8 @@ import HyperProxyCore
 public enum OpenAIPersistedAgentToolConfigParam: Codable, Sendable {
   case persistedAgentToolConfigParamFunction(OpenAIPersistedAgentToolConfigParamFunction)
   case persistedAgentToolConfigParamToolSearch(OpenAIPersistedAgentToolConfigParamToolSearch)
-  case persistedAgentToolConfigParamProgrammaticToolCalling(
-    OpenAIPersistedAgentToolConfigParamProgrammaticToolCalling)
+  case persistedAgentProgrammaticToolCalling(
+    OpenAIPersistedAgentProgrammaticToolCalling)
   case persistedAgentToolConfigParamMcp(OpenAIPersistedAgentToolConfigParamMcp)
   case persistedAgentToolConfigParamWebSearch(OpenAIPersistedAgentToolConfigParamWebSearch)
   case persistedAgentToolConfigParamComputerUse(OpenAIPersistedAgentToolConfigParamComputerUse)
@@ -33,9 +33,9 @@ public enum OpenAIPersistedAgentToolConfigParam: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIPersistedAgentToolConfigParamProgrammaticToolCalling.self)
+      OpenAIPersistedAgentProgrammaticToolCalling.self)
     {
-      self = .persistedAgentToolConfigParamProgrammaticToolCalling(value)
+      self = .persistedAgentProgrammaticToolCalling(value)
       return
     }
     if let value = try? container.decode(OpenAIPersistedAgentToolConfigParamMcp.self) {
@@ -69,7 +69,7 @@ public enum OpenAIPersistedAgentToolConfigParam: Codable, Sendable {
       try container.encode(value)
     case .persistedAgentToolConfigParamToolSearch(let value):
       try container.encode(value)
-    case .persistedAgentToolConfigParamProgrammaticToolCalling(let value):
+    case .persistedAgentProgrammaticToolCalling(let value):
       try container.encode(value)
     case .persistedAgentToolConfigParamMcp(let value):
       try container.encode(value)

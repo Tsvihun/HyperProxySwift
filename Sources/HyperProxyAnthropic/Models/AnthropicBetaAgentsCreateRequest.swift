@@ -12,27 +12,27 @@ import HyperProxyCore
 
 public struct AnthropicBetaAgentsCreateRequest: Codable, Sendable {
   public var description: String?
-  public var executionIdentity: AnthropicBetaManagedAgentsAWSRoleExecutionIdentityParams
-  public var mcpServers: [AnthropicBetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?
+  public var executionIdentity: AnthropicAgentAWSRoleExecutionIdentityParams
+  public var mcpServers: [AnthropicAgentAWSAgentCoreGatewayMCPServerParams]?
   public var metadata: [String: String]?
-  public var model: AnthropicBetaBedrockBedrockAgentCreateParamsModel
-  public var multiagent: AnthropicBetaManagedAgentsBedrockMultiagentCoordinatorParams?
+  public var model: AnthropicBetaBedrockAgentCreateParamsModel
+  public var multiagent: AnthropicAgentBedrockMultiagentCoordinatorParams?
   public var name: String
-  public var skills: [AnthropicBetaManagedAgentsSandboxSkillParams]?
+  public var skills: [AnthropicAgentSandboxSkillParams]?
   public var system: String?
-  public var tools: [AnthropicBetaManagedAgentsBedrockAgentToolParams]?
+  public var tools: [AnthropicAgentBedrockAgentToolParams]?
 
   public init(
-    executionIdentity: AnthropicBetaManagedAgentsAWSRoleExecutionIdentityParams,
-    model: AnthropicBetaBedrockBedrockAgentCreateParamsModel,
+    executionIdentity: AnthropicAgentAWSRoleExecutionIdentityParams,
+    model: AnthropicBetaBedrockAgentCreateParamsModel,
     name: String,
     description: String? = nil,
-    mcpServers: [AnthropicBetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]? = nil,
+    mcpServers: [AnthropicAgentAWSAgentCoreGatewayMCPServerParams]? = nil,
     metadata: [String: String]? = nil,
-    multiagent: AnthropicBetaManagedAgentsBedrockMultiagentCoordinatorParams? = nil,
-    skills: [AnthropicBetaManagedAgentsSandboxSkillParams]? = nil,
+    multiagent: AnthropicAgentBedrockMultiagentCoordinatorParams? = nil,
+    skills: [AnthropicAgentSandboxSkillParams]? = nil,
     system: String? = nil,
-    tools: [AnthropicBetaManagedAgentsBedrockAgentToolParams]? = nil
+    tools: [AnthropicAgentBedrockAgentToolParams]? = nil
   ) {
     self.description = description
     self.executionIdentity = executionIdentity

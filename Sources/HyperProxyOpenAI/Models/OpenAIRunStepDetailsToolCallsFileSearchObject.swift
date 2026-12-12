@@ -32,11 +32,11 @@ public struct OpenAIRunStepDetailsToolCallsFileSearchObject: Codable, Sendable {
   }
 
   public struct FileSearch: Codable, Sendable {
-    public var rankingOptions: OpenAIRunStepDetailsToolCallsFileSearchRankingOptionsObject?
+    public var rankingOptions: OpenAIRunStepFileSearchRankingOptionsObject?
     public var results: [OpenAIRunStepDetailsToolCallsFileSearchResultObject]?
 
     public init(
-      rankingOptions: OpenAIRunStepDetailsToolCallsFileSearchRankingOptionsObject? = nil,
+      rankingOptions: OpenAIRunStepFileSearchRankingOptionsObject? = nil,
       results: [OpenAIRunStepDetailsToolCallsFileSearchResultObject]? = nil
     ) {
       self.rankingOptions = rankingOptions

@@ -117,8 +117,8 @@ public struct PerplexityOrchestratorMessagesCreateMessageRequest: Codable, Senda
 
   public enum Routing: Codable, Sendable {
     case orchestratorRouting(PerplexityOrchestratorRouting)
-    case perplexityOrchestratorMessagesCreateMessageRequestRoutingObject(
-      PerplexityOrchestratorMessagesCreateMessageRequestRoutingObject)
+    case orchestratorMessageRoutingObject(
+      PerplexityOrchestratorMessageRoutingObject)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -126,9 +126,9 @@ public struct PerplexityOrchestratorMessagesCreateMessageRequest: Codable, Senda
         self = .orchestratorRouting(value)
         return
       }
-      self = .perplexityOrchestratorMessagesCreateMessageRequestRoutingObject(
+      self = .orchestratorMessageRoutingObject(
         try container.decode(
-          PerplexityOrchestratorMessagesCreateMessageRequestRoutingObject.self))
+          PerplexityOrchestratorMessageRoutingObject.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -136,7 +136,7 @@ public struct PerplexityOrchestratorMessagesCreateMessageRequest: Codable, Senda
       switch self {
       case .orchestratorRouting(let value):
         try container.encode(value)
-      case .perplexityOrchestratorMessagesCreateMessageRequestRoutingObject(let value):
+      case .orchestratorMessageRoutingObject(let value):
         try container.encode(value)
       }
     }

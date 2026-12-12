@@ -196,12 +196,12 @@ extension ElevenLabsAdminCalls {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsReceptionResellerWorkspacesBillingPeriodsResponse {
+  ) async throws -> ElevenLabsReceptionResellerBillingPeriodsResponse {
     let call = self.service.call(.smbListResellerWorkspacesBillingPeriods)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(ElevenLabsReceptionResellerWorkspacesBillingPeriodsResponse.self)
+    return try await call.decoded(ElevenLabsReceptionResellerBillingPeriodsResponse.self)
   }
 
   public func smbListResellerWorkspacesUsage(
@@ -481,7 +481,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func createServiceAccount(
-    _ body: ElevenLabsBodyCreateServiceAccountV1ServiceAccountsPost,
+    _ body: ElevenLabsCreateServiceAccountRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -509,8 +509,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func createServiceAccountApiKey(
-    _ body:
-      ElevenLabsBodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPost,
+    _ body: ElevenLabsCreateServiceAccountApiKeyRequest,
     serviceAccountUserId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -526,8 +525,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func editServiceAccountApiKey(
-    _ body:
-      ElevenLabsBodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatch,
+    _ body: ElevenLabsEditServiceAccountApiKeyRequest,
     serviceAccountUserId: String,
     apiKeyId: String,
     query: [URLQueryItem] = [],
@@ -669,7 +667,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func addMember(
-    _ body: ElevenLabsBodyAddMemberToUserGroupV1WorkspaceGroupsGroupIdMembersPost,
+    _ body: ElevenLabsAddMemberToUserGroupRequest,
     groupId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -685,7 +683,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func removeMember(
-    _ body: ElevenLabsBodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIdMembersRemovePost,
+    _ body: ElevenLabsDeleteMemberFromUserGroupRequest,
     groupId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -717,7 +715,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func deleteInvite(
-    _ body: ElevenLabsBodyDeleteExistingInvitationV1WorkspaceInvitesDelete,
+    _ body: ElevenLabsDeleteExistingInvitationRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -731,7 +729,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func inviteUser(
-    _ body: ElevenLabsBodyInviteUserV1WorkspaceInvitesAddPost,
+    _ body: ElevenLabsInviteUserRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -745,7 +743,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func inviteUsersBulk(
-    _ body: ElevenLabsBodyInviteMultipleUsersV1WorkspaceInvitesAddBulkPost,
+    _ body: ElevenLabsInviteMultipleUsersRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -771,7 +769,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func updateWorkspaceMember(
-    _ body: ElevenLabsBodyUpdateMemberV1WorkspaceMembersPost,
+    _ body: ElevenLabsUpdateMemberRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
@@ -827,8 +825,7 @@ extension ElevenLabsAdminCalls {
   }
 
   public func setThirdPartyDisablingPolicy(
-    _ body:
-      ElevenLabsBodySetWorkspaceThirdPartyDisablingPolicyV1WorkspacesApiKeysThirdPartyDisablingPost,
+    _ body: ElevenLabsSetWorkspaceThirdPartyDisablingPolicyRequest,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil

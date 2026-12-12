@@ -122,8 +122,8 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
 
   public enum Routing: Codable, Sendable {
     case orchestratorRouting(PerplexityOrchestratorRouting)
-    case perplexityOrchestratorResponsesCreateResponseBodyRoutingObject(
-      PerplexityOrchestratorResponsesCreateResponseBodyRoutingObject)
+    case orchestratorResponseRoutingObject(
+      PerplexityOrchestratorResponseRoutingObject)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -131,9 +131,9 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
         self = .orchestratorRouting(value)
         return
       }
-      self = .perplexityOrchestratorResponsesCreateResponseBodyRoutingObject(
+      self = .orchestratorResponseRoutingObject(
         try container.decode(
-          PerplexityOrchestratorResponsesCreateResponseBodyRoutingObject.self))
+          PerplexityOrchestratorResponseRoutingObject.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -141,7 +141,7 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
       switch self {
       case .orchestratorRouting(let value):
         try container.encode(value)
-      case .perplexityOrchestratorResponsesCreateResponseBodyRoutingObject(let value):
+      case .orchestratorResponseRoutingObject(let value):
         try container.encode(value)
       }
     }

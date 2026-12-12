@@ -14,11 +14,11 @@ public struct PerplexityOrchestratorResponsesReasoningItemParam: Codable, Sendab
   public var content: HyperProxyJSONValue?
   public var encryptedContent: String?
   public var id: String?
-  public var summary: [PerplexityOrchestratorResponsesReasoningSummaryContentParam]
+  public var summary: [PerplexityResponsesReasoningSummaryContentParam]
   public var kind: PerplexityOrchestratorResponsesReasoningItemParam.Kind
 
   public init(
-    summary: [PerplexityOrchestratorResponsesReasoningSummaryContentParam],
+    summary: [PerplexityResponsesReasoningSummaryContentParam],
     kind: PerplexityOrchestratorResponsesReasoningItemParam.Kind,
     content: HyperProxyJSONValue? = nil,
     encryptedContent: String? = nil,

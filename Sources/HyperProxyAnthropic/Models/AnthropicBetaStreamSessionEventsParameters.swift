@@ -14,7 +14,7 @@ public struct AnthropicBetaStreamSessionEventsParameters: Codable, Sendable {
   public var anthropicBeta: String?
   public var anthropicVersion: String?
   public var anthropicWorkspaceId: String?
-  public var eventDeltas: [AnthropicBetaManagedAgentsDeltaType]?
+  public var eventDeltas: [AnthropicAgentDeltaType]?
   public var sessionId: String
   public var xApiKey: String?
 
@@ -23,7 +23,7 @@ public struct AnthropicBetaStreamSessionEventsParameters: Codable, Sendable {
     anthropicBeta: String? = nil,
     anthropicVersion: String? = nil,
     anthropicWorkspaceId: String? = nil,
-    eventDeltas: [AnthropicBetaManagedAgentsDeltaType]? = nil,
+    eventDeltas: [AnthropicAgentDeltaType]? = nil,
     xApiKey: String? = nil
   ) {
     self.anthropicBeta = anthropicBeta

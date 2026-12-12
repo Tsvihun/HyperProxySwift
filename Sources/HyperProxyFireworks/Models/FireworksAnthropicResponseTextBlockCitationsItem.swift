@@ -15,8 +15,8 @@ public enum FireworksAnthropicResponseTextBlockCitationsItem: Codable, Sendable 
   case anthropicResponsePageLocationCitation(FireworksAnthropicResponsePageLocationCitation)
   case anthropicResponseContentBlockLocationCitation(
     FireworksAnthropicResponseContentBlockLocationCitation)
-  case anthropicResponseWebSearchResultLocationCitation(
-    FireworksAnthropicResponseWebSearchResultLocationCitation)
+  case anthropicWebSearchLocationCitation(
+    FireworksAnthropicWebSearchLocationCitation)
   case anthropicResponseSearchResultLocationCitation(
     FireworksAnthropicResponseSearchResultLocationCitation)
 
@@ -37,9 +37,9 @@ public enum FireworksAnthropicResponseTextBlockCitationsItem: Codable, Sendable 
       return
     }
     if let value = try? container.decode(
-      FireworksAnthropicResponseWebSearchResultLocationCitation.self)
+      FireworksAnthropicWebSearchLocationCitation.self)
     {
-      self = .anthropicResponseWebSearchResultLocationCitation(value)
+      self = .anthropicWebSearchLocationCitation(value)
       return
     }
     self = .anthropicResponseSearchResultLocationCitation(
@@ -55,7 +55,7 @@ public enum FireworksAnthropicResponseTextBlockCitationsItem: Codable, Sendable 
       try container.encode(value)
     case .anthropicResponseContentBlockLocationCitation(let value):
       try container.encode(value)
-    case .anthropicResponseWebSearchResultLocationCitation(let value):
+    case .anthropicWebSearchLocationCitation(let value):
       try container.encode(value)
     case .anthropicResponseSearchResultLocationCitation(let value):
       try container.encode(value)

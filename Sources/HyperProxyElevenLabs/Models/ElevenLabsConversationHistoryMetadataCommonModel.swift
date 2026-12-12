@@ -30,7 +30,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
   public var feedback: ElevenLabsConversationHistoryFeedbackCommonModel?
   public var initiatorId: String?
   public var mainLanguage: String?
-  public var phoneCall: ElevenLabsConversationHistoryMetadataCommonModelPhoneCallVariant?
+  public var phoneCall: ElevenLabsConversationHistoryMetadataPhoneCall?
   public var postCallWebhooks: [String: ElevenLabsPostCallWebhookDelivery]?
   public var queueWaitSecs: Double?
   public var ragUsage: ElevenLabsConversationHistoryRagUsageCommonModel?
@@ -64,7 +64,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     feedback: ElevenLabsConversationHistoryFeedbackCommonModel? = nil,
     initiatorId: String? = nil,
     mainLanguage: String? = nil,
-    phoneCall: ElevenLabsConversationHistoryMetadataCommonModelPhoneCallVariant? = nil,
+    phoneCall: ElevenLabsConversationHistoryMetadataPhoneCall? = nil,
     postCallWebhooks: [String: ElevenLabsPostCallWebhookDelivery]? = nil,
     queueWaitSecs: Double? = nil,
     ragUsage: ElevenLabsConversationHistoryRagUsageCommonModel? = nil,

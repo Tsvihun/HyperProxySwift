@@ -86,7 +86,7 @@ generation tooling as part of the public package.
 Typed layers should be generated from official machine-readable schemas when available and
 hand-refined only where Swift ergonomics require it.
 
-The checked-in source artifact contains 26,831 generated provider types with 61,931 named fields and
+The checked-in source artifact contains 26,800 generated provider types with 61,928 named fields and
 2,759 typed operation bindings from official machine-readable or reviewed schemas spanning all 18
 provider families. DeepSeek's Responses, Chat/FIM, search, fetch, OCR, speech, files, model discovery,
 balance, and Anthropic-compatible

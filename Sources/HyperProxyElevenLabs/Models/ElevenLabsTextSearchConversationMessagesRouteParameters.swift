@@ -24,8 +24,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
   public var dataCollectionParams: [String]?
   public var dynamicVariableParams: [String]?
   public var evaluationParams: [String]?
-  public var excludeStatuses:
-    [ElevenLabsTextSearchConversationMessagesRouteParametersExcludeStatusesItem]?
+  public var excludeStatuses: [ElevenLabsSearchConversationMessagesExcludedStatus]?
   public var hasFeedbackComment: Bool?
   public var includeInvalidToolCalls: Bool?
   public var mainLanguages: [String]?
@@ -69,7 +68,7 @@ public struct ElevenLabsTextSearchConversationMessagesRouteParameters: Codable, 
     dynamicVariableParams: [String]? = nil,
     evaluationParams: [String]? = nil,
     excludeStatuses:
-      [ElevenLabsTextSearchConversationMessagesRouteParametersExcludeStatusesItem]? = nil,
+      [ElevenLabsSearchConversationMessagesExcludedStatus]? = nil,
     hasFeedbackComment: Bool? = nil,
     includeInvalidToolCalls: Bool? = nil,
     mainLanguages: [String]? = nil,

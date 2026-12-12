@@ -14,12 +14,12 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
   case realtimeServerEventConversationCreated(OpenAIRealtimeServerEventConversationCreated)
   case realtimeServerEventConversationItemCreated(OpenAIRealtimeServerEventConversationItemCreated)
   case realtimeServerEventConversationItemDeleted(OpenAIRealtimeServerEventConversationItemDeleted)
-  case realtimeServerEventConversationItemInputAudioTranscriptionCompleted(
-    OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCompleted)
-  case realtimeServerEventConversationItemInputAudioTranscriptionDelta(
-    OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionDelta)
-  case realtimeServerEventConversationItemInputAudioTranscriptionFailed(
-    OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionFailed)
+  case realtimeInputTranscriptionCompleted(
+    OpenAIRealtimeInputTranscriptionCompleted)
+  case realtimeInputTranscriptionDelta(
+    OpenAIRealtimeInputTranscriptionDelta)
+  case realtimeInputTranscriptionFailed(
+    OpenAIRealtimeInputTranscriptionFailed)
   case realtimeServerEventConversationItemRetrieved(
     OpenAIRealtimeServerEventConversationItemRetrieved)
   case realtimeServerEventConversationItemTruncated(
@@ -28,8 +28,8 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
   case realtimeServerEventInputAudioBufferCleared(OpenAIRealtimeServerEventInputAudioBufferCleared)
   case realtimeServerEventInputAudioBufferCommitted(
     OpenAIRealtimeServerEventInputAudioBufferCommitted)
-  case realtimeServerEventInputAudioBufferDtmfEventReceived(
-    OpenAIRealtimeServerEventInputAudioBufferDtmfEventReceived)
+  case realtimeInputAudioBufferDtmfEventReceived(
+    OpenAIRealtimeInputAudioBufferDtmfEventReceived)
   case realtimeServerEventInputAudioBufferSpeechStarted(
     OpenAIRealtimeServerEventInputAudioBufferSpeechStarted)
   case realtimeServerEventInputAudioBufferSpeechStopped(
@@ -46,10 +46,10 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
   case realtimeServerEventResponseContentPartDone(OpenAIRealtimeServerEventResponseContentPartDone)
   case realtimeServerEventResponseCreated(OpenAIRealtimeServerEventResponseCreated)
   case realtimeServerEventResponseDone(OpenAIRealtimeServerEventResponseDone)
-  case realtimeServerEventResponseFunctionCallArgumentsDelta(
-    OpenAIRealtimeServerEventResponseFunctionCallArgumentsDelta)
-  case realtimeServerEventResponseFunctionCallArgumentsDone(
-    OpenAIRealtimeServerEventResponseFunctionCallArgumentsDone)
+  case realtimeResponseFunctionCallArgumentsDelta(
+    OpenAIRealtimeResponseFunctionCallArgumentsDelta)
+  case realtimeResponseFunctionCallArgumentsDone(
+    OpenAIRealtimeResponseFunctionCallArgumentsDone)
   case realtimeServerEventResponseOutputItemAdded(OpenAIRealtimeServerEventResponseOutputItemAdded)
   case realtimeServerEventResponseOutputItemDone(OpenAIRealtimeServerEventResponseOutputItemDone)
   case realtimeServerEventResponseTextDelta(OpenAIRealtimeServerEventResponseTextDelta)
@@ -64,10 +64,10 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
     OpenAIRealtimeServerEventOutputAudioBufferCleared)
   case realtimeServerEventConversationItemAdded(OpenAIRealtimeServerEventConversationItemAdded)
   case realtimeServerEventConversationItemDone(OpenAIRealtimeServerEventConversationItemDone)
-  case realtimeServerEventInputAudioBufferTimeoutTriggered(
-    OpenAIRealtimeServerEventInputAudioBufferTimeoutTriggered)
-  case realtimeServerEventConversationItemInputAudioTranscriptionSegment(
-    OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSegment)
+  case realtimeInputAudioBufferTimeoutTriggered(
+    OpenAIRealtimeInputAudioBufferTimeoutTriggered)
+  case realtimeInputTranscriptionSegment(
+    OpenAIRealtimeInputTranscriptionSegment)
   case realtimeServerEventMCPListToolsInProgress(OpenAIRealtimeServerEventMCPListToolsInProgress)
   case realtimeServerEventMCPListToolsCompleted(OpenAIRealtimeServerEventMCPListToolsCompleted)
   case realtimeServerEventMCPListToolsFailed(OpenAIRealtimeServerEventMCPListToolsFailed)
@@ -96,21 +96,21 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionCompleted.self)
+      OpenAIRealtimeInputTranscriptionCompleted.self)
     {
-      self = .realtimeServerEventConversationItemInputAudioTranscriptionCompleted(value)
+      self = .realtimeInputTranscriptionCompleted(value)
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionDelta.self)
+      OpenAIRealtimeInputTranscriptionDelta.self)
     {
-      self = .realtimeServerEventConversationItemInputAudioTranscriptionDelta(value)
+      self = .realtimeInputTranscriptionDelta(value)
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionFailed.self)
+      OpenAIRealtimeInputTranscriptionFailed.self)
     {
-      self = .realtimeServerEventConversationItemInputAudioTranscriptionFailed(value)
+      self = .realtimeInputTranscriptionFailed(value)
       return
     }
     if let value = try? container.decode(OpenAIRealtimeServerEventConversationItemRetrieved.self) {
@@ -134,9 +134,9 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventInputAudioBufferDtmfEventReceived.self)
+      OpenAIRealtimeInputAudioBufferDtmfEventReceived.self)
     {
-      self = .realtimeServerEventInputAudioBufferDtmfEventReceived(value)
+      self = .realtimeInputAudioBufferDtmfEventReceived(value)
       return
     }
     if let value = try? container.decode(
@@ -190,15 +190,15 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventResponseFunctionCallArgumentsDelta.self)
+      OpenAIRealtimeResponseFunctionCallArgumentsDelta.self)
     {
-      self = .realtimeServerEventResponseFunctionCallArgumentsDelta(value)
+      self = .realtimeResponseFunctionCallArgumentsDelta(value)
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventResponseFunctionCallArgumentsDone.self)
+      OpenAIRealtimeResponseFunctionCallArgumentsDone.self)
     {
-      self = .realtimeServerEventResponseFunctionCallArgumentsDone(value)
+      self = .realtimeResponseFunctionCallArgumentsDone(value)
       return
     }
     if let value = try? container.decode(OpenAIRealtimeServerEventResponseOutputItemAdded.self) {
@@ -246,15 +246,15 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventInputAudioBufferTimeoutTriggered.self)
+      OpenAIRealtimeInputAudioBufferTimeoutTriggered.self)
     {
-      self = .realtimeServerEventInputAudioBufferTimeoutTriggered(value)
+      self = .realtimeInputAudioBufferTimeoutTriggered(value)
       return
     }
     if let value = try? container.decode(
-      OpenAIRealtimeServerEventConversationItemInputAudioTranscriptionSegment.self)
+      OpenAIRealtimeInputTranscriptionSegment.self)
     {
-      self = .realtimeServerEventConversationItemInputAudioTranscriptionSegment(value)
+      self = .realtimeInputTranscriptionSegment(value)
       return
     }
     if let value = try? container.decode(OpenAIRealtimeServerEventMCPListToolsInProgress.self) {
@@ -301,11 +301,11 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       try container.encode(value)
     case .realtimeServerEventConversationItemDeleted(let value):
       try container.encode(value)
-    case .realtimeServerEventConversationItemInputAudioTranscriptionCompleted(let value):
+    case .realtimeInputTranscriptionCompleted(let value):
       try container.encode(value)
-    case .realtimeServerEventConversationItemInputAudioTranscriptionDelta(let value):
+    case .realtimeInputTranscriptionDelta(let value):
       try container.encode(value)
-    case .realtimeServerEventConversationItemInputAudioTranscriptionFailed(let value):
+    case .realtimeInputTranscriptionFailed(let value):
       try container.encode(value)
     case .realtimeServerEventConversationItemRetrieved(let value):
       try container.encode(value)
@@ -317,7 +317,7 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       try container.encode(value)
     case .realtimeServerEventInputAudioBufferCommitted(let value):
       try container.encode(value)
-    case .realtimeServerEventInputAudioBufferDtmfEventReceived(let value):
+    case .realtimeInputAudioBufferDtmfEventReceived(let value):
       try container.encode(value)
     case .realtimeServerEventInputAudioBufferSpeechStarted(let value):
       try container.encode(value)
@@ -341,9 +341,9 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       try container.encode(value)
     case .realtimeServerEventResponseDone(let value):
       try container.encode(value)
-    case .realtimeServerEventResponseFunctionCallArgumentsDelta(let value):
+    case .realtimeResponseFunctionCallArgumentsDelta(let value):
       try container.encode(value)
-    case .realtimeServerEventResponseFunctionCallArgumentsDone(let value):
+    case .realtimeResponseFunctionCallArgumentsDone(let value):
       try container.encode(value)
     case .realtimeServerEventResponseOutputItemAdded(let value):
       try container.encode(value)
@@ -367,9 +367,9 @@ public enum OpenAIRealtimeServerEvent: Codable, Sendable {
       try container.encode(value)
     case .realtimeServerEventConversationItemDone(let value):
       try container.encode(value)
-    case .realtimeServerEventInputAudioBufferTimeoutTriggered(let value):
+    case .realtimeInputAudioBufferTimeoutTriggered(let value):
       try container.encode(value)
-    case .realtimeServerEventConversationItemInputAudioTranscriptionSegment(let value):
+    case .realtimeInputTranscriptionSegment(let value):
       try container.encode(value)
     case .realtimeServerEventMCPListToolsInProgress(let value):
       try container.encode(value)

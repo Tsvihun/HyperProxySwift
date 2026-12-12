@@ -29,8 +29,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
   public var dynamicVariableParams: [String]?
   public var evaluationCriteriaIds: [String]?
   public var evaluationParams: [String]?
-  public var excludeStatuses:
-    [ElevenLabsGetConversationHistoriesRouteParametersExcludeStatusesItem]?
+  public var excludeStatuses: [ElevenLabsGetConversationHistoriesExcludedStatus]?
   public var guardrailTypes: [ElevenLabsGuardrailType]?
   public var hasFeedbackComment: Bool?
   public var includeInvalidToolCalls: Bool?
@@ -81,7 +80,7 @@ public struct ElevenLabsGetConversationHistoriesRouteParameters: Codable, Sendab
     dynamicVariableParams: [String]? = nil,
     evaluationCriteriaIds: [String]? = nil,
     evaluationParams: [String]? = nil,
-    excludeStatuses: [ElevenLabsGetConversationHistoriesRouteParametersExcludeStatusesItem]? =
+    excludeStatuses: [ElevenLabsGetConversationHistoriesExcludedStatus]? =
       nil,
     guardrailTypes: [ElevenLabsGuardrailType]? = nil,
     hasFeedbackComment: Bool? = nil,

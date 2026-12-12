@@ -11,24 +11,17 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIChatCompletionMessageListDataItemContentPartsItem: Codable, Sendable {
-  public var file:
-    OpenAIChatCompletionMessageListDataItemContentPartsItemFileWithFileDataAndFileIdAndFilename?
-  public var imageUrl:
-    OpenAIChatCompletionMessageListDataItemContentPartsItemImageUrlWithDetailAndUrl?
-  public var inputAudio:
-    OpenAIChatCompletionMessageListDataItemContentPartsItemInputAudioWithDataAndFormat?
+  public var file: OpenAIChatMessagePartFile?
+  public var imageUrl: OpenAIChatMessagePartImageURL?
+  public var inputAudio: OpenAIChatMessagePartInputAudio?
   public var text: String?
   public var kind: OpenAIChatCompletionMessageListDataItemContentPartsItem.Kind
 
   public init(
     kind: OpenAIChatCompletionMessageListDataItemContentPartsItem.Kind,
-    file:
-      OpenAIChatCompletionMessageListDataItemContentPartsItemFileWithFileDataAndFileIdAndFilename? =
-      nil,
-    imageUrl: OpenAIChatCompletionMessageListDataItemContentPartsItemImageUrlWithDetailAndUrl? =
-      nil,
-    inputAudio:
-      OpenAIChatCompletionMessageListDataItemContentPartsItemInputAudioWithDataAndFormat? =
+    file: OpenAIChatMessagePartFile? = nil,
+    imageUrl: OpenAIChatMessagePartImageURL? = nil,
+    inputAudio: OpenAIChatMessagePartInputAudio? =
       nil,
     text: String? = nil
   ) {

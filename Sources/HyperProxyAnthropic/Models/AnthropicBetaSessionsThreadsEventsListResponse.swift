@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaSessionsThreadsEventsListResponse: Codable, Sendable {
-  public var data: [AnthropicBetaManagedAgentsBedrockSessionEvent]
+  public var data: [AnthropicAgentBedrockSessionEvent]
   public var nextPage: String?
 
   public init(
-    data: [AnthropicBetaManagedAgentsBedrockSessionEvent],
+    data: [AnthropicAgentBedrockSessionEvent],
     nextPage: String? = nil
   ) {
     self.data = data

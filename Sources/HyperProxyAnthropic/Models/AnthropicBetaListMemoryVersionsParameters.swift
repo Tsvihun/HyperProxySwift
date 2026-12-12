@@ -20,11 +20,11 @@ public struct AnthropicBetaListMemoryVersionsParameters: Codable, Sendable {
   public var limit: Int?
   public var memoryId: String?
   public var memoryStoreId: String
-  public var operation: AnthropicBetaManagedAgentsMemoryVersionOperation?
+  public var operation: AnthropicAgentMemoryVersionOperation?
   public var page: String?
   public var serviceAccountId: String?
   public var sessionId: String?
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
   public var xApiKey: String?
 
   public init(
@@ -37,11 +37,11 @@ public struct AnthropicBetaListMemoryVersionsParameters: Codable, Sendable {
     createdAtLte: AnthropicBetaListMemoryVersionsParameters.CreatedAtLte? = nil,
     limit: Int? = nil,
     memoryId: String? = nil,
-    operation: AnthropicBetaManagedAgentsMemoryVersionOperation? = nil,
+    operation: AnthropicAgentMemoryVersionOperation? = nil,
     page: String? = nil,
     serviceAccountId: String? = nil,
     sessionId: String? = nil,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil,
+    view: AnthropicAgentMemoryView? = nil,
     xApiKey: String? = nil
   ) {
     self.anthropicBeta = anthropicBeta

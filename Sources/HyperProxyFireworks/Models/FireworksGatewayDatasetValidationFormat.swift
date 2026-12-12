@@ -11,16 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public enum FireworksGatewayDatasetValidationFormat: String, Codable, Hashable, Sendable {
-  case datasetValidationFormatUnspecified = "DATASET_VALIDATION_FORMAT_UNSPECIFIED"
-  case datasetValidationFormatChat = "DATASET_VALIDATION_FORMAT_CHAT"
-  case datasetValidationFormatChatRelaxed = "DATASET_VALIDATION_FORMAT_CHAT_RELAXED"
-  case datasetValidationFormatRlor = "DATASET_VALIDATION_FORMAT_RLOR"
-  case datasetValidationFormatBatchInferenceStrict =
-    "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_STRICT"
-  case datasetValidationFormatBatchInferenceAllowTrailingAssistant =
+  case unspecified = "DATASET_VALIDATION_FORMAT_UNSPECIFIED"
+  case chat = "DATASET_VALIDATION_FORMAT_CHAT"
+  case chatRelaxed = "DATASET_VALIDATION_FORMAT_CHAT_RELAXED"
+  case rlor = "DATASET_VALIDATION_FORMAT_RLOR"
+  case batchInferenceStrict = "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_STRICT"
+  case batchInferenceAllowTrailingAssistant =
     "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_ALLOW_TRAILING_ASSISTANT"
-  case datasetValidationFormatBatchInference = "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE"
-  case datasetValidationFormatDpo = "DATASET_VALIDATION_FORMAT_DPO"
-  case datasetValidationFormatBatchInferenceEmbeddings =
-    "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_EMBEDDINGS"
+  case batchInference = "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE"
+  case dpo = "DATASET_VALIDATION_FORMAT_DPO"
+  case batchInferenceEmbeddings = "DATASET_VALIDATION_FORMAT_BATCH_INFERENCE_EMBEDDINGS"
 }

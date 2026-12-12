@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct FireworksGatewayValidateAssertionsResponse: Codable, Sendable {
-  public var metricToErrors: [String: FireworksValidateAssertionsResponseValidateAssertionError]?
+  public var metricToErrors: [String: FireworksAssertionValidationError]?
   public var status: String?
 
   public init(
-    metricToErrors: [String: FireworksValidateAssertionsResponseValidateAssertionError]? = nil,
+    metricToErrors: [String: FireworksAssertionValidationError]? = nil,
     status: String? = nil
   ) {
     self.metricToErrors = metricToErrors

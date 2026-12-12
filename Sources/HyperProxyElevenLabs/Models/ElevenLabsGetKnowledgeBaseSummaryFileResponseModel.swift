@@ -18,7 +18,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFileResponseModel: Codable, Senda
     [ElevenLabsGetKnowledgeBaseSummaryFileResponseModel.DependentAgentsElement]
   public var externalSyncInfo: ElevenLabsExternalFileSyncInfo?
   public var folderParentId: String?
-  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]?
+  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]?
   public var id: String
   public var isFrozen: Bool?
   public var metadata: ElevenLabsKnowledgeBaseDocumentMetadataResponseModel
@@ -39,7 +39,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryFileResponseModel: Codable, Senda
     chunkingOverride: ElevenLabsChunkingOverride? = nil,
     externalSyncInfo: ElevenLabsExternalFileSyncInfo? = nil,
     folderParentId: String? = nil,
-    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil,
+    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]? = nil,
     isFrozen: Bool? = nil,
     refreshStatus: ElevenLabsFileRefreshStatus? = nil
   ) {

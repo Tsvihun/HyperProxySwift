@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicLinkedOrganizationBillingUnavailableError: Codable, Sendable {
-  public var details: AnthropicLinkedOrganizationBillingUnavailableErrorDetails
+  public var details: AnthropicLinkedOrgBillingUnavailableErrorDetails
   public var errorCode: AnthropicLinkedOrganizationBillingUnavailableError.ErrorCode
 
   public init(
-    details: AnthropicLinkedOrganizationBillingUnavailableErrorDetails,
+    details: AnthropicLinkedOrgBillingUnavailableErrorDetails,
     errorCode: AnthropicLinkedOrganizationBillingUnavailableError.ErrorCode
   ) {
     self.details = details

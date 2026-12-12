@@ -11,7 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsTransferToAgentToolResultSuccessModelInput: Codable, Sendable {
-  public var branchInfo: ElevenLabsTransferToAgentToolResultSuccessModelInputBranchInfoVariant?
+  public var branchInfo: ElevenLabsTransferToAgentSuccessInputBranchInfo?
   public var condition: String
   public var delayMs: Int?
   public var enableTransferredAgentFirstMessage: Bool?
@@ -28,7 +28,7 @@ public struct ElevenLabsTransferToAgentToolResultSuccessModelInput: Codable, Sen
     condition: String,
     fromAgent: String,
     toAgent: String,
-    branchInfo: ElevenLabsTransferToAgentToolResultSuccessModelInputBranchInfoVariant? = nil,
+    branchInfo: ElevenLabsTransferToAgentSuccessInputBranchInfo? = nil,
     delayMs: Int? = nil,
     enableTransferredAgentFirstMessage: Bool? = nil,
     preserveClientTtsOverrides: Bool? = nil,

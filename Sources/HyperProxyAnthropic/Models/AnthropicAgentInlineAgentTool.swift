@@ -1,0 +1,43 @@
+//
+//  AnthropicAgentInlineAgentTool.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public enum AnthropicAgentInlineAgentTool: Codable, Sendable {
+  case toolset20260401(AnthropicAgentToolset20260401)
+  case mcpToolset(AnthropicAgentMCPToolset)
+  case customTool(AnthropicAgentCustomTool)
+
+  public init(from decoder: any Decoder) throws {
+    let container = try decoder.singleValueContainer()
+    if let value = try? container.decode(AnthropicAgentToolset20260401.self) {
+      self = .toolset20260401(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicAgentMCPToolset.self) {
+      self = .mcpToolset(value)
+      return
+    }
+    self = .customTool(
+      try container.decode(AnthropicAgentCustomTool.self))
+  }
+
+  public func encode(to encoder: any Encoder) throws {
+    var container = encoder.singleValueContainer()
+    switch self {
+    case .toolset20260401(let value):
+      try container.encode(value)
+    case .mcpToolset(let value):
+      try container.encode(value)
+    case .customTool(let value):
+      try container.encode(value)
+    }
+  }
+}

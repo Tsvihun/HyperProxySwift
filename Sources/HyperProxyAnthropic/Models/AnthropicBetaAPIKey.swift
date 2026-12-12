@@ -18,7 +18,7 @@ public struct AnthropicBetaAPIKey: Codable, Sendable {
   public var name: String
   public var partialKeyHint: String?
   public var principal: AnthropicBetaPrincipal?
-  public var scope: AnthropicBetaOrganizationApiKeyScope
+  public var scope: AnthropicBetaOrgApiKeyScope
   public var status: AnthropicBetaAPIKey.Status
   public var kind: AnthropicBetaAPIKey.Kind
 
@@ -26,7 +26,7 @@ public struct AnthropicBetaAPIKey: Codable, Sendable {
     createdAt: String,
     id: String,
     name: String,
-    scope: AnthropicBetaOrganizationApiKeyScope,
+    scope: AnthropicBetaOrgApiKeyScope,
     status: AnthropicBetaAPIKey.Status,
     kind: AnthropicBetaAPIKey.Kind,
     createdBy: AnthropicBetaAPIKeyCreatedBy? = nil,

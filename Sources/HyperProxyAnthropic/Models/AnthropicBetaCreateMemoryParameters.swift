@@ -15,14 +15,14 @@ public struct AnthropicBetaCreateMemoryParameters: Codable, Sendable {
   public var anthropicVersion: String?
   public var anthropicWorkspaceId: String?
   public var memoryStoreId: String
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
 
   public init(
     memoryStoreId: String,
     anthropicBeta: String? = nil,
     anthropicVersion: String? = nil,
     anthropicWorkspaceId: String? = nil,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil
+    view: AnthropicAgentMemoryView? = nil
   ) {
     self.anthropicBeta = anthropicBeta
     self.anthropicVersion = anthropicVersion

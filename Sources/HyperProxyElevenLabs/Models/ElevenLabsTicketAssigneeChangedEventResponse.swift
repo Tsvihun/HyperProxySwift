@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsTicketAssigneeChangedEventResponse: Codable, Sendable {
   public var after: ElevenLabsTicketAssigneeChangedEventResponseAfterVariant?
   public var author: ElevenLabsTicketAssigneeChangedEventResponse.Author
-  public var before: ElevenLabsTicketAssigneeChangedEventResponseBeforeVariant?
+  public var before: ElevenLabsTicketAssigneeChangedBefore?
   public var createdAtUnixSecs: Int
   public var id: String
   public var kind: ElevenLabsTicketAssigneeChangedEventResponse.Kind
@@ -22,7 +22,7 @@ public struct ElevenLabsTicketAssigneeChangedEventResponse: Codable, Sendable {
   public init(
     after: ElevenLabsTicketAssigneeChangedEventResponseAfterVariant?,
     author: ElevenLabsTicketAssigneeChangedEventResponse.Author,
-    before: ElevenLabsTicketAssigneeChangedEventResponseBeforeVariant?,
+    before: ElevenLabsTicketAssigneeChangedBefore?,
     createdAtUnixSecs: Int,
     id: String,
     visibility: ElevenLabsTicketEventVisibility,

@@ -12,8 +12,8 @@ import HyperProxyCore
 
 public enum AnthropicBetaSessionCreateParamsAgent: Codable, Sendable {
   case string(String)
-  case betaManagedAgentsAgentParams(AnthropicBetaManagedAgentsAgentParams)
-  case betaManagedAgentsAgentWithOverridesParams(AnthropicBetaManagedAgentsAgentWithOverridesParams)
+  case agentParams(AnthropicAgentParams)
+  case agentWithOverridesParams(AnthropicAgentWithOverridesParams)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -21,12 +21,12 @@ public enum AnthropicBetaSessionCreateParamsAgent: Codable, Sendable {
       self = .string(value)
       return
     }
-    if let value = try? container.decode(AnthropicBetaManagedAgentsAgentParams.self) {
-      self = .betaManagedAgentsAgentParams(value)
+    if let value = try? container.decode(AnthropicAgentParams.self) {
+      self = .agentParams(value)
       return
     }
-    self = .betaManagedAgentsAgentWithOverridesParams(
-      try container.decode(AnthropicBetaManagedAgentsAgentWithOverridesParams.self))
+    self = .agentWithOverridesParams(
+      try container.decode(AnthropicAgentWithOverridesParams.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -34,9 +34,9 @@ public enum AnthropicBetaSessionCreateParamsAgent: Codable, Sendable {
     switch self {
     case .string(let value):
       try container.encode(value)
-    case .betaManagedAgentsAgentParams(let value):
+    case .agentParams(let value):
       try container.encode(value)
-    case .betaManagedAgentsAgentWithOverridesParams(let value):
+    case .agentWithOverridesParams(let value):
       try container.encode(value)
     }
   }

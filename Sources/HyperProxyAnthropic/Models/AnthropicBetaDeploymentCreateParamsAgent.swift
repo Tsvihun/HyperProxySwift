@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public enum AnthropicBetaDeploymentCreateParamsAgent: Codable, Sendable {
   case string(String)
-  case betaManagedAgentsAgentParams(AnthropicBetaManagedAgentsAgentParams)
+  case agentParams(AnthropicAgentParams)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,8 +20,8 @@ public enum AnthropicBetaDeploymentCreateParamsAgent: Codable, Sendable {
       self = .string(value)
       return
     }
-    self = .betaManagedAgentsAgentParams(
-      try container.decode(AnthropicBetaManagedAgentsAgentParams.self))
+    self = .agentParams(
+      try container.decode(AnthropicAgentParams.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -29,7 +29,7 @@ public enum AnthropicBetaDeploymentCreateParamsAgent: Codable, Sendable {
     switch self {
     case .string(let value):
       try container.encode(value)
-    case .betaManagedAgentsAgentParams(let value):
+    case .agentParams(let value):
       try container.encode(value)
     }
   }

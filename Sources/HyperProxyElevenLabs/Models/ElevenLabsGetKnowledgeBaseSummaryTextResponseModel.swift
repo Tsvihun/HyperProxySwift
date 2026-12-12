@@ -16,7 +16,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryTextResponseModel: Codable, Senda
   public var dependentAgents:
     [ElevenLabsGetKnowledgeBaseSummaryTextResponseModel.DependentAgentsElement]
   public var folderParentId: String?
-  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]?
+  public var folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]?
   public var id: String
   public var metadata: ElevenLabsKnowledgeBaseDocumentMetadataResponseModel
   public var name: String
@@ -33,7 +33,7 @@ public struct ElevenLabsGetKnowledgeBaseSummaryTextResponseModel: Codable, Senda
     kind: ElevenLabsTextKind = .text,
     chunkingOverride: ElevenLabsChunkingOverride? = nil,
     folderParentId: String? = nil,
-    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponseModel]? = nil
+    folderPath: [ElevenLabsKnowledgeBaseFolderPathSegmentSummaryResponse]? = nil
   ) {
     self.accessInfo = accessInfo
     self.chunkingOverride = chunkingOverride

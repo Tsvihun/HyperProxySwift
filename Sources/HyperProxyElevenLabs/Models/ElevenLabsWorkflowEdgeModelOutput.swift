@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsWorkflowEdgeModelOutput: Codable, Sendable {
-  public var backwardCondition: ElevenLabsWorkflowEdgeModelOutputBackwardConditionVariant?
+  public var backwardCondition: ElevenLabsWorkflowEdgeOutputBackwardCondition?
   public var forwardCondition: ElevenLabsWorkflowEdgeModelOutputForwardConditionVariant?
   public var reroutes: [ElevenLabsPositionOutput]
   public var source: String
   public var target: String
 
   public init(
-    backwardCondition: ElevenLabsWorkflowEdgeModelOutputBackwardConditionVariant?,
+    backwardCondition: ElevenLabsWorkflowEdgeOutputBackwardCondition?,
     forwardCondition: ElevenLabsWorkflowEdgeModelOutputForwardConditionVariant?,
     reroutes: [ElevenLabsPositionOutput],
     source: String,

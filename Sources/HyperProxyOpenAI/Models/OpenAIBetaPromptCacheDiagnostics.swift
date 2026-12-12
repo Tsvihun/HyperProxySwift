@@ -13,8 +13,8 @@ import HyperProxyCore
 public enum OpenAIBetaPromptCacheDiagnostics: Codable, Sendable {
   case betaPromptCacheMissDiagnosticsBody(OpenAIBetaPromptCacheMissDiagnosticsBody)
   case betaPromptCacheHitDiagnosticsBody(OpenAIBetaPromptCacheHitDiagnosticsBody)
-  case betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
-    OpenAIBetaPromptCacheComparisonResponseNotFoundDiagnosticsBody)
+  case betaPromptCacheNotFoundDiagnostics(
+    OpenAIBetaPromptCacheNotFoundDiagnostics)
   case betaPromptCacheUnavailableDiagnosticsBody(OpenAIBetaPromptCacheUnavailableDiagnosticsBody)
 
   public init(from decoder: any Decoder) throws {
@@ -28,9 +28,9 @@ public enum OpenAIBetaPromptCacheDiagnostics: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      OpenAIBetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.self)
+      OpenAIBetaPromptCacheNotFoundDiagnostics.self)
     {
-      self = .betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(value)
+      self = .betaPromptCacheNotFoundDiagnostics(value)
       return
     }
     self = .betaPromptCacheUnavailableDiagnosticsBody(
@@ -44,7 +44,7 @@ public enum OpenAIBetaPromptCacheDiagnostics: Codable, Sendable {
       try container.encode(value)
     case .betaPromptCacheHitDiagnosticsBody(let value):
       try container.encode(value)
-    case .betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(let value):
+    case .betaPromptCacheNotFoundDiagnostics(let value):
       try container.encode(value)
     case .betaPromptCacheUnavailableDiagnosticsBody(let value):
       try container.encode(value)

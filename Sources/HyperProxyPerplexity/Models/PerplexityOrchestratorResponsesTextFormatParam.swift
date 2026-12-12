@@ -12,8 +12,8 @@ import HyperProxyCore
 
 public enum PerplexityOrchestratorResponsesTextFormatParam: Codable, Sendable {
   case orchestratorResponsesTextResponseFormat(PerplexityOrchestratorResponsesTextResponseFormat)
-  case orchestratorResponsesJsonSchemaResponseFormatParam(
-    PerplexityOrchestratorResponsesJsonSchemaResponseFormatParam)
+  case responsesJsonSchemaResponseFormatParam(
+    PerplexityResponsesJsonSchemaResponseFormatParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -21,8 +21,8 @@ public enum PerplexityOrchestratorResponsesTextFormatParam: Codable, Sendable {
       self = .orchestratorResponsesTextResponseFormat(value)
       return
     }
-    self = .orchestratorResponsesJsonSchemaResponseFormatParam(
-      try container.decode(PerplexityOrchestratorResponsesJsonSchemaResponseFormatParam.self))
+    self = .responsesJsonSchemaResponseFormatParam(
+      try container.decode(PerplexityResponsesJsonSchemaResponseFormatParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -30,7 +30,7 @@ public enum PerplexityOrchestratorResponsesTextFormatParam: Codable, Sendable {
     switch self {
     case .orchestratorResponsesTextResponseFormat(let value):
       try container.encode(value)
-    case .orchestratorResponsesJsonSchemaResponseFormatParam(let value):
+    case .responsesJsonSchemaResponseFormatParam(let value):
       try container.encode(value)
     }
   }

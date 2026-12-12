@@ -19,7 +19,7 @@ public struct AnthropicBetaListMemoriesParameters: Codable, Sendable {
   public var memoryStoreId: String
   public var page: String?
   public var pathPrefix: String?
-  public var view: AnthropicBetaManagedAgentsMemoryView?
+  public var view: AnthropicAgentMemoryView?
   public var xApiKey: String?
 
   public init(
@@ -31,7 +31,7 @@ public struct AnthropicBetaListMemoriesParameters: Codable, Sendable {
     limit: Int? = nil,
     page: String? = nil,
     pathPrefix: String? = nil,
-    view: AnthropicBetaManagedAgentsMemoryView? = nil,
+    view: AnthropicAgentMemoryView? = nil,
     xApiKey: String? = nil
   ) {
     self.anthropicBeta = anthropicBeta

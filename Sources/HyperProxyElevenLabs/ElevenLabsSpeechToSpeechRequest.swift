@@ -11,6 +11,5 @@ import Foundation
 @_exported import HyperProxyCore
 @_exported import HyperProxyProviders
 
-/// Semantic name for `ElevenLabsBodyVoiceChangerV1VoiceChangerVoiceIdPost`; the provider wire format is unchanged.
-public typealias ElevenLabsSpeechToSpeechRequest =
-  ElevenLabsBodyVoiceChangerV1VoiceChangerVoiceIdPost
+/// Semantic name for `ElevenLabsVoiceChangerRequest` with the same wire format.
+public typealias ElevenLabsSpeechToSpeechRequest = ElevenLabsVoiceChangerRequest

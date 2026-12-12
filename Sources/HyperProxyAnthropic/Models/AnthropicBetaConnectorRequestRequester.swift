@@ -11,7 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaConnectorRequestRequester: Codable, Sendable {
-  public var actor: AnthropicBetaOrganizationConnectorRequestsConnectorRequestRequesterActor
+  public var actor: AnthropicBetaOrgConnectorRequestRequesterActor
   public var createdAt: String
   public var directoryConnectorId: String
   public var resolutionId: String?
@@ -21,7 +21,7 @@ public struct AnthropicBetaConnectorRequestRequester: Codable, Sendable {
   public var kind: AnthropicBetaConnectorRequestRequester.Kind
 
   public init(
-    actor: AnthropicBetaOrganizationConnectorRequestsConnectorRequestRequesterActor,
+    actor: AnthropicBetaOrgConnectorRequestRequesterActor,
     createdAt: String,
     directoryConnectorId: String,
     status: AnthropicBetaConnectorRequestStatus,

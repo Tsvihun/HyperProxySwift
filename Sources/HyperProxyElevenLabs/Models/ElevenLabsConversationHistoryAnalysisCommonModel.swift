@@ -17,9 +17,8 @@ public struct ElevenLabsConversationHistoryAnalysisCommonModel: Codable, Sendabl
   public var dataCollectionResults: [String: ElevenLabsDataCollectionResultCommonModel]?
   public var dataCollectionResultsList: [ElevenLabsDataCollectionResultCommonModel]?
   public var evaluationCriteriaResults:
-    [String: ElevenLabsConversationHistoryEvaluationCriteriaResultCommonModel]?
-  public var evaluationCriteriaResultsList:
-    [ElevenLabsConversationHistoryEvaluationCriteriaResultCommonModel]?
+    [String: ElevenLabsConversationHistoryEvaluationCriteriaResult]?
+  public var evaluationCriteriaResultsList: [ElevenLabsConversationHistoryEvaluationCriteriaResult]?
   public var scoped: [ElevenLabsScopedAnalysisResult]?
   public var transcriptSummary: String
 
@@ -31,9 +30,9 @@ public struct ElevenLabsConversationHistoryAnalysisCommonModel: Codable, Sendabl
     dataCollectionResults: [String: ElevenLabsDataCollectionResultCommonModel]? = nil,
     dataCollectionResultsList: [ElevenLabsDataCollectionResultCommonModel]? = nil,
     evaluationCriteriaResults: [String:
-      ElevenLabsConversationHistoryEvaluationCriteriaResultCommonModel]? = nil,
+      ElevenLabsConversationHistoryEvaluationCriteriaResult]? = nil,
     evaluationCriteriaResultsList:
-      [ElevenLabsConversationHistoryEvaluationCriteriaResultCommonModel]? = nil,
+      [ElevenLabsConversationHistoryEvaluationCriteriaResult]? = nil,
     scoped: [ElevenLabsScopedAnalysisResult]? = nil
   ) {
     self.callSuccessScore = callSuccessScore

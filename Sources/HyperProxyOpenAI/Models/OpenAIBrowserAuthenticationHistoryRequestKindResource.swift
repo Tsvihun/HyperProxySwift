@@ -11,4 +11,4 @@ import Foundation
 import HyperProxyCore
 
 public typealias OpenAIBrowserAuthenticationHistoryRequestKindResource =
-  OpenAIBrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication
+  OpenAIBrowserAuthenticationHistoryRequest

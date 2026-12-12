@@ -10,5 +10,4 @@
 import Foundation
 import HyperProxyCore
 
-public typealias OpenAIRunStepCompletionUsage =
-  OpenAIRunStepCompletionUsageWithCompletionTokensAndPromptTokensAndTotalTokens?
+public typealias OpenAIRunStepCompletionUsage = OpenAIRunStepCompletionTokenUsage?

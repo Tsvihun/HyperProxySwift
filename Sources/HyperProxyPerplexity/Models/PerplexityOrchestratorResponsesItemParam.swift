@@ -24,12 +24,12 @@ public enum PerplexityOrchestratorResponsesItemParam: Codable, Sendable {
     PerplexityOrchestratorResponsesAssistantMessageItemParam)
   case orchestratorResponsesFunctionCallItemParam(
     PerplexityOrchestratorResponsesFunctionCallItemParam)
-  case orchestratorResponsesFunctionCallOutputItemParam(
-    PerplexityOrchestratorResponsesFunctionCallOutputItemParam)
+  case responsesFunctionCallOutputItemParam(
+    PerplexityResponsesFunctionCallOutputItemParam)
   case orchestratorResponsesCustomToolCallItemParam(
     PerplexityOrchestratorResponsesCustomToolCallItemParam)
-  case orchestratorResponsesCustomToolCallOutputItemParam(
-    PerplexityOrchestratorResponsesCustomToolCallOutputItemParam)
+  case responsesCustomToolCallOutputItemParam(
+    PerplexityResponsesCustomToolCallOutputItemParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -70,9 +70,9 @@ public enum PerplexityOrchestratorResponsesItemParam: Codable, Sendable {
       return
     }
     if let value = try? container.decode(
-      PerplexityOrchestratorResponsesFunctionCallOutputItemParam.self)
+      PerplexityResponsesFunctionCallOutputItemParam.self)
     {
-      self = .orchestratorResponsesFunctionCallOutputItemParam(value)
+      self = .responsesFunctionCallOutputItemParam(value)
       return
     }
     if let value = try? container.decode(
@@ -81,8 +81,8 @@ public enum PerplexityOrchestratorResponsesItemParam: Codable, Sendable {
       self = .orchestratorResponsesCustomToolCallItemParam(value)
       return
     }
-    self = .orchestratorResponsesCustomToolCallOutputItemParam(
-      try container.decode(PerplexityOrchestratorResponsesCustomToolCallOutputItemParam.self))
+    self = .responsesCustomToolCallOutputItemParam(
+      try container.decode(PerplexityResponsesCustomToolCallOutputItemParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -102,11 +102,11 @@ public enum PerplexityOrchestratorResponsesItemParam: Codable, Sendable {
       try container.encode(value)
     case .orchestratorResponsesFunctionCallItemParam(let value):
       try container.encode(value)
-    case .orchestratorResponsesFunctionCallOutputItemParam(let value):
+    case .responsesFunctionCallOutputItemParam(let value):
       try container.encode(value)
     case .orchestratorResponsesCustomToolCallItemParam(let value):
       try container.encode(value)
-    case .orchestratorResponsesCustomToolCallOutputItemParam(let value):
+    case .responsesCustomToolCallOutputItemParam(let value):
       try container.encode(value)
     }
   }

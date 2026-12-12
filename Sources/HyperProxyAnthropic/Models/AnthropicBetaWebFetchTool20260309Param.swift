@@ -15,7 +15,7 @@ public struct AnthropicBetaWebFetchTool20260309Param: Codable, Sendable {
   public var allowedDomains: [String]?
   public var blockedDomains: [String]?
   public var cacheControl: AnthropicBetaCacheControlEphemeralParam?
-  public var citations: AnthropicBetaCitationsConfigParamParam?
+  public var citations: AnthropicBetaCitationsConfigInput?
   public var deferLoading: Bool?
   public var maxContentTokens: Int?
   public var maxUses: Int?
@@ -32,7 +32,7 @@ public struct AnthropicBetaWebFetchTool20260309Param: Codable, Sendable {
     allowedDomains: [String]? = nil,
     blockedDomains: [String]? = nil,
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,
-    citations: AnthropicBetaCitationsConfigParamParam? = nil,
+    citations: AnthropicBetaCitationsConfigInput? = nil,
     deferLoading: Bool? = nil,
     maxContentTokens: Int? = nil,
     maxUses: Int? = nil,

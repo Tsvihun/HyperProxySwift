@@ -29,8 +29,7 @@ public struct MistralChatModerationRequest: Codable, Sendable {
 
   public enum Input: Codable, Sendable {
     case variantArray([MistralChatModerationRequest.Input.Variant])
-    case mistralChatModerationRequestInputItemItemArray(
-      [[MistralChatModerationRequestInputItemItem]])
+    case chatModerationRequestInputItemItemArray([[MistralChatModerationRequestInputItemItem]])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -38,7 +37,7 @@ public struct MistralChatModerationRequest: Codable, Sendable {
         self = .variantArray(value)
         return
       }
-      self = .mistralChatModerationRequestInputItemItemArray(
+      self = .chatModerationRequestInputItemItemArray(
         try container.decode([[MistralChatModerationRequestInputItemItem]].self))
     }
 
@@ -47,7 +46,7 @@ public struct MistralChatModerationRequest: Codable, Sendable {
       switch self {
       case .variantArray(let value):
         try container.encode(value)
-      case .mistralChatModerationRequestInputItemItemArray(let value):
+      case .chatModerationRequestInputItemItemArray(let value):
         try container.encode(value)
       }
     }

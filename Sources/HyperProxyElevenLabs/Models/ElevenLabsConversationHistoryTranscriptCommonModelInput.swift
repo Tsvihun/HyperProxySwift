@@ -31,7 +31,7 @@ public struct ElevenLabsConversationHistoryTranscriptCommonModelInput: Codable, 
   public var sourceEventId: Int?
   public var sourceMedium: ElevenLabsChatSourceMedium?
   public var timeInCallSecs: Int
-  public var toolCalls: [ElevenLabsConversationHistoryTranscriptToolCallCommonModelInput]?
+  public var toolCalls: [ElevenLabsTranscriptToolCallInput]?
   public var toolResults:
     [ElevenLabsConversationHistoryTranscriptCommonModelInput.ToolResultsElement]?
   public var triggeredGuardrails: [ElevenLabsTriggeredGuardrailCommonModel]?
@@ -59,7 +59,7 @@ public struct ElevenLabsConversationHistoryTranscriptCommonModelInput: Codable, 
     reasoning: [ElevenLabsConversationReasoningModel]? = nil,
     sourceEventId: Int? = nil,
     sourceMedium: ElevenLabsChatSourceMedium? = nil,
-    toolCalls: [ElevenLabsConversationHistoryTranscriptToolCallCommonModelInput]? = nil,
+    toolCalls: [ElevenLabsTranscriptToolCallInput]? = nil,
     toolResults: [ElevenLabsConversationHistoryTranscriptCommonModelInput.ToolResultsElement]? =
       nil,
     triggeredGuardrails: [ElevenLabsTriggeredGuardrailCommonModel]? = nil,
@@ -131,50 +131,50 @@ public struct ElevenLabsConversationHistoryTranscriptCommonModelInput: Codable, 
   public enum ToolResultsElement: Codable,
     Sendable
   {
-    case conversationHistoryTranscriptOtherToolsResultCommonModel(
-      ElevenLabsConversationHistoryTranscriptOtherToolsResultCommonModel)
-    case conversationHistoryTranscriptSystemToolResultCommonModelInput(
-      ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelInput)
-    case conversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelInput(
-      ElevenLabsConversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelInput)
-    case conversationHistoryTranscriptWorkflowToolsResultCommonModelInput(
-      ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonModelInput)
+    case transcriptOtherToolsResult(
+      ElevenLabsTranscriptOtherToolsResult)
+    case transcriptSystemToolResultInput(
+      ElevenLabsTranscriptSystemToolResultInput)
+    case transcriptAPIWebhookToolsResultInput(
+      ElevenLabsTranscriptAPIWebhookToolsResultInput)
+    case transcriptWorkflowToolsResultInput(
+      ElevenLabsTranscriptWorkflowToolsResultInput)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
       if let value = try? container.decode(
-        ElevenLabsConversationHistoryTranscriptOtherToolsResultCommonModel.self)
+        ElevenLabsTranscriptOtherToolsResult.self)
       {
-        self = .conversationHistoryTranscriptOtherToolsResultCommonModel(value)
+        self = .transcriptOtherToolsResult(value)
         return
       }
       if let value = try? container.decode(
-        ElevenLabsConversationHistoryTranscriptSystemToolResultCommonModelInput.self)
+        ElevenLabsTranscriptSystemToolResultInput.self)
       {
-        self = .conversationHistoryTranscriptSystemToolResultCommonModelInput(value)
+        self = .transcriptSystemToolResultInput(value)
         return
       }
       if let value = try? container.decode(
-        ElevenLabsConversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelInput.self
-      ) {
-        self = .conversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelInput(value)
+        ElevenLabsTranscriptAPIWebhookToolsResultInput.self)
+      {
+        self = .transcriptAPIWebhookToolsResultInput(value)
         return
       }
-      self = .conversationHistoryTranscriptWorkflowToolsResultCommonModelInput(
+      self = .transcriptWorkflowToolsResultInput(
         try container.decode(
-          ElevenLabsConversationHistoryTranscriptWorkflowToolsResultCommonModelInput.self))
+          ElevenLabsTranscriptWorkflowToolsResultInput.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
       var container = encoder.singleValueContainer()
       switch self {
-      case .conversationHistoryTranscriptOtherToolsResultCommonModel(let value):
+      case .transcriptOtherToolsResult(let value):
         try container.encode(value)
-      case .conversationHistoryTranscriptSystemToolResultCommonModelInput(let value):
+      case .transcriptSystemToolResultInput(let value):
         try container.encode(value)
-      case .conversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelInput(let value):
+      case .transcriptAPIWebhookToolsResultInput(let value):
         try container.encode(value)
-      case .conversationHistoryTranscriptWorkflowToolsResultCommonModelInput(let value):
+      case .transcriptWorkflowToolsResultInput(let value):
         try container.encode(value)
       }
     }

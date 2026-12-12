@@ -11,25 +11,25 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralAdminWorkspaceMemberUpsertSingleIN: Codable, Sendable {
-  public var addRoleNames: [MistralAdminWorkspaceMemberUpsertSingleINAddRoleNamesItem]?
+  public var addRoleNames: [MistralAdminWorkspaceMemberUpsertAddRoleName]?
   public var addRoles: [MistralStaticWorkspaceRoles]?
-  public var removeRoleNames: [MistralAdminWorkspaceMemberUpsertSingleINRemoveRoleNamesItem]?
+  public var removeRoleNames: [MistralAdminWorkspaceMemberUpsertRemoveRoleName]?
   public var removeRoles: [MistralStaticWorkspaceRoles]?
   public var role: MistralAdminWorkspaceMemberUpsertSingleIN.Role?
   public var roleName: MistralAdminWorkspaceMemberUpsertSingleIN.RoleName?
-  public var roleNames: [MistralAdminWorkspaceMemberUpsertSingleINRoleNamesItem]?
+  public var roleNames: [MistralAdminWorkspaceMemberUpsertRoleName]?
   public var roles: MistralAdminWorkspaceMemberUpsertSingleIN.Roles?
   public var userUuid: String
 
   public init(
     userUuid: String,
-    addRoleNames: [MistralAdminWorkspaceMemberUpsertSingleINAddRoleNamesItem]? = nil,
+    addRoleNames: [MistralAdminWorkspaceMemberUpsertAddRoleName]? = nil,
     addRoles: [MistralStaticWorkspaceRoles]? = nil,
-    removeRoleNames: [MistralAdminWorkspaceMemberUpsertSingleINRemoveRoleNamesItem]? = nil,
+    removeRoleNames: [MistralAdminWorkspaceMemberUpsertRemoveRoleName]? = nil,
     removeRoles: [MistralStaticWorkspaceRoles]? = nil,
     role: MistralAdminWorkspaceMemberUpsertSingleIN.Role? = nil,
     roleName: MistralAdminWorkspaceMemberUpsertSingleIN.RoleName? = nil,
-    roleNames: [MistralAdminWorkspaceMemberUpsertSingleINRoleNamesItem]? = nil,
+    roleNames: [MistralAdminWorkspaceMemberUpsertRoleName]? = nil,
     roles: MistralAdminWorkspaceMemberUpsertSingleIN.Roles? = nil
   ) {
     self.addRoleNames = addRoleNames
