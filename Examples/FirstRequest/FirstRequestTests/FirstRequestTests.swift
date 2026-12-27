@@ -72,6 +72,44 @@ struct FirstRequestTests {
     }
   }
 
+  @Test func rejectsPartialSubscriberCredentials() {
+    for (id, jwt) in [("user-1", ""), ("", "header.payload.signature"), ("user-1", "hp_sig_demo")] {
+      #expect(throws: GatewayRequest.Failure.subscriber) {
+        try GatewayRequest(
+          gateway: Self.gateway, appKey: Self.key, model: "signed", subscriberID: id,
+          subscriberToken: jwt)
+      }
+    }
+  }
+
+  @Test func attachesSubscriberToTheSameProjectAndUser() async throws {
+    let issued = Int(Date().timeIntervalSince1970)
+    let claims = """
+      {"sub":"user-1","aud":"0123456789abcdef","iat":\(issued),"exp":\(issued + 900)}
+      """
+    let payload = Data(claims.utf8).base64EncodedString().replacing("+", with: "-")
+      .replacing("/", with: "_").replacing("=", with: "")
+    let token = "header." + payload + ".fixture"
+    let request = try GatewayRequest(
+      gateway: Self.gateway, appKey: Self.key, model: "signed",
+      subscriberID: "user-1", subscriberToken: token)
+    let configuration = URLSessionConfiguration.ephemeral
+    configuration.protocolClasses = [Stub.self]
+    let response = try await request.send(configuration: configuration)
+    #expect(response.statusCode == 200)
+    let wrong = try GatewayRequest(
+      gateway: Self.gateway, appKey: Self.key, model: "signed",
+      subscriberID: "different", subscriberToken: token)
+    do {
+      _ = try await wrong.send(configuration: configuration)
+      Issue.record("Cross-user token should fail")
+    } catch {
+      let message = GatewayRequest.message(for: error)
+      #expect(message.contains("subscriber JWT"))
+      #expect(!message.contains(token))
+    }
+  }
+
   private func send(_ model: String) async throws -> GatewayReply {
     let request = try GatewayRequest(
       gateway: " \(Self.gateway)/\n", appKey: Self.key + "\n", model: model
@@ -101,6 +139,11 @@ struct FirstRequestTests {
         return
       }
 
+      let subscriber = request.value(forHTTPHeaderField: "X-HyperProxy-Subscriber")
+      guard model == "signed" ? subscriber?.hasSuffix(".fixture") == true : subscriber == nil else {
+        client?.urlProtocol(self, didFailWithError: URLError(.badURL))
+        return
+      }
       let data: String
       switch model {
       case "denied":

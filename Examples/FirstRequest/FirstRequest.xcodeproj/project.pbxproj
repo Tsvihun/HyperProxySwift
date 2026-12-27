@@ -483,8 +483,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Tsvihun/HyperProxySwift.git";
 			requirement = {
-				kind = exactVersion;
-				version = 0.7.0;
+				kind = revision;
+				revision = eca794a433094292f17ff7b7a387e76614b79319;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

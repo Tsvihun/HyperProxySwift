@@ -12,6 +12,8 @@ struct RequestView: View {
   @State private var gateway = ""
   @State private var appKey = ""
   @State private var model = "gpt-5-mini"
+  @State private var subscriberID = ""
+  @State private var subscriberToken = ""
   @State private var sending = false
   @State private var reply: GatewayReply?
   @State private var errorMessage: String?
@@ -70,6 +72,33 @@ struct RequestView: View {
         .padding()
         .background(.background, in: .rect(cornerRadius: 20))
 
+        DisclosureGroup("Subscriber tracking (optional)") {
+          VStack(alignment: .leading, spacing: 8) {
+            Text("Use a short-lived JWT from your backend. Keep both server keys on the server.")
+              .font(.footnote)
+              .foregroundStyle(.secondary)
+            TextField("User ID from the payment event", text: $subscriberID)
+              .frame(minHeight: 44)
+              .accessibilityLabel("Subscriber user ID")
+              .privacySensitive()
+            Divider()
+            SecureField("Subscriber JWT", text: $subscriberToken)
+              .frame(minHeight: 44)
+              .privacySensitive()
+            if !subscriberID.isEmpty || !subscriberToken.isEmpty {
+              Button("Clear subscriber", role: .destructive) {
+                subscriberID = ""
+                subscriberToken = ""
+              }
+              .frame(minHeight: 44)
+            }
+          }
+          .padding(.top, 8)
+        }
+        .tint(.indigo)
+        .padding()
+        .background(.background, in: .rect(cornerRadius: 20))
+
         VStack {
           Button(action: startRequest) {
             if sending {
@@ -124,7 +153,9 @@ struct RequestView: View {
   private func sendRequest() async {
     defer { sending = false }
     do {
-      let request = try GatewayRequest(gateway: gateway, appKey: appKey, model: model)
+      let request = try GatewayRequest(
+        gateway: gateway, appKey: appKey, model: model, subscriberID: subscriberID,
+        subscriberToken: subscriberToken)
       reply = try await request.send()
     } catch {
       guard !Task.isCancelled else { return }

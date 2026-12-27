@@ -2,7 +2,8 @@
 
 Send a short prompt to OpenAI from an iPhone simulator. The OpenAI API key stays
 out of the app. This standalone Xcode project uses just `HyperProxyCore` from
-[HyperProxySwift 0.7.0](https://github.com/Tsvihun/HyperProxySwift/tree/0.7.0).
+[HyperProxySwift revision eca794a4](https://github.com/Tsvihun/HyperProxySwift/tree/eca794a433094292f17ff7b7a387e76614b79319)
+on main for subscriber token support.
 
 ## Run it
 
@@ -24,6 +25,32 @@ out of the app. This standalone Xcode project uses just `HyperProxyCore` from
 5. Look for a completed text response, HTTP status and request ID when present.
    Open **Requests** in the dashboard to verify the matching call. If the app
    times out, check there before retrying.
+
+## Optional subscriber tracking
+
+For a signed request, open **Subscriber tracking (optional)** and paste the
+user ID from a test payment event and a fresh subscriber JWT issued by your
+authenticated backend for that same user and project. Never enter either server
+key. Press **Send request**, then check **Subscribers → Monthly report** for
+the same user. Choose **Clear subscriber** when finished. In Monitor mode,
+unsigned requests are counted separately. Enforced budgets require a valid JWT.
+
+The demo accepts a manually supplied JWT for a single test. In a signed-in app,
+share a [subscriber session](https://github.com/Tsvihun/HyperProxySwift/blob/main/Documentation/UsageGuide.md#subscriber-budgets)
+with the client so the SDK can fetch a replacement before expiry. Use the
+following pattern inside your app with its own authenticated token endpoint.
+
+```swift
+let subscriber = HyperProxySubscriberSession(userID: userID) {
+  try await backend.fetchSubscriberToken()
+}
+let client = HyperProxyClient(
+  gatewayURL: gatewayURL, appKey: appKey, security: deviceSecurity, subscriber: subscriber
+)
+```
+
+Cancel outstanding work, close sockets and call `await subscriber.signOut()`
+before switching accounts.
 
 ## How it works
 

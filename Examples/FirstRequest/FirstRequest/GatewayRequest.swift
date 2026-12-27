@@ -16,8 +16,12 @@ struct GatewayRequest: Sendable {
   private let url: URL
   private let appKey: String
   private let model: String
+  private let subscriber: HyperProxySubscriberSession?
 
-  init(gateway: String, appKey: String, model: String) throws(Failure) {
+  init(
+    gateway: String, appKey: String, model: String, subscriberID: String = "",
+    subscriberToken: String = ""
+  ) throws(Failure) {
     let gateway = gateway.trimmingCharacters(in: .whitespacesAndNewlines)
     let appKey = appKey.trimmingCharacters(in: .whitespacesAndNewlines)
     let model = model.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -38,6 +42,19 @@ struct GatewayRequest: Sendable {
       !model.lowercased().hasPrefix("sk-"), !model.lowercased().hasPrefix("hp_")
     else { throw .model }
 
+    let userID = subscriberID.trimmingCharacters(in: .whitespacesAndNewlines)
+    let token = subscriberToken.trimmingCharacters(in: .whitespacesAndNewlines)
+    if userID.isEmpty && token.isEmpty {
+      self.subscriber = nil
+    } else {
+      guard !userID.isEmpty, userID.count <= 128, !userID.contains(where: { $0.isWhitespace }),
+        token.split(separator: ".").count == 3, !token.hasPrefix("hp_"), !token.hasPrefix("sk-")
+      else { throw .subscriber }
+      // One manual test request. In your app, keep a session per sign-in and
+      // call your authenticated backend inside the closure for a fresh JWT.
+      self.subscriber = HyperProxySubscriberSession(userID: userID) { token }
+    }
+
     self.url = url
     self.appKey = appKey
     self.model = model
@@ -47,7 +64,8 @@ struct GatewayRequest: Sendable {
     let session = URLSession(configuration: configuration)
     defer { session.finishTasksAndInvalidate() }
 
-    let service = HyperProxy.generic(gatewayURL: url, appKey: appKey, session: session)
+    let service = HyperProxy.generic(
+      gatewayURL: url, appKey: appKey, subscriber: subscriber, session: session)
     let request = try service.request(
       .post, path: Self.path, json: ["model": model, "input": Self.prompt]
     )
@@ -62,12 +80,26 @@ struct GatewayRequest: Sendable {
     case appKey
     case project
     case model
+    case subscriber
     case noReply
   }
 
   // Avoid showing raw server bodies or localized transport errors that may echo input.
   static func message(for error: any Error) -> String {
-    switch error {
+    if let refusal = (error as? HyperProxyError)?.gatewayRejection {
+      switch refusal.reason {
+      case .subscriberTokenRequired, .invalidSubscriberToken:
+        return "Open Subscriber tracking and enter a fresh JWT for this user and project."
+      case .subscriberBudgetExceeded:
+        return "This user has reached the monthly budget. Check Subscribers in the dashboard."
+      case .subscriberRequestInFlight:
+        return "Wait for this user’s previous request to finish."
+      case .subscriberAccountingIncomplete:
+        return "A previous request has no final cost. Check the dashboard before trying again."
+      default: break
+      }
+    }
+    return switch error {
     case Failure.gateway:
       "Copy the full https://api.hyperproxyai.com URL from your OpenAI service. Leave out /v1/responses."
     case Failure.appKey:
@@ -76,6 +108,8 @@ struct GatewayRequest: Sendable {
       "The app key belongs to a different project. Copy both values from the same OpenAI service."
     case Failure.model:
       "Enter a model ID such as gpt-5-mini."
+    case Failure.subscriber, is HyperProxySubscriberSession.Failure:
+      "Check the user ID and paste a fresh subscriber JWT from your backend for this project."
     case Failure.noReply, is DecodingError:
       "No completed text response. Check the request in your dashboard before trying again."
     case HyperProxyError.httpStatus(let code, _, _):
