@@ -13,6 +13,8 @@ import Foundation
 /// These steer the gateway, never the provider: the gateway consumes them and
 /// they are not forwarded upstream.
 public enum HyperProxyGatewayHeader {
+  /// Signed end-user token issued by the app backend.
+  public static let subscriber = "X-HyperProxy-Subscriber"
   /// Pins a conversation to the channel that served it so the provider's
   /// prompt cache keeps hitting. Opaque; hashed server-side before storage.
   public static let session = "X-HyperProxy-Session"

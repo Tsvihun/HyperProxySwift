@@ -24,7 +24,7 @@ catalog, while the core transport keeps raw HTTP available for newly released fi
 
 ## Choose the SDK revision first
 
-This guide describes **0.7.0**, including convenient request names and message factories.
+The guide targets **0.7.0** except where a feature is marked **main**.
 Use the versioned dependency below for reproducible application builds.
 See the [changelog](../CHANGELOG.md) for changes from earlier versions.
 
@@ -201,12 +201,53 @@ of ending silently.
 
 ## Subscriber budgets
 
-For projects using [subscriber tracking](https://hyperproxyai.com/docs/#subscribers),
-fetch a short-lived token from your app backend after sign-in. Pass
-`["X-HyperProxy-Subscriber": token]` in the gateway client's `defaultHeaders`
-alongside your existing device security configuration. Recreate the client
-when the token changes and discard it at sign-out. Keep the signing and events
-keys on your server. The analytics client ID alone cannot authorize a plan.
+[Subscriber tracking](https://hyperproxyai.com/docs/#subscribers) connects the AI
+cost of each signed gateway request with the same user's payments. Your backend
+sends those events and issues an HS256 JWT for the authenticated user. Keep both
+the signing key and the events key on your server. Set `sub` to the payment
+`client_id`, `aud` to the project ID and `iat` and `exp` to Unix seconds at most
+900 seconds apart. Keep existing device security enabled.
+
+**Automatic refresh on main.** Use the [main branch](../README.md#install-with-swift-package-manager)
+and supply a closure that returns the JWT string from your app's authenticated API.
+Share the resulting session across that user's services in the same project.
+
+```swift
+import HyperProxyCore
+
+func signedClient(
+  userID: String,
+  security: HyperProxySecurity,
+  fetchJWT: @escaping @Sendable () async throws -> String
+) -> HyperProxyClient {
+  let subscriber = HyperProxySubscriberSession(userID: userID, tokenProvider: fetchJWT)
+  return HyperProxyClient(
+    gatewayURL: gatewayURL, appKey: appKey, security: security, subscriber: subscriber
+  )
+}
+
+func signOut(client: HyperProxyClient) async {
+  await client.configuration.subscriber?.signOut()
+}
+```
+
+Use `HyperProxy.openAI(client: client)` or another typed provider with this
+transport. A request near expiry refreshes the in-memory token before sending.
+Concurrent requests share a fetch. HTTP 401 clears the current token for the
+next request without replaying the failed operation. WebSockets authenticate
+at handshake. After a subscriber token rejection on a socket, call
+`await client.configuration.subscriber?.invalidate()` before reconnecting.
+At logout, cancel outstanding calls, close sockets and call `signOut`. Create a
+new session and client on the next sign-in. Never reuse prepared URLRequests.
+
+**0.7.0 compatibility.** Set `["X-HyperProxy-Subscriber": token]` in
+`defaultHeaders`, replace the client before the token expires and discard it on
+sign-out. The analytics client ID alone cannot authorize a plan.
+
+In Monitor mode, calls without a token stay unattributed. In Enforce mode all
+calls require it. Only `subscriber_request_in_flight` is transient among
+subscriber errors. The opt-in retry policy honors its HTTP 429 retry delay on
+plain sends. Handle exhausted budgets and incomplete accounting separately.
 
 ## Gateway routing controls
 

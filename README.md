@@ -18,6 +18,9 @@ with a free test project and no AI provider key.
 [changelog](CHANGELOG.md). Source decisions and app privacy requirements are
 recorded in [release checks](Compliance/README.md).
 
+On **main**, [subscriber sessions](Documentation/UsageGuide.md#subscriber-budgets)
+refresh signed user tokens automatically for gateway requests and WebSocket handshakes.
+
 ## What you can build
 
 - **AI chat and assistants:** provider-native requests with `async`/`await` and server-sent events.

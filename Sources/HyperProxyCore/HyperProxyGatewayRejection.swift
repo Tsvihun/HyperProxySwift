@@ -30,6 +30,16 @@ public struct HyperProxyGatewayRejection: Sendable, Equatable {
     case budgetAccountingIncomplete
     /// A hard budget is set but the requested model has no known price.
     case budgetPricingUnavailable
+    /// The project requires a signed subscriber token.
+    case subscriberTokenRequired
+    /// The subscriber token was rejected by the gateway.
+    case invalidSubscriberToken
+    /// The end user has exhausted the monthly allowance.
+    case subscriberBudgetExceeded
+    /// A signed request is awaiting final cost data.
+    case subscriberAccountingIncomplete
+    /// A previous request is still consuming the subscriber's allowance.
+    case subscriberRequestInFlight
     /// A per-key, per-IP, or per-device rate limit; ``scope`` names which.
     case rateLimited
     /// The app key is missing, malformed, or its envelope does not open.
@@ -64,6 +74,16 @@ public struct HyperProxyGatewayRejection: Sendable, Equatable {
         self = .budgetAccountingIncomplete
       case "budget_pricing_unavailable":
         self = .budgetPricingUnavailable
+      case "subscriber_token_required":
+        self = .subscriberTokenRequired
+      case "invalid_subscriber_token":
+        self = .invalidSubscriberToken
+      case "subscriber_budget_exceeded":
+        self = .subscriberBudgetExceeded
+      case "subscriber_accounting_incomplete":
+        self = .subscriberAccountingIncomplete
+      case "subscriber_request_in_flight":
+        self = .subscriberRequestInFlight
       case "rate_limited":
         self = .rateLimited
       case "missing_or_invalid_app_key", "invalid_app_key":
@@ -117,11 +137,11 @@ public struct HyperProxyGatewayRejection: Sendable, Equatable {
   public let payload: [String: HyperProxyJSONValue]
 
   /// True when waiting and retrying can succeed without any change on the
-  /// developer's side: rate limits and upstream outages. Quota, budget, and
+  /// developer's side: rate limits, concurrent requests and upstream outages. Quota, budget, and
   /// key problems need the period to reset or a configuration change.
   public var isTransient: Bool {
     switch self.reason {
-    case .rateLimited, .upstreamUnavailable:
+    case .rateLimited, .upstreamUnavailable, .subscriberRequestInFlight:
       return true
     case .other:
       return (self.httpStatus ?? 0) >= 500 || (self.closeCode ?? 0) >= 4500

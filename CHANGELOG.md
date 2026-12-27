@@ -2,6 +2,9 @@
 
 ## Unreleased — 2026-12-27
 
+- Add `HyperProxySubscriberSession` for automatic token refresh and sign-out.
+  Pass `subscriber:` to the client or configuration. Handle new subscriber
+  cases in exhaustive switches on `HyperProxyGatewayRejection.Reason`.
 - Refresh 14 provider schemas. The catalog now covers 3,084 routes and
   2,851 typed operations across 18 providers.
 - DeepSeek search supports image queries and cropped regions. Pass the

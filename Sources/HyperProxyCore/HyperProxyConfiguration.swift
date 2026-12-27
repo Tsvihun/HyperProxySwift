@@ -25,6 +25,8 @@ public struct HyperProxyConfiguration: Sendable {
   public var wireProtocol: HyperProxyWireProtocol
   /// Supplies the stable client/anonymous identifiers sent with requests.
   public var identityProvider: HyperProxyIdentityProvider?
+  /// Optional subscriber session shared across gateway requests for one signed-in user.
+  public var subscriber: HyperProxySubscriberSession?
   /// Automatic retries for transient failures on plain sends. Off by default.
   public var retryPolicy: HyperProxyRetryPolicy?
 
@@ -36,6 +38,7 @@ public struct HyperProxyConfiguration: Sendable {
     security: HyperProxySecurity = .none,
     wireProtocol: HyperProxyWireProtocol = .hyperProxy,
     identityProvider: HyperProxyIdentityProvider? = nil,
+    subscriber: HyperProxySubscriberSession? = nil,
     retryPolicy: HyperProxyRetryPolicy? = nil
   ) {
     self.gatewayURL = gatewayURL
@@ -45,6 +48,7 @@ public struct HyperProxyConfiguration: Sendable {
     self.security = security
     self.wireProtocol = wireProtocol
     self.identityProvider = identityProvider
+    self.subscriber = subscriber
     self.retryPolicy = retryPolicy
   }
 }

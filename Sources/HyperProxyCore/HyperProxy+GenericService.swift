@@ -22,6 +22,7 @@ extension HyperProxy {
     timeout: TimeInterval = 60,
     security: HyperProxySecurity = .none,
     identityProvider: HyperProxyIdentityProvider? = nil,
+    subscriber: HyperProxySubscriberSession? = nil,
     retryPolicy: HyperProxyRetryPolicy? = nil,
     session: URLSession = .shared
   ) -> HyperProxyGenericService {
@@ -33,6 +34,7 @@ extension HyperProxy {
         timeout: timeout,
         security: security,
         identityProvider: identityProvider,
+        subscriber: subscriber,
         retryPolicy: retryPolicy,
         session: session
       )

@@ -65,6 +65,7 @@ public struct HyperProxyClient: Sendable {
     security: HyperProxySecurity = .none,
     wireProtocol: HyperProxyWireProtocol = .hyperProxy,
     identityProvider: HyperProxyIdentityProvider? = nil,
+    subscriber: HyperProxySubscriberSession? = nil,
     retryPolicy: HyperProxyRetryPolicy? = nil,
     session: URLSession = .shared
   ) {
@@ -77,6 +78,7 @@ public struct HyperProxyClient: Sendable {
         security: security,
         wireProtocol: wireProtocol,
         identityProvider: identityProvider,
+        subscriber: subscriber,
         retryPolicy: retryPolicy
       ),
       session: session
@@ -210,6 +212,19 @@ public struct HyperProxyClient: Sendable {
     for (field, value) in try self.gatewaySecurityHeaders(securityHeaders) {
       result.setValue(value, forHTTPHeaderField: field)
     }
+    if let subscriber = self.configuration.subscriber {
+      let gateway = self.configuration.gatewayURL
+      let path = gateway.path.split(separator: "/")
+      guard case .hyperProxy = self.configuration.wireProtocol,
+        gateway.scheme == "https", path.count >= 2
+      else {
+        throw HyperProxyError.incompatibleSecurity(
+          "Subscriber sessions require an HTTPS HyperProxy project and service URL."
+        )
+      }
+      let token = try await subscriber.token(for: String(path[path.count - 2]))
+      result.setValue(token, forHTTPHeaderField: HyperProxyGatewayHeader.subscriber)
+    }
     if case .direct = self.configuration.wireProtocol {
       // Strip after security injection too: reusing a gateway configuration
       // must not leak app keys, attestation, prompt variables or trace metadata.
@@ -323,6 +338,7 @@ public struct HyperProxyClient: Sendable {
           runtime: runtime
         )
         guard succeeded else {
+          await self.discardRejectedToken(for: prepared, response: httpResponse)
           throw HyperProxyError.httpStatus(
             code: httpResponse.statusCode,
             body: data,
@@ -525,7 +541,17 @@ public struct HyperProxyClient: Sendable {
       guard let httpResponse = response as? HTTPURLResponse else {
         throw HyperProxyError.invalidResponse
       }
+      await self.discardRejectedToken(for: prepared, response: httpResponse)
       return HyperProxyOpenedStream(bytes: bytes, response: httpResponse)
+    }
+  }
+
+  // Refresh on the next request without replaying a potentially paid operation.
+  private func discardRejectedToken(for request: URLRequest, response: HTTPURLResponse) async {
+    if response.statusCode == 401, let subscriber = self.configuration.subscriber,
+      let token = request.value(forHTTPHeaderField: HyperProxyGatewayHeader.subscriber)
+    {
+      await subscriber.discardIfCurrent(token)
     }
   }
 
