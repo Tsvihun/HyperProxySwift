@@ -17,6 +17,7 @@ public struct TogetherRLLossConfig: Codable, Sendable {
   public var droParams: TogetherRLDROLossParams?
   public var grpoParams: TogetherRLGRPOLossParams?
   public var ppoParams: TogetherRLPPOLossParams?
+  public var scoreCenteringParams: TogetherRLScoreCenteringLossParams?
   public var kind: TogetherRLLossType
 
   public init(
@@ -26,7 +27,8 @@ public struct TogetherRLLossConfig: Codable, Sendable {
     dppoParams: TogetherRLDPPOLossParams? = nil,
     droParams: TogetherRLDROLossParams? = nil,
     grpoParams: TogetherRLGRPOLossParams? = nil,
-    ppoParams: TogetherRLPPOLossParams? = nil
+    ppoParams: TogetherRLPPOLossParams? = nil,
+    scoreCenteringParams: TogetherRLScoreCenteringLossParams? = nil
   ) {
     self.cispoParams = cispoParams
     self.crossEntropyParams = crossEntropyParams
@@ -34,6 +36,7 @@ public struct TogetherRLLossConfig: Codable, Sendable {
     self.droParams = droParams
     self.grpoParams = grpoParams
     self.ppoParams = ppoParams
+    self.scoreCenteringParams = scoreCenteringParams
     self.kind = kind
   }
 
@@ -44,6 +47,7 @@ public struct TogetherRLLossConfig: Codable, Sendable {
     case droParams = "dro_params"
     case grpoParams = "grpo_params"
     case ppoParams = "ppo_params"
+    case scoreCenteringParams = "score_centering_params"
     case kind = "type"
   }
 }

@@ -484,6 +484,20 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
     return try await call.decoded(OpenRouterSessionCostResponse.self)
   }
 
+  public func createDecisions(
+    _ body: OpenRouterDecisionsV1Request,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDecisionsV1Response {
+    let call = self.call(.createDecisions)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterDecisionsV1Response.self)
+  }
+
   public func embeddingsCreate(
     _ body: OpenRouterCreateEmbeddingsRequest,
     query: [URLQueryItem] = [],
@@ -536,6 +550,20 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
     return try await call.decoded(OpenRouterListEndpointsZdrResponse.self)
   }
 
+  public func submitProductFeedback(
+    _ body: OpenRouterProductFeedbackRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterProductFeedbackReceipt {
+    let call = self.call(.submitProductFeedback)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterProductFeedbackReceipt.self)
+  }
+
   public func listFiles(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -546,6 +574,18 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenRouterFileListResponse.self)
+  }
+
+  public func getFilesUsage(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterGetFilesUsageResponse {
+    let call = self.call(.getFilesUsage)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterGetFilesUsageResponse.self)
   }
 
   public func getFileMetadata(

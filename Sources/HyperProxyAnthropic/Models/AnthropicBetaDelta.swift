@@ -12,13 +12,13 @@ import HyperProxyCore
 
 public struct AnthropicBetaDelta: Codable, Sendable {
   public var container: AnthropicBetaContainer?
-  public var stopDetails: AnthropicBetaRefusalStopDetails?
+  public var stopDetails: AnthropicBetaStopDetails?
   public var stopReason: AnthropicBetaStopReason?
   public var stopSequence: String?
 
   public init(
     container: AnthropicBetaContainer? = nil,
-    stopDetails: AnthropicBetaRefusalStopDetails? = nil,
+    stopDetails: AnthropicBetaStopDetails? = nil,
     stopReason: AnthropicBetaStopReason? = nil,
     stopSequence: String? = nil
   ) {

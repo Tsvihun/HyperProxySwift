@@ -11,12 +11,17 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenRouterImageGenerationServerToolConfigValue: Codable, Sendable {
+  case boolean(Bool)
   case number(Double)
   case string(String)
   case array([HyperProxyJSONValue])
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
+    if let value = try? container.decode(Bool.self) {
+      self = .boolean(value)
+      return
+    }
     if let value = try? container.decode(Double.self) {
       self = .number(value)
       return
@@ -31,6 +36,8 @@ public enum OpenRouterImageGenerationServerToolConfigValue: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
+    case .boolean(let value):
+      try container.encode(value)
     case .number(let value):
       try container.encode(value)
     case .string(let value):

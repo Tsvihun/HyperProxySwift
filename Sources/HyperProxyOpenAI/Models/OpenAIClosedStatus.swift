@@ -16,7 +16,7 @@ public struct OpenAIClosedStatus: Codable, Sendable {
 
   public init(
     reason: String?,
-    kind: OpenAIClosedStatus.Kind
+    kind: OpenAIClosedStatus.Kind = .closed
   ) {
     self.reason = reason
     self.kind = kind

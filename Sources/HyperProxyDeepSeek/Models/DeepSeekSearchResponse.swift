@@ -12,14 +12,18 @@ import HyperProxyCore
 
 public struct DeepSeekSearchResponse: Codable, Sendable {
   public var results: [DeepSeekSearchResult]
+  public var kind: DeepSeekSearchType
 
   public init(
-    results: [DeepSeekSearchResult]
+    results: [DeepSeekSearchResult],
+    kind: DeepSeekSearchType
   ) {
     self.results = results
+    self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case results
+    case kind = "type"
   }
 }

@@ -17,10 +17,12 @@ public enum AnthropicBetaAnalyticsUsageCostProductFilter: String, Codable, Hasha
   case claudeConsole = "claude_console"
   case claudeDesign = "claude_design"
   case claudeInChrome = "claude_in_chrome"
+  case claudeMeetings = "claude_meetings"
   case claudeTag = "claude_tag"
   case cowork = "cowork"
   case managedAgentsApi = "managed_agents_api"
   case messageBatchesApi = "message_batches_api"
   case messagesApi = "messages_api"
   case officeAgent = "office_agent"
+  case science = "science"
 }

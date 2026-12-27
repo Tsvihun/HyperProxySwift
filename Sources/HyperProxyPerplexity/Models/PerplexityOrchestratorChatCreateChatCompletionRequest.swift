@@ -20,6 +20,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
   public var promptCacheKey: String?
   public var promptCacheOptions: PerplexityOrchestratorChatPromptCacheOptionsParam?
   public var reasoningEffort: PerplexityOrchestratorChatReasoningEffort?
+  public var reasoningMode: String?
   public var responseFormat: PerplexityCreateChatRequestResponseFormat?
   public var routing: PerplexityOrchestratorChatCreateChatCompletionRequest.Routing?
   public var safetyIdentifier: String?
@@ -32,6 +33,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
   public var tools: [PerplexityCreateChatRequestToolsItem]?
   public var topP: Double?
   public var user: String?
+  public var verbosity: PerplexityOrchestratorChatVerbosity?
 
   public init(
     messages: [PerplexityOrchestratorChatChatCompletionRequestMessage],
@@ -43,6 +45,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     promptCacheKey: String? = nil,
     promptCacheOptions: PerplexityOrchestratorChatPromptCacheOptionsParam? = nil,
     reasoningEffort: PerplexityOrchestratorChatReasoningEffort? = nil,
+    reasoningMode: String? = nil,
     responseFormat: PerplexityCreateChatRequestResponseFormat? =
       nil,
     routing: PerplexityOrchestratorChatCreateChatCompletionRequest.Routing? = nil,
@@ -55,7 +58,8 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption? = nil,
     tools: [PerplexityCreateChatRequestToolsItem]? = nil,
     topP: Double? = nil,
-    user: String? = nil
+    user: String? = nil,
+    verbosity: PerplexityOrchestratorChatVerbosity? = nil
   ) {
     self.maxCompletionTokens = maxCompletionTokens
     self.maxTokens = maxTokens
@@ -66,6 +70,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     self.promptCacheKey = promptCacheKey
     self.promptCacheOptions = promptCacheOptions
     self.reasoningEffort = reasoningEffort
+    self.reasoningMode = reasoningMode
     self.responseFormat = responseFormat
     self.routing = routing
     self.safetyIdentifier = safetyIdentifier
@@ -78,6 +83,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     self.tools = tools
     self.topP = topP
     self.user = user
+    self.verbosity = verbosity
   }
 
   enum CodingKeys: String, CodingKey {
@@ -90,6 +96,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     case promptCacheKey = "prompt_cache_key"
     case promptCacheOptions = "prompt_cache_options"
     case reasoningEffort = "reasoning_effort"
+    case reasoningMode = "reasoning_mode"
     case responseFormat = "response_format"
     case routing
     case safetyIdentifier = "safety_identifier"
@@ -102,6 +109,7 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     case tools
     case topP = "top_p"
     case user
+    case verbosity
   }
 
   public struct WithMaxCompletionTokensAndMaxTokensAndMessages: Codable, Sendable {
@@ -111,12 +119,14 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
     public var model: String
     public var parallelToolCalls: Bool?
     public var reasoningEffort: PerplexityOrchestratorChatReasoningEffort?
+    public var reasoningMode: String?
     public var responseFormat: PerplexityCreateChatRequestResponseFormat?
     public var stop: PerplexityOrchestratorChatStopConfiguration?
     public var stream: Bool?
     public var streamOptions: PerplexityOrchestratorChatChatCompletionStreamOptions?
     public var toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption?
     public var tools: [PerplexityCreateChatRequestToolsItem]?
+    public var verbosity: PerplexityOrchestratorChatVerbosity?
 
     public init(
       messages: [PerplexityOrchestratorChatChatCompletionRequestMessage],
@@ -125,13 +135,15 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
       maxTokens: Int? = nil,
       parallelToolCalls: Bool? = nil,
       reasoningEffort: PerplexityOrchestratorChatReasoningEffort? = nil,
+      reasoningMode: String? = nil,
       responseFormat: PerplexityCreateChatRequestResponseFormat? =
         nil,
       stop: PerplexityOrchestratorChatStopConfiguration? = nil,
       stream: Bool? = nil,
       streamOptions: PerplexityOrchestratorChatChatCompletionStreamOptions? = nil,
       toolChoice: PerplexityOrchestratorChatChatCompletionToolChoiceOption? = nil,
-      tools: [PerplexityCreateChatRequestToolsItem]? = nil
+      tools: [PerplexityCreateChatRequestToolsItem]? = nil,
+      verbosity: PerplexityOrchestratorChatVerbosity? = nil
     ) {
       self.maxCompletionTokens = maxCompletionTokens
       self.maxTokens = maxTokens
@@ -139,12 +151,14 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
       self.model = model
       self.parallelToolCalls = parallelToolCalls
       self.reasoningEffort = reasoningEffort
+      self.reasoningMode = reasoningMode
       self.responseFormat = responseFormat
       self.stop = stop
       self.stream = stream
       self.streamOptions = streamOptions
       self.toolChoice = toolChoice
       self.tools = tools
+      self.verbosity = verbosity
     }
 
     enum CodingKeys: String, CodingKey {
@@ -154,12 +168,14 @@ public struct PerplexityOrchestratorChatCreateChatCompletionRequest: Codable, Se
       case model
       case parallelToolCalls = "parallel_tool_calls"
       case reasoningEffort = "reasoning_effort"
+      case reasoningMode = "reasoning_mode"
       case responseFormat = "response_format"
       case stop
       case stream
       case streamOptions = "stream_options"
       case toolChoice = "tool_choice"
       case tools
+      case verbosity
     }
   }
 

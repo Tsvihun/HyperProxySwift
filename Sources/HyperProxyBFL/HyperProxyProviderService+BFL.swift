@@ -101,6 +101,12 @@ extension HyperProxyProviderService where Operation == BFLOperation {
   {
     self.call(.generateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post)
   }
+  /// `POST v1/flux-tools/video-upscale-v2`
+  public var generateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post:
+    HyperProxyProviderCall<BFLOperation>
+  {
+    self.call(.generateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post)
+  }
   /// `POST v1/flux-2-klein-4b-finetuned`
   public var fineTuningFlux2Klein4BGenerate: HyperProxyProviderCall<BFLOperation> {
     self.call(.fineTuningFlux2Klein4BGenerate)

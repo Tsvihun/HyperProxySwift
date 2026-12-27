@@ -16,7 +16,7 @@ public struct OpenAILockedStatus: Codable, Sendable {
 
   public init(
     reason: String?,
-    kind: OpenAILockedStatus.Kind
+    kind: OpenAILockedStatus.Kind = .locked
   ) {
     self.reason = reason
     self.kind = kind

@@ -18,6 +18,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
   public var authorizationMethod: ElevenLabsAuthorizationMethod?
   public var batchCall: ElevenLabsConversationHistoryBatchCallModel?
   public var callDurationSecs: Int
+  public var campaign: ElevenLabsBatchCallingCampaignInformation?
   public var charging: ElevenLabsConversationChargingCommonModel?
   public var conversationInitiationSource: ElevenLabsConversationInitiationSource?
   public var conversationInitiationSourceVersion: String?
@@ -53,6 +54,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     asyncMetadata: ElevenLabsAsyncConversationMetadata? = nil,
     authorizationMethod: ElevenLabsAuthorizationMethod? = nil,
     batchCall: ElevenLabsConversationHistoryBatchCallModel? = nil,
+    campaign: ElevenLabsBatchCallingCampaignInformation? = nil,
     charging: ElevenLabsConversationChargingCommonModel? = nil,
     conversationInitiationSource: ElevenLabsConversationInitiationSource? = nil,
     conversationInitiationSourceVersion: String? = nil,
@@ -83,6 +85,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     self.authorizationMethod = authorizationMethod
     self.batchCall = batchCall
     self.callDurationSecs = callDurationSecs
+    self.campaign = campaign
     self.charging = charging
     self.conversationInitiationSource = conversationInitiationSource
     self.conversationInitiationSourceVersion = conversationInitiationSourceVersion
@@ -117,6 +120,7 @@ public struct ElevenLabsConversationHistoryMetadataCommonModel: Codable, Sendabl
     case authorizationMethod = "authorization_method"
     case batchCall = "batch_call"
     case callDurationSecs = "call_duration_secs"
+    case campaign
     case charging
     case conversationInitiationSource = "conversation_initiation_source"
     case conversationInitiationSourceVersion = "conversation_initiation_source_version"

@@ -17,7 +17,7 @@ public struct OpenAILiveTransportDTMFSendParam: Codable, Sendable {
 
   public init(
     event: String,
-    kind: OpenAILiveTransportDTMFSendParam.Kind,
+    kind: OpenAILiveTransportDTMFSendParam.Kind = .transportDtmfSend,
     eventId: String? = nil
   ) {
     self.event = event

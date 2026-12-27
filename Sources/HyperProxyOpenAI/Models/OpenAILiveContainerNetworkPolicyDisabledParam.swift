@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveContainerNetworkPolicyDisabledParam: Codable, Sendable {
-  public var kind: OpenAILiveContainerNetworkPolicyDisabledParam.Kind
+  public var kind: OpenAIDisabledKind
 
   public init(
-    kind: OpenAILiveContainerNetworkPolicyDisabledParam.Kind
+    kind: OpenAIDisabledKind = .disabled
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case disabled = "disabled"
   }
 }

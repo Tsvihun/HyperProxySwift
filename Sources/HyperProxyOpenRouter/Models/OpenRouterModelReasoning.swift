@@ -14,6 +14,7 @@ public struct OpenRouterModelReasoning: Codable, Sendable {
   public var defaultEffort: OpenRouterReasoningEffort?
   public var defaultEnabled: Bool?
   public var mandatory: Bool
+  public var persistent: Bool?
   public var supportedEfforts: [OpenRouterReasoningEffort?]?
   public var supportsMaxTokens: Bool?
 
@@ -21,12 +22,14 @@ public struct OpenRouterModelReasoning: Codable, Sendable {
     mandatory: Bool,
     defaultEffort: OpenRouterReasoningEffort? = nil,
     defaultEnabled: Bool? = nil,
+    persistent: Bool? = nil,
     supportedEfforts: [OpenRouterReasoningEffort?]? = nil,
     supportsMaxTokens: Bool? = nil
   ) {
     self.defaultEffort = defaultEffort
     self.defaultEnabled = defaultEnabled
     self.mandatory = mandatory
+    self.persistent = persistent
     self.supportedEfforts = supportedEfforts
     self.supportsMaxTokens = supportsMaxTokens
   }
@@ -35,6 +38,7 @@ public struct OpenRouterModelReasoning: Codable, Sendable {
     case defaultEffort = "default_effort"
     case defaultEnabled = "default_enabled"
     case mandatory
+    case persistent
     case supportedEfforts = "supported_efforts"
     case supportsMaxTokens = "supports_max_tokens"
   }

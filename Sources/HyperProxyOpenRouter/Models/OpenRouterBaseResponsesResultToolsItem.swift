@@ -26,6 +26,8 @@ public enum OpenRouterBaseResponsesResultToolsItem: Codable, Sendable {
   case applyPatchServerTool(OpenRouterApplyPatchServerTool)
   case customTool(OpenRouterCustomTool)
   case namespaceTool(OpenRouterNamespaceTool)
+  case clockTool(OpenRouterClockTool)
+  case videoReadTool(OpenRouterVideoReadTool)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -85,7 +87,15 @@ public enum OpenRouterBaseResponsesResultToolsItem: Codable, Sendable {
       self = .customTool(value)
       return
     }
-    self = .namespaceTool(try container.decode(OpenRouterNamespaceTool.self))
+    if let value = try? container.decode(OpenRouterNamespaceTool.self) {
+      self = .namespaceTool(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterClockTool.self) {
+      self = .clockTool(value)
+      return
+    }
+    self = .videoReadTool(try container.decode(OpenRouterVideoReadTool.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -120,6 +130,10 @@ public enum OpenRouterBaseResponsesResultToolsItem: Codable, Sendable {
     case .customTool(let value):
       try container.encode(value)
     case .namespaceTool(let value):
+      try container.encode(value)
+    case .clockTool(let value):
+      try container.encode(value)
+    case .videoReadTool(let value):
       try container.encode(value)
     }
   }

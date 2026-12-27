@@ -17,6 +17,7 @@ public struct ElevenLabsInboundSIPTrunkConfigRequestModel: Codable, Sendable {
   public var credentials: ElevenLabsSIPTrunkCredentialsRequestModel?
   public var mediaEncryption: ElevenLabsSIPMediaEncryptionEnum?
   public var remoteDomains: [String]?
+  public var waitForAck: Bool?
 
   public init(
     allowedAddresses: [String]? = nil,
@@ -24,7 +25,8 @@ public struct ElevenLabsInboundSIPTrunkConfigRequestModel: Codable, Sendable {
     attributesToHeaders: [String: String]? = nil,
     credentials: ElevenLabsSIPTrunkCredentialsRequestModel? = nil,
     mediaEncryption: ElevenLabsSIPMediaEncryptionEnum? = nil,
-    remoteDomains: [String]? = nil
+    remoteDomains: [String]? = nil,
+    waitForAck: Bool? = nil
   ) {
     self.allowedAddresses = allowedAddresses
     self.allowedNumbers = allowedNumbers
@@ -32,6 +34,7 @@ public struct ElevenLabsInboundSIPTrunkConfigRequestModel: Codable, Sendable {
     self.credentials = credentials
     self.mediaEncryption = mediaEncryption
     self.remoteDomains = remoteDomains
+    self.waitForAck = waitForAck
   }
 
   enum CodingKeys: String, CodingKey {
@@ -41,5 +44,6 @@ public struct ElevenLabsInboundSIPTrunkConfigRequestModel: Codable, Sendable {
     case credentials
     case mediaEncryption = "media_encryption"
     case remoteDomains = "remote_domains"
+    case waitForAck = "wait_for_ack"
   }
 }

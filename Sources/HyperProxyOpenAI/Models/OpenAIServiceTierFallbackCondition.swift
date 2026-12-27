@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIServiceTierFallbackCondition: Codable, Sendable {
   public var sourceTier: OpenAISourceTier
   public var threshold: Double
-  public var kind: OpenAIServiceTierFallbackCondition.Kind
+  public var kind: OpenAIServiceTierFallbackRateKind
 
   public init(
     sourceTier: OpenAISourceTier,
     threshold: Double,
-    kind: OpenAIServiceTierFallbackCondition.Kind
+    kind: OpenAIServiceTierFallbackRateKind = .serviceTierFallbackRate
   ) {
     self.sourceTier = sourceTier
     self.threshold = threshold
@@ -29,9 +29,5 @@ public struct OpenAIServiceTierFallbackCondition: Codable, Sendable {
     case sourceTier = "source_tier"
     case threshold
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case serviceTierFallbackRate = "service_tier_fallback_rate"
   }
 }

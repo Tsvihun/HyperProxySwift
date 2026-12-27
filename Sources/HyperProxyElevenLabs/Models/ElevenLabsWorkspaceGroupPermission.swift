@@ -46,6 +46,7 @@ public enum ElevenLabsWorkspaceGroupPermission: String, Codable, Hashable, Senda
   case groupMembersManage = "group_members_manage"
   case workspaceMembersInvite = "workspace_members_invite"
   case workspaceMembersRemove = "workspace_members_remove"
+  case workspaceMembersUpdate = "workspace_members_update"
   case termsOfServiceAccept = "terms_of_service_accept"
   case auditLogRead = "audit_log_read"
   case conversationPrivacyManage = "conversation_privacy_manage"

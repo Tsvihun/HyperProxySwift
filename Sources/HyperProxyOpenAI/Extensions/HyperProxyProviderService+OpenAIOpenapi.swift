@@ -722,6 +722,40 @@ extension HyperProxyProviderService where Operation == OpenAIOperation {
     return try await call.decoded(OpenAISessionItemListResource.self)
   }
 
+  public func listAgentSessionOutcomeEvaluations(
+    sessionId: String,
+    outcomeId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOutcomeEvaluationListResource {
+    let call = self.call(.listAgentSessionOutcomeEvaluations)
+      .path("session_id", sessionId)
+      .path("outcome_id", outcomeId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOutcomeEvaluationListResource.self)
+  }
+
+  public func getAgentSessionOutcomeEvaluation(
+    sessionId: String,
+    outcomeId: String,
+    evaluationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOutcomeEvaluationResource {
+    let call = self.call(.getAgentSessionOutcomeEvaluation)
+      .path("session_id", sessionId)
+      .path("outcome_id", outcomeId)
+      .path("evaluation_id", evaluationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOutcomeEvaluationResource.self)
+  }
+
   public func listAgentSessionSubagents(
     sessionId: String,
     query: [URLQueryItem] = [],

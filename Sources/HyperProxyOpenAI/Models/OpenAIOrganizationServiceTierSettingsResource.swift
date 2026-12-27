@@ -16,7 +16,7 @@ public struct OpenAIOrganizationServiceTierSettingsResource: Codable, Sendable {
 
   public init(
     enabledTiers: OpenAIOrganizationServiceTierSettingsResource.EnabledTiers,
-    object: OpenAIOrganizationServiceTierSettingsResource.Object
+    object: OpenAIOrganizationServiceTierSettingsResource.Object = .organizationServiceTierSettings
   ) {
     self.enabledTiers = enabledTiers
     self.object = object
@@ -25,6 +25,10 @@ public struct OpenAIOrganizationServiceTierSettingsResource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case enabledTiers = "enabled_tiers"
     case object
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case organizationServiceTierSettings = "organization.service_tier_settings"
   }
 
   public enum EnabledTiers: Codable, Sendable {
@@ -60,10 +64,6 @@ public struct OpenAIOrganizationServiceTierSettingsResource: Codable, Sendable {
     {
       case all = "all"
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationServiceTierSettings = "organization.service_tier_settings"
   }
 }
 

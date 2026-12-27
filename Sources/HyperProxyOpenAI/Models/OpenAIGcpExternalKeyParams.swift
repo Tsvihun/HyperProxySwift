@@ -19,7 +19,7 @@ public struct OpenAIGcpExternalKeyParams: Codable, Sendable {
   public var kmsProjectId: String
   public var name: String
   public var purpose: OpenAIExternalKeyPurpose?
-  public var kind: OpenAIGcpExternalKeyParams.Kind
+  public var kind: OpenAIGcpKind
   public var workloadIdentityPoolId: String
   public var workloadIdentityProjectNumber: String
   public var workloadIdentityProviderId: String
@@ -34,7 +34,7 @@ public struct OpenAIGcpExternalKeyParams: Codable, Sendable {
     workloadIdentityPoolId: String,
     workloadIdentityProjectNumber: String,
     workloadIdentityProviderId: String,
-    kind: OpenAIGcpExternalKeyParams.Kind = .gcp,
+    kind: OpenAIGcpKind = .gcp,
     kmsKeyVersion: String? = nil,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {
@@ -65,9 +65,5 @@ public struct OpenAIGcpExternalKeyParams: Codable, Sendable {
     case workloadIdentityPoolId = "workload_identity_pool_id"
     case workloadIdentityProjectNumber = "workload_identity_project_number"
     case workloadIdentityProviderId = "workload_identity_provider_id"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case gcp = "gcp"
   }
 }

@@ -15,4 +15,5 @@ public enum ElevenLabsCampaignConversationType: String, Codable, Hashable, Senda
   case retry = "retry"
   case callback = "callback"
   case redirect = "redirect"
+  case inbound = "inbound"
 }

@@ -13,6 +13,8 @@ import HyperProxyCore
 public struct ElevenLabsVideoToMusicRequest: Codable, Sendable {
   public var addSfx: Bool?
   public var description: String?
+  public var finetuneId: String?
+  public var finetuneStrength: Double?
   public var modelId: ElevenLabsMusicModelID?
   public var separateTracks: Bool?
   public var signWithC2pa: Bool?
@@ -24,6 +26,8 @@ public struct ElevenLabsVideoToMusicRequest: Codable, Sendable {
     videos: [String],
     addSfx: Bool? = nil,
     description: String? = nil,
+    finetuneId: String? = nil,
+    finetuneStrength: Double? = nil,
     modelId: ElevenLabsMusicModelID? = nil,
     separateTracks: Bool? = nil,
     signWithC2pa: Bool? = nil,
@@ -32,6 +36,8 @@ public struct ElevenLabsVideoToMusicRequest: Codable, Sendable {
   ) {
     self.addSfx = addSfx
     self.description = description
+    self.finetuneId = finetuneId
+    self.finetuneStrength = finetuneStrength
     self.modelId = modelId
     self.separateTracks = separateTracks
     self.signWithC2pa = signWithC2pa
@@ -43,6 +49,8 @@ public struct ElevenLabsVideoToMusicRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case addSfx = "add_sfx"
     case description
+    case finetuneId = "finetune_id"
+    case finetuneStrength = "finetune_strength"
     case modelId = "model_id"
     case separateTracks = "separate_tracks"
     case signWithC2pa = "sign_with_c2pa"

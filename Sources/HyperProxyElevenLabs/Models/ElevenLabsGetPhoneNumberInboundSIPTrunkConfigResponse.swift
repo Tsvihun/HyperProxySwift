@@ -18,6 +18,7 @@ public struct ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponse: Codable, Se
   public var mediaEncryption: ElevenLabsSIPMediaEncryptionEnum
   public var remoteDomains: [String]?
   public var username: String?
+  public var waitForAck: Bool?
 
   public init(
     allowedAddresses: [String],
@@ -26,7 +27,8 @@ public struct ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponse: Codable, Se
     mediaEncryption: ElevenLabsSIPMediaEncryptionEnum,
     attributesToHeaders: [String: String]? = nil,
     remoteDomains: [String]? = nil,
-    username: String? = nil
+    username: String? = nil,
+    waitForAck: Bool? = nil
   ) {
     self.allowedAddresses = allowedAddresses
     self.allowedNumbers = allowedNumbers
@@ -35,6 +37,7 @@ public struct ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponse: Codable, Se
     self.mediaEncryption = mediaEncryption
     self.remoteDomains = remoteDomains
     self.username = username
+    self.waitForAck = waitForAck
   }
 
   enum CodingKeys: String, CodingKey {
@@ -45,5 +48,6 @@ public struct ElevenLabsGetPhoneNumberInboundSIPTrunkConfigResponse: Codable, Se
     case mediaEncryption = "media_encryption"
     case remoteDomains = "remote_domains"
     case username
+    case waitForAck = "wait_for_ack"
   }
 }

@@ -18,7 +18,7 @@ public struct OpenAIDeletedHealthAlertRuleResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedHealthAlertRuleResource.Object
+    object: OpenAIDeletedHealthAlertRuleResource.Object = .healthAlertRuleDeleted
   ) {
     self.deleted = deleted
     self.id = id

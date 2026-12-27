@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsUserDataCollectionAnalysisItemInput: Codable, Sendable {
   public var kind: ElevenLabsDataCollectionKind?
-  public var llm: ElevenLabsLLM?
+  public var llm: ElevenLabsAnalysisLLM?
   public var name: String
   public var source: ElevenLabsUserSource?
   public var valueSchema: ElevenLabsDataCollectionValueSchema
@@ -21,7 +21,7 @@ public struct ElevenLabsUserDataCollectionAnalysisItemInput: Codable, Sendable {
     name: String,
     valueSchema: ElevenLabsDataCollectionValueSchema,
     kind: ElevenLabsDataCollectionKind? = nil,
-    llm: ElevenLabsLLM? = nil,
+    llm: ElevenLabsAnalysisLLM? = nil,
     source: ElevenLabsUserSource? = nil
   ) {
     self.kind = kind

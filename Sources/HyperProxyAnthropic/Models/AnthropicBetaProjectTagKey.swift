@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct AnthropicBetaProjectTagKey: Codable, Sendable {
   public var allowAnyValue: Bool
+  public var allowOnChatsAndSessions: Bool
   public var archivedAt: String?
   public var createdAt: String
   public var id: String
@@ -20,6 +21,7 @@ public struct AnthropicBetaProjectTagKey: Codable, Sendable {
 
   public init(
     allowAnyValue: Bool,
+    allowOnChatsAndSessions: Bool,
     createdAt: String,
     id: String,
     key: String,
@@ -27,6 +29,7 @@ public struct AnthropicBetaProjectTagKey: Codable, Sendable {
     archivedAt: String? = nil
   ) {
     self.allowAnyValue = allowAnyValue
+    self.allowOnChatsAndSessions = allowOnChatsAndSessions
     self.archivedAt = archivedAt
     self.createdAt = createdAt
     self.id = id
@@ -36,6 +39,7 @@ public struct AnthropicBetaProjectTagKey: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case allowAnyValue = "allow_any_value"
+    case allowOnChatsAndSessions = "allow_on_chats_and_sessions"
     case archivedAt = "archived_at"
     case createdAt = "created_at"
     case id

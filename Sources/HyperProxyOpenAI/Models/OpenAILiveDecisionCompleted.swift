@@ -16,7 +16,7 @@ public struct OpenAILiveDecisionCompleted: Codable, Sendable {
 
   public init(
     decision: OpenAIDecisionResponse,
-    kind: OpenAILiveDecisionCompleted.Kind
+    kind: OpenAILiveDecisionCompleted.Kind = .decisionCompleted
   ) {
     self.decision = decision
     self.kind = kind

@@ -14,17 +14,20 @@ public struct OpenAIResponseConfigurationUpdateItemParam: Codable, Sendable {
   public var id: String?
   public var reasoning: OpenAIResponseConfigurationUpdateItemParam.Reasoning?
   public var text: OpenAIResponseConfigurationUpdateItemParam.Text?
+  public var tools: OpenAIConfigurationToolUpdate?
   public var kind: OpenAIConfigurationUpdateKind
 
   public init(
     kind: OpenAIConfigurationUpdateKind = .configurationUpdate,
     id: String? = nil,
     reasoning: OpenAIResponseConfigurationUpdateItemParam.Reasoning? = nil,
-    text: OpenAIResponseConfigurationUpdateItemParam.Text? = nil
+    text: OpenAIResponseConfigurationUpdateItemParam.Text? = nil,
+    tools: OpenAIConfigurationToolUpdate? = nil
   ) {
     self.id = id
     self.reasoning = reasoning
     self.text = text
+    self.tools = tools
     self.kind = kind
   }
 
@@ -32,6 +35,7 @@ public struct OpenAIResponseConfigurationUpdateItemParam: Codable, Sendable {
     case id
     case reasoning
     case text
+    case tools
     case kind = "type"
   }
 

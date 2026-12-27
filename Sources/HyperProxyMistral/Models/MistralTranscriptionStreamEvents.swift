@@ -32,6 +32,7 @@ public struct MistralTranscriptionStreamEvents: Codable, Sendable {
     case transcriptionStreamLanguage(MistralTranscriptionStreamLanguage)
     case transcriptionStreamSegmentDelta(MistralTranscriptionStreamSegmentDelta)
     case transcriptionStreamDone(MistralTranscriptionStreamDone)
+    case transcriptionStreamFlushDone(MistralTranscriptionStreamFlushDone)
     case turnDetectionStartEvent(MistralTurnDetectionStartEvent)
     case turnDetectionEagerEndEvent(MistralTurnDetectionEagerEndEvent)
     case turnDetectionResumeEvent(MistralTurnDetectionResumeEvent)
@@ -53,6 +54,10 @@ public struct MistralTranscriptionStreamEvents: Codable, Sendable {
       }
       if let value = try? container.decode(MistralTranscriptionStreamDone.self) {
         self = .transcriptionStreamDone(value)
+        return
+      }
+      if let value = try? container.decode(MistralTranscriptionStreamFlushDone.self) {
+        self = .transcriptionStreamFlushDone(value)
         return
       }
       if let value = try? container.decode(MistralTurnDetectionStartEvent.self) {
@@ -80,6 +85,8 @@ public struct MistralTranscriptionStreamEvents: Codable, Sendable {
       case .transcriptionStreamSegmentDelta(let value):
         try container.encode(value)
       case .transcriptionStreamDone(let value):
+        try container.encode(value)
+      case .transcriptionStreamFlushDone(let value):
         try container.encode(value)
       case .turnDetectionStartEvent(let value):
         try container.encode(value)

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIUploadedJwksVerificationParam: Codable, Sendable {
   public var jwks: [String: HyperProxyJSONValue]
-  public var kind: OpenAIUploadedJwksVerificationParam.Kind
+  public var kind: OpenAIUploadedJwksKind
 
   public init(
     jwks: [String: HyperProxyJSONValue],
-    kind: OpenAIUploadedJwksVerificationParam.Kind
+    kind: OpenAIUploadedJwksKind = .uploadedJwks
   ) {
     self.jwks = jwks
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIUploadedJwksVerificationParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case jwks
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case uploadedJwks = "uploaded_jwks"
   }
 }

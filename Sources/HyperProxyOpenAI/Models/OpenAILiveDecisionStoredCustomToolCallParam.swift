@@ -17,14 +17,14 @@ public struct OpenAILiveDecisionStoredCustomToolCallParam: Codable, Sendable {
   public var name: String
   public var namespace: String?
   public var status: OpenAILiveFunctionCallItemStatus?
-  public var kind: OpenAILiveDecisionStoredCustomToolCallParam.Kind
+  public var kind: OpenAICustomToolCallKind
 
   public init(
     callId: String,
     id: String,
     input: String,
     name: String,
-    kind: OpenAILiveDecisionStoredCustomToolCallParam.Kind,
+    kind: OpenAICustomToolCallKind = .customToolCall,
     namespace: String? = nil,
     status: OpenAILiveFunctionCallItemStatus? = nil
   ) {
@@ -45,9 +45,5 @@ public struct OpenAILiveDecisionStoredCustomToolCallParam: Codable, Sendable {
     case namespace
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case customToolCall = "custom_tool_call"
   }
 }

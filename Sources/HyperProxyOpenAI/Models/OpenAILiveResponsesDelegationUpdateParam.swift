@@ -13,10 +13,10 @@ import HyperProxyCore
 public struct OpenAILiveResponsesDelegationUpdateParam: Codable, Sendable {
   public var acknowledgementDelayMs: Int?
   public var responses: OpenAILiveResponsesDelegationSettingsUpdateInputParam?
-  public var kind: OpenAILiveResponsesDelegationUpdateParam.Kind
+  public var kind: OpenAIResponsesKind
 
   public init(
-    kind: OpenAILiveResponsesDelegationUpdateParam.Kind,
+    kind: OpenAIResponsesKind = .responses,
     acknowledgementDelayMs: Int? = nil,
     responses: OpenAILiveResponsesDelegationSettingsUpdateInputParam? = nil
   ) {
@@ -29,9 +29,5 @@ public struct OpenAILiveResponsesDelegationUpdateParam: Codable, Sendable {
     case acknowledgementDelayMs = "acknowledgement_delay_ms"
     case responses
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case responses = "responses"
   }
 }

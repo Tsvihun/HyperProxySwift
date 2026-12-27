@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAICreateImageEditRequest: Codable, Sendable {
   public var background: OpenAICreateImageEditRequest.Background?
   public var complexity: OpenAIComplexity?
+  public var encryptedEditState: String?
   public var frameCount: Int?
   public var frameDurationMs: Int?
   public var image: OpenAICreateImageEditRequest.Image
@@ -40,6 +41,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
     prompt: String,
     background: OpenAICreateImageEditRequest.Background? = nil,
     complexity: OpenAIComplexity? = nil,
+    encryptedEditState: String? = nil,
     frameCount: Int? = nil,
     frameDurationMs: Int? = nil,
     inputFidelity: OpenAIInputFidelity? = nil,
@@ -60,6 +62,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
   ) {
     self.background = background
     self.complexity = complexity
+    self.encryptedEditState = encryptedEditState
     self.frameCount = frameCount
     self.frameDurationMs = frameDurationMs
     self.image = image
@@ -85,6 +88,7 @@ public struct OpenAICreateImageEditRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case background
     case complexity
+    case encryptedEditState = "encrypted_edit_state"
     case frameCount = "frame_count"
     case frameDurationMs = "frame_duration_ms"
     case image

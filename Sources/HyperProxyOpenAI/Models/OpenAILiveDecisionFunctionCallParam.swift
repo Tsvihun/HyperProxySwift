@@ -17,13 +17,13 @@ public struct OpenAILiveDecisionFunctionCallParam: Codable, Sendable {
   public var name: String
   public var namespace: String?
   public var status: OpenAILiveFunctionCallItemStatus?
-  public var kind: OpenAILiveDecisionFunctionCallParam.Kind
+  public var kind: OpenAIFunctionCallKind
 
   public init(
     arguments: String,
     callId: String,
     name: String,
-    kind: OpenAILiveDecisionFunctionCallParam.Kind,
+    kind: OpenAIFunctionCallKind = .functionCall,
     id: String? = nil,
     namespace: String? = nil,
     status: OpenAILiveFunctionCallItemStatus? = nil
@@ -45,9 +45,5 @@ public struct OpenAILiveDecisionFunctionCallParam: Codable, Sendable {
     case namespace
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case functionCall = "function_call"
   }
 }

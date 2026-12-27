@@ -15,6 +15,7 @@ public struct AnthropicBetaIncreaseRequestApproveResponse: Codable, Sendable {
   public var createdAt: String
   public var id: String
   public var period: AnthropicBetaSpendLimitPeriod
+  public var resolution: AnthropicBetaSpendLimitIncreaseRequestResolution?
   public var resolvedAt: String?
   public var resolvedBy: AnthropicBetaSpendLimitIncreaseRequestResolvedBy?
   public var spendLimit: AnthropicBetaSpendLimit?
@@ -29,6 +30,7 @@ public struct AnthropicBetaIncreaseRequestApproveResponse: Codable, Sendable {
     period: AnthropicBetaSpendLimitPeriod,
     status: AnthropicBetaSpendLimitIncreaseRequestStatus,
     kind: AnthropicBetaIncreaseRequestApproveResponse.Kind,
+    resolution: AnthropicBetaSpendLimitIncreaseRequestResolution? = nil,
     resolvedAt: String? = nil,
     resolvedBy: AnthropicBetaSpendLimitIncreaseRequestResolvedBy? = nil,
     spendLimit: AnthropicBetaSpendLimit? = nil,
@@ -38,6 +40,7 @@ public struct AnthropicBetaIncreaseRequestApproveResponse: Codable, Sendable {
     self.createdAt = createdAt
     self.id = id
     self.period = period
+    self.resolution = resolution
     self.resolvedAt = resolvedAt
     self.resolvedBy = resolvedBy
     self.spendLimit = spendLimit
@@ -51,6 +54,7 @@ public struct AnthropicBetaIncreaseRequestApproveResponse: Codable, Sendable {
     case createdAt = "created_at"
     case id
     case period
+    case resolution
     case resolvedAt = "resolved_at"
     case resolvedBy = "resolved_by"
     case spendLimit = "spend_limit"

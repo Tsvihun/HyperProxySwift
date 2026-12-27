@@ -11,21 +11,25 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaWebhookExternalKeyRecoveredEventData: Codable, Sendable {
+  public var externalKeyId: String
   public var id: String
   public var organizationId: String
   public var kind: AnthropicBetaWebhookExternalKeyRecoveredEventData.Kind
 
   public init(
+    externalKeyId: String,
     id: String,
     organizationId: String,
     kind: AnthropicBetaWebhookExternalKeyRecoveredEventData.Kind
   ) {
+    self.externalKeyId = externalKeyId
     self.id = id
     self.organizationId = organizationId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case externalKeyId = "external_key_id"
     case id
     case organizationId = "organization_id"
     case kind = "type"

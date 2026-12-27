@@ -27,6 +27,7 @@ public struct MistralBaseModelCard: Codable, Sendable {
   public var name: String?
   public var object: String?
   public var ownedBy: String?
+  public var releasedAt: String?
   public var kind: MistralBaseModelCard.Kind?
 
   public init(
@@ -46,6 +47,7 @@ public struct MistralBaseModelCard: Codable, Sendable {
     name: String? = nil,
     object: String? = nil,
     ownedBy: String? = nil,
+    releasedAt: String? = nil,
     kind: MistralBaseModelCard.Kind? = nil
   ) {
     self.aliases = aliases
@@ -64,6 +66,7 @@ public struct MistralBaseModelCard: Codable, Sendable {
     self.name = name
     self.object = object
     self.ownedBy = ownedBy
+    self.releasedAt = releasedAt
     self.kind = kind
   }
 
@@ -84,6 +87,7 @@ public struct MistralBaseModelCard: Codable, Sendable {
     case name
     case object
     case ownedBy = "owned_by"
+    case releasedAt = "released_at"
     case kind = "type"
   }
 

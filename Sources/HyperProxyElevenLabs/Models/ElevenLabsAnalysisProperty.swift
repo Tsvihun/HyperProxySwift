@@ -19,7 +19,7 @@ public struct ElevenLabsAnalysisProperty: Codable, Sendable {
   public var enumValue: [String]?
   public var isOmitted: Bool?
   public var isSystemProvided: Bool?
-  public var llm: ElevenLabsLLM?
+  public var llm: ElevenLabsAnalysisLLM?
   public var name: String?
   public var kind: ElevenLabsAnalysisProperty.Kind
 
@@ -33,7 +33,7 @@ public struct ElevenLabsAnalysisProperty: Codable, Sendable {
     enumValue: [String]? = nil,
     isOmitted: Bool? = nil,
     isSystemProvided: Bool? = nil,
-    llm: ElevenLabsLLM? = nil,
+    llm: ElevenLabsAnalysisLLM? = nil,
     name: String? = nil
   ) {
     self.allowedValues = allowedValues

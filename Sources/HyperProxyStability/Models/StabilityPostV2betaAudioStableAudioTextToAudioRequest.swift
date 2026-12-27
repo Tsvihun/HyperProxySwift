@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct StabilityPostV2betaAudioStableAudioTextToAudioRequest: Codable, Sendable {
   public var cfgScale: Double?
   public var duration: Double?
+  public var fineTunes: String?
   public var model: StabilityPostV2betaAudioStableAudioTextToAudioRequest.Model?
   public var outputFormat: StabilityPostV2betaAudioStableAudioTextToAudioRequest.OutputFormat?
   public var prompt: String
@@ -23,6 +24,7 @@ public struct StabilityPostV2betaAudioStableAudioTextToAudioRequest: Codable, Se
     prompt: String,
     cfgScale: Double? = nil,
     duration: Double? = nil,
+    fineTunes: String? = nil,
     model: StabilityPostV2betaAudioStableAudioTextToAudioRequest.Model? = nil,
     outputFormat: StabilityPostV2betaAudioStableAudioTextToAudioRequest.OutputFormat? = nil,
     seed: Double? = nil,
@@ -30,6 +32,7 @@ public struct StabilityPostV2betaAudioStableAudioTextToAudioRequest: Codable, Se
   ) {
     self.cfgScale = cfgScale
     self.duration = duration
+    self.fineTunes = fineTunes
     self.model = model
     self.outputFormat = outputFormat
     self.prompt = prompt
@@ -40,6 +43,7 @@ public struct StabilityPostV2betaAudioStableAudioTextToAudioRequest: Codable, Se
   enum CodingKeys: String, CodingKey {
     case cfgScale = "cfg_scale"
     case duration
+    case fineTunes = "fine_tunes"
     case model
     case outputFormat = "output_format"
     case prompt

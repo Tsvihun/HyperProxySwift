@@ -57,6 +57,9 @@ public enum BFLOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/flux-tools/video-upscale-v1`
   case generateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post =
     "generate.flux.tools.video.upscale.v1.v1.flux.tools.video.upscale.v1.post"
+  /// `POST v1/flux-tools/video-upscale-v2`
+  case generateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post =
+    "generate.flux.tools.video.upscale.v2.v1.flux.tools.video.upscale.v2.post"
   /// `POST v1/flux-2-klein-4b-finetuned`
   case fineTuningFlux2Klein4BGenerate = "fineTuning.flux2Klein4B.generate"
   /// `POST v1/flux-2-klein-9b-finetuned`

@@ -18,7 +18,7 @@ public struct OpenAIDeletedThreadResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIDeletedThreadResource.Object
+    object: OpenAIDeletedThreadResource.Object = .chatkitThreadDeleted
   ) {
     self.deleted = deleted
     self.id = id

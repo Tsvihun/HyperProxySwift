@@ -18,4 +18,5 @@ public enum OpenAIReasoningEffortResource: String, Codable, Hashable, Sendable {
   case high = "high"
   case xhigh = "xhigh"
   case max = "max"
+  case persistent = "persistent"
 }

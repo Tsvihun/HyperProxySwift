@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAICustomEndpointProviderParams: Codable, Sendable {
   public var endpointUrl: String
   public var geography: String?
-  public var kind: OpenAICustomEndpointProviderParams.Kind
+  public var kind: OpenAICustomEndpointKind
 
   public init(
     endpointUrl: String,
-    kind: OpenAICustomEndpointProviderParams.Kind,
+    kind: OpenAICustomEndpointKind = .customEndpoint,
     geography: String? = nil
   ) {
     self.endpointUrl = endpointUrl
@@ -29,9 +29,5 @@ public struct OpenAICustomEndpointProviderParams: Codable, Sendable {
     case endpointUrl = "endpoint_url"
     case geography
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case customEndpoint = "custom_endpoint"
   }
 }

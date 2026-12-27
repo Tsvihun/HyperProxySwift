@@ -18,6 +18,7 @@ public struct ElevenLabsMCPServerConfigUpdateRequestModel: Codable, Sendable {
   public var executionMode: ElevenLabsToolExecutionMode?
   public var forcePreToolSpeech: Bool?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
   public var requestHeaders: [String: ElevenLabsMCPServerConfigUpdateRequestHeadersValue]?
   public var requestMeta: [String: ElevenLabsMCPServerConfigUpdateRequestMetaValue]?
@@ -34,6 +35,7 @@ public struct ElevenLabsMCPServerConfigUpdateRequestModel: Codable, Sendable {
     executionMode: ElevenLabsToolExecutionMode? = nil,
     forcePreToolSpeech: Bool? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     requestHeaders: [String:
       ElevenLabsMCPServerConfigUpdateRequestHeadersValue]? = nil,
@@ -50,6 +52,7 @@ public struct ElevenLabsMCPServerConfigUpdateRequestModel: Codable, Sendable {
     self.executionMode = executionMode
     self.forcePreToolSpeech = forcePreToolSpeech
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.preToolSpeech = preToolSpeech
     self.requestHeaders = requestHeaders
     self.requestMeta = requestMeta
@@ -67,6 +70,7 @@ public struct ElevenLabsMCPServerConfigUpdateRequestModel: Codable, Sendable {
     case executionMode = "execution_mode"
     case forcePreToolSpeech = "force_pre_tool_speech"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case preToolSpeech = "pre_tool_speech"
     case requestHeaders = "request_headers"
     case requestMeta = "request_meta"

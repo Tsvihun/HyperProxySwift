@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsLibraryVoiceResponseModel: Codable, Sendable {
   public var accent: String
+  public var addBlockedReason: ElevenLabsLibraryVoiceResponseModel.AddBlockedReason?
   public var age: String
   public var category: ElevenLabsLibraryVoiceResponseModel.Category
   public var clonedByCount: Int
@@ -62,6 +63,7 @@ public struct ElevenLabsLibraryVoiceResponseModel: Codable, Sendable {
     usageCharacterCount7d: Int,
     useCase: String,
     voiceId: String,
+    addBlockedReason: ElevenLabsLibraryVoiceResponseModel.AddBlockedReason? = nil,
     description: String? = nil,
     fiatRate: Double? = nil,
     imageUrl: String? = nil,
@@ -79,6 +81,7 @@ public struct ElevenLabsLibraryVoiceResponseModel: Codable, Sendable {
     youtubeUsername: String? = nil
   ) {
     self.accent = accent
+    self.addBlockedReason = addBlockedReason
     self.age = age
     self.category = category
     self.clonedByCount = clonedByCount
@@ -114,6 +117,7 @@ public struct ElevenLabsLibraryVoiceResponseModel: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case accent
+    case addBlockedReason = "add_blocked_reason"
     case age
     case category
     case clonedByCount = "cloned_by_count"
@@ -145,6 +149,10 @@ public struct ElevenLabsLibraryVoiceResponseModel: Codable, Sendable {
     case verifiedLanguages = "verified_languages"
     case voiceId = "voice_id"
     case youtubeUsername = "youtube_username"
+  }
+
+  public enum AddBlockedReason: String, Codable, Hashable, Sendable {
+    case customRatesDisabledByWorkspace = "custom_rates_disabled_by_workspace"
   }
 
   public enum Category: String, Codable, Hashable, Sendable {

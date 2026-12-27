@@ -25,6 +25,7 @@ public enum MistralUsageType: String, Codable, Hashable, Sendable {
   case audioCharacters = "audio_characters"
   case audioAgents = "audio_agents"
   case connectors = "connectors"
+  case connectorGatewayRelay = "connector_gateway_relay"
   case workflowExecutions = "workflow_executions"
   case skillActivations = "skill_activations"
   case managedIndexStorageBytes = "managed_index_storage_bytes"

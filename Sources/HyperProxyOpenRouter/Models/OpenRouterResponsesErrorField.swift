@@ -52,5 +52,6 @@ public struct OpenRouterResponsesErrorField: Codable, Sendable {
     case dataResidencyMismatch = "data_residency_mismatch"
     case flexUnavailable = "flex_unavailable"
     case permissionDenied = "permission_denied"
+    case schemaEnforcementFailed = "schema_enforcement_failed"
   }
 }

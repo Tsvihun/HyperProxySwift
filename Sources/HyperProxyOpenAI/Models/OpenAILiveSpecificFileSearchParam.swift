@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveSpecificFileSearchParam: Codable, Sendable {
-  public var kind: OpenAILiveSpecificFileSearchParam.Kind
+  public var kind: OpenAIFileSearchKind
 
   public init(
-    kind: OpenAILiveSpecificFileSearchParam.Kind
+    kind: OpenAIFileSearchKind = .fileSearch
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case fileSearch = "file_search"
   }
 }

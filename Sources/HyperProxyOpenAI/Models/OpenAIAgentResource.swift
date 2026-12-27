@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenAIAgentResource: Codable, Sendable {
   public var compaction: OpenAICompactionResource?
   public var createdAt: Int64
+  public var defaultEnvironment: OpenAIAgentEnvironmentResource?
   public var experimental: OpenAIExperimentalConfigResource?
   public var id: String
   public var instructions: String
@@ -20,7 +21,7 @@ public struct OpenAIAgentResource: Codable, Sendable {
   public var model: String
   public var multiAgent: OpenAIMultiAgentConfigResource
   public var name: String
-  public var object: OpenAIAgentResource.Object
+  public var object: OpenAIAgentObject
   public var reasoning: OpenAIReasoningResource
   public var serviceTier: OpenAIServiceTierResource
   public var text: OpenAITextResource
@@ -40,12 +41,14 @@ public struct OpenAIAgentResource: Codable, Sendable {
     text: OpenAITextResource,
     tools: [OpenAIPersistedAgentToolResource],
     updatedAt: Int64,
-    object: OpenAIAgentResource.Object = .agent,
+    object: OpenAIAgentObject = .agent,
     compaction: OpenAICompactionResource? = nil,
+    defaultEnvironment: OpenAIAgentEnvironmentResource? = nil,
     experimental: OpenAIExperimentalConfigResource? = nil
   ) {
     self.compaction = compaction
     self.createdAt = createdAt
+    self.defaultEnvironment = defaultEnvironment
     self.experimental = experimental
     self.id = id
     self.instructions = instructions
@@ -64,6 +67,7 @@ public struct OpenAIAgentResource: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case compaction
     case createdAt = "created_at"
+    case defaultEnvironment = "default_environment"
     case experimental
     case id
     case instructions
@@ -77,9 +81,5 @@ public struct OpenAIAgentResource: Codable, Sendable {
     case text
     case tools
     case updatedAt = "updated_at"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case agent = "agent"
   }
 }

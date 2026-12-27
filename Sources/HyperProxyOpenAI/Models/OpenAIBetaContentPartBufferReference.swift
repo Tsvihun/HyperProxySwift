@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIBetaContentPartBufferReference: Codable, Sendable {
   public var bufferId: String
-  public var kind: OpenAIBetaContentPartBufferReference.Kind
+  public var kind: OpenAIContentPartBufferReferenceKind
 
   public init(
     bufferId: String,
-    kind: OpenAIBetaContentPartBufferReference.Kind
+    kind: OpenAIContentPartBufferReferenceKind = .contentPartBufferReference
   ) {
     self.bufferId = bufferId
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIBetaContentPartBufferReference: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case bufferId = "buffer_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case contentPartBufferReference = "content_part_buffer_reference"
   }
 }

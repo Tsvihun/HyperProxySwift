@@ -16,14 +16,14 @@ public struct OpenAIAwsExternalKeyParams: Codable, Sendable {
   public var name: String
   public var purpose: OpenAIExternalKeyPurpose?
   public var roleArn: String
-  public var kind: OpenAIAwsExternalKeyParams.Kind
+  public var kind: OpenAIAwsKind
 
   public init(
     externalId: String,
     kmsArn: String,
     name: String,
     roleArn: String,
-    kind: OpenAIAwsExternalKeyParams.Kind = .aws,
+    kind: OpenAIAwsKind = .aws,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {
     self.externalId = externalId
@@ -41,9 +41,5 @@ public struct OpenAIAwsExternalKeyParams: Codable, Sendable {
     case purpose
     case roleArn = "role_arn"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case aws = "aws"
   }
 }

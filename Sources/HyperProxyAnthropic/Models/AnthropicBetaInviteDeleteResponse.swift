@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct AnthropicBetaInviteDeleteResponse: Codable, Sendable {
   public var id: String
+  public var inviteId: String
   public var kind: AnthropicBetaInviteDeleteResponse.Kind
 
   public init(
     id: String,
+    inviteId: String,
     kind: AnthropicBetaInviteDeleteResponse.Kind
   ) {
     self.id = id
+    self.inviteId = inviteId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case id
+    case inviteId = "invite_id"
     case kind = "type"
   }
 

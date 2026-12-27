@@ -42,7 +42,7 @@ public enum OpenAIBetaItem: Codable, Sendable {
   case betaMCPApprovalRequest(OpenAIBetaMCPApprovalRequest)
   case betaMCPApprovalResponse(OpenAIBetaMCPApprovalResponse)
   case betaMCPToolCall(OpenAIBetaMCPToolCall)
-  case betaCustomToolCallOutput(OpenAIBetaCustomToolCallOutput)
+  case openAIBetaCustomToolCallOutput(OpenAIBetaCustomToolCallOutput)
   case betaCustomToolCall(OpenAIBetaCustomToolCall)
 
   public init(from decoder: any Decoder) throws {
@@ -172,7 +172,7 @@ public enum OpenAIBetaItem: Codable, Sendable {
       return
     }
     if let value = try? container.decode(OpenAIBetaCustomToolCallOutput.self) {
-      self = .betaCustomToolCallOutput(value)
+      self = .openAIBetaCustomToolCallOutput(value)
       return
     }
     self = .betaCustomToolCall(try container.decode(OpenAIBetaCustomToolCall.self))
@@ -243,7 +243,7 @@ public enum OpenAIBetaItem: Codable, Sendable {
       try container.encode(value)
     case .betaMCPToolCall(let value):
       try container.encode(value)
-    case .betaCustomToolCallOutput(let value):
+    case .openAIBetaCustomToolCallOutput(let value):
       try container.encode(value)
     case .betaCustomToolCall(let value):
       try container.encode(value)

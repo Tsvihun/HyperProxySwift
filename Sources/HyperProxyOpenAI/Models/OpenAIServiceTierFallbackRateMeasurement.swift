@@ -15,7 +15,7 @@ public struct OpenAIServiceTierFallbackRateMeasurement: Codable, Sendable {
   public var fallbackCount: Int
   public var sourceTier: OpenAIFallbackSourceTier
   public var threshold: Double
-  public var kind: OpenAIServiceTierFallbackRateMeasurement.Kind
+  public var kind: OpenAIServiceTierFallbackRateKind
   public var value: Double
 
   public init(
@@ -23,8 +23,8 @@ public struct OpenAIServiceTierFallbackRateMeasurement: Codable, Sendable {
     fallbackCount: Int,
     sourceTier: OpenAIFallbackSourceTier,
     threshold: Double,
-    kind: OpenAIServiceTierFallbackRateMeasurement.Kind,
-    value: Double
+    value: Double,
+    kind: OpenAIServiceTierFallbackRateKind = .serviceTierFallbackRate
   ) {
     self.eligibleAttemptCount = eligibleAttemptCount
     self.fallbackCount = fallbackCount
@@ -41,9 +41,5 @@ public struct OpenAIServiceTierFallbackRateMeasurement: Codable, Sendable {
     case threshold
     case kind = "type"
     case value
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case serviceTierFallbackRate = "service_tier_fallback_rate"
   }
 }

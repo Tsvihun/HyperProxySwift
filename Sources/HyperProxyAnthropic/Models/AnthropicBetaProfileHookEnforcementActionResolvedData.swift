@@ -15,17 +15,20 @@ public struct AnthropicBetaProfileHookEnforcementActionResolvedData: Codable, Se
   public var id: String
   public var organizationId: String
   public var kind: AnthropicBetaProfileHookEnforcementActionResolvedData.Kind
+  public var userProfileId: String
 
   public init(
     enforcementActionId: String,
     id: String,
     organizationId: String,
-    kind: AnthropicBetaProfileHookEnforcementActionResolvedData.Kind
+    kind: AnthropicBetaProfileHookEnforcementActionResolvedData.Kind,
+    userProfileId: String
   ) {
     self.enforcementActionId = enforcementActionId
     self.id = id
     self.organizationId = organizationId
     self.kind = kind
+    self.userProfileId = userProfileId
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,6 +36,7 @@ public struct AnthropicBetaProfileHookEnforcementActionResolvedData: Codable, Se
     case id
     case organizationId = "organization_id"
     case kind = "type"
+    case userProfileId = "user_profile_id"
   }
 
   public enum Kind: String, Codable,

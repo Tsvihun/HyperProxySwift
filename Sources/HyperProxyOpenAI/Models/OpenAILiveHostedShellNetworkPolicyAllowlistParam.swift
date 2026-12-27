@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAILiveHostedShellNetworkPolicyAllowlistParam: Codable, Sendable {
   public var allowedDomains: [String]
-  public var kind: OpenAILiveHostedShellNetworkPolicyAllowlistParam.Kind
+  public var kind: OpenAIAllowlistKind
 
   public init(
     allowedDomains: [String],
-    kind: OpenAILiveHostedShellNetworkPolicyAllowlistParam.Kind
+    kind: OpenAIAllowlistKind = .allowlist
   ) {
     self.allowedDomains = allowedDomains
     self.kind = kind
@@ -25,11 +25,5 @@ public struct OpenAILiveHostedShellNetworkPolicyAllowlistParam: Codable, Sendabl
   enum CodingKeys: String, CodingKey {
     case allowedDomains = "allowed_domains"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case allowlist = "allowlist"
   }
 }

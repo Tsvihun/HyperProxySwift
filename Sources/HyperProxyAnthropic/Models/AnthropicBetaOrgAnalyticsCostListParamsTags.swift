@@ -11,15 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaOrgAnalyticsCostListParamsTags: Codable, Sendable {
+  public var claudeApps: [String: [String]]?
   public var claudeProject: [String: [String]]?
 
   public init(
+    claudeApps: [String: [String]]? = nil,
     claudeProject: [String: [String]]? = nil
   ) {
+    self.claudeApps = claudeApps
     self.claudeProject = claudeProject
   }
 
   enum CodingKeys: String, CodingKey {
+    case claudeApps = "claude_apps"
     case claudeProject = "claude_project"
   }
 }

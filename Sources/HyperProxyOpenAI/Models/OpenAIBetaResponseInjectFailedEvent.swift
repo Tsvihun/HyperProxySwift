@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenAIBetaResponseInjectFailedEvent: Codable, Sendable {
   public var error: OpenAIBetaResponseInjectFailedEvent.ErrorValue
-  public var input: [OpenAIBetaInputItem]
+  public var input: [OpenAIBetaResponseInjectFailedEvent.InputElement]
   public var responseId: String
   public var sequenceNumber: Int
   public var streamId: String?
@@ -20,7 +20,7 @@ public struct OpenAIBetaResponseInjectFailedEvent: Codable, Sendable {
 
   public init(
     error: OpenAIBetaResponseInjectFailedEvent.ErrorValue,
-    input: [OpenAIBetaInputItem],
+    input: [OpenAIBetaResponseInjectFailedEvent.InputElement],
     responseId: String,
     sequenceNumber: Int,
     kind: OpenAIBetaResponseInjectFailedEvent.Kind = .responseInjectFailed,
@@ -63,6 +63,39 @@ public struct OpenAIBetaResponseInjectFailedEvent: Codable, Sendable {
     public enum Code: String, Codable, Hashable, Sendable {
       case responseAlreadyCompleted = "response_already_completed"
       case responseNotFound = "response_not_found"
+    }
+  }
+
+  public enum InputElement: Codable, Sendable {
+    case betaInputItem(OpenAIBetaInputItem)
+    case betaResponsesFunctionCallOutputItemParam(OpenAIBetaResponsesFunctionCallOutputItemParam)
+    case betaResponsesCustomToolCallOutputItemParam(
+      OpenAIBetaResponsesCustomToolCallOutputItemParam)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(OpenAIBetaInputItem.self) {
+        self = .betaInputItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenAIBetaResponsesFunctionCallOutputItemParam.self) {
+        self = .betaResponsesFunctionCallOutputItemParam(value)
+        return
+      }
+      self = .betaResponsesCustomToolCallOutputItemParam(
+        try container.decode(OpenAIBetaResponsesCustomToolCallOutputItemParam.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .betaInputItem(let value):
+        try container.encode(value)
+      case .betaResponsesFunctionCallOutputItemParam(let value):
+        try container.encode(value)
+      case .betaResponsesCustomToolCallOutputItemParam(let value):
+        try container.encode(value)
+      }
     }
   }
 

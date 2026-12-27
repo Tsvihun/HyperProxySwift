@@ -14,13 +14,13 @@ public struct MistralScoreSortInput: Codable, Sendable {
   public var direction: MistralSortDirection?
   public var evaluatorName: String
   public var kind: MistralScoreSortInput.Kind?
-  public var metric: MistralNumericScoreMetric?
+  public var metric: String?
 
   public init(
     evaluatorName: String,
     direction: MistralSortDirection? = nil,
     kind: MistralScoreSortInput.Kind? = nil,
-    metric: MistralNumericScoreMetric? = nil
+    metric: String? = nil
   ) {
     self.direction = direction
     self.evaluatorName = evaluatorName

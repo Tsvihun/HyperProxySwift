@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsDubbingProjectResponse: Codable, Sendable {
   public var createdAt: String
+  public var disableVoiceCloning: Bool?
   public var error: ElevenLabsDubbingError?
   public var languageIds: [String]?
   public var media: ElevenLabsDubbingSourceMediaInfo?
@@ -22,7 +23,7 @@ public struct ElevenLabsDubbingProjectResponse: Codable, Sendable {
   public var sourceLanguage: String?
   public var status: ElevenLabsDubbingProjectResponse.Status
   public var updatedAt: String
-  public var warnings: [ElevenLabsVoicesNotPermittedWarning]?
+  public var warnings: [ElevenLabsDubbingProjectResponse.WarningsElement]?
   public var webhookIds: [String]?
 
   public init(
@@ -31,16 +32,18 @@ public struct ElevenLabsDubbingProjectResponse: Codable, Sendable {
     revision: Int,
     status: ElevenLabsDubbingProjectResponse.Status,
     updatedAt: String,
+    disableVoiceCloning: Bool? = nil,
     error: ElevenLabsDubbingError? = nil,
     languageIds: [String]? = nil,
     media: ElevenLabsDubbingSourceMediaInfo? = nil,
     modelId: String? = nil,
     reference: String? = nil,
     sourceLanguage: String? = nil,
-    warnings: [ElevenLabsVoicesNotPermittedWarning]? = nil,
+    warnings: [ElevenLabsDubbingProjectResponse.WarningsElement]? = nil,
     webhookIds: [String]? = nil
   ) {
     self.createdAt = createdAt
+    self.disableVoiceCloning = disableVoiceCloning
     self.error = error
     self.languageIds = languageIds
     self.media = media
@@ -57,6 +60,7 @@ public struct ElevenLabsDubbingProjectResponse: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case createdAt = "created_at"
+    case disableVoiceCloning = "disable_voice_cloning"
     case error
     case languageIds = "language_ids"
     case media
@@ -77,5 +81,31 @@ public struct ElevenLabsDubbingProjectResponse: Codable, Sendable {
     case processing = "processing"
     case ready = "ready"
     case failed = "failed"
+    case rejected = "rejected"
+  }
+
+  public enum WarningsElement: Codable, Sendable {
+    case voicesNotPermittedWarning(ElevenLabsVoicesNotPermittedWarning)
+    case lyricsNotPermittedWarning(ElevenLabsLyricsNotPermittedWarning)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(ElevenLabsVoicesNotPermittedWarning.self) {
+        self = .voicesNotPermittedWarning(value)
+        return
+      }
+      self = .lyricsNotPermittedWarning(
+        try container.decode(ElevenLabsLyricsNotPermittedWarning.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .voicesNotPermittedWarning(let value):
+        try container.encode(value)
+      case .lyricsNotPermittedWarning(let value):
+        try container.encode(value)
+      }
+    }
   }
 }

@@ -13,16 +13,16 @@ import HyperProxyCore
 public struct OpenAILiveInitialAssistantMessageItemParam: Codable, Sendable {
   public var content: [OpenAILiveInitialAssistantMessageItemParam.ContentElement]
   public var id: String?
-  public var role: OpenAILiveInitialAssistantMessageItemParam.Role
+  public var role: OpenAIAssistantRole
   public var status: OpenAILiveInitialMessageStatus?
-  public var kind: OpenAILiveInitialAssistantMessageItemParam.Kind?
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: [OpenAILiveInitialAssistantMessageItemParam.ContentElement],
-    role: OpenAILiveInitialAssistantMessageItemParam.Role,
+    role: OpenAIAssistantRole = .assistant,
     id: String? = nil,
     status: OpenAILiveInitialMessageStatus? = nil,
-    kind: OpenAILiveInitialAssistantMessageItemParam.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.id = id
@@ -62,13 +62,5 @@ public struct OpenAILiveInitialAssistantMessageItemParam: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case assistant = "assistant"
   }
 }

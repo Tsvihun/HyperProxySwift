@@ -19,6 +19,7 @@ public struct ElevenLabsClientToolConfigOutput: Codable, Sendable {
   public var expectsResponse: Bool?
   public var forcePreToolSpeech: Bool?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var name: String
   public var parameters: ElevenLabsObjectJsonSchemaPropertyOutput?
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
@@ -38,6 +39,7 @@ public struct ElevenLabsClientToolConfigOutput: Codable, Sendable {
     expectsResponse: Bool? = nil,
     forcePreToolSpeech: Bool? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     parameters: ElevenLabsObjectJsonSchemaPropertyOutput? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     responseTimeoutSecs: Int? = nil,
@@ -54,6 +56,7 @@ public struct ElevenLabsClientToolConfigOutput: Codable, Sendable {
     self.expectsResponse = expectsResponse
     self.forcePreToolSpeech = forcePreToolSpeech
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.name = name
     self.parameters = parameters
     self.preToolSpeech = preToolSpeech
@@ -73,6 +76,7 @@ public struct ElevenLabsClientToolConfigOutput: Codable, Sendable {
     case expectsResponse = "expects_response"
     case forcePreToolSpeech = "force_pre_tool_speech"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case name
     case parameters
     case preToolSpeech = "pre_tool_speech"

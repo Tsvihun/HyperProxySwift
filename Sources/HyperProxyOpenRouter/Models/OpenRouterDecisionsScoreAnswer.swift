@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct OpenRouterDecisionsScoreAnswer: Codable, Sendable {
   public var confidence: Double?
+  public var evidence: [OpenRouterDecisionsEvidence]?
   public var legend: [String: OpenRouterDecisionsScoreAnswer.LegendValue]?
   public var probabilities: [String: Double]?
   public var score: Double
@@ -21,10 +22,12 @@ public struct OpenRouterDecisionsScoreAnswer: Codable, Sendable {
     score: Double,
     kind: OpenRouterDecisionsScoreAnswer.Kind,
     confidence: Double? = nil,
+    evidence: [OpenRouterDecisionsEvidence]? = nil,
     legend: [String: OpenRouterDecisionsScoreAnswer.LegendValue]? = nil,
     probabilities: [String: Double]? = nil
   ) {
     self.confidence = confidence
+    self.evidence = evidence
     self.legend = legend
     self.probabilities = probabilities
     self.score = score
@@ -33,6 +36,7 @@ public struct OpenRouterDecisionsScoreAnswer: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case confidence
+    case evidence
     case legend
     case probabilities
     case score

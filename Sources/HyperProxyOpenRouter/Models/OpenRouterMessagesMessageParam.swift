@@ -234,17 +234,20 @@ public struct OpenRouterMessagesMessageParam: Codable, Sendable {
         public var cacheControl: OpenRouterAnthropicCacheControlDirective?
         public var content: String
         public var encryptedContent: String?
+        public var signature: String?
         public var kind: OpenRouterMessagesMessageParam.Content.Variant.Compaction.Kind
 
         public init(
           content: String,
           kind: OpenRouterMessagesMessageParam.Content.Variant.Compaction.Kind,
           cacheControl: OpenRouterAnthropicCacheControlDirective? = nil,
-          encryptedContent: String? = nil
+          encryptedContent: String? = nil,
+          signature: String? = nil
         ) {
           self.cacheControl = cacheControl
           self.content = content
           self.encryptedContent = encryptedContent
+          self.signature = signature
           self.kind = kind
         }
 
@@ -252,6 +255,7 @@ public struct OpenRouterMessagesMessageParam: Codable, Sendable {
           case cacheControl = "cache_control"
           case content
           case encryptedContent = "encrypted_content"
+          case signature
           case kind = "type"
         }
 

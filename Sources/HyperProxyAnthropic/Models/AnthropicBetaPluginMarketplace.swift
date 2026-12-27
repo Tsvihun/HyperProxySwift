@@ -12,14 +12,13 @@ import HyperProxyCore
 
 public struct AnthropicBetaPluginMarketplace: Codable, Sendable {
   public var createdAt: String
-  public var defaultInstallationPreference:
-    AnthropicBetaPluginMarketplace.DefaultInstallationPreference?
+  public var defaultInstallationPreference: AnthropicBetaPluginInstallationPreference?
   public var id: String
   public var lastSyncEndedAt: String?
   public var lastSyncReadSha: String?
   public var name: String
-  public var owner: AnthropicBetaOrgPluginMarketplaceOwner
-  public var source: AnthropicBetaPluginMarketplace.Source
+  public var owner: AnthropicBetaPluginOwner
+  public var source: AnthropicBetaPluginMarketplaceSource
   public var syncStatus: AnthropicBetaPluginMarketplace.SyncStatus?
   public var kind: AnthropicBetaPluginMarketplace.Kind
 
@@ -27,11 +26,10 @@ public struct AnthropicBetaPluginMarketplace: Codable, Sendable {
     createdAt: String,
     id: String,
     name: String,
-    owner: AnthropicBetaOrgPluginMarketplaceOwner,
-    source: AnthropicBetaPluginMarketplace.Source,
+    owner: AnthropicBetaPluginOwner,
+    source: AnthropicBetaPluginMarketplaceSource,
     kind: AnthropicBetaPluginMarketplace.Kind,
-    defaultInstallationPreference: AnthropicBetaPluginMarketplace.DefaultInstallationPreference? =
-      nil,
+    defaultInstallationPreference: AnthropicBetaPluginInstallationPreference? = nil,
     lastSyncEndedAt: String? = nil,
     lastSyncReadSha: String? = nil,
     syncStatus: AnthropicBetaPluginMarketplace.SyncStatus? = nil
@@ -61,25 +59,8 @@ public struct AnthropicBetaPluginMarketplace: Codable, Sendable {
     case kind = "type"
   }
 
-  public enum DefaultInstallationPreference: String, Codable, Hashable,
-    Sendable
-  {
-    case autoInstall = "auto_install"
-    case available = "available"
-    case notAvailable = "not_available"
-    case requiredValue = "required"
-  }
-
   public enum Kind: String, Codable, Hashable, Sendable {
     case pluginMarketplace = "plugin_marketplace"
-  }
-
-  public enum Source: String, Codable, Hashable, Sendable {
-    case directory = "directory"
-    case github = "github"
-    case gitlab = "gitlab"
-    case manual = "manual"
-    case publicGit = "public_git"
   }
 
   public enum SyncStatus: String, Codable, Hashable, Sendable {

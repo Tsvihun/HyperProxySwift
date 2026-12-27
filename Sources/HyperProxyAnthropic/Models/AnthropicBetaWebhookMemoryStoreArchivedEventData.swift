@@ -12,17 +12,20 @@ import HyperProxyCore
 
 public struct AnthropicBetaWebhookMemoryStoreArchivedEventData: Codable, Sendable {
   public var id: String
+  public var memoryStoreId: String
   public var organizationId: String
   public var kind: AnthropicBetaWebhookMemoryStoreArchivedEventData.Kind
   public var workspaceId: String
 
   public init(
     id: String,
+    memoryStoreId: String,
     organizationId: String,
     kind: AnthropicBetaWebhookMemoryStoreArchivedEventData.Kind,
     workspaceId: String
   ) {
     self.id = id
+    self.memoryStoreId = memoryStoreId
     self.organizationId = organizationId
     self.kind = kind
     self.workspaceId = workspaceId
@@ -30,6 +33,7 @@ public struct AnthropicBetaWebhookMemoryStoreArchivedEventData: Codable, Sendabl
 
   enum CodingKeys: String, CodingKey {
     case id
+    case memoryStoreId = "memory_store_id"
     case organizationId = "organization_id"
     case kind = "type"
     case workspaceId = "workspace_id"

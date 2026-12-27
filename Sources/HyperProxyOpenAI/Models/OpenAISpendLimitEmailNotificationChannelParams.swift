@@ -13,10 +13,10 @@ import HyperProxyCore
 public struct OpenAISpendLimitEmailNotificationChannelParams: Codable, Sendable {
   public var recipients: [String]?
   public var subjectPrefix: String?
-  public var kind: OpenAISpendLimitEmailNotificationChannelParams.Kind
+  public var kind: OpenAIEmailKind
 
   public init(
-    kind: OpenAISpendLimitEmailNotificationChannelParams.Kind,
+    kind: OpenAIEmailKind = .email,
     recipients: [String]? = nil,
     subjectPrefix: String? = nil
   ) {
@@ -29,9 +29,5 @@ public struct OpenAISpendLimitEmailNotificationChannelParams: Codable, Sendable 
     case recipients
     case subjectPrefix = "subject_prefix"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case email = "email"
   }
 }

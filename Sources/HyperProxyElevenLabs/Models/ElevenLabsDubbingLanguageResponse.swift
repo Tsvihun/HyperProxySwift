@@ -14,6 +14,7 @@ public struct ElevenLabsDubbingLanguageResponse: Codable, Sendable {
   public var createdAt: String
   public var error: ElevenLabsDubbingError?
   public var languageId: String
+  public var lipsync: ElevenLabsDubbingLanguageLipsync?
   public var modelId: String?
   public var outputRevision: Int?
   public var outputs: ElevenLabsDubbingLanguageOutputs?
@@ -23,7 +24,7 @@ public struct ElevenLabsDubbingLanguageResponse: Codable, Sendable {
   public var targetLanguage: String
   public var updatedAt: String
   public var voiceSettings: ElevenLabsVoiceSettings?
-  public var warnings: [ElevenLabsVoicesNotPermittedWarning]?
+  public var warnings: [ElevenLabsDubbingLanguageResponse.WarningsElement]?
 
   public init(
     createdAt: String,
@@ -34,15 +35,17 @@ public struct ElevenLabsDubbingLanguageResponse: Codable, Sendable {
     targetLanguage: String,
     updatedAt: String,
     error: ElevenLabsDubbingError? = nil,
+    lipsync: ElevenLabsDubbingLanguageLipsync? = nil,
     modelId: String? = nil,
     outputRevision: Int? = nil,
     outputs: ElevenLabsDubbingLanguageOutputs? = nil,
     voiceSettings: ElevenLabsVoiceSettings? = nil,
-    warnings: [ElevenLabsVoicesNotPermittedWarning]? = nil
+    warnings: [ElevenLabsDubbingLanguageResponse.WarningsElement]? = nil
   ) {
     self.createdAt = createdAt
     self.error = error
     self.languageId = languageId
+    self.lipsync = lipsync
     self.modelId = modelId
     self.outputRevision = outputRevision
     self.outputs = outputs
@@ -59,6 +62,7 @@ public struct ElevenLabsDubbingLanguageResponse: Codable, Sendable {
     case createdAt = "created_at"
     case error
     case languageId = "language_id"
+    case lipsync
     case modelId = "model_id"
     case outputRevision = "output_revision"
     case outputs
@@ -77,5 +81,30 @@ public struct ElevenLabsDubbingLanguageResponse: Codable, Sendable {
     case completed = "completed"
     case stale = "stale"
     case failed = "failed"
+  }
+
+  public enum WarningsElement: Codable, Sendable {
+    case voicesNotPermittedWarning(ElevenLabsVoicesNotPermittedWarning)
+    case lyricsNotPermittedWarning(ElevenLabsLyricsNotPermittedWarning)
+
+    public init(from decoder: any Decoder) throws {
+      let container = try decoder.singleValueContainer()
+      if let value = try? container.decode(ElevenLabsVoicesNotPermittedWarning.self) {
+        self = .voicesNotPermittedWarning(value)
+        return
+      }
+      self = .lyricsNotPermittedWarning(
+        try container.decode(ElevenLabsLyricsNotPermittedWarning.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.singleValueContainer()
+      switch self {
+      case .voicesNotPermittedWarning(let value):
+        try container.encode(value)
+      case .lyricsNotPermittedWarning(let value):
+        try container.encode(value)
+      }
+    }
   }
 }

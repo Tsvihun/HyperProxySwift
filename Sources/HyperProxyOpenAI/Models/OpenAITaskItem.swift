@@ -14,7 +14,7 @@ public struct OpenAITaskItem: Codable, Sendable {
   public var createdAt: Int
   public var heading: String?
   public var id: String
-  public var object: OpenAITaskItem.Object
+  public var object: OpenAIChatkitThreadItemObject
   public var summary: String?
   public var taskType: OpenAITaskType
   public var threadId: String
@@ -24,11 +24,11 @@ public struct OpenAITaskItem: Codable, Sendable {
     createdAt: Int,
     heading: String?,
     id: String,
-    object: OpenAITaskItem.Object,
     summary: String?,
     taskType: OpenAITaskType,
     threadId: String,
-    kind: OpenAITaskItem.Kind
+    object: OpenAIChatkitThreadItemObject = .chatkitThreadItem,
+    kind: OpenAITaskItem.Kind = .chatkitTask
   ) {
     self.createdAt = createdAt
     self.heading = heading
@@ -53,9 +53,5 @@ public struct OpenAITaskItem: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case chatkitTask = "chatkit.task"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case chatkitThreadItem = "chatkit.thread_item"
   }
 }

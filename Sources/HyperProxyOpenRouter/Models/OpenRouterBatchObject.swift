@@ -220,6 +220,8 @@ public struct OpenRouterBatchObject: Codable, Sendable {
     public struct PromptTokensDetails: Codable, Sendable {
       public var audioTokens: Int?
       public var cacheWriteTokens: Int?
+      public var cacheWriteTokensDetails:
+        OpenRouterBatchObject.Usage.PromptTokensDetails.CacheWriteTokensDetails?
       public var cachedTokens: Int?
       public var fileTokens: Int?
       public var videoTokens: Int?
@@ -227,12 +229,16 @@ public struct OpenRouterBatchObject: Codable, Sendable {
       public init(
         audioTokens: Int? = nil,
         cacheWriteTokens: Int? = nil,
+        cacheWriteTokensDetails: OpenRouterBatchObject.Usage.PromptTokensDetails
+          .CacheWriteTokensDetails? =
+          nil,
         cachedTokens: Int? = nil,
         fileTokens: Int? = nil,
         videoTokens: Int? = nil
       ) {
         self.audioTokens = audioTokens
         self.cacheWriteTokens = cacheWriteTokens
+        self.cacheWriteTokensDetails = cacheWriteTokensDetails
         self.cachedTokens = cachedTokens
         self.fileTokens = fileTokens
         self.videoTokens = videoTokens
@@ -241,30 +247,55 @@ public struct OpenRouterBatchObject: Codable, Sendable {
       enum CodingKeys: String, CodingKey {
         case audioTokens = "audio_tokens"
         case cacheWriteTokens = "cache_write_tokens"
+        case cacheWriteTokensDetails = "cache_write_tokens_details"
         case cachedTokens = "cached_tokens"
         case fileTokens = "file_tokens"
         case videoTokens = "video_tokens"
+      }
+
+      public struct CacheWriteTokensDetails: Codable,
+        Sendable
+      {
+        public var ttl12hTokens: Int?
+        public var ttl30mTokens: Int?
+
+        public init(
+          ttl12hTokens: Int? = nil,
+          ttl30mTokens: Int? = nil
+        ) {
+          self.ttl12hTokens = ttl12hTokens
+          self.ttl30mTokens = ttl30mTokens
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case ttl12hTokens = "ttl_12h_tokens"
+          case ttl30mTokens = "ttl_30m_tokens"
+        }
       }
     }
 
     public struct ServerToolUse: Codable, Sendable {
       public var toolCallsExecuted: Int?
       public var toolCallsRequested: Int?
+      public var webFetchRequests: Int?
       public var webSearchRequests: Int?
 
       public init(
         toolCallsExecuted: Int? = nil,
         toolCallsRequested: Int? = nil,
+        webFetchRequests: Int? = nil,
         webSearchRequests: Int? = nil
       ) {
         self.toolCallsExecuted = toolCallsExecuted
         self.toolCallsRequested = toolCallsRequested
+        self.webFetchRequests = webFetchRequests
         self.webSearchRequests = webSearchRequests
       }
 
       enum CodingKeys: String, CodingKey {
         case toolCallsExecuted = "tool_calls_executed"
         case toolCallsRequested = "tool_calls_requested"
+        case webFetchRequests = "web_fetch_requests"
         case webSearchRequests = "web_search_requests"
       }
     }

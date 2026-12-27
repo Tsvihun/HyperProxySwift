@@ -11,15 +11,23 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaOrgClaudeTagBundlesUpdateRequest: Codable, Sendable {
+  public var description: String?
+  public var displayName: String?
   public var instructions: String?
 
   public init(
+    description: String? = nil,
+    displayName: String? = nil,
     instructions: String? = nil
   ) {
+    self.description = description
+    self.displayName = displayName
     self.instructions = instructions
   }
 
   enum CodingKeys: String, CodingKey {
+    case description
+    case displayName = "display_name"
     case instructions
   }
 }

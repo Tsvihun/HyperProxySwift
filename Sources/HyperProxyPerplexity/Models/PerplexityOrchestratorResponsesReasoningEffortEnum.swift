@@ -13,8 +13,10 @@ import HyperProxyCore
 public enum PerplexityOrchestratorResponsesReasoningEffortEnum: String, Codable, Hashable, Sendable
 {
   case none = "none"
+  case minimal = "minimal"
   case low = "low"
   case medium = "medium"
   case high = "high"
   case xhigh = "xhigh"
+  case max = "max"
 }

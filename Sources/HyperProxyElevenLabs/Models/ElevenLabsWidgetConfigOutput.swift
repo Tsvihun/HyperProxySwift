@@ -23,6 +23,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
   public var conversationModeToggleEnabled: Bool?
   public var customAvatarPath: String?
   public var defaultExpanded: Bool?
+  public var dictationEnabled: Bool?
   public var disableBanner: Bool?
   public var dismissible: Bool?
   public var endCallText: String?
@@ -79,6 +80,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     conversationModeToggleEnabled: Bool? = nil,
     customAvatarPath: String? = nil,
     defaultExpanded: Bool? = nil,
+    dictationEnabled: Bool? = nil,
     disableBanner: Bool? = nil,
     dismissible: Bool? = nil,
     endCallText: String? = nil,
@@ -134,6 +136,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     self.conversationModeToggleEnabled = conversationModeToggleEnabled
     self.customAvatarPath = customAvatarPath
     self.defaultExpanded = defaultExpanded
+    self.dictationEnabled = dictationEnabled
     self.disableBanner = disableBanner
     self.dismissible = dismissible
     self.endCallText = endCallText
@@ -191,6 +194,7 @@ public struct ElevenLabsWidgetConfigOutput: Codable, Sendable {
     case conversationModeToggleEnabled = "conversation_mode_toggle_enabled"
     case customAvatarPath = "custom_avatar_path"
     case defaultExpanded = "default_expanded"
+    case dictationEnabled = "dictation_enabled"
     case disableBanner = "disable_banner"
     case dismissible
     case endCallText = "end_call_text"

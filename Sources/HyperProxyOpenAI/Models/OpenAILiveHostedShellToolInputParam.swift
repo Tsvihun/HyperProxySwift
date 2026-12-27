@@ -12,10 +12,10 @@ import HyperProxyCore
 
 public struct OpenAILiveHostedShellToolInputParam: Codable, Sendable {
   public var environment: OpenAILiveHostedShellToolInputParamEnvironmentVariant?
-  public var kind: OpenAILiveHostedShellToolInputParam.Kind
+  public var kind: OpenAIShellKind
 
   public init(
-    kind: OpenAILiveHostedShellToolInputParam.Kind,
+    kind: OpenAIShellKind = .shell,
     environment: OpenAILiveHostedShellToolInputParamEnvironmentVariant? = nil
   ) {
     self.environment = environment
@@ -25,9 +25,5 @@ public struct OpenAILiveHostedShellToolInputParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case environment
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shell = "shell"
   }
 }

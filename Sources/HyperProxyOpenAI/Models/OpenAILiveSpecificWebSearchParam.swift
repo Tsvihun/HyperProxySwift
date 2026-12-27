@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveSpecificWebSearchParam: Codable, Sendable {
-  public var kind: OpenAILiveSpecificWebSearchParam.Kind
+  public var kind: OpenAIWebSearchKind
 
   public init(
-    kind: OpenAILiveSpecificWebSearchParam.Kind
+    kind: OpenAIWebSearchKind = .webSearch
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case webSearch = "web_search"
   }
 }

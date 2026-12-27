@@ -27,6 +27,7 @@ public enum MistralUsageQueryParamsOUTGroupByItem: String, Codable, Hashable, Se
   case callSource = "call_source"
   case callType = "call_type"
   case userAgent = "user_agent"
+  case feature = "feature"
   case customerTier = "customer_tier"
   case resourceId = "resource_id"
   case resourceVersion = "resource_version"

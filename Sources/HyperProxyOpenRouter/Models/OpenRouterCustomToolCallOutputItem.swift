@@ -78,6 +78,8 @@ public struct OpenRouterCustomToolCallOutputItem: Codable, Sendable {
         case variantValue(
           OpenRouterCustomToolCallOutputItem.WithOutput.Output.Variant.VariantValue)
         case inputFile(OpenRouterInputFile)
+        case inputAudio(OpenRouterInputAudio)
+        case inputVideo(OpenRouterInputVideo)
 
         public init(from decoder: any Decoder) throws {
           let container = try decoder.singleValueContainer()
@@ -91,7 +93,15 @@ public struct OpenRouterCustomToolCallOutputItem: Codable, Sendable {
             self = .variantValue(value)
             return
           }
-          self = .inputFile(try container.decode(OpenRouterInputFile.self))
+          if let value = try? container.decode(OpenRouterInputFile.self) {
+            self = .inputFile(value)
+            return
+          }
+          if let value = try? container.decode(OpenRouterInputAudio.self) {
+            self = .inputAudio(value)
+            return
+          }
+          self = .inputVideo(try container.decode(OpenRouterInputVideo.self))
         }
 
         public func encode(to encoder: any Encoder) throws {
@@ -103,6 +113,10 @@ public struct OpenRouterCustomToolCallOutputItem: Codable, Sendable {
             try container.encode(value)
           case .inputFile(let value):
             try container.encode(value)
+          case .inputAudio(let value):
+            try container.encode(value)
+          case .inputVideo(let value):
+            try container.encode(value)
           }
         }
 
@@ -110,17 +124,20 @@ public struct OpenRouterCustomToolCallOutputItem: Codable, Sendable {
           public var detail: OpenRouterInputImageDetail
           public var fileId: String?
           public var imageUrl: String?
+          public var promptCacheBreakpoint: OpenRouterPromptCacheBreakpoint?
           public var kind: OpenRouterInputImageKind
 
           public init(
             detail: OpenRouterInputImageDetail,
             kind: OpenRouterInputImageKind,
             fileId: String? = nil,
-            imageUrl: String? = nil
+            imageUrl: String? = nil,
+            promptCacheBreakpoint: OpenRouterPromptCacheBreakpoint? = nil
           ) {
             self.detail = detail
             self.fileId = fileId
             self.imageUrl = imageUrl
+            self.promptCacheBreakpoint = promptCacheBreakpoint
             self.kind = kind
           }
 
@@ -128,6 +145,7 @@ public struct OpenRouterCustomToolCallOutputItem: Codable, Sendable {
             case detail
             case fileId = "file_id"
             case imageUrl = "image_url"
+            case promptCacheBreakpoint = "prompt_cache_breakpoint"
             case kind = "type"
           }
         }

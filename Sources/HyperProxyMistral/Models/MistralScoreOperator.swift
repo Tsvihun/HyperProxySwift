@@ -16,4 +16,5 @@ public enum MistralScoreOperator: String, Codable, Hashable, Sendable {
   case lt = "lt"
   case lte = "lte"
   case eq = "eq"
+  case inValue = "in"
 }

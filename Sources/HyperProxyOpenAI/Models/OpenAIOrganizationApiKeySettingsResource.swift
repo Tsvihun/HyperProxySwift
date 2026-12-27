@@ -16,7 +16,7 @@ public struct OpenAIOrganizationApiKeySettingsResource: Codable, Sendable {
 
   public init(
     creation: OpenAIApiKeyCreationSettings?,
-    object: OpenAIOrganizationApiKeySettingsResource.Object
+    object: OpenAIOrganizationApiKeySettingsResource.Object = .organizationApiKeySettings
   ) {
     self.creation = creation
     self.object = object

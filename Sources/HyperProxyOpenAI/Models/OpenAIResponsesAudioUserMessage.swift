@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIResponsesAudioUserMessage: Codable, Sendable {
   public var content: [OpenAIResponsesUserInputContent]
   public var role: OpenAIResponsesAudioUserMessage.Role
-  public var kind: OpenAIResponsesAudioUserMessage.Kind?
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: [OpenAIResponsesUserInputContent],
     role: OpenAIResponsesAudioUserMessage.Role,
-    kind: OpenAIResponsesAudioUserMessage.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.role = role
@@ -29,10 +29,6 @@ public struct OpenAIResponsesAudioUserMessage: Codable, Sendable {
     case content
     case role
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

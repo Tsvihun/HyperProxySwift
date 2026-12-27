@@ -19,6 +19,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
   public var messages: [AnthropicBetaMessageParam]
   public var model: AnthropicModelParam
   public var outputConfig: AnthropicBetaOutputConfigParam?
+  public var resumption: AnthropicBetaResumptionParam?
   public var speed: AnthropicBetaCountMessageTokensParams.Speed?
   public var system: AnthropicBetaCountMessageTokensParams.System?
   public var thinking: AnthropicBetaThinkingConfigParam?
@@ -34,6 +35,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
     contextManagement: AnthropicBetaContextManagementConfigParam? = nil,
     mcpServers: [AnthropicBetaRequestMCPServerURLDefinitionParam]? = nil,
     outputConfig: AnthropicBetaOutputConfigParam? = nil,
+    resumption: AnthropicBetaResumptionParam? = nil,
     speed: AnthropicBetaCountMessageTokensParams.Speed? = nil,
     system: AnthropicBetaCountMessageTokensParams.System? = nil,
     thinking: AnthropicBetaThinkingConfigParam? = nil,
@@ -48,6 +50,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
     self.messages = messages
     self.model = model
     self.outputConfig = outputConfig
+    self.resumption = resumption
     self.speed = speed
     self.system = system
     self.thinking = thinking
@@ -64,6 +67,7 @@ public struct AnthropicBetaCountMessageTokensParams: Codable, Sendable {
     case messages
     case model
     case outputConfig = "output_config"
+    case resumption
     case speed
     case system
     case thinking

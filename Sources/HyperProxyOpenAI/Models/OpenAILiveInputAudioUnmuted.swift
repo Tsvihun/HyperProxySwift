@@ -17,7 +17,7 @@ public struct OpenAILiveInputAudioUnmuted: Codable, Sendable {
 
   public init(
     eventId: String,
-    kind: OpenAILiveInputAudioUnmuted.Kind,
+    kind: OpenAILiveInputAudioUnmuted.Kind = .sessionInputAudioUnmuted,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

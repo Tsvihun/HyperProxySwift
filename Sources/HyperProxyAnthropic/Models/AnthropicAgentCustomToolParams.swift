@@ -12,14 +12,14 @@ import HyperProxyCore
 
 public struct AnthropicAgentCustomToolParams: Codable, Sendable {
   public var description: String
-  public var inputSchema: AnthropicAgentCustomToolInputSchemaParam
+  public var inputSchema: AnthropicAgentCustomToolParamsInputSchema
   public var name: String
   public var permissionPolicy: AnthropicAgentCustomToolParamsPolicy?
   public var kind: AnthropicAgentCustomToolParams.Kind
 
   public init(
     description: String,
-    inputSchema: AnthropicAgentCustomToolInputSchemaParam,
+    inputSchema: AnthropicAgentCustomToolParamsInputSchema,
     name: String,
     kind: AnthropicAgentCustomToolParams.Kind,
     permissionPolicy: AnthropicAgentCustomToolParamsPolicy? = nil

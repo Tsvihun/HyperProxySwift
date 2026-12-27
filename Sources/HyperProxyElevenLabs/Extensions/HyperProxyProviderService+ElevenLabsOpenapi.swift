@@ -602,6 +602,24 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     return try await call.decoded(ElevenLabsMergePreviewResponseModel.self)
   }
 
+  public func revertBranchRoute(
+    _ body: ElevenLabsRevertABranchToAVersionRequest,
+    agentId: String,
+    branchId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsRevertBranchRouteResponse {
+    let call = self.call(.revertBranchRoute)
+      .path("agent_id", agentId)
+      .path("branch_id", branchId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsRevertBranchRouteResponse.self)
+  }
+
   public func mergeBranchIntoTarget(
     _ body: ElevenLabsMergeBranchRequest,
     agentId: String,
@@ -2812,26 +2830,26 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsRealtimeConversationGroupsResponseModel {
+  ) async throws -> ElevenLabsConversationGroupsResponseModel {
     let call = self.call(.listConversationGroupsRoute)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(ElevenLabsRealtimeConversationGroupsResponseModel.self)
+    return try await call.decoded(ElevenLabsConversationGroupsResponseModel.self)
   }
 
   public func createConversationGroupRoute(
-    _ body: ElevenLabsCreateRealtimeConversationGroupRequestModel,
+    _ body: ElevenLabsCreateConversationGroupRequestModel,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsRealtimeConversationGroupResponseModel {
+  ) async throws -> ElevenLabsConversationGroupResponseModel {
     let call = self.call(.createConversationGroupRoute)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(ElevenLabsRealtimeConversationGroupResponseModel.self)
+    return try await prepared.decoded(ElevenLabsConversationGroupResponseModel.self)
   }
 
   public func getConversationGroupRoute(
@@ -2839,29 +2857,29 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsRealtimeConversationGroupResponseModel {
+  ) async throws -> ElevenLabsConversationGroupResponseModel {
     let call = self.call(.getConversationGroupRoute)
       .path("conversation_group_id", conversationGroupId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(ElevenLabsRealtimeConversationGroupResponseModel.self)
+    return try await call.decoded(ElevenLabsConversationGroupResponseModel.self)
   }
 
   public func updateConversationGroupRoute(
-    _ body: ElevenLabsUpdateRealtimeConversationGroupRequestModel,
+    _ body: ElevenLabsUpdateConversationGroupRequestModel,
     conversationGroupId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> ElevenLabsRealtimeConversationGroupResponseModel {
+  ) async throws -> ElevenLabsConversationGroupResponseModel {
     let call = self.call(.updateConversationGroupRoute)
       .path("conversation_group_id", conversationGroupId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(ElevenLabsRealtimeConversationGroupResponseModel.self)
+    return try await prepared.decoded(ElevenLabsConversationGroupResponseModel.self)
   }
 
   public func deleteConversationGroupRoute(
@@ -2906,6 +2924,152 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(ElevenLabsClearConversationGroupRouteResponse.self)
+  }
+
+  public func getAgentLlmExpectedCostCalculationScoped(
+    _ body: ElevenLabsLLMUsageCalculatorRequestModel,
+    agentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedLLMUsageCalculatorResponseModel {
+    let call = self.call(.getAgentLlmExpectedCostCalculationScoped)
+      .path("agent_id", agentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsPermittedLLMUsageCalculatorResponseModel.self)
+  }
+
+  public func getAgentScopedRoute(
+    agentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedGetAgentResponseModel {
+    let call = self.call(.getAgentScopedRoute)
+      .path("agent_id", agentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedGetAgentResponseModel.self)
+  }
+
+  public func patchAgentScopedRoute(
+    _ body: ElevenLabsBodyPatchAgentScopedRoute,
+    agentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedGetAgentResponseModel {
+    let call = self.call(.patchAgentScopedRoute)
+      .path("agent_id", agentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsPermittedGetAgentResponseModel.self)
+  }
+
+  public func rebasePreviewScopedRoute(
+    agentId: String,
+    branchId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedMergePreviewResponseModel {
+    let call = self.call(.rebasePreviewScopedRoute)
+      .path("agent_id", agentId)
+      .path("branch_id", branchId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedMergePreviewResponseModel.self)
+  }
+
+  public func mergePreviewScopedRoute(
+    agentId: String,
+    sourceBranchId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedMergePreviewResponseModel {
+    let call = self.call(.mergePreviewScopedRoute)
+      .path("agent_id", agentId)
+      .path("source_branch_id", sourceBranchId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedMergePreviewResponseModel.self)
+  }
+
+  public func createAgentDraftScopedRoute(
+    _ body: ElevenLabsBodyCreateAgentDraftScopedRoute,
+    agentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsCreateAgentDraftScopedRouteResponse {
+    let call = self.call(.createAgentDraftScopedRoute)
+      .path("agent_id", agentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsCreateAgentDraftScopedRouteResponse.self)
+  }
+
+  public func resolveConversationReferenceRouteScoped(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedGetConversationResponseModel {
+    let call = self.call(.resolveConversationReferenceRouteScoped)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedGetConversationResponseModel.self)
+  }
+
+  public func getConversationHistoryRouteScoped(
+    conversationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedGetConversationResponseModel {
+    let call = self.call(.getConversationHistoryRouteScoped)
+      .path("conversation_id", conversationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedGetConversationResponseModel.self)
+  }
+
+  public func listTestInvocationsRouteScoped(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedGetTestInvocationsPageResponseModel {
+    let call = self.call(.listTestInvocationsRouteScoped)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedGetTestInvocationsPageResponseModel.self)
+  }
+
+  public func getTestInvocationRouteScoped(
+    testInvocationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsPermittedGetTestSuiteInvocationResponseModel {
+    let call = self.call(.getTestInvocationRouteScoped)
+      .path("test_invocation_id", testInvocationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsPermittedGetTestSuiteInvocationResponseModel.self)
   }
 
   public func getSecretsRoute(
@@ -3594,6 +3758,24 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(ElevenLabsDubbingLanguageResponse.self)
+  }
+
+  public func dubbingLanguageUpdate(
+    _ body: ElevenLabsUpdateDubbingLanguageTargetRequest,
+    projectId: String,
+    languageId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsDubbingLanguageUpdateResponse {
+    let call = self.call(.dubbingLanguageUpdate)
+      .path("project_id", projectId)
+      .path("language_id", languageId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsDubbingLanguageUpdateResponse.self)
   }
 
   public func dubbingTargetTranscriptGet(
@@ -4288,6 +4470,20 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     return try call.bytes()
   }
 
+  public func dubbingLipsyncGet(
+    lipsyncId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsLipsyncResponse {
+    let call = self.call(.dubbingLipsyncGet)
+      .path("lipsync_id", lipsyncId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsLipsyncResponse.self)
+  }
+
   public func modelsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4774,6 +4970,32 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
     return try await call.decoded(ElevenLabsSmbDeleteAssetResponse.self)
   }
 
+  public func receptionListConversations(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsReceptionConversationsPage {
+    let call = self.call(.receptionListConversations)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsReceptionConversationsPage.self)
+  }
+
+  public func receptionGetConversation(
+    conversationId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsReceptionConversationDetail {
+    let call = self.call(.receptionGetConversation)
+      .path("conversation_id", conversationId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsReceptionConversationDetail.self)
+  }
+
   public func smbListCustomerFacingAgents(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -4814,6 +5036,20 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(ElevenLabsReceptionCustomerFacingAgentResponse.self)
+  }
+
+  public func receptionListReceptionistConversations(
+    agentId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsReceptionConversationsPage {
+    let call = self.call(.receptionListReceptionistConversations)
+      .path("agent_id", agentId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsReceptionConversationsPage.self)
   }
 
   public func smbListAgentProcedures(
@@ -6110,6 +6346,48 @@ extension HyperProxyProviderService where Operation == ElevenLabsOperation {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(ElevenLabsTicketTagResponse.self)
+  }
+
+  public func listTicketCustomFieldDefinitions(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsTicketCustomFieldDefinitionPage {
+    let call = self.call(.listTicketCustomFieldDefinitions)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(ElevenLabsTicketCustomFieldDefinitionPage.self)
+  }
+
+  public func createTicketCustomFieldDefinition(
+    _ body: ElevenLabsCreateTicketCustomFieldDefinitionRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsTicketCustomFieldDefinitionResponse {
+    let call = self.call(.createTicketCustomFieldDefinition)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsTicketCustomFieldDefinitionResponse.self)
+  }
+
+  public func updateTicketCustomFieldDefinition(
+    _ body: ElevenLabsUpdateTicketCustomFieldRequest,
+    fieldId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> ElevenLabsTicketCustomFieldDefinitionResponse {
+    let call = self.call(.updateTicketCustomFieldDefinition)
+      .path("field_id", fieldId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(ElevenLabsTicketCustomFieldDefinitionResponse.self)
   }
 
   public func listTickets(

@@ -11,17 +11,20 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaWebhookDeploymentRunFailedEventData: Codable, Sendable {
+  public var deploymentRunId: String
   public var id: String
   public var organizationId: String
   public var kind: AnthropicBetaWebhookDeploymentRunFailedEventData.Kind
   public var workspaceId: String
 
   public init(
+    deploymentRunId: String,
     id: String,
     organizationId: String,
     kind: AnthropicBetaWebhookDeploymentRunFailedEventData.Kind,
     workspaceId: String
   ) {
+    self.deploymentRunId = deploymentRunId
     self.id = id
     self.organizationId = organizationId
     self.kind = kind
@@ -29,6 +32,7 @@ public struct AnthropicBetaWebhookDeploymentRunFailedEventData: Codable, Sendabl
   }
 
   enum CodingKeys: String, CodingKey {
+    case deploymentRunId = "deployment_run_id"
     case id
     case organizationId = "organization_id"
     case kind = "type"

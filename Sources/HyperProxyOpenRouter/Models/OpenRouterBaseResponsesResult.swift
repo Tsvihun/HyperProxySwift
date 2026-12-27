@@ -31,7 +31,7 @@ public struct OpenRouterBaseResponsesResult: Codable, Sendable {
   public var previousResponseId: String?
   public var prompt: OpenRouterStoredPromptTemplate?
   public var promptCacheKey: String?
-  public var promptCacheOptions: OpenRouterPromptCacheOptions?
+  public var promptCacheOptions: OpenRouterPromptCacheOptionsEcho?
   public var reasoning: OpenRouterBaseReasoningConfig?
   public var safetyIdentifier: String?
   public var serviceTier: OpenRouterServiceTier?
@@ -73,7 +73,7 @@ public struct OpenRouterBaseResponsesResult: Codable, Sendable {
     previousResponseId: String? = nil,
     prompt: OpenRouterStoredPromptTemplate? = nil,
     promptCacheKey: String? = nil,
-    promptCacheOptions: OpenRouterPromptCacheOptions? = nil,
+    promptCacheOptions: OpenRouterPromptCacheOptionsEcho? = nil,
     reasoning: OpenRouterBaseReasoningConfig? = nil,
     safetyIdentifier: String? = nil,
     serviceTier: OpenRouterServiceTier? = nil,

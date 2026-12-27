@@ -70,4 +70,11 @@ public enum MistralTargetType: String, Codable, Hashable, Sendable {
   case schedule = "SCHEDULE"
   case observabilityDestination = "OBSERVABILITY_DESTINATION"
   case webhookEndpoint = "WEBHOOK_ENDPOINT"
+  case organizationaf3a1bb3 = "organization"
+  case workspace21a3230e = "workspace"
+  case userGroup992ae9fd = "user_group"
+  case user04f8996d = "user"
+  case apiKey2e9bc6c9 = "api_key"
+  case everyUser = "every_user"
+  case everyApiKey = "every_api_key"
 }

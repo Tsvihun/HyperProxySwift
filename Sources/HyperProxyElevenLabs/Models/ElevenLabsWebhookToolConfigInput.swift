@@ -21,6 +21,7 @@ public struct ElevenLabsWebhookToolConfigInput: Codable, Sendable {
   public var followRedirectsAllowedDomains: [String]?
   public var forcePreToolSpeech: Bool?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var name: String
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
   public var responseTimeoutSecs: Int?
@@ -41,6 +42,7 @@ public struct ElevenLabsWebhookToolConfigInput: Codable, Sendable {
     followRedirectsAllowedDomains: [String]? = nil,
     forcePreToolSpeech: Bool? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     responseTimeoutSecs: Int? = nil,
     toolCallSound: ElevenLabsToolCallSoundType? = nil,
@@ -58,6 +60,7 @@ public struct ElevenLabsWebhookToolConfigInput: Codable, Sendable {
     self.followRedirectsAllowedDomains = followRedirectsAllowedDomains
     self.forcePreToolSpeech = forcePreToolSpeech
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.name = name
     self.preToolSpeech = preToolSpeech
     self.responseTimeoutSecs = responseTimeoutSecs
@@ -78,6 +81,7 @@ public struct ElevenLabsWebhookToolConfigInput: Codable, Sendable {
     case followRedirectsAllowedDomains = "follow_redirects_allowed_domains"
     case forcePreToolSpeech = "force_pre_tool_speech"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case name
     case preToolSpeech = "pre_tool_speech"
     case responseTimeoutSecs = "response_timeout_secs"

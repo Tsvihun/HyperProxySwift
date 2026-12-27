@@ -65,6 +65,7 @@ public struct OpenRouterEasyInputMessage: Codable, Sendable {
       case inputFile(OpenRouterInputFile)
       case inputAudio(OpenRouterInputAudio)
       case inputVideo(OpenRouterInputVideo)
+      case inputVideoReference(OpenRouterInputVideoReference)
 
       public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -86,7 +87,11 @@ public struct OpenRouterEasyInputMessage: Codable, Sendable {
           self = .inputAudio(value)
           return
         }
-        self = .inputVideo(try container.decode(OpenRouterInputVideo.self))
+        if let value = try? container.decode(OpenRouterInputVideo.self) {
+          self = .inputVideo(value)
+          return
+        }
+        self = .inputVideoReference(try container.decode(OpenRouterInputVideoReference.self))
       }
 
       public func encode(to encoder: any Encoder) throws {
@@ -102,6 +107,8 @@ public struct OpenRouterEasyInputMessage: Codable, Sendable {
           try container.encode(value)
         case .inputVideo(let value):
           try container.encode(value)
+        case .inputVideoReference(let value):
+          try container.encode(value)
         }
       }
 
@@ -109,17 +116,20 @@ public struct OpenRouterEasyInputMessage: Codable, Sendable {
         public var detail: OpenRouterInputImageDetail
         public var fileId: String?
         public var imageUrl: String?
+        public var promptCacheBreakpoint: OpenRouterPromptCacheBreakpoint?
         public var kind: OpenRouterInputImageKind
 
         public init(
           detail: OpenRouterInputImageDetail,
           kind: OpenRouterInputImageKind,
           fileId: String? = nil,
-          imageUrl: String? = nil
+          imageUrl: String? = nil,
+          promptCacheBreakpoint: OpenRouterPromptCacheBreakpoint? = nil
         ) {
           self.detail = detail
           self.fileId = fileId
           self.imageUrl = imageUrl
+          self.promptCacheBreakpoint = promptCacheBreakpoint
           self.kind = kind
         }
 
@@ -127,6 +137,7 @@ public struct OpenRouterEasyInputMessage: Codable, Sendable {
           case detail
           case fileId = "file_id"
           case imageUrl = "image_url"
+          case promptCacheBreakpoint = "prompt_cache_breakpoint"
           case kind = "type"
         }
       }

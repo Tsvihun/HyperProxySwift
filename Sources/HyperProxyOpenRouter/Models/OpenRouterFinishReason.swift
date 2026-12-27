@@ -16,4 +16,5 @@ public enum OpenRouterFinishReason: String, Codable, Hashable, Sendable {
   case toolCalls = "tool_calls"
   case contentFilter = "content_filter"
   case functionCall = "function_call"
+  case error = "error"
 }

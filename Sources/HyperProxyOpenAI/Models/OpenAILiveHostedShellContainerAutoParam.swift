@@ -15,10 +15,10 @@ public struct OpenAILiveHostedShellContainerAutoParam: Codable, Sendable {
   public var memoryLimit: OpenAILiveContainerMemoryLimit?
   public var networkPolicy: OpenAILiveHostedShellAutoNetworkPolicyVariant?
   public var skills: [OpenAILiveHostedShellContainerAutoParamSkillsItem]?
-  public var kind: OpenAILiveHostedShellContainerAutoParam.Kind
+  public var kind: OpenAIContainerAutoKind
 
   public init(
-    kind: OpenAILiveHostedShellContainerAutoParam.Kind,
+    kind: OpenAIContainerAutoKind = .containerAuto,
     fileIds: [String]? = nil,
     memoryLimit: OpenAILiveContainerMemoryLimit? = nil,
     networkPolicy: OpenAILiveHostedShellAutoNetworkPolicyVariant? = nil,
@@ -37,9 +37,5 @@ public struct OpenAILiveHostedShellContainerAutoParam: Codable, Sendable {
     case networkPolicy = "network_policy"
     case skills
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case containerAuto = "container_auto"
   }
 }

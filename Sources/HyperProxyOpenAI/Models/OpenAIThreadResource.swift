@@ -21,10 +21,10 @@ public struct OpenAIThreadResource: Codable, Sendable {
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAIThreadResource.Object,
     status: OpenAIThreadResource.Status,
     title: String?,
-    user: String
+    user: String,
+    object: OpenAIThreadResource.Object = .chatkitThread
   ) {
     self.createdAt = createdAt
     self.id = id

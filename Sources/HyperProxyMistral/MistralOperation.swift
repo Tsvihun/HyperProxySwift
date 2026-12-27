@@ -36,6 +36,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   case usersApiAdminApiKeysDeleteApiKey = "users.api.admin.api.keys.delete.api.key"
   /// `GET v1/admin/audit-logs`
   case usersApiAdminAuditLogsGetAuditLogs = "users.api.admin.audit.logs.get.audit.logs"
+  /// `GET v1/admin/budget/seats`
+  case adminListSeatBudgets = "admin.list.seat.budgets"
   /// `GET v1/admin/rate-limit`
   case usersApiAdminRateLimitsGetRateLimits = "users.api.admin.rate.limits.get.rate.limits"
   /// `GET v1/admin/roles`
@@ -49,12 +51,24 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/admin/spend-limit`
   case usersApiAdminSpendLimitsUpdateSpendLimits =
     "users.api.admin.spend.limits.update.spend.limits"
+  /// `GET v1/admin/spending-cap`
+  case adminGetSpendingCap = "admin.get.spending.cap"
+  /// `POST v1/admin/spending-cap`
+  case adminUpdateSpendingCap = "admin.update.spending.cap"
   /// `GET v1/admin/spending-limits`
   case adminListSpendingLimits = "admin.list.spending.limits"
   /// `POST v1/admin/spending-limits`
   case adminCreateSpendingLimit = "admin.create.spending.limit"
   /// `GET v1/admin/spending-limits/applied`
   case adminGetAppliedSpendingLimits = "admin.get.applied.spending.limits"
+  /// `GET v1/admin/spending-limits/exemptions`
+  case adminListSpendingLimitExemptions = "admin.list.spending.limit.exemptions"
+  /// `POST v1/admin/spending-limits/exemptions`
+  case adminCreateSpendingLimitExemption = "admin.create.spending.limit.exemption"
+  /// `DELETE v1/admin/spending-limits/exemptions/{exemption_id}`
+  case adminDeleteSpendingLimitExemption = "admin.delete.spending.limit.exemption"
+  /// `GET v1/admin/spending-limits/exemptions/{exemption_id}`
+  case adminGetSpendingLimitExemption = "admin.get.spending.limit.exemption"
   /// `DELETE v1/admin/spending-limits/{limit_id}`
   case adminDeleteSpendingLimit = "admin.delete.spending.limit"
   /// `GET v1/admin/spending-limits/{limit_id}`
@@ -63,6 +77,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   case adminUpdateSpendingLimit = "admin.update.spending.limit"
   /// `GET v1/admin/spending-limits/{limit_id}/api-keys`
   case adminGetSpendingLimitApiKeys = "admin.get.spending.limit.api.keys"
+  /// `GET v1/admin/spending-limits/{limit_id}/spend`
+  case adminGetSpendingLimitSpend = "admin.get.spending.limit.spend"
   /// `GET v1/admin/spending-limits/{limit_id}/users`
   case adminGetSpendingLimitUsers = "admin.get.spending.limit.users"
   /// `GET v1/admin/usage`
@@ -116,6 +132,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   case usersApiAdminUsersInviteUsers = "users.api.admin.users.invite.users"
   /// `DELETE v1/admin/users-invite/{invite_uuid}`
   case usersApiAdminUsersDeleteInvite = "users.api.admin.users.delete.invite"
+  /// `POST v1/admin/users/single`
+  case usersApiAdminUsersCreateUser = "users.api.admin.users.create.user"
   /// `DELETE v1/admin/users/{user_id}`
   case usersApiAdminUsersDeleteUser = "users.api.admin.users.delete.user"
   /// `GET v1/admin/users/{user_id}`
@@ -148,6 +166,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
     "users.api.admin.workspaces.add.or.update.users.workspaces"
   /// `GET v1/billing/budget`
   case billingApiPublicGetBudget = "billing.api.public.get.budget"
+  /// `GET v1/billing/spending-limits/me`
+  case billingApiPublicGetMySpendingLimits = "billing.api.public.get.my.spending.limits"
   /// `GET v1/billing/subscription`
   case billingApiPublicGetSubscription = "billing.api.public.get.subscription"
   /// `GET v1/connectors/{connector_id_or_name}/organization/credentials`
@@ -172,12 +192,18 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `PATCH v1/service-accounts/{service_account_id}`
   case updateServiceAccountV1ServiceAccountsServiceAccountIdPatch =
     "update.service.account.v1.service.accounts.service.account.id.patch"
+  /// `POST v1/service-accounts/{service_account_id}/resume`
+  case resumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost =
+    "resume.service.account.v1.service.accounts.service.account.id.resume.post"
   /// `GET v1/service-accounts/{service_account_id}/roles`
   case listServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGet =
     "list.service.account.roles.v1.service.accounts.service.account.id.roles.get"
   /// `PUT v1/service-accounts/{service_account_id}/roles`
   case setServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut =
     "set.service.account.roles.v1.service.accounts.service.account.id.roles.put"
+  /// `POST v1/service-accounts/{service_account_id}/suspend`
+  case suspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost =
+    "suspend.service.account.v1.service.accounts.service.account.id.suspend.post"
   /// `GET v1/users/me/organizations`
   case usersApiListOrganizations = "users.api.list.organizations"
   /// `GET v1/agents`
@@ -264,6 +290,9 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `POST v1/context/search-indexes/{index_name}/documents`
   case ingestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost =
     "ingest.documents.v1.context.search.indexes.index.name.documents.post"
+  /// `POST v1/context/search-indexes/{index_name}/documents/delete`
+  case deleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost =
+    "delete.documents.by.filter.v1.context.search.indexes.index.name.documents.delete.post"
   /// `PATCH v1/context/search-indexes/{index_name}/documents/{document_id}`
   case updateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch =
     "update.document.v1.context.search.indexes.index.name.documents.document.id.patch"
@@ -474,16 +503,28 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/observability/projects/{project_slug}/evaluations_v2`
   case getProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get =
     "get.project.evaluations.v2.v1.observability.projects.project.slug.evaluations.v2.get"
+  /// `GET v1/observability/scorer-templates`
+  case listScorerTemplatesV1ObservabilityScorerTemplatesGet =
+    "list.scorer.templates.v1.observability.scorer.templates.get"
+  /// `GET v1/observability/scorer-templates/{slug}`
+  case getScorerTemplateV1ObservabilityScorerTemplatesSlugGet =
+    "get.scorer.template.v1.observability.scorer.templates.slug.get"
   /// `GET v1/observability/scorers`
   case listScorersV1ObservabilityScorersGet = "list.scorers.v1.observability.scorers.get"
   /// `POST v1/observability/scorers`
   case createScorerV1ObservabilityScorersPost = "create.scorer.v1.observability.scorers.post"
+  /// `DELETE v1/observability/scorers/{scorer_slug}`
+  case deleteScorerV1ObservabilityScorersScorerSlugDelete =
+    "delete.scorer.v1.observability.scorers.scorer.slug.delete"
   /// `GET v1/observability/scorers/{scorer_slug}`
   case getScorerV1ObservabilityScorersScorerSlugGet =
     "get.scorer.v1.observability.scorers.scorer.slug.get"
   /// `PATCH v1/observability/scorers/{scorer_slug}`
   case editScorerV1ObservabilityScorersScorerSlugPatch =
     "edit.scorer.v1.observability.scorers.scorer.slug.patch"
+  /// `GET v1/observability/scorers/{scorer_slug}/versions/{version}`
+  case getScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet =
+    "get.scorer.version.v1.observability.scorers.scorer.slug.versions.version.get"
   /// `POST v1/observability/spans/aggregate`
   case aggregateSpansV1ObservabilitySpansAggregatePost =
     "aggregate.spans.v1.observability.spans.aggregate.post"
@@ -548,6 +589,12 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   case deleteTriggerV1TriggersTriggerIdDelete = "delete.trigger.v1.triggers.trigger.id.delete"
   /// `GET v1/triggers/{trigger_id}`
   case getTriggerV1TriggersTriggerIdGet = "get.trigger.v1.triggers.trigger.id.get"
+  /// `POST v1/triggers/{trigger_id}/activate`
+  case activateTriggerV1TriggersTriggerIdActivatePost =
+    "activate.trigger.v1.triggers.trigger.id.activate.post"
+  /// `POST v1/triggers/{trigger_id}/deactivate`
+  case deactivateTriggerV1TriggersTriggerIdDeactivatePost =
+    "deactivate.trigger.v1.triggers.trigger.id.deactivate.post"
   /// `GET v1/triggers/{trigger_id}/events`
   case listTriggerEventsV1TriggersTriggerIdEventsGet =
     "list.trigger.events.v1.triggers.trigger.id.events.get"
@@ -834,6 +881,8 @@ public enum MistralOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/workflows/runs/{run_id}/history`
   case getRunHistoryV1WorkflowsRunsRunIdHistoryGet =
     "get.run.history.v1.workflows.runs.run.id.history.get"
+  /// `GET v1/workflows/runs/{run_id}/history/stream`
+  case streamRunHistory = "stream.run.history"
   /// `GET v1/workflows/schedules`
   case getSchedulesV1WorkflowsSchedulesGet = "get.schedules.v1.workflows.schedules.get"
   /// `POST v1/workflows/schedules`

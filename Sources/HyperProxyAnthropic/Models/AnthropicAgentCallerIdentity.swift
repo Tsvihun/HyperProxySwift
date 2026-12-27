@@ -13,6 +13,8 @@ import HyperProxyCore
 public enum AnthropicAgentCallerIdentity: Codable, Sendable {
   case personActor(AnthropicAgentPersonActor)
   case roleActor(AnthropicAgentRoleActor)
+  case iamUserActor(AnthropicAgentIAMUserActor)
+  case rootUserActor(AnthropicAgentRootUserActor)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,8 +22,16 @@ public enum AnthropicAgentCallerIdentity: Codable, Sendable {
       self = .personActor(value)
       return
     }
-    self = .roleActor(
-      try container.decode(AnthropicAgentRoleActor.self))
+    if let value = try? container.decode(AnthropicAgentRoleActor.self) {
+      self = .roleActor(value)
+      return
+    }
+    if let value = try? container.decode(AnthropicAgentIAMUserActor.self) {
+      self = .iamUserActor(value)
+      return
+    }
+    self = .rootUserActor(
+      try container.decode(AnthropicAgentRootUserActor.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -30,6 +40,10 @@ public enum AnthropicAgentCallerIdentity: Codable, Sendable {
     case .personActor(let value):
       try container.encode(value)
     case .roleActor(let value):
+      try container.encode(value)
+    case .iamUserActor(let value):
+      try container.encode(value)
+    case .rootUserActor(let value):
       try container.encode(value)
     }
   }

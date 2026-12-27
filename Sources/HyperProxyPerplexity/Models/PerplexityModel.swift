@@ -15,17 +15,20 @@ public struct PerplexityModel: Codable, Sendable {
   public var id: String
   public var object: PerplexityModel.Object
   public var ownedBy: String
+  public var pricing: PerplexityModelPricing
 
   public init(
     created: Int,
     id: String,
     object: PerplexityModel.Object,
-    ownedBy: String
+    ownedBy: String,
+    pricing: PerplexityModelPricing
   ) {
     self.created = created
     self.id = id
     self.object = object
     self.ownedBy = ownedBy
+    self.pricing = pricing
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,6 +36,7 @@ public struct PerplexityModel: Codable, Sendable {
     case id
     case object
     case ownedBy = "owned_by"
+    case pricing
   }
 
   public enum Object: String, Codable, Hashable, Sendable {

@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct AnthropicDeletedSkill: Codable, Sendable {
   public var id: String
+  public var skillId: String
   public var kind: AnthropicDeletedSkill.Kind
 
   public init(
     id: String,
+    skillId: String,
     kind: AnthropicDeletedSkill.Kind
   ) {
     self.id = id
+    self.skillId = skillId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case id
+    case skillId = "skill_id"
     case kind = "type"
   }
 

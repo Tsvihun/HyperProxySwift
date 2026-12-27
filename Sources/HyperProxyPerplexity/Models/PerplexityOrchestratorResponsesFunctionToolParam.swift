@@ -11,16 +11,16 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityOrchestratorResponsesFunctionToolParam: Codable, Sendable {
-  public var description: String
+  public var description: String?
   public var name: String
   public var parameters: [String: HyperProxyJSONValue]?
   public var strict: Bool?
   public var kind: PerplexityOrchestratorResponsesFunctionToolParam.Kind
 
   public init(
-    description: String,
     name: String,
     kind: PerplexityOrchestratorResponsesFunctionToolParam.Kind,
+    description: String? = nil,
     parameters: [String: HyperProxyJSONValue]? = nil,
     strict: Bool? = nil
   ) {

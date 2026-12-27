@@ -14,12 +14,12 @@ public struct OpenAIRealtimeTranslationInputTranscriptDelta: Codable, Sendable {
   public var delta: String
   public var elapsedMs: Int?
   public var eventId: String
-  public var kind: OpenAIRealtimeTranslationInputTranscriptDelta.Kind
+  public var kind: OpenAISessionInputTranscriptDeltaKind
 
   public init(
     delta: String,
     eventId: String,
-    kind: OpenAIRealtimeTranslationInputTranscriptDelta.Kind = .sessionInputTranscriptDelta,
+    kind: OpenAISessionInputTranscriptDeltaKind = .sessionInputTranscriptDelta,
     elapsedMs: Int? = nil
   ) {
     self.delta = delta
@@ -33,9 +33,5 @@ public struct OpenAIRealtimeTranslationInputTranscriptDelta: Codable, Sendable {
     case elapsedMs = "elapsed_ms"
     case eventId = "event_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sessionInputTranscriptDelta = "session.input_transcript.delta"
   }
 }

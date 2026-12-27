@@ -14,6 +14,7 @@ public struct ElevenLabsResellerWorkspaceUsage: Codable, Sendable {
   public var businessName: String
   public var channels: [ElevenLabsResellerChannelUsage]
   public var llmTokens: [ElevenLabsResellerLLMTokenUsage]
+  public var metadata: [String: String]?
   public var phoneNumbers: [String]
   public var receptionists: [ElevenLabsResellerReceptionistUsage]
   public var workspaceId: String
@@ -24,11 +25,13 @@ public struct ElevenLabsResellerWorkspaceUsage: Codable, Sendable {
     llmTokens: [ElevenLabsResellerLLMTokenUsage],
     phoneNumbers: [String],
     receptionists: [ElevenLabsResellerReceptionistUsage],
-    workspaceId: String
+    workspaceId: String,
+    metadata: [String: String]? = nil
   ) {
     self.businessName = businessName
     self.channels = channels
     self.llmTokens = llmTokens
+    self.metadata = metadata
     self.phoneNumbers = phoneNumbers
     self.receptionists = receptionists
     self.workspaceId = workspaceId
@@ -38,6 +41,7 @@ public struct ElevenLabsResellerWorkspaceUsage: Codable, Sendable {
     case businessName = "business_name"
     case channels
     case llmTokens = "llm_tokens"
+    case metadata
     case phoneNumbers = "phone_numbers"
     case receptionists
     case workspaceId = "workspace_id"

@@ -15,7 +15,7 @@ public struct OpenAILiveSpeechWakePolicyParam: Codable, Sendable {
   public var vadThreshold: Double?
 
   public init(
-    kind: OpenAILiveSpeechWakePolicyParam.Kind,
+    kind: OpenAILiveSpeechWakePolicyParam.Kind = .speech,
     vadThreshold: Double? = nil
   ) {
     self.kind = kind

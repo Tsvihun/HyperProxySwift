@@ -25,6 +25,7 @@ public struct OpenRouterIncompleteDetails: Codable, Sendable {
 
   public enum Reason: String, Codable, Hashable, Sendable {
     case maxOutputTokens = "max_output_tokens"
+    case reasoningDeadlineExceeded = "reasoning_deadline_exceeded"
     case contentFilter = "content_filter"
   }
 }

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIDiscoveryVerificationParam: Codable, Sendable {
   public var discoveryUrl: String?
-  public var kind: OpenAIDiscoveryVerificationParam.Kind
+  public var kind: OpenAIDiscoveryKind
 
   public init(
     discoveryUrl: String?,
-    kind: OpenAIDiscoveryVerificationParam.Kind
+    kind: OpenAIDiscoveryKind = .discovery
   ) {
     self.discoveryUrl = discoveryUrl
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIDiscoveryVerificationParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case discoveryUrl = "discovery_url"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case discovery = "discovery"
   }
 }

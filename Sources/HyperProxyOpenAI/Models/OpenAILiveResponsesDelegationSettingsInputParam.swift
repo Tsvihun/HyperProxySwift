@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveResponsesDelegationSettingsInputParam: Codable, Sendable {
+  public var includeInputAudio: Bool?
   public var instructions: String?
   public var maxOutputTokens: Int?
   public var model: String
@@ -23,6 +24,7 @@ public struct OpenAILiveResponsesDelegationSettingsInputParam: Codable, Sendable
 
   public init(
     model: String,
+    includeInputAudio: Bool? = nil,
     instructions: String? = nil,
     maxOutputTokens: Int? = nil,
     parallelToolCalls: Bool? = nil,
@@ -32,6 +34,7 @@ public struct OpenAILiveResponsesDelegationSettingsInputParam: Codable, Sendable
     toolChoice: OpenAILiveResponsesDelegationSettingsInputParam.ToolChoice? = nil,
     tools: [OpenAILiveResponsesDelegationSettingsInputParam.ToolsElement]? = nil
   ) {
+    self.includeInputAudio = includeInputAudio
     self.instructions = instructions
     self.maxOutputTokens = maxOutputTokens
     self.model = model
@@ -44,6 +47,7 @@ public struct OpenAILiveResponsesDelegationSettingsInputParam: Codable, Sendable
   }
 
   enum CodingKeys: String, CodingKey {
+    case includeInputAudio = "include_input_audio"
     case instructions
     case maxOutputTokens = "max_output_tokens"
     case model

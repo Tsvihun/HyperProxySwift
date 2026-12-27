@@ -17,7 +17,7 @@ public struct OpenAILiveOutputAudioFixturePlayParam: Codable, Sendable {
 
   public init(
     audio: String,
-    kind: OpenAILiveOutputAudioFixturePlayParam.Kind,
+    kind: OpenAILiveOutputAudioFixturePlayParam.Kind = .sessionOutputAudioFixturePlay,
     eventId: String? = nil
   ) {
     self.audio = audio

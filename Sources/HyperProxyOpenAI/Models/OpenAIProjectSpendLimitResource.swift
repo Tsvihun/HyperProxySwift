@@ -23,8 +23,8 @@ public struct OpenAIProjectSpendLimitResource: Codable, Sendable {
     enforcement: OpenAISpendLimitEnforcement,
     interval: OpenAISpendLimitInterval,
     notificationChannel: OpenAIEmailNotificationChannel,
-    object: OpenAIProjectSpendLimitResource.Object,
-    thresholdAmount: Int
+    thresholdAmount: Int,
+    object: OpenAIProjectSpendLimitResource.Object = .projectSpendLimit
   ) {
     self.currency = currency
     self.enforcement = enforcement

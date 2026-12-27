@@ -11,19 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityListBatchesParameters: Codable, Sendable {
-  public var afterId: String?
+  public var after: String?
   public var limit: Int?
 
   public init(
-    afterId: String? = nil,
+    after: String? = nil,
     limit: Int? = nil
   ) {
-    self.afterId = afterId
+    self.after = after
     self.limit = limit
   }
 
   enum CodingKeys: String, CodingKey {
-    case afterId = "after_id"
+    case after
     case limit
   }
 }

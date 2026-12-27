@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAILiveDecisionTriggerInputParam: Codable, Sendable {
   public var decisions: OpenAILiveDecisionQuestionsInputParam
   public var eventType: OpenAILiveDecisionTriggerInputParam.EventType
-  public var kind: OpenAILiveDecisionTriggerInputParam.Kind
+  public var kind: OpenAIDecisionsKind
 
   public init(
     decisions: OpenAILiveDecisionQuestionsInputParam,
     eventType: OpenAILiveDecisionTriggerInputParam.EventType,
-    kind: OpenAILiveDecisionTriggerInputParam.Kind
+    kind: OpenAIDecisionsKind = .decisions
   ) {
     self.decisions = decisions
     self.eventType = eventType
@@ -34,9 +34,5 @@ public struct OpenAILiveDecisionTriggerInputParam: Codable, Sendable {
   public enum EventType: String, Codable, Hashable, Sendable {
     case sessionInputTranscriptDelta = "session.input_transcript.delta"
     case sessionOutputTranscriptDelta = "session.output_transcript.delta"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case decisions = "decisions"
   }
 }

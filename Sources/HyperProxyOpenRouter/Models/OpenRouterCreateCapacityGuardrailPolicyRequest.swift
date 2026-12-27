@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenRouterCreateCapacityGuardrailPolicyRequest: Codable, Sendable {
   public var apiKeyHashes: [String]?
-  public var config: OpenRouterGuardrailCapacityPolicyConfig
+  public var config: OpenRouterGuardrailCapacityPolicyAuthoringConfig
   public var isWorkspaceDefault: Bool?
   public var memberIds: [String]?
   public var moveExistingAssignments: Bool?
@@ -20,19 +20,19 @@ public struct OpenRouterCreateCapacityGuardrailPolicyRequest: Codable, Sendable 
   public var optedOutApiKeyHashes: [String]?
   public var optedOutMemberIds: [String]?
   public var policyType: OpenRouterCreateCapacityGuardrailPolicyRequest.PolicyType
-  public var workspaceId: String
+  public var workspaceId: String?
 
   public init(
-    config: OpenRouterGuardrailCapacityPolicyConfig,
+    config: OpenRouterGuardrailCapacityPolicyAuthoringConfig,
     name: String,
     policyType: OpenRouterCreateCapacityGuardrailPolicyRequest.PolicyType,
-    workspaceId: String,
     apiKeyHashes: [String]? = nil,
     isWorkspaceDefault: Bool? = nil,
     memberIds: [String]? = nil,
     moveExistingAssignments: Bool? = nil,
     optedOutApiKeyHashes: [String]? = nil,
-    optedOutMemberIds: [String]? = nil
+    optedOutMemberIds: [String]? = nil,
+    workspaceId: String? = nil
   ) {
     self.apiKeyHashes = apiKeyHashes
     self.config = config

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAILiveContainerReferenceParam: Codable, Sendable {
   public var containerId: String
-  public var kind: OpenAILiveContainerReferenceParam.Kind
+  public var kind: OpenAIContainerReferenceKind
 
   public init(
     containerId: String,
-    kind: OpenAILiveContainerReferenceParam.Kind
+    kind: OpenAIContainerReferenceKind = .containerReference
   ) {
     self.containerId = containerId
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAILiveContainerReferenceParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case containerId = "container_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case containerReference = "container_reference"
   }
 }

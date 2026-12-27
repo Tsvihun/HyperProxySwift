@@ -11,19 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaDeletedTelemetryDestination: Codable, Sendable {
-  public var id: String
+  public var telemetryDestinationId: String
   public var kind: AnthropicBetaDeletedTelemetryDestination.Kind
 
   public init(
-    id: String,
+    telemetryDestinationId: String,
     kind: AnthropicBetaDeletedTelemetryDestination.Kind
   ) {
-    self.id = id
+    self.telemetryDestinationId = telemetryDestinationId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
-    case id
+    case telemetryDestinationId = "telemetry_destination_id"
     case kind = "type"
   }
 

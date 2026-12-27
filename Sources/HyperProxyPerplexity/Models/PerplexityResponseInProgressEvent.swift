@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct PerplexityResponseInProgressEvent: Codable, Sendable {
   public var response: PerplexityResponsesResponse?
   public var sequenceNumber: Int64
-  public var kind: PerplexityEventType
+  public var kind: PerplexityResponseInProgressEvent.Kind
 
   public init(
     sequenceNumber: Int64,
-    kind: PerplexityEventType,
+    kind: PerplexityResponseInProgressEvent.Kind,
     response: PerplexityResponsesResponse? = nil
   ) {
     self.response = response
@@ -29,5 +29,9 @@ public struct PerplexityResponseInProgressEvent: Codable, Sendable {
     case response
     case sequenceNumber = "sequence_number"
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case responseInProgress = "response.in_progress"
   }
 }

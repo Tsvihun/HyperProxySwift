@@ -178,6 +178,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.ingestDocumentsV1ContextSearchIndexesIndexNameDocumentsPost)
   }
+  /// `POST v1/context/search-indexes/{index_name}/documents/delete`
+  public var deleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.deleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePost)
+  }
   /// `PATCH v1/context/search-indexes/{index_name}/documents/{document_id}`
   public var updateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch:
     HyperProxyProviderCall<MistralOperation>
@@ -599,6 +605,18 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   {
     self.call(.getProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2Get)
   }
+  /// `GET v1/observability/scorer-templates`
+  public var listScorerTemplatesV1ObservabilityScorerTemplatesGet:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.listScorerTemplatesV1ObservabilityScorerTemplatesGet)
+  }
+  /// `GET v1/observability/scorer-templates/{slug}`
+  public var getScorerTemplateV1ObservabilityScorerTemplatesSlugGet:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.getScorerTemplateV1ObservabilityScorerTemplatesSlugGet)
+  }
   /// `GET v1/observability/scorers`
   public var listScorersV1ObservabilityScorersGet: HyperProxyProviderCall<MistralOperation> {
     self.call(.listScorersV1ObservabilityScorersGet)
@@ -606,6 +624,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   /// `POST v1/observability/scorers`
   public var createScorerV1ObservabilityScorersPost: HyperProxyProviderCall<MistralOperation> {
     self.call(.createScorerV1ObservabilityScorersPost)
+  }
+  /// `DELETE v1/observability/scorers/{scorer_slug}`
+  public var deleteScorerV1ObservabilityScorersScorerSlugDelete:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.deleteScorerV1ObservabilityScorersScorerSlugDelete)
   }
   /// `GET v1/observability/scorers/{scorer_slug}`
   public var getScorerV1ObservabilityScorersScorerSlugGet: HyperProxyProviderCall<MistralOperation>
@@ -617,6 +641,12 @@ extension HyperProxyProviderService where Operation == MistralOperation {
     HyperProxyProviderCall<MistralOperation>
   {
     self.call(.editScorerV1ObservabilityScorersScorerSlugPatch)
+  }
+  /// `GET v1/observability/scorers/{scorer_slug}/versions/{version}`
+  public var getScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.getScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGet)
   }
   /// `POST v1/observability/spans/aggregate`
   public var aggregateSpansV1ObservabilitySpansAggregatePost:
@@ -739,6 +769,18 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   /// `GET v1/triggers/{trigger_id}`
   public var getTriggerV1TriggersTriggerIdGet: HyperProxyProviderCall<MistralOperation> {
     self.call(.getTriggerV1TriggersTriggerIdGet)
+  }
+  /// `POST v1/triggers/{trigger_id}/activate`
+  public var activateTriggerV1TriggersTriggerIdActivatePost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.activateTriggerV1TriggersTriggerIdActivatePost)
+  }
+  /// `POST v1/triggers/{trigger_id}/deactivate`
+  public var deactivateTriggerV1TriggersTriggerIdDeactivatePost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.call(.deactivateTriggerV1TriggersTriggerIdDeactivatePost)
   }
   /// `GET v1/triggers/{trigger_id}/events`
   public var listTriggerEventsV1TriggersTriggerIdEventsGet: HyperProxyProviderCall<MistralOperation>
@@ -1290,6 +1332,10 @@ extension HyperProxyProviderService where Operation == MistralOperation {
   /// `GET v1/workflows/runs/{run_id}/history`
   public var getRunHistoryV1WorkflowsRunsRunIdHistoryGet: HyperProxyProviderCall<MistralOperation> {
     self.call(.getRunHistoryV1WorkflowsRunsRunIdHistoryGet)
+  }
+  /// `GET v1/workflows/runs/{run_id}/history/stream`
+  public var streamRunHistory: HyperProxyProviderCall<MistralOperation> {
+    self.call(.streamRunHistory)
   }
   /// `GET v1/workflows/schedules`
   public var getSchedulesV1WorkflowsSchedulesGet: HyperProxyProviderCall<MistralOperation> {

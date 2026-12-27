@@ -18,7 +18,7 @@ public struct OpenAIExternalStorageDeletedResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIExternalStorageDeletedResource.Object
+    object: OpenAIExternalStorageDeletedResource.Object = .organizationExternalStorageDeleted
   ) {
     self.deleted = deleted
     self.id = id

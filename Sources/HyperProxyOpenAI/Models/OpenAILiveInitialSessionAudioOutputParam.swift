@@ -11,15 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
+  public var gainDb: Double?
   public var voice: OpenAILiveInitialSessionAudioOutputParam.Voice?
 
   public init(
+    gainDb: Double? = nil,
     voice: OpenAILiveInitialSessionAudioOutputParam.Voice? = nil
   ) {
+    self.gainDb = gainDb
     self.voice = voice
   }
 
   enum CodingKeys: String, CodingKey {
+    case gainDb = "gain_db"
     case voice
   }
 
@@ -50,10 +54,16 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     }
 
     /// Provider-native value without the schema union wrapper.
+    public static var aabha: Self { .variant(.aabha) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var alloy: Self { .variant(.alloy) }
 
     /// Provider-native value without the schema union wrapper.
     public static var ash: Self { .variant(.ash) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var bailin: Self { .variant(.bailin) }
 
     /// Provider-native value without the schema union wrapper.
     public static var ballad: Self { .variant(.ballad) }
@@ -110,6 +120,9 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     public static var juni: Self { .variant(.juni) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var lino: Self { .variant(.lino) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var luciernaga: Self { .variant(.luciernaga) }
 
     /// Provider-native value without the schema union wrapper.
@@ -119,6 +132,9 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     public static var meridian: Self { .variant(.meridian) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var nader: Self { .variant(.nader) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var nira: Self { .variant(.nira) }
 
     /// Provider-native value without the schema union wrapper.
@@ -126,6 +142,9 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
 
     /// Provider-native value without the schema union wrapper.
     public static var nuri: Self { .variant(.nuri) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var orkun: Self { .variant(.orkun) }
 
     /// Provider-native value without the schema union wrapper.
     public static var pearl: Self { .variant(.pearl) }
@@ -140,6 +159,12 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     public static var sage: Self { .variant(.sage) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var sandeul: Self { .variant(.sandeul) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var senda: Self { .variant(.senda) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var shida: Self { .variant(.shida) }
 
     /// Provider-native value without the schema union wrapper.
@@ -150,6 +175,9 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
 
     /// Provider-native value without the schema union wrapper.
     public static var stone: Self { .variant(.stone) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var tanyang: Self { .variant(.tanyang) }
 
     /// Provider-native value without the schema union wrapper.
     public static var tempo: Self { .variant(.tempo) }
@@ -163,11 +191,19 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
     /// Provider-native value without the schema union wrapper.
     public static var willow: Self { .variant(.willow) }
 
+    /// Provider-native value without the schema union wrapper.
+    public static var yaz: Self { .variant(.yaz) }
+
+    /// Provider-native value without the schema union wrapper.
+    public static var yomna: Self { .variant(.yomna) }
+
     public enum Variant: RawRepresentable, Codable,
       Hashable, Sendable
     {
+      case aabha
       case alloy
       case ash
+      case bailin
       case ballad
       case beacon
       case bossa
@@ -186,32 +222,44 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
       case harema
       case hornero
       case juni
+      case lino
       case luciernaga
       case marin
       case meridian
+      case nader
       case nira
       case noeul
       case nuri
+      case orkun
       case pearl
       case quartz
       case ripple
       case sage
+      case sandeul
+      case senda
       case shida
       case shimmer
       case sillage
       case stone
+      case tanyang
       case tempo
       case verse
       case vesper
       case willow
+      case yaz
+      case yomna
       case custom(String)
 
       public init(rawValue: String) {
         switch rawValue {
+        case "aabha":
+          self = .aabha
         case "alloy":
           self = .alloy
         case "ash":
           self = .ash
+        case "bailin":
+          self = .bailin
         case "ballad":
           self = .ballad
         case "beacon":
@@ -248,18 +296,24 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           self = .hornero
         case "juni":
           self = .juni
+        case "lino":
+          self = .lino
         case "luciernaga":
           self = .luciernaga
         case "marin":
           self = .marin
         case "meridian":
           self = .meridian
+        case "nader":
+          self = .nader
         case "nira":
           self = .nira
         case "noeul":
           self = .noeul
         case "nuri":
           self = .nuri
+        case "orkun":
+          self = .orkun
         case "pearl":
           self = .pearl
         case "quartz":
@@ -268,6 +322,10 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           self = .ripple
         case "sage":
           self = .sage
+        case "sandeul":
+          self = .sandeul
+        case "senda":
+          self = .senda
         case "shida":
           self = .shida
         case "shimmer":
@@ -276,6 +334,8 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           self = .sillage
         case "stone":
           self = .stone
+        case "tanyang":
+          self = .tanyang
         case "tempo":
           self = .tempo
         case "verse":
@@ -284,6 +344,10 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           self = .vesper
         case "willow":
           self = .willow
+        case "yaz":
+          self = .yaz
+        case "yomna":
+          self = .yomna
         default:
           self = .custom(rawValue)
         }
@@ -291,10 +355,14 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
 
       public var rawValue: String {
         switch self {
+        case .aabha:
+          return "aabha"
         case .alloy:
           return "alloy"
         case .ash:
           return "ash"
+        case .bailin:
+          return "bailin"
         case .ballad:
           return "ballad"
         case .beacon:
@@ -331,18 +399,24 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           return "hornero"
         case .juni:
           return "juni"
+        case .lino:
+          return "lino"
         case .luciernaga:
           return "luciernaga"
         case .marin:
           return "marin"
         case .meridian:
           return "meridian"
+        case .nader:
+          return "nader"
         case .nira:
           return "nira"
         case .noeul:
           return "noeul"
         case .nuri:
           return "nuri"
+        case .orkun:
+          return "orkun"
         case .pearl:
           return "pearl"
         case .quartz:
@@ -351,6 +425,10 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           return "ripple"
         case .sage:
           return "sage"
+        case .sandeul:
+          return "sandeul"
+        case .senda:
+          return "senda"
         case .shida:
           return "shida"
         case .shimmer:
@@ -359,6 +437,8 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           return "sillage"
         case .stone:
           return "stone"
+        case .tanyang:
+          return "tanyang"
         case .tempo:
           return "tempo"
         case .verse:
@@ -367,6 +447,10 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
           return "vesper"
         case .willow:
           return "willow"
+        case .yaz:
+          return "yaz"
+        case .yomna:
+          return "yomna"
         case .custom(let value):
           return value
         }
@@ -385,8 +469,10 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
       public enum Preset: String, Codable, Hashable,
         Sendable
       {
+        case aabha = "aabha"
         case alloy = "alloy"
         case ash = "ash"
+        case bailin = "bailin"
         case ballad = "ballad"
         case beacon = "beacon"
         case bossa = "bossa"
@@ -405,24 +491,32 @@ public struct OpenAILiveInitialSessionAudioOutputParam: Codable, Sendable {
         case harema = "harema"
         case hornero = "hornero"
         case juni = "juni"
+        case lino = "lino"
         case luciernaga = "luciernaga"
         case marin = "marin"
         case meridian = "meridian"
+        case nader = "nader"
         case nira = "nira"
         case noeul = "noeul"
         case nuri = "nuri"
+        case orkun = "orkun"
         case pearl = "pearl"
         case quartz = "quartz"
         case ripple = "ripple"
         case sage = "sage"
+        case sandeul = "sandeul"
+        case senda = "senda"
         case shida = "shida"
         case shimmer = "shimmer"
         case sillage = "sillage"
         case stone = "stone"
+        case tanyang = "tanyang"
         case tempo = "tempo"
         case verse = "verse"
         case vesper = "vesper"
         case willow = "willow"
+        case yaz = "yaz"
+        case yomna = "yomna"
       }
     }
   }

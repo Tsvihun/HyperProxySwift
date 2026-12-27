@@ -44,15 +44,19 @@ public struct DeepLGetLanguagesResponseItem: Codable, Sendable {
   }
 
   public struct FeaturesValue: Codable, Sendable {
+    public var external: Bool?
     public var status: DeepLGetLanguagesResponseItem.FeaturesValue.Status
 
     public init(
-      status: DeepLGetLanguagesResponseItem.FeaturesValue.Status
+      status: DeepLGetLanguagesResponseItem.FeaturesValue.Status,
+      external: Bool? = nil
     ) {
+      self.external = external
       self.status = status
     }
 
     enum CodingKeys: String, CodingKey {
+      case external
       case status
     }
 

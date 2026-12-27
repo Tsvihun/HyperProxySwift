@@ -31,12 +31,13 @@ public struct OpenAIPlatformFederationRule: Codable, Sendable {
     enabled: Bool,
     id: String,
     name: String?,
-    object: OpenAIPlatformFederationRule.Object,
     permissions: OpenAIPlatformFederationRule.Permissions,
     projectId: String,
     serviceAccountId: String,
     updatedAt: Int,
-    workloadIdentityProviderId: String
+    workloadIdentityProviderId: String,
+    object: OpenAIPlatformFederationRule.Object =
+      .organizationWorkloadIdentityFederationRule
   ) {
     self.attributeMatchers = attributeMatchers
     self.createdAt = createdAt
@@ -65,6 +66,13 @@ public struct OpenAIPlatformFederationRule: Codable, Sendable {
     case serviceAccountId = "service_account_id"
     case updatedAt = "updated_at"
     case workloadIdentityProviderId = "workload_identity_provider_id"
+  }
+
+  public enum Object: String, Codable, Hashable,
+    Sendable
+  {
+    case organizationWorkloadIdentityFederationRule =
+      "organization.workload_identity_federation_rule"
   }
 
   public enum AttributeMatchersValue: Codable, Sendable {
@@ -122,11 +130,6 @@ public struct OpenAIPlatformFederationRule: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationWorkloadIdentityFederationRule =
-      "organization.workload_identity_federation_rule"
   }
 
   public enum Permissions: Codable, Sendable {

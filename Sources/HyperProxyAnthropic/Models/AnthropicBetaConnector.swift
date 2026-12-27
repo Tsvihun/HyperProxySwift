@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct AnthropicBetaConnector: Codable, Sendable {
   public var createdAt: String
-  public var createdBy: AnthropicBetaOrgConnectorCreatedBy?
+  public var createdBy: AnthropicBetaCreatedBy?
   public var directoryConnector: AnthropicBetaDirectoryConnector?
   public var enabled: Bool
   public var id: String
@@ -34,7 +34,7 @@ public struct AnthropicBetaConnector: Codable, Sendable {
     toolPolicies: [AnthropicBetaConnectorToolPolicy],
     kind: AnthropicBetaConnector.Kind,
     updatedAt: String,
-    createdBy: AnthropicBetaOrgConnectorCreatedBy? = nil,
+    createdBy: AnthropicBetaCreatedBy? = nil,
     directoryConnector: AnthropicBetaDirectoryConnector? = nil,
     name: String? = nil,
     updatedBy: AnthropicBetaUpdatedBy? = nil,

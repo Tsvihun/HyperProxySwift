@@ -50,6 +50,76 @@ extension OpenRouterAdminCalls {
     return try await prepared.decoded(OpenRouterQueryAnalyticsResponse.self)
   }
 
+  public func listApiKeyTags(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListApiKeyTagsResponse {
+    let call = self.service.call(.listApiKeyTags)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListApiKeyTagsResponse.self)
+  }
+
+  public func createApiKeyTag(
+    _ body: OpenRouterCreateApiKeyTagRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterApiKeyTagResponse {
+    let call = self.service.call(.createApiKeyTag)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterApiKeyTagResponse.self)
+  }
+
+  public func getApiKeyTag(
+    key: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterApiKeyTagResponse {
+    let call = self.service.call(.getApiKeyTag)
+      .path("key", key)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterApiKeyTagResponse.self)
+  }
+
+  public func updateApiKeyTag(
+    _ body: OpenRouterUpdateApiKeyTagRequest,
+    key: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterApiKeyTagResponse {
+    let call = self.service.call(.updateApiKeyTag)
+      .path("key", key)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterApiKeyTagResponse.self)
+  }
+
+  public func deleteApiKeyTag(
+    key: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteApiKeyTagResponse {
+    let call = self.service.call(.deleteApiKeyTag)
+      .path("key", key)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteApiKeyTagResponse.self)
+  }
+
   public func listByokKeys(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -1296,6 +1366,88 @@ extension OpenRouterAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenRouterDeleteProviderRoutingConfigResponse.self)
+  }
+
+  public func listShadowRules(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListShadowRulesResponse {
+    let call = self.service.call(.listShadowRules)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListShadowRulesResponse.self)
+  }
+
+  public func createShadowRule(
+    _ body: OpenRouterCreateShadowRuleRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterShadowRuleResponse {
+    let call = self.service.call(.createShadowRule)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterShadowRuleResponse.self)
+  }
+
+  public func listShadowRuleTargets(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterListShadowRuleTargetsResponse {
+    let call = self.service.call(.listShadowRuleTargets)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterListShadowRuleTargetsResponse.self)
+  }
+
+  public func getShadowRule(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterShadowRuleResponse {
+    let call = self.service.call(.getShadowRule)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterShadowRuleResponse.self)
+  }
+
+  public func updateShadowRule(
+    _ body: OpenRouterUpdateShadowRuleRequest,
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterShadowRuleResponse {
+    let call = self.service.call(.updateShadowRule)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenRouterShadowRuleResponse.self)
+  }
+
+  public func deleteShadowRule(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenRouterDeleteShadowRuleResponse {
+    let call = self.service.call(.deleteShadowRule)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenRouterDeleteShadowRuleResponse.self)
   }
 
   public func listScimGroupMappings(

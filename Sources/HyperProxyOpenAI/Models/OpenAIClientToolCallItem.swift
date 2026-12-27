@@ -16,7 +16,7 @@ public struct OpenAIClientToolCallItem: Codable, Sendable {
   public var createdAt: Int
   public var id: String
   public var name: String
-  public var object: OpenAIClientToolCallItem.Object
+  public var object: OpenAIChatkitThreadItemObject
   public var output: String?
   public var status: OpenAIClientToolCallStatus
   public var threadId: String
@@ -28,11 +28,11 @@ public struct OpenAIClientToolCallItem: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIClientToolCallItem.Object,
     output: String?,
     status: OpenAIClientToolCallStatus,
     threadId: String,
-    kind: OpenAIClientToolCallItem.Kind
+    object: OpenAIChatkitThreadItemObject = .chatkitThreadItem,
+    kind: OpenAIClientToolCallItem.Kind = .chatkitClientToolCall
   ) {
     self.arguments = arguments
     self.callId = callId
@@ -61,9 +61,5 @@ public struct OpenAIClientToolCallItem: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case chatkitClientToolCall = "chatkit.client_tool_call"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case chatkitThreadItem = "chatkit.thread_item"
   }
 }

@@ -14,7 +14,7 @@ public struct OpenAIExternalStorageResponse: Codable, Sendable {
   public var createdAt: Int
   public var geography: String
   public var id: String
-  public var object: OpenAIExternalStorageResponse.Object
+  public var object: OpenAIOrganizationExternalStorageObject
   public var projectId: String
   public var provider: OpenAIExternalStorageResponse.Provider
   public var status: OpenAIExternalStorageStatus
@@ -23,10 +23,10 @@ public struct OpenAIExternalStorageResponse: Codable, Sendable {
     createdAt: Int,
     geography: String,
     id: String,
-    object: OpenAIExternalStorageResponse.Object,
     projectId: String,
     provider: OpenAIExternalStorageResponse.Provider,
-    status: OpenAIExternalStorageStatus
+    status: OpenAIExternalStorageStatus,
+    object: OpenAIOrganizationExternalStorageObject = .organizationExternalStorage
   ) {
     self.createdAt = createdAt
     self.geography = geography
@@ -45,10 +45,6 @@ public struct OpenAIExternalStorageResponse: Codable, Sendable {
     case projectId = "project_id"
     case provider
     case status
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationExternalStorage = "organization.external_storage"
   }
 
   public enum Provider: Codable, Sendable {

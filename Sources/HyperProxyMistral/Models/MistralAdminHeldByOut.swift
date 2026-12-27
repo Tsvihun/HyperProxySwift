@@ -13,17 +13,20 @@ import HyperProxyCore
 public struct MistralAdminHeldByOut: Codable, Sendable {
   public var amount: Int?
   public var limitId: String
+  public var locked: Bool
   public var scope: MistralLimitScope
   public var used: Double?
 
   public init(
     amount: Int?,
     limitId: String,
+    locked: Bool,
     scope: MistralLimitScope,
     used: Double?
   ) {
     self.amount = amount
     self.limitId = limitId
+    self.locked = locked
     self.scope = scope
     self.used = used
   }
@@ -31,6 +34,7 @@ public struct MistralAdminHeldByOut: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case amount
     case limitId = "limit_id"
+    case locked
     case scope
     case used
   }

@@ -52,6 +52,8 @@ public struct OpenRouterGetAppRankingsParameters: Codable, Sendable {
     case creative = "creative"
     case productivity = "productivity"
     case entertainment = "entertainment"
+    case business = "business"
+    case developerTools = "developer-tools"
   }
 
   public enum Sort: String, Codable, Hashable, Sendable {
@@ -65,15 +67,24 @@ public struct OpenRouterGetAppRankingsParameters: Codable, Sendable {
     case cloudAgent = "cloud-agent"
     case programmingApp = "programming-app"
     case nativeAppBuilder = "native-app-builder"
+    case agentFramework = "agent-framework"
+    case security = "security"
     case creativeWriting = "creative-writing"
     case videoGen = "video-gen"
     case imageGen = "image-gen"
     case audioGen = "audio-gen"
+    case design = "design"
     case roleplay = "roleplay"
     case game = "game"
     case writingAssistant = "writing-assistant"
     case generalChat = "general-chat"
     case personalAgent = "personal-agent"
     case legal = "legal"
+    case research = "research"
+    case education = "education"
+    case workflowAutomation = "workflow-automation"
+    case meetingAssistant = "meeting-assistant"
+    case salesMarketing = "sales-marketing"
+    case customerSupport = "customer-support"
   }
 }

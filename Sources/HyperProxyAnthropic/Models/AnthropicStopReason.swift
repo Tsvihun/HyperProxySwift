@@ -18,4 +18,5 @@ public enum AnthropicStopReason: String, Codable, Hashable, Sendable {
   case pauseTurn = "pause_turn"
   case refusal = "refusal"
   case modelContextWindowExceeded = "model_context_window_exceeded"
+  case schemaEnforcementFailed = "schema_enforcement_failed"
 }

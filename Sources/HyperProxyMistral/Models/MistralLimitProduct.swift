@@ -13,5 +13,11 @@ import HyperProxyCore
 public enum MistralLimitProduct: String, Codable, Hashable, Sendable {
   case all = "all"
   case api = "api"
+  case vibeAndStudio = "vibe_and_studio"
   case vibeCode = "vibe_code"
+  case vibeWork = "vibe_work"
+  case aiStudio = "ai_studio"
+  case agents = "agents"
+  case workflows = "workflows"
+  case documentLibrary = "document_library"
 }

@@ -17,9 +17,11 @@ public struct AnthropicAnalyticsPluginActivity: Codable, Sendable {
   public var distinctUserCount: Int
   public var installCount: Int?
   public var invocationCount: Int
+  public var organizationPluginId: String?
   public var pluginId: String?
   public var pluginName: String
   public var product: String?
+  public var qualifiedPluginName: String?
   public var rbacGroupId: String?
   public var rbacGroupName: String?
   public var userId: String?
@@ -32,8 +34,10 @@ public struct AnthropicAnalyticsPluginActivity: Codable, Sendable {
     pluginName: String,
     chatCoworkUnifiedMetrics: AnthropicAnalyticsPluginChatCoworkUnifiedMetrics? = nil,
     installCount: Int? = nil,
+    organizationPluginId: String? = nil,
     pluginId: String? = nil,
     product: String? = nil,
+    qualifiedPluginName: String? = nil,
     rbacGroupId: String? = nil,
     rbacGroupName: String? = nil,
     userId: String? = nil
@@ -44,9 +48,11 @@ public struct AnthropicAnalyticsPluginActivity: Codable, Sendable {
     self.distinctUserCount = distinctUserCount
     self.installCount = installCount
     self.invocationCount = invocationCount
+    self.organizationPluginId = organizationPluginId
     self.pluginId = pluginId
     self.pluginName = pluginName
     self.product = product
+    self.qualifiedPluginName = qualifiedPluginName
     self.rbacGroupId = rbacGroupId
     self.rbacGroupName = rbacGroupName
     self.userId = userId
@@ -59,9 +65,11 @@ public struct AnthropicAnalyticsPluginActivity: Codable, Sendable {
     case distinctUserCount = "distinct_user_count"
     case installCount = "install_count"
     case invocationCount = "invocation_count"
+    case organizationPluginId = "organization_plugin_id"
     case pluginId = "plugin_id"
     case pluginName = "plugin_name"
     case product
+    case qualifiedPluginName = "qualified_plugin_name"
     case rbacGroupId = "rbac_group_id"
     case rbacGroupName = "rbac_group_name"
     case userId = "user_id"

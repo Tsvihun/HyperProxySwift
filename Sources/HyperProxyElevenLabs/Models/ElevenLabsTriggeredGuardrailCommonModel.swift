@@ -15,17 +15,20 @@ public struct ElevenLabsTriggeredGuardrailCommonModel: Codable, Sendable {
   public var guardrailDetails: ElevenLabsTriggeredGuardrailDetails?
   public var guardrailName: String?
   public var guardrailType: ElevenLabsGuardrailType
+  public var procedure: ElevenLabsTriggeredGuardrailProcedureModel?
 
   public init(
     guardrailType: ElevenLabsGuardrailType,
     executionMode: ElevenLabsGuardrailExecutionMode? = nil,
     guardrailDetails: ElevenLabsTriggeredGuardrailDetails? = nil,
-    guardrailName: String? = nil
+    guardrailName: String? = nil,
+    procedure: ElevenLabsTriggeredGuardrailProcedureModel? = nil
   ) {
     self.executionMode = executionMode
     self.guardrailDetails = guardrailDetails
     self.guardrailName = guardrailName
     self.guardrailType = guardrailType
+    self.procedure = procedure
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,5 +36,6 @@ public struct ElevenLabsTriggeredGuardrailCommonModel: Codable, Sendable {
     case guardrailDetails = "guardrail_details"
     case guardrailName = "guardrail_name"
     case guardrailType = "guardrail_type"
+    case procedure
   }
 }

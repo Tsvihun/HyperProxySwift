@@ -37,7 +37,7 @@ public struct AnthropicBetaMCPToolResultBlock: Codable, Sendable {
 
   public enum Content: Codable, Sendable {
     case string(String)
-    case betaTextBlockArray([AnthropicBetaTextBlock])
+    case betaMCPToolResultContentArray([AnthropicBetaMCPToolResultContent])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -45,7 +45,8 @@ public struct AnthropicBetaMCPToolResultBlock: Codable, Sendable {
         self = .string(value)
         return
       }
-      self = .betaTextBlockArray(try container.decode([AnthropicBetaTextBlock].self))
+      self = .betaMCPToolResultContentArray(
+        try container.decode([AnthropicBetaMCPToolResultContent].self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -53,7 +54,7 @@ public struct AnthropicBetaMCPToolResultBlock: Codable, Sendable {
       switch self {
       case .string(let value):
         try container.encode(value)
-      case .betaTextBlockArray(let value):
+      case .betaMCPToolResultContentArray(let value):
         try container.encode(value)
       }
     }
@@ -71,7 +72,7 @@ extension AnthropicBetaMCPToolResultBlock.Content: ExpressibleByStringLiteral {
 }
 
 extension AnthropicBetaMCPToolResultBlock.Content: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: AnthropicBetaTextBlock...) {
-    self = .betaTextBlockArray(elements)
+  public init(arrayLiteral elements: AnthropicBetaMCPToolResultContent...) {
+    self = .betaMCPToolResultContentArray(elements)
   }
 }

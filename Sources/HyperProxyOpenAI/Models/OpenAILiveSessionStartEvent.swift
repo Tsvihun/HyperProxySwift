@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAILiveSessionStartEvent: Codable, Sendable {
   public var eventId: String?
   public var session: OpenAILiveSessionCreateParams
-  public var kind: OpenAILiveSessionStartEvent.Kind
+  public var kind: OpenAISessionStartKind
 
   public init(
     session: OpenAILiveSessionCreateParams,
-    kind: OpenAILiveSessionStartEvent.Kind,
+    kind: OpenAISessionStartKind = .sessionStart,
     eventId: String? = nil
   ) {
     self.eventId = eventId
@@ -29,9 +29,5 @@ public struct OpenAILiveSessionStartEvent: Codable, Sendable {
     case eventId = "event_id"
     case session
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sessionStart = "session.start"
   }
 }

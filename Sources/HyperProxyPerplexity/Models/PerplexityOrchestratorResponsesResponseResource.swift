@@ -42,6 +42,7 @@ public struct PerplexityOrchestratorResponsesResponseResource: Codable, Sendable
   public var topP: Double
   public var truncation: PerplexityOrchestratorResponsesTruncationEnum
   public var usage: PerplexityOrchestratorResponsesUsage?
+  public var user: String?
 
   public init(
     background: Bool,
@@ -74,7 +75,8 @@ public struct PerplexityOrchestratorResponsesResponseResource: Codable, Sendable
     topLogprobs: Int,
     topP: Double,
     truncation: PerplexityOrchestratorResponsesTruncationEnum,
-    usage: PerplexityOrchestratorResponsesUsage?
+    usage: PerplexityOrchestratorResponsesUsage?,
+    user: String?
   ) {
     self.background = background
     self.completedAt = completedAt
@@ -107,6 +109,7 @@ public struct PerplexityOrchestratorResponsesResponseResource: Codable, Sendable
     self.topP = topP
     self.truncation = truncation
     self.usage = usage
+    self.user = user
   }
 
   enum CodingKeys: String, CodingKey {
@@ -141,6 +144,7 @@ public struct PerplexityOrchestratorResponsesResponseResource: Codable, Sendable
     case topP = "top_p"
     case truncation
     case usage
+    case user
   }
 
   public enum Object: String, Codable, Hashable,

@@ -20,7 +20,7 @@ public struct OpenAILiveResponseEvent: Codable, Sendable {
   public init(
     event: [String: HyperProxyJSONValue],
     eventId: String,
-    kind: OpenAILiveResponseEvent.Kind,
+    kind: OpenAILiveResponseEvent.Kind = .responseEvent,
     clientEventId: String? = nil,
     delegationId: String? = nil
   ) {

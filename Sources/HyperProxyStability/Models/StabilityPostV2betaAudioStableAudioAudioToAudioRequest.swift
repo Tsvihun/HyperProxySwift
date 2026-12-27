@@ -14,6 +14,7 @@ public struct StabilityPostV2betaAudioStableAudioAudioToAudioRequest: Codable, S
   public var audio: String
   public var cfgScale: Double?
   public var duration: Double?
+  public var fineTunes: String?
   public var model: StabilityPostV2betaAudioStableAudioAudioToAudioRequest.Model?
   public var outputFormat: StabilityPostV2betaAudioStableAudioAudioToAudioRequest.OutputFormat?
   public var prompt: String
@@ -26,6 +27,7 @@ public struct StabilityPostV2betaAudioStableAudioAudioToAudioRequest: Codable, S
     prompt: String,
     cfgScale: Double? = nil,
     duration: Double? = nil,
+    fineTunes: String? = nil,
     model: StabilityPostV2betaAudioStableAudioAudioToAudioRequest.Model? = nil,
     outputFormat: StabilityPostV2betaAudioStableAudioAudioToAudioRequest.OutputFormat? = nil,
     seed: Double? = nil,
@@ -35,6 +37,7 @@ public struct StabilityPostV2betaAudioStableAudioAudioToAudioRequest: Codable, S
     self.audio = audio
     self.cfgScale = cfgScale
     self.duration = duration
+    self.fineTunes = fineTunes
     self.model = model
     self.outputFormat = outputFormat
     self.prompt = prompt
@@ -47,6 +50,7 @@ public struct StabilityPostV2betaAudioStableAudioAudioToAudioRequest: Codable, S
     case audio
     case cfgScale = "cfg_scale"
     case duration
+    case fineTunes = "fine_tunes"
     case model
     case outputFormat = "output_format"
     case prompt

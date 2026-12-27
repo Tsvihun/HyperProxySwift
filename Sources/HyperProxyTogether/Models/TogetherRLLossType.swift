@@ -19,4 +19,5 @@ public enum TogetherRLLossType: String, Codable, Hashable, Sendable {
   case lossTypeCispo = "LOSS_TYPE_CISPO"
   case lossTypeDro = "LOSS_TYPE_DRO"
   case lossTypeDppo = "LOSS_TYPE_DPPO"
+  case lossTypeScoreCentering = "LOSS_TYPE_SCORE_CENTERING"
 }

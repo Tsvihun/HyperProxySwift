@@ -17,7 +17,7 @@ public struct OpenAILiveDecisionItemDeleteParam: Codable, Sendable {
 
   public init(
     itemId: String,
-    kind: OpenAILiveDecisionItemDeleteParam.Kind,
+    kind: OpenAILiveDecisionItemDeleteParam.Kind = .decisionItemDelete,
     eventId: String? = nil
   ) {
     self.eventId = eventId

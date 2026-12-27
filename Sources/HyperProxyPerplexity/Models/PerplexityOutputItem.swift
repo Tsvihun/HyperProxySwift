@@ -29,6 +29,7 @@ public enum PerplexityOutputItem: Codable, Sendable {
   case toolSearchOutputItem(PerplexityToolSearchOutputItem)
   case programOutputItem(PerplexityProgramOutputItem)
   case programResultOutputItem(PerplexityProgramResultOutputItem)
+  case fileSearchCallOutputItem(PerplexityFileSearchCallOutputItem)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -100,7 +101,11 @@ public enum PerplexityOutputItem: Codable, Sendable {
       self = .programOutputItem(value)
       return
     }
-    self = .programResultOutputItem(try container.decode(PerplexityProgramResultOutputItem.self))
+    if let value = try? container.decode(PerplexityProgramResultOutputItem.self) {
+      self = .programResultOutputItem(value)
+      return
+    }
+    self = .fileSearchCallOutputItem(try container.decode(PerplexityFileSearchCallOutputItem.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -141,6 +146,8 @@ public enum PerplexityOutputItem: Codable, Sendable {
     case .programOutputItem(let value):
       try container.encode(value)
     case .programResultOutputItem(let value):
+      try container.encode(value)
+    case .fileSearchCallOutputItem(let value):
       try container.encode(value)
     }
   }

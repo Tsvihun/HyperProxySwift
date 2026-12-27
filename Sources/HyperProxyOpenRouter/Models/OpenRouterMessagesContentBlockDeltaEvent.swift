@@ -148,18 +148,22 @@ public struct OpenRouterMessagesContentBlockDeltaEvent: Codable, Sendable {
     }
 
     public struct ThinkingDelta: Codable, Sendable {
+      public var estimatedTokens: Int?
       public var thinking: String
       public var kind: OpenRouterMessagesContentBlockDeltaEvent.Delta.ThinkingDelta.Kind
 
       public init(
         thinking: String,
-        kind: OpenRouterMessagesContentBlockDeltaEvent.Delta.ThinkingDelta.Kind
+        kind: OpenRouterMessagesContentBlockDeltaEvent.Delta.ThinkingDelta.Kind,
+        estimatedTokens: Int? = nil
       ) {
+        self.estimatedTokens = estimatedTokens
         self.thinking = thinking
         self.kind = kind
       }
 
       enum CodingKeys: String, CodingKey {
+        case estimatedTokens = "estimated_tokens"
         case thinking
         case kind = "type"
       }

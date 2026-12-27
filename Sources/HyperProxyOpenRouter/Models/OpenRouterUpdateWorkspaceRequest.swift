@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterUpdateWorkspaceRequest: Codable, Sendable {
+  public var apiKeyTagPolicy: OpenRouterApiKeyTagPolicyRequest?
   public var defaultImageModel: String?
   public var defaultProviderSort: String?
   public var defaultTextModel: String?
@@ -22,9 +23,11 @@ public struct OpenRouterUpdateWorkspaceRequest: Codable, Sendable {
   public var isObservabilityBroadcastEnabled: Bool?
   public var isObservabilityIoLoggingEnabled: Bool?
   public var name: String?
+  public var shadowApiKeyHash: String?
   public var slug: String?
 
   public init(
+    apiKeyTagPolicy: OpenRouterApiKeyTagPolicyRequest? = nil,
     defaultImageModel: String? = nil,
     defaultProviderSort: String? = nil,
     defaultTextModel: String? = nil,
@@ -36,8 +39,10 @@ public struct OpenRouterUpdateWorkspaceRequest: Codable, Sendable {
     isObservabilityBroadcastEnabled: Bool? = nil,
     isObservabilityIoLoggingEnabled: Bool? = nil,
     name: String? = nil,
+    shadowApiKeyHash: String? = nil,
     slug: String? = nil
   ) {
+    self.apiKeyTagPolicy = apiKeyTagPolicy
     self.defaultImageModel = defaultImageModel
     self.defaultProviderSort = defaultProviderSort
     self.defaultTextModel = defaultTextModel
@@ -49,10 +54,12 @@ public struct OpenRouterUpdateWorkspaceRequest: Codable, Sendable {
     self.isObservabilityBroadcastEnabled = isObservabilityBroadcastEnabled
     self.isObservabilityIoLoggingEnabled = isObservabilityIoLoggingEnabled
     self.name = name
+    self.shadowApiKeyHash = shadowApiKeyHash
     self.slug = slug
   }
 
   enum CodingKeys: String, CodingKey {
+    case apiKeyTagPolicy = "api_key_tag_policy"
     case defaultImageModel = "default_image_model"
     case defaultProviderSort = "default_provider_sort"
     case defaultTextModel = "default_text_model"
@@ -64,6 +71,7 @@ public struct OpenRouterUpdateWorkspaceRequest: Codable, Sendable {
     case isObservabilityBroadcastEnabled = "is_observability_broadcast_enabled"
     case isObservabilityIoLoggingEnabled = "is_observability_io_logging_enabled"
     case name
+    case shadowApiKeyHash = "shadow_api_key_hash"
     case slug
   }
 

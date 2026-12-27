@@ -14,7 +14,7 @@ public struct ElevenLabsTicketEventRequesterAuthorResponse: Codable, Sendable {
   public var email: String?
   public var firstName: String?
   public var fullName: String?
-  public var id: String
+  public var id: String?
   public var lastName: String?
   public var kind: ElevenLabsRequesterKind
 
@@ -22,7 +22,7 @@ public struct ElevenLabsTicketEventRequesterAuthorResponse: Codable, Sendable {
     email: String?,
     firstName: String?,
     fullName: String?,
-    id: String,
+    id: String?,
     lastName: String?,
     kind: ElevenLabsRequesterKind = .requester
   ) {

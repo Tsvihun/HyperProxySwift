@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAILiveDecisionUserInputTextParam: Codable, Sendable {
   public var text: String
-  public var kind: OpenAILiveDecisionUserInputTextParam.Kind
+  public var kind: OpenAIInputTextKind
 
   public init(
     text: String,
-    kind: OpenAILiveDecisionUserInputTextParam.Kind
+    kind: OpenAIInputTextKind = .inputText
   ) {
     self.text = text
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAILiveDecisionUserInputTextParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case text
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputText = "input_text"
   }
 }

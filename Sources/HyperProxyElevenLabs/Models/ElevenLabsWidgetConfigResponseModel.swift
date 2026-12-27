@@ -22,6 +22,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
   public var btnTextColor: String?
   public var conversationModeToggleEnabled: Bool?
   public var defaultExpanded: Bool?
+  public var dictationEnabled: Bool?
   public var disableBanner: Bool?
   public var dismissible: Bool?
   public var endCallText: String?
@@ -83,6 +84,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     btnTextColor: String? = nil,
     conversationModeToggleEnabled: Bool? = nil,
     defaultExpanded: Bool? = nil,
+    dictationEnabled: Bool? = nil,
     disableBanner: Bool? = nil,
     dismissible: Bool? = nil,
     endCallText: String? = nil,
@@ -141,6 +143,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     self.btnTextColor = btnTextColor
     self.conversationModeToggleEnabled = conversationModeToggleEnabled
     self.defaultExpanded = defaultExpanded
+    self.dictationEnabled = dictationEnabled
     self.disableBanner = disableBanner
     self.dismissible = dismissible
     self.endCallText = endCallText
@@ -202,6 +205,7 @@ public struct ElevenLabsWidgetConfigResponseModel: Codable, Sendable {
     case btnTextColor = "btn_text_color"
     case conversationModeToggleEnabled = "conversation_mode_toggle_enabled"
     case defaultExpanded = "default_expanded"
+    case dictationEnabled = "dictation_enabled"
     case disableBanner = "disable_banner"
     case dismissible
     case endCallText = "end_call_text"

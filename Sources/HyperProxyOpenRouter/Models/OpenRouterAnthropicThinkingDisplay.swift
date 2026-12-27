@@ -14,4 +14,5 @@ public enum OpenRouterAnthropicThinkingDisplay: String, Codable, Hashable, Senda
   case summarized = "summarized"
   case omitted = "omitted"
   case updates = "updates"
+  case titles = "titles"
 }

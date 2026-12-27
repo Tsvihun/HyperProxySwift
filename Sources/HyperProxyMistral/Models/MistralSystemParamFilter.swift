@@ -35,6 +35,7 @@ public struct MistralSystemParamFilter: Codable, Sendable {
     case boolean(Bool)
     case number(Double)
     case string(String)
+    case variantArray([MistralSystemParamFilter.Value.Variant])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -46,7 +47,12 @@ public struct MistralSystemParamFilter: Codable, Sendable {
         self = .number(value)
         return
       }
-      self = .string(try container.decode(String.self))
+      if let value = try? container.decode(String.self) {
+        self = .string(value)
+        return
+      }
+      self = .variantArray(
+        try container.decode([MistralSystemParamFilter.Value.Variant].self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -58,12 +64,57 @@ public struct MistralSystemParamFilter: Codable, Sendable {
         try container.encode(value)
       case .string(let value):
         try container.encode(value)
+      case .variantArray(let value):
+        try container.encode(value)
+      }
+    }
+
+    public enum Variant: Codable, Sendable {
+      case boolean(Bool)
+      case number(Double)
+      case string(String)
+
+      public init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let value = try? container.decode(Bool.self) {
+          self = .boolean(value)
+          return
+        }
+        if let value = try? container.decode(Double.self) {
+          self = .number(value)
+          return
+        }
+        self = .string(try container.decode(String.self))
+      }
+
+      public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case .boolean(let value):
+          try container.encode(value)
+        case .number(let value):
+          try container.encode(value)
+        case .string(let value):
+          try container.encode(value)
+        }
       }
     }
   }
 }
 
 extension MistralSystemParamFilter.Value: ExpressibleByStringLiteral {
+  public init(stringLiteral value: String) {
+    self = .string(value)
+  }
+}
+
+extension MistralSystemParamFilter.Value: ExpressibleByArrayLiteral {
+  public init(arrayLiteral elements: MistralSystemParamFilter.Value.Variant...) {
+    self = .variantArray(elements)
+  }
+}
+
+extension MistralSystemParamFilter.Value.Variant: ExpressibleByStringLiteral {
   public init(stringLiteral value: String) {
     self = .string(value)
   }

@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIPromptCacheHitRateCondition: Codable, Sendable {
   public var threshold: Double
-  public var kind: OpenAIPromptCacheHitRateCondition.Kind
+  public var kind: OpenAIPromptCacheHitRateKind
 
   public init(
     threshold: Double,
-    kind: OpenAIPromptCacheHitRateCondition.Kind
+    kind: OpenAIPromptCacheHitRateKind = .promptCacheHitRate
   ) {
     self.threshold = threshold
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIPromptCacheHitRateCondition: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case threshold
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case promptCacheHitRate = "prompt_cache_hit_rate"
   }
 }

@@ -124,6 +124,18 @@ extension MistralAdminCalls {
     return try await call.decoded(MistralUsersApiAdminAuditLogsGetAuditLogsResponse.self)
   }
 
+  public func adminListSeatBudgets(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminSeatBudgetsOut {
+    let call = self.service.call(.adminListSeatBudgets)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralAdminSeatBudgetsOut.self)
+  }
+
   public func usersApiAdminRateLimitsGetRateLimits(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -202,6 +214,32 @@ extension MistralAdminCalls {
     return try await prepared.decoded(MistralLimitsOUT.self)
   }
 
+  public func adminGetSpendingCap(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralSpendingCapResponse {
+    let call = self.service.call(.adminGetSpendingCap)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralSpendingCapResponse.self)
+  }
+
+  public func adminUpdateSpendingCap(
+    _ body: MistralUpdateSpendingCapRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralSpendingCapResponse {
+    let call = self.service.call(.adminUpdateSpendingCap)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(MistralSpendingCapResponse.self)
+  }
+
   public func adminListSpendingLimits(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -238,6 +276,46 @@ extension MistralAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(MistralAppliedLimitsOut.self)
+  }
+
+  public func adminListSpendingLimitExemptions(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminExemptionsOut {
+    let call = self.service.call(.adminListSpendingLimitExemptions)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralAdminExemptionsOut.self)
+  }
+
+  public func adminCreateSpendingLimitExemption(
+    _ body: MistralAdminExemptionIn,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminExemptionOut {
+    let call = self.service.call(.adminCreateSpendingLimitExemption)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(MistralAdminExemptionOut.self)
+  }
+
+  public func adminGetSpendingLimitExemption(
+    exemptionId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminExemptionOut {
+    let call = self.service.call(.adminGetSpendingLimitExemption)
+      .path("exemption_id", exemptionId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralAdminExemptionOut.self)
   }
 
   public func adminGetSpendingLimit(
@@ -282,6 +360,20 @@ extension MistralAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(MistralAdminApiKeysUsageOut.self)
+  }
+
+  public func adminGetSpendingLimitSpend(
+    limitId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminLimitSpendOut {
+    let call = self.service.call(.adminGetSpendingLimitSpend)
+      .path("limit_id", limitId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralAdminLimitSpendOut.self)
   }
 
   public func adminGetSpendingLimitUsers(
@@ -472,6 +564,20 @@ extension MistralAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(MistralDeleteInviteOUT.self)
+  }
+
+  public func usersApiAdminUsersCreateUser(
+    _ body: MistralAdminUserCreateIN,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralAdminUserOUT {
+    let call = self.service.call(.usersApiAdminUsersCreateUser)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(MistralAdminUserOUT.self)
   }
 
   public func usersApiAdminUsersGetUser(
@@ -676,6 +782,18 @@ extension MistralAdminCalls {
     return try await call.decoded(MistralGetBudgetResponse.self)
   }
 
+  public func billingApiPublicGetMySpendingLimits(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralGetMySpendingLimitsResponse {
+    let call = self.service.call(.billingApiPublicGetMySpendingLimits)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralGetMySpendingLimitsResponse.self)
+  }
+
   public func billingApiPublicGetSubscription(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -800,6 +918,20 @@ extension MistralAdminCalls {
     return try await prepared.decoded(MistralServiceAccount.self)
   }
 
+  public func resumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost(
+    serviceAccountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralServiceAccount {
+    let call = self.service.call(.resumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost)
+      .path("service_account_id", serviceAccountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralServiceAccount.self)
+  }
+
   public func listServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGet(
     serviceAccountId: String,
     query: [URLQueryItem] = [],
@@ -828,6 +960,20 @@ extension MistralAdminCalls {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(MistralListServiceAccountRolesResponse.self)
+  }
+
+  public func suspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost(
+    serviceAccountId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> MistralServiceAccount {
+    let call = self.service.call(.suspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost)
+      .path("service_account_id", serviceAccountId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(MistralServiceAccount.self)
   }
 
   public func usersApiListOrganizations(

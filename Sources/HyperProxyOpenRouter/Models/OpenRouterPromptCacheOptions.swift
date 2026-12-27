@@ -11,11 +11,11 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterPromptCacheOptions: Codable, Sendable {
-  public var mode: OpenRouterPromptCacheOptions.Mode
+  public var mode: OpenRouterPromptCacheOptions.Mode?
   public var ttl: String?
 
   public init(
-    mode: OpenRouterPromptCacheOptions.Mode,
+    mode: OpenRouterPromptCacheOptions.Mode? = nil,
     ttl: String? = nil
   ) {
     self.mode = mode
@@ -29,5 +29,6 @@ public struct OpenRouterPromptCacheOptions: Codable, Sendable {
 
   public enum Mode: String, Codable, Hashable, Sendable {
     case explicit = "explicit"
+    case implicit = "implicit"
   }
 }

@@ -396,6 +396,9 @@ public enum OpenAIBetaModelIdsResponses: Codable, Sendable {
   public static var gpt6Cyber: Self { .responsesOnlyModel(.gpt6Cyber) }
 
   /// Provider-native value without the schema union wrapper.
+  public static var gpt6_2Cyber: Self { .responsesOnlyModel(.gpt6_2Cyber) }
+
+  /// Provider-native value without the schema union wrapper.
   public static var gptRosalindResearch: Self { .responsesOnlyModel(.gptRosalindResearch) }
 
   /// Provider-native value without the schema union wrapper.
@@ -403,6 +406,9 @@ public enum OpenAIBetaModelIdsResponses: Codable, Sendable {
 
   /// Provider-native value without the schema union wrapper.
   public static var gpt6_2AstraLaw: Self { .responsesOnlyModel(.gpt6_2AstraLaw) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var gpt6_3AstraLaw: Self { .responsesOnlyModel(.gpt6_3AstraLaw) }
 
   /// Provider-native value without the schema union wrapper.
   public static var gpt6AstraHealthcare: Self { .responsesOnlyModel(.gpt6AstraHealthcare) }
@@ -452,9 +458,11 @@ public enum OpenAIBetaModelIdsResponses: Codable, Sendable {
     case gptDaybreakRedLatest = "gpt-daybreak-red-latest"
     case gpt5_6Cyber = "gpt-5.6-cyber"
     case gpt6Cyber = "gpt-6-cyber"
+    case gpt6_2Cyber = "gpt-6.2-cyber"
     case gptRosalindResearch = "gpt-rosalind-research"
     case gpt6Rosalind = "gpt-6-rosalind"
     case gpt6_2AstraLaw = "gpt-6.2-astra-law"
+    case gpt6_3AstraLaw = "gpt-6.3-astra-law"
     case gpt6AstraHealthcare = "gpt-6-astra-healthcare"
     case gpt6_1SolHealthcare = "gpt-6.1-sol-healthcare"
     case gpt6_2AstraHealthcare = "gpt-6.2-astra-healthcare"

@@ -24,6 +24,7 @@ public struct PerplexityReasoningConfig: Codable, Sendable {
   }
 
   public enum Effort: String, Codable, Hashable, Sendable {
+    case none = "none"
     case minimal = "minimal"
     case low = "low"
     case medium = "medium"

@@ -20,7 +20,7 @@ public struct OpenAIPlatformProvider: Codable, Sendable {
   public var issuer: String
   public var name: String
   public var object: OpenAIPlatformProvider.Object
-  public var kind: OpenAIPlatformProvider.Kind
+  public var kind: OpenAIOidcKind
   public var updatedAt: Int
   public var verification: OpenAIPlatformProvider.Verification
 
@@ -33,10 +33,11 @@ public struct OpenAIPlatformProvider: Codable, Sendable {
     id: String,
     issuer: String,
     name: String,
-    object: OpenAIPlatformProvider.Object,
-    kind: OpenAIPlatformProvider.Kind,
     updatedAt: Int,
-    verification: OpenAIPlatformProvider.Verification
+    verification: OpenAIPlatformProvider.Verification,
+    object: OpenAIPlatformProvider.Object =
+      .organizationWorkloadIdentityProvider,
+    kind: OpenAIOidcKind = .oidc
   ) {
     self.attributeTransformations = attributeTransformations
     self.audience = audience
@@ -65,10 +66,6 @@ public struct OpenAIPlatformProvider: Codable, Sendable {
     case kind = "type"
     case updatedAt = "updated_at"
     case verification
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case oidc = "oidc"
   }
 
   public enum Object: String, Codable, Hashable, Sendable {

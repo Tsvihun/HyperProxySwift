@@ -16,6 +16,7 @@ public struct ElevenLabsSystemToolConfigOutput: Codable, Sendable {
   public var disableInterruptions: Bool?
   public var forcePreToolSpeech: Bool?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var name: String
   public var params: ElevenLabsSystemToolConfigOutput.Params
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
@@ -33,6 +34,7 @@ public struct ElevenLabsSystemToolConfigOutput: Codable, Sendable {
     disableInterruptions: Bool? = nil,
     forcePreToolSpeech: Bool? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     responseTimeoutSecs: Int? = nil,
     toolCallSound: ElevenLabsToolCallSoundType? = nil,
@@ -45,6 +47,7 @@ public struct ElevenLabsSystemToolConfigOutput: Codable, Sendable {
     self.disableInterruptions = disableInterruptions
     self.forcePreToolSpeech = forcePreToolSpeech
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.name = name
     self.params = params
     self.preToolSpeech = preToolSpeech
@@ -61,6 +64,7 @@ public struct ElevenLabsSystemToolConfigOutput: Codable, Sendable {
     case disableInterruptions = "disable_interruptions"
     case forcePreToolSpeech = "force_pre_tool_speech"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case name
     case params
     case preToolSpeech = "pre_tool_speech"

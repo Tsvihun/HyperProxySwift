@@ -28,6 +28,26 @@ public struct OpenRouterAdminCalls: Sendable {
   public var queryAnalytics: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.queryAnalytics)
   }
+  /// `GET api/v1/api-key-tags`
+  public var listApiKeyTags: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listApiKeyTags)
+  }
+  /// `POST api/v1/api-key-tags`
+  public var createApiKeyTag: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createApiKeyTag)
+  }
+  /// `DELETE api/v1/api-key-tags/{key}`
+  public var deleteApiKeyTag: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteApiKeyTag)
+  }
+  /// `GET api/v1/api-key-tags/{key}`
+  public var getApiKeyTag: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getApiKeyTag)
+  }
+  /// `PATCH api/v1/api-key-tags/{key}`
+  public var updateApiKeyTag: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateApiKeyTag)
+  }
   /// `GET api/v1/byok`
   public var listByokKeys: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.listByokKeys)
@@ -387,6 +407,30 @@ public struct OpenRouterAdminCalls: Sendable {
   /// `PATCH api/v1/routing/provider-configs/{workspace_id}`
   public var updateProviderRoutingConfig: HyperProxyProviderCall<OpenRouterOperation> {
     self.service.call(.updateProviderRoutingConfig)
+  }
+  /// `GET api/v1/routing/shadow-rules`
+  public var listShadowRules: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listShadowRules)
+  }
+  /// `POST api/v1/routing/shadow-rules`
+  public var createShadowRule: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.createShadowRule)
+  }
+  /// `GET api/v1/routing/shadow-rules/targets`
+  public var listShadowRuleTargets: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.listShadowRuleTargets)
+  }
+  /// `DELETE api/v1/routing/shadow-rules/{id}`
+  public var deleteShadowRule: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.deleteShadowRule)
+  }
+  /// `GET api/v1/routing/shadow-rules/{id}`
+  public var getShadowRule: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.getShadowRule)
+  }
+  /// `PATCH api/v1/routing/shadow-rules/{id}`
+  public var updateShadowRule: HyperProxyProviderCall<OpenRouterOperation> {
+    self.service.call(.updateShadowRule)
   }
   /// `GET api/v1/scim/group-mappings`
   public var listScimGroupMappings: HyperProxyProviderCall<OpenRouterOperation> {

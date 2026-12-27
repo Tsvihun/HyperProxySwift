@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct AnthropicBetaSpendLimitDeleteResponse: Codable, Sendable {
   public var id: String
+  public var spendLimitId: String
   public var kind: AnthropicBetaSpendLimitDeleteResponse.Kind
 
   public init(
     id: String,
+    spendLimitId: String,
     kind: AnthropicBetaSpendLimitDeleteResponse.Kind
   ) {
     self.id = id
+    self.spendLimitId = spendLimitId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case id
+    case spendLimitId = "spend_limit_id"
     case kind = "type"
   }
 

@@ -89,6 +89,9 @@ public struct MistralMemberSubscriptionOUT: Codable, Sendable {
     public static var team: Self { .chatPlan(.team) }
 
     /// Provider-native value without the schema union wrapper.
+    public static var max: Self { .chatPlan(.max) }
+
+    /// Provider-native value without the schema union wrapper.
     public static var enterprise: Self { .codePlan(.enterprise) }
   }
 }

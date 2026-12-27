@@ -15,6 +15,7 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
   public var input: PerplexityOrchestratorResponsesCreateResponseBody.Input
   public var instructions: String?
   public var maxOutputTokens: Int?
+  public var maxToolCalls: Int?
   public var metadata: PerplexityOrchestratorResponsesMetadataParam?
   public var model: String
   public var parallelToolCalls: Bool?
@@ -24,12 +25,14 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
   public var safetyIdentifier: String?
   public var serviceTier: PerplexityOrchestratorResponsesServiceTierEnum?
   public var stream: Bool?
+  public var streamOptions: PerplexityOrchestratorResponsesStreamOptionsParam?
   public var temperature: Double?
   public var text: PerplexityOrchestratorResponsesTextParam?
   public var toolChoice: PerplexityOrchestratorResponsesToolChoiceParam?
   public var tools: [PerplexityOrchestratorResponsesResponsesToolParam]?
   public var topP: Double?
   public var truncation: PerplexityOrchestratorResponsesTruncationEnum?
+  public var user: String?
 
   public init(
     input: PerplexityOrchestratorResponsesCreateResponseBody.Input,
@@ -37,6 +40,7 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
     include: [PerplexityOrchestratorResponsesIncludeEnum]? = nil,
     instructions: String? = nil,
     maxOutputTokens: Int? = nil,
+    maxToolCalls: Int? = nil,
     metadata: PerplexityOrchestratorResponsesMetadataParam? = nil,
     parallelToolCalls: Bool? = nil,
     promptCacheKey: String? = nil,
@@ -45,17 +49,20 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
     safetyIdentifier: String? = nil,
     serviceTier: PerplexityOrchestratorResponsesServiceTierEnum? = nil,
     stream: Bool? = nil,
+    streamOptions: PerplexityOrchestratorResponsesStreamOptionsParam? = nil,
     temperature: Double? = nil,
     text: PerplexityOrchestratorResponsesTextParam? = nil,
     toolChoice: PerplexityOrchestratorResponsesToolChoiceParam? = nil,
     tools: [PerplexityOrchestratorResponsesResponsesToolParam]? = nil,
     topP: Double? = nil,
-    truncation: PerplexityOrchestratorResponsesTruncationEnum? = nil
+    truncation: PerplexityOrchestratorResponsesTruncationEnum? = nil,
+    user: String? = nil
   ) {
     self.include = include
     self.input = input
     self.instructions = instructions
     self.maxOutputTokens = maxOutputTokens
+    self.maxToolCalls = maxToolCalls
     self.metadata = metadata
     self.model = model
     self.parallelToolCalls = parallelToolCalls
@@ -65,12 +72,14 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
     self.safetyIdentifier = safetyIdentifier
     self.serviceTier = serviceTier
     self.stream = stream
+    self.streamOptions = streamOptions
     self.temperature = temperature
     self.text = text
     self.toolChoice = toolChoice
     self.tools = tools
     self.topP = topP
     self.truncation = truncation
+    self.user = user
   }
 
   enum CodingKeys: String, CodingKey {
@@ -78,6 +87,7 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
     case input
     case instructions
     case maxOutputTokens = "max_output_tokens"
+    case maxToolCalls = "max_tool_calls"
     case metadata
     case model
     case parallelToolCalls = "parallel_tool_calls"
@@ -87,12 +97,14 @@ public struct PerplexityOrchestratorResponsesCreateResponseBody: Codable, Sendab
     case safetyIdentifier = "safety_identifier"
     case serviceTier = "service_tier"
     case stream
+    case streamOptions = "stream_options"
     case temperature
     case text
     case toolChoice = "tool_choice"
     case tools
     case topP = "top_p"
     case truncation
+    case user
   }
 
   public enum Input: Codable, Sendable {

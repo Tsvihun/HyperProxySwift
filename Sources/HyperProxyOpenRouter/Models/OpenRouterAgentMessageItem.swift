@@ -92,17 +92,20 @@ public struct OpenRouterAgentMessageItem: Codable, Sendable {
       public var detail: OpenRouterInputImageDetail
       public var fileId: String?
       public var imageUrl: String?
+      public var promptCacheBreakpoint: OpenRouterPromptCacheBreakpoint?
       public var kind: OpenRouterInputImageKind
 
       public init(
         detail: OpenRouterInputImageDetail,
         kind: OpenRouterInputImageKind,
         fileId: String? = nil,
-        imageUrl: String? = nil
+        imageUrl: String? = nil,
+        promptCacheBreakpoint: OpenRouterPromptCacheBreakpoint? = nil
       ) {
         self.detail = detail
         self.fileId = fileId
         self.imageUrl = imageUrl
+        self.promptCacheBreakpoint = promptCacheBreakpoint
         self.kind = kind
       }
 
@@ -110,6 +113,7 @@ public struct OpenRouterAgentMessageItem: Codable, Sendable {
         case detail
         case fileId = "file_id"
         case imageUrl = "image_url"
+        case promptCacheBreakpoint = "prompt_cache_breakpoint"
         case kind = "type"
       }
     }

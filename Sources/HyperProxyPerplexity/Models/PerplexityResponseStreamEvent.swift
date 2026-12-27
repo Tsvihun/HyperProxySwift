@@ -15,18 +15,21 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
   case responseInProgressEvent(PerplexityResponseInProgressEvent)
   case responseCompletedEvent(PerplexityResponseCompletedEvent)
   case responseFailedEvent(PerplexityResponseFailedEvent)
+  case responseIncompleteEvent(PerplexityResponseIncompleteEvent)
+  case responseCancelledEvent(PerplexityResponseCancelledEvent)
   case outputItemAddedEvent(PerplexityOutputItemAddedEvent)
   case outputItemDoneEvent(PerplexityOutputItemDoneEvent)
   case textDeltaEvent(PerplexityTextDeltaEvent)
   case textDoneEvent(PerplexityTextDoneEvent)
-  case reasoningStartedEvent(PerplexityReasoningStartedEvent)
   case searchQueriesEvent(PerplexitySearchQueriesEvent)
   case searchResultsEvent(PerplexitySearchResultsEvent)
   case imageSearchQueriesEvent(PerplexityImageSearchQueriesEvent)
   case imageSearchResultsEvent(PerplexityImageSearchResultsEvent)
   case fetchUrlQueriesEvent(PerplexityFetchUrlQueriesEvent)
   case fetchUrlResultsEvent(PerplexityFetchUrlResultsEvent)
-  case reasoningStoppedEvent(PerplexityReasoningStoppedEvent)
+  case responseSandboxCreatedEvent(PerplexityResponseSandboxCreatedEvent)
+  case responseSandboxResultsEvent(PerplexityResponseSandboxResultsEvent)
+  case responseAgentSpawnedEvent(PerplexityResponseAgentSpawnedEvent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -46,6 +49,14 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
       self = .responseFailedEvent(value)
       return
     }
+    if let value = try? container.decode(PerplexityResponseIncompleteEvent.self) {
+      self = .responseIncompleteEvent(value)
+      return
+    }
+    if let value = try? container.decode(PerplexityResponseCancelledEvent.self) {
+      self = .responseCancelledEvent(value)
+      return
+    }
     if let value = try? container.decode(PerplexityOutputItemAddedEvent.self) {
       self = .outputItemAddedEvent(value)
       return
@@ -60,10 +71,6 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
     }
     if let value = try? container.decode(PerplexityTextDoneEvent.self) {
       self = .textDoneEvent(value)
-      return
-    }
-    if let value = try? container.decode(PerplexityReasoningStartedEvent.self) {
-      self = .reasoningStartedEvent(value)
       return
     }
     if let value = try? container.decode(PerplexitySearchQueriesEvent.self) {
@@ -90,7 +97,16 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
       self = .fetchUrlResultsEvent(value)
       return
     }
-    self = .reasoningStoppedEvent(try container.decode(PerplexityReasoningStoppedEvent.self))
+    if let value = try? container.decode(PerplexityResponseSandboxCreatedEvent.self) {
+      self = .responseSandboxCreatedEvent(value)
+      return
+    }
+    if let value = try? container.decode(PerplexityResponseSandboxResultsEvent.self) {
+      self = .responseSandboxResultsEvent(value)
+      return
+    }
+    self = .responseAgentSpawnedEvent(
+      try container.decode(PerplexityResponseAgentSpawnedEvent.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -104,6 +120,10 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
       try container.encode(value)
     case .responseFailedEvent(let value):
       try container.encode(value)
+    case .responseIncompleteEvent(let value):
+      try container.encode(value)
+    case .responseCancelledEvent(let value):
+      try container.encode(value)
     case .outputItemAddedEvent(let value):
       try container.encode(value)
     case .outputItemDoneEvent(let value):
@@ -111,8 +131,6 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
     case .textDeltaEvent(let value):
       try container.encode(value)
     case .textDoneEvent(let value):
-      try container.encode(value)
-    case .reasoningStartedEvent(let value):
       try container.encode(value)
     case .searchQueriesEvent(let value):
       try container.encode(value)
@@ -126,7 +144,11 @@ public enum PerplexityResponseStreamEvent: Codable, Sendable {
       try container.encode(value)
     case .fetchUrlResultsEvent(let value):
       try container.encode(value)
-    case .reasoningStoppedEvent(let value):
+    case .responseSandboxCreatedEvent(let value):
+      try container.encode(value)
+    case .responseSandboxResultsEvent(let value):
+      try container.encode(value)
+    case .responseAgentSpawnedEvent(let value):
       try container.encode(value)
     }
   }

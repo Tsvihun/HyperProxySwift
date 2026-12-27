@@ -22,6 +22,7 @@ public enum MistralBillingEventType: String, Codable, Hashable, Sendable {
   case apiManagedIndexStorageBytes = "api_managed_index_storage_bytes"
   case apiManagedIndexWrittenBytes = "api_managed_index_written_bytes"
   case apiManagedIndexSearches = "api_managed_index_searches"
+  case apiWorkflowExecutions = "api_workflow_executions"
   case deploymentTokens = "deployment_tokens"
   case gpuHour = "gpu_hour"
   case reservedInstance = "reserved_instance"

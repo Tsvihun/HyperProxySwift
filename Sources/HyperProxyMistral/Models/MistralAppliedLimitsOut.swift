@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralAppliedLimitsOut: Codable, Sendable {
-  public var limits: [MistralAdminLimitOut]
+  public var limits: [MistralAdminAppliedLimitOut]
 
   public init(
-    limits: [MistralAdminLimitOut]
+    limits: [MistralAdminAppliedLimitOut]
   ) {
     self.limits = limits
   }

@@ -14,13 +14,13 @@ public struct PerplexityOutputItemDoneEvent: Codable, Sendable {
   public var item: PerplexityOutputItem
   public var outputIndex: Int64
   public var sequenceNumber: Int64
-  public var kind: PerplexityEventType
+  public var kind: PerplexityOutputItemDoneEvent.Kind
 
   public init(
     item: PerplexityOutputItem,
     outputIndex: Int64,
     sequenceNumber: Int64,
-    kind: PerplexityEventType
+    kind: PerplexityOutputItemDoneEvent.Kind
   ) {
     self.item = item
     self.outputIndex = outputIndex
@@ -33,5 +33,9 @@ public struct PerplexityOutputItemDoneEvent: Codable, Sendable {
     case outputIndex = "output_index"
     case sequenceNumber = "sequence_number"
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case responseOutputItemDone = "response.output_item.done"
   }
 }

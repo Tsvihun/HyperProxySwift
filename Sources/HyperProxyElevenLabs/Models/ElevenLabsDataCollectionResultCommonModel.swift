@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct ElevenLabsDataCollectionResultCommonModel: Codable, Sendable {
   public var dataCollectionId: String
-  public var jsonSchema: ElevenLabsLiteralJsonSchemaProperty?
+  public var jsonSchema: ElevenLabsDataCollectionJsonSchemaProperty?
   public var name: String?
   public var rationale: String
   public var value: HyperProxyJSONValue?
@@ -20,7 +20,7 @@ public struct ElevenLabsDataCollectionResultCommonModel: Codable, Sendable {
   public init(
     dataCollectionId: String,
     rationale: String,
-    jsonSchema: ElevenLabsLiteralJsonSchemaProperty? = nil,
+    jsonSchema: ElevenLabsDataCollectionJsonSchemaProperty? = nil,
     name: String? = nil,
     value: HyperProxyJSONValue? = nil
   ) {

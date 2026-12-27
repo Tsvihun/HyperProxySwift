@@ -38,6 +38,7 @@ public struct MistralScoreFilter: Codable, Sendable {
   public enum Value: Codable, Sendable {
     case number(Double)
     case string(String)
+    case stringArray([String])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -45,7 +46,11 @@ public struct MistralScoreFilter: Codable, Sendable {
         self = .number(value)
         return
       }
-      self = .string(try container.decode(String.self))
+      if let value = try? container.decode(String.self) {
+        self = .string(value)
+        return
+      }
+      self = .stringArray(try container.decode([String].self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -55,6 +60,8 @@ public struct MistralScoreFilter: Codable, Sendable {
         try container.encode(value)
       case .string(let value):
         try container.encode(value)
+      case .stringArray(let value):
+        try container.encode(value)
       }
     }
   }
@@ -63,5 +70,11 @@ public struct MistralScoreFilter: Codable, Sendable {
 extension MistralScoreFilter.Value: ExpressibleByStringLiteral {
   public init(stringLiteral value: String) {
     self = .string(value)
+  }
+}
+
+extension MistralScoreFilter.Value: ExpressibleByArrayLiteral {
+  public init(arrayLiteral elements: String...) {
+    self = .stringArray(elements)
   }
 }

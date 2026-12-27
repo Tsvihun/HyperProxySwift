@@ -12,18 +12,30 @@ import HyperProxyCore
 
 public struct OpenAIListModelsResponse: Codable, Sendable {
   public var data: [OpenAIModel]
+  public var firstId: String?
+  public var hasMore: Bool
+  public var lastId: String?
   public var object: OpenAIListObject
 
   public init(
     data: [OpenAIModel],
+    firstId: String?,
+    hasMore: Bool,
+    lastId: String?,
     object: OpenAIListObject = .list
   ) {
     self.data = data
+    self.firstId = firstId
+    self.hasMore = hasMore
+    self.lastId = lastId
     self.object = object
   }
 
   enum CodingKeys: String, CodingKey {
     case data
+    case firstId = "first_id"
+    case hasMore = "has_more"
+    case lastId = "last_id"
     case object
   }
 }

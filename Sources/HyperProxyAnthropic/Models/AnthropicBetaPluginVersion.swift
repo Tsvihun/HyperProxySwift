@@ -14,13 +14,13 @@ public struct AnthropicBetaPluginVersion: Codable, Sendable {
   public var components: [AnthropicBetaPluginComponent]?
   public var contentScan: AnthropicBetaPluginContentScan?
   public var createdAt: String
-  public var createdBy: AnthropicBetaOrgPluginsPluginVersionCreatedBy?
+  public var createdBy: AnthropicBetaPluginActor?
   public var description: String?
   public var displayName: String?
   public var id: String
   public var manifestVersion: String?
   public var pluginId: String
-  public var reach: AnthropicBetaPluginVersion.Reach?
+  public var reach: AnthropicBetaPluginReach?
   public var releaseNotes: String?
   public var kind: AnthropicBetaPluginVersion.Kind
 
@@ -31,11 +31,11 @@ public struct AnthropicBetaPluginVersion: Codable, Sendable {
     kind: AnthropicBetaPluginVersion.Kind,
     components: [AnthropicBetaPluginComponent]? = nil,
     contentScan: AnthropicBetaPluginContentScan? = nil,
-    createdBy: AnthropicBetaOrgPluginsPluginVersionCreatedBy? = nil,
+    createdBy: AnthropicBetaPluginActor? = nil,
     description: String? = nil,
     displayName: String? = nil,
     manifestVersion: String? = nil,
-    reach: AnthropicBetaPluginVersion.Reach? = nil,
+    reach: AnthropicBetaPluginReach? = nil,
     releaseNotes: String? = nil
   ) {
     self.components = components
@@ -69,11 +69,5 @@ public struct AnthropicBetaPluginVersion: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case pluginVersion = "plugin_version"
-  }
-
-  public enum Reach: String, Codable, Hashable, Sendable {
-    case contained = "contained"
-    case privileged = "privileged"
-    case remote = "remote"
   }
 }

@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveSpecificImageGenParam: Codable, Sendable {
-  public var kind: OpenAILiveSpecificImageGenParam.Kind
+  public var kind: OpenAIImageGenerationKind
 
   public init(
-    kind: OpenAILiveSpecificImageGenParam.Kind
+    kind: OpenAIImageGenerationKind = .imageGeneration
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case imageGeneration = "image_generation"
   }
 }

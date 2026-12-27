@@ -32,6 +32,7 @@ public struct OpenRouterGetCurrentKeyResponse: Codable, Sendable {
     public var byokUsageMonthly: Double
     public var byokUsageWeekly: Double
     public var creatorUserId: String
+    public var dataPolicy: OpenRouterKeyDataPolicy?
     public var effectiveBudget: OpenRouterKeyBudget?
     public var expiresAt: String?
     public var freeModelDailyRequests: OpenRouterFreeModelDailyRequests
@@ -59,6 +60,7 @@ public struct OpenRouterGetCurrentKeyResponse: Codable, Sendable {
       byokUsageMonthly: Double,
       byokUsageWeekly: Double,
       creatorUserId: String,
+      dataPolicy: OpenRouterKeyDataPolicy?,
       effectiveBudget: OpenRouterKeyBudget?,
       freeModelDailyRequests: OpenRouterFreeModelDailyRequests,
       includeByokInLimit: Bool,
@@ -85,6 +87,7 @@ public struct OpenRouterGetCurrentKeyResponse: Codable, Sendable {
       self.byokUsageMonthly = byokUsageMonthly
       self.byokUsageWeekly = byokUsageWeekly
       self.creatorUserId = creatorUserId
+      self.dataPolicy = dataPolicy
       self.effectiveBudget = effectiveBudget
       self.expiresAt = expiresAt
       self.freeModelDailyRequests = freeModelDailyRequests
@@ -113,6 +116,7 @@ public struct OpenRouterGetCurrentKeyResponse: Codable, Sendable {
       case byokUsageMonthly = "byok_usage_monthly"
       case byokUsageWeekly = "byok_usage_weekly"
       case creatorUserId = "creator_user_id"
+      case dataPolicy = "data_policy"
       case effectiveBudget = "effective_budget"
       case expiresAt = "expires_at"
       case freeModelDailyRequests = "free_model_daily_requests"

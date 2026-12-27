@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct OpenRouterMessagesRequest: Codable, Sendable {
   public var cacheControl: OpenRouterAnthropicCacheControlDirective?
+  public var compaction: OpenRouterAnthropicOnDemandCompaction?
   public var contextManagement: OpenRouterMessagesRequest.ContextManagement?
   public var deferredTools: OpenRouterDeferredToolsControl?
   public var fallbacks: [OpenRouterMessagesFallbackParam]?
@@ -46,6 +47,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
     messages: [OpenRouterMessagesMessageParam],
     model: String,
     cacheControl: OpenRouterAnthropicCacheControlDirective? = nil,
+    compaction: OpenRouterAnthropicOnDemandCompaction? = nil,
     contextManagement: OpenRouterMessagesRequest.ContextManagement? = nil,
     deferredTools: OpenRouterDeferredToolsControl? = nil,
     fallbacks: [OpenRouterMessagesFallbackParam]? = nil,
@@ -75,6 +77,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
     user: String? = nil
   ) {
     self.cacheControl = cacheControl
+    self.compaction = compaction
     self.contextManagement = contextManagement
     self.deferredTools = deferredTools
     self.fallbacks = fallbacks
@@ -108,6 +111,7 @@ public struct OpenRouterMessagesRequest: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case cacheControl = "cache_control"
+    case compaction
     case contextManagement = "context_management"
     case deferredTools = "deferred_tools"
     case fallbacks

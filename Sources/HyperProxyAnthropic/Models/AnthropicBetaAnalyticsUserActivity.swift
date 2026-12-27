@@ -13,8 +13,11 @@ import HyperProxyCore
 public struct AnthropicBetaAnalyticsUserActivity: Codable, Sendable {
   public var chatCoworkUnifiedMetrics: AnthropicBetaAnalyticsChatCoworkUnifiedMetrics?
   public var chatMetrics: AnthropicBetaAnalyticsChatMetrics
+  public var claudeAppsTaggedRequestCount: Int?
   public var claudeCodeMetrics: AnthropicBetaAnalyticsClaudeCodeMetrics
   public var claudeTagMetrics: AnthropicBetaAnalyticsClaudeTagMetrics?
+  public var connectorFileDownloadCount: Int?
+  public var connectorFileUploadCount: Int?
   public var coworkMetrics: AnthropicBetaAnalyticsCoworkMetrics
   public var designMetrics: AnthropicBetaAnalyticsDesignMetrics
   public var distinctUserCount: Int?
@@ -35,7 +38,10 @@ public struct AnthropicBetaAnalyticsUserActivity: Codable, Sendable {
     scienceMetrics: AnthropicBetaAnalyticsScienceMetrics,
     webSearchCount: Int,
     chatCoworkUnifiedMetrics: AnthropicBetaAnalyticsChatCoworkUnifiedMetrics? = nil,
+    claudeAppsTaggedRequestCount: Int? = nil,
     claudeTagMetrics: AnthropicBetaAnalyticsClaudeTagMetrics? = nil,
+    connectorFileDownloadCount: Int? = nil,
+    connectorFileUploadCount: Int? = nil,
     distinctUserCount: Int? = nil,
     lastActivityDate: String? = nil,
     rbacGroupId: String? = nil,
@@ -44,8 +50,11 @@ public struct AnthropicBetaAnalyticsUserActivity: Codable, Sendable {
   ) {
     self.chatCoworkUnifiedMetrics = chatCoworkUnifiedMetrics
     self.chatMetrics = chatMetrics
+    self.claudeAppsTaggedRequestCount = claudeAppsTaggedRequestCount
     self.claudeCodeMetrics = claudeCodeMetrics
     self.claudeTagMetrics = claudeTagMetrics
+    self.connectorFileDownloadCount = connectorFileDownloadCount
+    self.connectorFileUploadCount = connectorFileUploadCount
     self.coworkMetrics = coworkMetrics
     self.designMetrics = designMetrics
     self.distinctUserCount = distinctUserCount
@@ -61,8 +70,11 @@ public struct AnthropicBetaAnalyticsUserActivity: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case chatCoworkUnifiedMetrics = "chat_cowork_unified_metrics"
     case chatMetrics = "chat_metrics"
+    case claudeAppsTaggedRequestCount = "claude_apps_tagged_request_count"
     case claudeCodeMetrics = "claude_code_metrics"
     case claudeTagMetrics = "claude_tag_metrics"
+    case connectorFileDownloadCount = "connector_file_download_count"
+    case connectorFileUploadCount = "connector_file_upload_count"
     case coworkMetrics = "cowork_metrics"
     case designMetrics = "design_metrics"
     case distinctUserCount = "distinct_user_count"

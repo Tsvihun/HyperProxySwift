@@ -18,7 +18,7 @@ public struct OpenAILiveTransportRinging: Codable, Sendable {
   public init(
     eventId: String,
     sessionId: String,
-    kind: OpenAILiveTransportRinging.Kind
+    kind: OpenAILiveTransportRinging.Kind = .transportRinging
   ) {
     self.eventId = eventId
     self.sessionId = sessionId

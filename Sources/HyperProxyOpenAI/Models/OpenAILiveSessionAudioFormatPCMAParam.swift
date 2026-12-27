@@ -16,7 +16,7 @@ public struct OpenAILiveSessionAudioFormatPCMAParam: Codable, Sendable {
 
   public init(
     rate: Int,
-    kind: OpenAILiveSessionAudioFormatPCMAParam.Kind
+    kind: OpenAILiveSessionAudioFormatPCMAParam.Kind = .audioPcma
   ) {
     self.rate = rate
     self.kind = kind

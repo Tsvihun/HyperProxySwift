@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct AnthropicBetaSpendSummary: Codable, Sendable {
   public var actor: AnthropicBetaOrgSpendSummaryActor
   public var amount: String?
+  public var autoRaise: AnthropicBetaSpendLimitAutoRaise?
   public var currency: String
   public var period: AnthropicBetaSpendLimitPeriod
   public var periodToDateSpend: String
@@ -28,10 +29,12 @@ public struct AnthropicBetaSpendSummary: Codable, Sendable {
     scope: AnthropicBetaOrgSpendSummaryScope,
     source: AnthropicBetaOrgSpendSummarySource,
     spendLimitId: String,
-    amount: String? = nil
+    amount: String? = nil,
+    autoRaise: AnthropicBetaSpendLimitAutoRaise? = nil
   ) {
     self.actor = actor
     self.amount = amount
+    self.autoRaise = autoRaise
     self.currency = currency
     self.period = period
     self.periodToDateSpend = periodToDateSpend
@@ -43,6 +46,7 @@ public struct AnthropicBetaSpendSummary: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case actor
     case amount
+    case autoRaise = "auto_raise"
     case currency
     case period
     case periodToDateSpend = "period_to_date_spend"

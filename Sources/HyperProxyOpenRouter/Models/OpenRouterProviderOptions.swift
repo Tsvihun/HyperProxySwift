@@ -15,6 +15,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var ai21: [String: HyperProxyJSONValue]?
   public var aionLabs: [String: HyperProxyJSONValue]?
   public var akashml: [String: HyperProxyJSONValue]?
+  public var alchemy: [String: HyperProxyJSONValue]?
   public var alibaba: [String: HyperProxyJSONValue]?
   public var amazonBedrock: [String: HyperProxyJSONValue]?
   public var amazonBedrockClaudeOnAws: [String: HyperProxyJSONValue]?
@@ -82,6 +83,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var infermatic: [String: HyperProxyJSONValue]?
   public var inflection: [String: HyperProxyJSONValue]?
   public var inocloud: [String: HyperProxyJSONValue]?
+  public var inworld: [String: HyperProxyJSONValue]?
   public var ioNet: [String: HyperProxyJSONValue]?
   public var ionstream: [String: HyperProxyJSONValue]?
   public var juice: [String: HyperProxyJSONValue]?
@@ -119,6 +121,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var ollama: [String: HyperProxyJSONValue]?
   public var openInference: [String: HyperProxyJSONValue]?
   public var openai: [String: HyperProxyJSONValue]?
+  public var ornn: [String: HyperProxyJSONValue]?
   public var parallel: [String: HyperProxyJSONValue]?
   public var parasail: [String: HyperProxyJSONValue]?
   public var paretoAlpha: [String: HyperProxyJSONValue]?
@@ -156,11 +159,13 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
   public var stealth: [String: HyperProxyJSONValue]?
   public var stepfun: [String: HyperProxyJSONValue]?
   public var streamlake: [String: HyperProxyJSONValue]?
+  public var subquadratic: [String: HyperProxyJSONValue]?
   public var switchpoint: [String: HyperProxyJSONValue]?
   public var targon: [String: HyperProxyJSONValue]?
   public var tencent: [String: HyperProxyJSONValue]?
   public var tenstorrent: [String: HyperProxyJSONValue]?
   public var thinkingmachines: [String: HyperProxyJSONValue]?
+  public var tinfoil: [String: HyperProxyJSONValue]?
   public var together: [String: HyperProxyJSONValue]?
   public var togetherLite: [String: HyperProxyJSONValue]?
   public var typesafe: [String: HyperProxyJSONValue]?
@@ -181,6 +186,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     ai21: [String: HyperProxyJSONValue]? = nil,
     aionLabs: [String: HyperProxyJSONValue]? = nil,
     akashml: [String: HyperProxyJSONValue]? = nil,
+    alchemy: [String: HyperProxyJSONValue]? = nil,
     alibaba: [String: HyperProxyJSONValue]? = nil,
     amazonBedrock: [String: HyperProxyJSONValue]? = nil,
     amazonBedrockClaudeOnAws: [String: HyperProxyJSONValue]? = nil,
@@ -248,6 +254,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     infermatic: [String: HyperProxyJSONValue]? = nil,
     inflection: [String: HyperProxyJSONValue]? = nil,
     inocloud: [String: HyperProxyJSONValue]? = nil,
+    inworld: [String: HyperProxyJSONValue]? = nil,
     ioNet: [String: HyperProxyJSONValue]? = nil,
     ionstream: [String: HyperProxyJSONValue]? = nil,
     juice: [String: HyperProxyJSONValue]? = nil,
@@ -285,6 +292,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     ollama: [String: HyperProxyJSONValue]? = nil,
     openInference: [String: HyperProxyJSONValue]? = nil,
     openai: [String: HyperProxyJSONValue]? = nil,
+    ornn: [String: HyperProxyJSONValue]? = nil,
     parallel: [String: HyperProxyJSONValue]? = nil,
     parasail: [String: HyperProxyJSONValue]? = nil,
     paretoAlpha: [String: HyperProxyJSONValue]? = nil,
@@ -322,11 +330,13 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     stealth: [String: HyperProxyJSONValue]? = nil,
     stepfun: [String: HyperProxyJSONValue]? = nil,
     streamlake: [String: HyperProxyJSONValue]? = nil,
+    subquadratic: [String: HyperProxyJSONValue]? = nil,
     switchpoint: [String: HyperProxyJSONValue]? = nil,
     targon: [String: HyperProxyJSONValue]? = nil,
     tencent: [String: HyperProxyJSONValue]? = nil,
     tenstorrent: [String: HyperProxyJSONValue]? = nil,
     thinkingmachines: [String: HyperProxyJSONValue]? = nil,
+    tinfoil: [String: HyperProxyJSONValue]? = nil,
     together: [String: HyperProxyJSONValue]? = nil,
     togetherLite: [String: HyperProxyJSONValue]? = nil,
     typesafe: [String: HyperProxyJSONValue]? = nil,
@@ -346,6 +356,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.ai21 = ai21
     self.aionLabs = aionLabs
     self.akashml = akashml
+    self.alchemy = alchemy
     self.alibaba = alibaba
     self.amazonBedrock = amazonBedrock
     self.amazonBedrockClaudeOnAws = amazonBedrockClaudeOnAws
@@ -413,6 +424,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.infermatic = infermatic
     self.inflection = inflection
     self.inocloud = inocloud
+    self.inworld = inworld
     self.ioNet = ioNet
     self.ionstream = ionstream
     self.juice = juice
@@ -450,6 +462,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.ollama = ollama
     self.openInference = openInference
     self.openai = openai
+    self.ornn = ornn
     self.parallel = parallel
     self.parasail = parasail
     self.paretoAlpha = paretoAlpha
@@ -487,11 +500,13 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     self.stealth = stealth
     self.stepfun = stepfun
     self.streamlake = streamlake
+    self.subquadratic = subquadratic
     self.switchpoint = switchpoint
     self.targon = targon
     self.tencent = tencent
     self.tenstorrent = tenstorrent
     self.thinkingmachines = thinkingmachines
+    self.tinfoil = tinfoil
     self.together = together
     self.togetherLite = togetherLite
     self.typesafe = typesafe
@@ -513,6 +528,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case ai21
     case aionLabs = "aion-labs"
     case akashml
+    case alchemy
     case alibaba
     case amazonBedrock = "amazon-bedrock"
     case amazonBedrockClaudeOnAws = "amazon-bedrock/claude-on-aws"
@@ -580,6 +596,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case infermatic
     case inflection
     case inocloud
+    case inworld
     case ioNet = "io-net"
     case ionstream
     case juice
@@ -617,6 +634,7 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case ollama
     case openInference = "open-inference"
     case openai
+    case ornn
     case parallel
     case parasail
     case paretoAlpha = "pareto-alpha"
@@ -654,11 +672,13 @@ public struct OpenRouterProviderOptions: Codable, Sendable {
     case stealth
     case stepfun
     case streamlake
+    case subquadratic
     case switchpoint
     case targon
     case tencent
     case tenstorrent
     case thinkingmachines
+    case tinfoil
     case together
     case togetherLite = "together-lite"
     case typesafe

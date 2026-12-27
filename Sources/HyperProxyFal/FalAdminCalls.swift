@@ -68,6 +68,10 @@ public struct FalAdminCalls: Sendable {
   public var getBillingEvents: HyperProxyProviderCall<FalOperation> {
     self.service.call(.getBillingEvents)
   }
+  /// `GET v1/organization/audit-events`
+  public var listOrganizationAuditEvents: HyperProxyProviderCall<FalOperation> {
+    self.service.call(.listOrganizationAuditEvents)
+  }
   /// `GET v1/organization/billing-events`
   public var getOrganizationBillingEvents: HyperProxyProviderCall<FalOperation> {
     self.service.call(.getOrganizationBillingEvents)

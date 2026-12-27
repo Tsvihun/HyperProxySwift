@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct AnthropicDeletedMessageBatch: Codable, Sendable {
   public var id: String
+  public var messageBatchId: String
   public var kind: AnthropicDeletedMessageBatch.Kind
 
   public init(
     id: String,
+    messageBatchId: String,
     kind: AnthropicDeletedMessageBatch.Kind
   ) {
     self.id = id
+    self.messageBatchId = messageBatchId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case id
+    case messageBatchId = "message_batch_id"
     case kind = "type"
   }
 

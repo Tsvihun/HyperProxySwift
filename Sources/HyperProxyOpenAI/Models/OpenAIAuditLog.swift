@@ -641,22 +641,16 @@ public struct OpenAIAuditLog: Codable, Sendable {
         }
 
         public struct CustomEndpoint: Codable, Sendable {
-          public var kind:
-            OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider.CustomEndpoint.Kind
+          public var kind: OpenAICustomEndpointKind
 
           public init(
-            kind: OpenAIAuditLog.ExternalStorageRegistered.DataValue.Provider.CustomEndpoint.Kind =
-              .customEndpoint
+            kind: OpenAICustomEndpointKind = .customEndpoint
           ) {
             self.kind = kind
           }
 
           enum CodingKeys: String, CodingKey {
             case kind = "type"
-          }
-
-          public enum Kind: String, Codable, Hashable, Sendable {
-            case customEndpoint = "custom_endpoint"
           }
         }
       }

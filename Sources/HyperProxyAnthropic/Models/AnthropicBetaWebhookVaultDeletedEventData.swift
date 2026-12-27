@@ -14,17 +14,20 @@ public struct AnthropicBetaWebhookVaultDeletedEventData: Codable, Sendable {
   public var id: String
   public var organizationId: String
   public var kind: AnthropicBetaWebhookVaultDeletedEventData.Kind
+  public var vaultId: String
   public var workspaceId: String
 
   public init(
     id: String,
     organizationId: String,
     kind: AnthropicBetaWebhookVaultDeletedEventData.Kind,
+    vaultId: String,
     workspaceId: String
   ) {
     self.id = id
     self.organizationId = organizationId
     self.kind = kind
+    self.vaultId = vaultId
     self.workspaceId = workspaceId
   }
 
@@ -32,6 +35,7 @@ public struct AnthropicBetaWebhookVaultDeletedEventData: Codable, Sendable {
     case id
     case organizationId = "organization_id"
     case kind = "type"
+    case vaultId = "vault_id"
     case workspaceId = "workspace_id"
   }
 

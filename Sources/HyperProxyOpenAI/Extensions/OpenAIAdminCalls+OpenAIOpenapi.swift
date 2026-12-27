@@ -92,6 +92,18 @@ extension OpenAIAdminCalls {
     return try await call.decoded(OpenAIAdminApiKeysDeleteResponse.self)
   }
 
+  public func getOrganizationApiKeyExpiryPolicy(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationApiKeyExpiryPolicyResource {
+    let call = self.service.call(.getOrganizationApiKeyExpiryPolicy)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationApiKeyExpiryPolicyResource.self)
+  }
+
   public func retrieveorganizationApIkeysettings(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -788,6 +800,20 @@ extension OpenAIAdminCalls {
       .timeout(timeout)
     let prepared = try call.json(body)
     return try await prepared.decoded(OpenAIProject.self)
+  }
+
+  public func getProjectApiKeyExpiryPolicy(
+    projectId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIProjectApiKeyExpiryPolicyResource {
+    let call = self.service.call(.getProjectApiKeyExpiryPolicy)
+      .path("project_id", projectId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIProjectApiKeyExpiryPolicyResource.self)
   }
 
   public func listProjectApiKeys(
@@ -2048,6 +2074,120 @@ extension OpenAIAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(OpenAIDeletedRoleAssignmentResource.self)
+  }
+
+  public func listOrganizationWebhookEndpoints(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEndpointListResource {
+    let call = self.service.call(.listOrganizationWebhookEndpoints)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationWebhookEndpointListResource.self)
+  }
+
+  public func createOrganizationWebhookEndpoint(
+    _ body: OpenAIOrganizationCreateEndpointBody,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEndpointWithSecretResource {
+    let call = self.service.call(.createOrganizationWebhookEndpoint)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationWebhookEndpointWithSecretResource.self)
+  }
+
+  public func retrieveOrganizationWebhookEndpoint(
+    webhookEndpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEndpointBody {
+    let call = self.service.call(.retrieveOrganizationWebhookEndpoint)
+      .path("webhook_endpoint_id", webhookEndpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationWebhookEndpointBody.self)
+  }
+
+  public func updateOrganizationWebhookEndpoint(
+    _ body: OpenAIOrganizationUpdateEndpointBody,
+    webhookEndpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEndpointBody {
+    let call = self.service.call(.updateOrganizationWebhookEndpoint)
+      .path("webhook_endpoint_id", webhookEndpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationWebhookEndpointBody.self)
+  }
+
+  public func deleteOrganizationWebhookEndpoint(
+    webhookEndpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationDeletedWebhookEndpointResource {
+    let call = self.service.call(.deleteOrganizationWebhookEndpoint)
+      .path("webhook_endpoint_id", webhookEndpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationDeletedWebhookEndpointResource.self)
+  }
+
+  public func rotateOrganizationWebhookEndpointSigningSecret(
+    _ body: OpenAIOrganizationRotateSecretBody,
+    webhookEndpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEndpointWithSecretResource {
+    let call = self.service.call(.rotateOrganizationWebhookEndpointSigningSecret)
+      .path("webhook_endpoint_id", webhookEndpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationWebhookEndpointWithSecretResource.self)
+  }
+
+  public func testOrganizationWebhookEndpoint(
+    _ body: OpenAIOrganizationTestEndpointBody,
+    webhookEndpointId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEndpointTestResultResource {
+    let call = self.service.call(.testOrganizationWebhookEndpoint)
+      .path("webhook_endpoint_id", webhookEndpointId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(OpenAIOrganizationWebhookEndpointTestResultResource.self)
+  }
+
+  public func listOrganizationWebhookEventTypes(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> OpenAIOrganizationWebhookEventTypeListResource {
+    let call = self.service.call(.listOrganizationWebhookEventTypes)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(OpenAIOrganizationWebhookEventTypeListResource.self)
   }
 
   public func listPlatformworkloadidentityproviders(

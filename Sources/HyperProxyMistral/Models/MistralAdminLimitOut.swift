@@ -19,6 +19,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
   public var emailUser: Bool
   public var groupKind: MistralGroupLimitKind?
   public var id: String
+  public var locked: Bool
   public var period: MistralLimitPeriod
   public var periodCount: Int
   public var product: MistralLimitProduct
@@ -28,6 +29,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
   public var setByActorType: MistralActorType
   public var startsAt: String
   public var subjectId: String?
+  public var target: MistralLimitTarget
   public var updatedAt: String
   public var used: Double?
 
@@ -40,6 +42,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
     emailUser: Bool,
     groupKind: MistralGroupLimitKind?,
     id: String,
+    locked: Bool,
     period: MistralLimitPeriod,
     periodCount: Int,
     product: MistralLimitProduct,
@@ -49,6 +52,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
     setByActorType: MistralActorType,
     startsAt: String,
     subjectId: String?,
+    target: MistralLimitTarget,
     updatedAt: String,
     used: Double?
   ) {
@@ -60,6 +64,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
     self.emailUser = emailUser
     self.groupKind = groupKind
     self.id = id
+    self.locked = locked
     self.period = period
     self.periodCount = periodCount
     self.product = product
@@ -69,6 +74,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
     self.setByActorType = setByActorType
     self.startsAt = startsAt
     self.subjectId = subjectId
+    self.target = target
     self.updatedAt = updatedAt
     self.used = used
   }
@@ -82,6 +88,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
     case emailUser = "email_user"
     case groupKind = "group_kind"
     case id
+    case locked
     case period
     case periodCount = "period_count"
     case product
@@ -91,6 +98,7 @@ public struct MistralAdminLimitOut: Codable, Sendable {
     case setByActorType = "set_by_actor_type"
     case startsAt = "starts_at"
     case subjectId = "subject_id"
+    case target
     case updatedAt = "updated_at"
     case used
   }

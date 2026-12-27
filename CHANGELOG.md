@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — 2026-12-27
+
+- Refresh 14 provider schemas. The catalog now covers 3,084 routes and
+  2,851 typed operations across 18 providers.
+- DeepSeek search supports image queries and cropped regions. Pass the
+  optional query after count and needContent. Switch on result content to
+  handle text or an ordered array of segments. The response carries its search type.
+- Add BFL video upscale v2 and Perplexity image and video search. OpenRouter
+  shadow rule operations require explicit admin access.
+- DeepL's current schema omits the two v1 voice translation job routes.
+  Their generated operations are removed. The realtime APIs remain.
+- Generated types and initializers may change on main. The published 0.7.0
+  package and its installation instructions remain unchanged.
+
 ## 0.7.0 — 2026-12-12
 
 ### Upgrading from 0.6.x

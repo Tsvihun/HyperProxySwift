@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterPublicZdrEndpoint: Codable, Sendable {
+  public var allowedPassthroughParameters: [String]?
   public var contextLength: Int
   public var latencyLast30m: OpenRouterPercentileStats?
   public var maxCompletionTokens: Int
@@ -62,12 +63,14 @@ public struct OpenRouterPublicZdrEndpoint: Codable, Sendable {
     uptimeLast1d: Double,
     uptimeLast30m: Double,
     uptimeLast5m: Double,
+    allowedPassthroughParameters: [String]? = nil,
     perfLast30mByWorkload: OpenRouterPerfLast30mByWorkload? = nil,
     status: OpenRouterEndpointStatus? = nil,
     supportsImageReference: Bool? = nil,
     supportsMultipleAudioReferences: Bool? = nil,
     supportsVoiceCloning: Bool? = nil
   ) {
+    self.allowedPassthroughParameters = allowedPassthroughParameters
     self.contextLength = contextLength
     self.latencyLast30m = latencyLast30m
     self.maxCompletionTokens = maxCompletionTokens
@@ -98,6 +101,7 @@ public struct OpenRouterPublicZdrEndpoint: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowedPassthroughParameters = "allowed_passthrough_parameters"
     case contextLength = "context_length"
     case latencyLast30m = "latency_last_30m"
     case maxCompletionTokens = "max_completion_tokens"

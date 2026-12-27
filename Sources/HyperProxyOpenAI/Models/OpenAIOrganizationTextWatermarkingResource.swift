@@ -16,7 +16,7 @@ public struct OpenAIOrganizationTextWatermarkingResource: Codable, Sendable {
 
   public init(
     enabledModelIds: [String],
-    object: OpenAIOrganizationTextWatermarkingResource.Object
+    object: OpenAIOrganizationTextWatermarkingResource.Object = .organizationTextWatermarking
   ) {
     self.enabledModelIds = enabledModelIds
     self.object = object

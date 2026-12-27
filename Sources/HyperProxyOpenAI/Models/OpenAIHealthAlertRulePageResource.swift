@@ -14,13 +14,13 @@ public struct OpenAIHealthAlertRulePageResource: Codable, Sendable {
   public var data: [OpenAIHealthAlertRuleResource]
   public var hasMore: Bool
   public var next: String?
-  public var object: OpenAIHealthAlertRulePageResource.Object
+  public var object: OpenAIPageObject
 
   public init(
     data: [OpenAIHealthAlertRuleResource],
     hasMore: Bool,
     next: String?,
-    object: OpenAIHealthAlertRulePageResource.Object
+    object: OpenAIPageObject = .page
   ) {
     self.data = data
     self.hasMore = hasMore
@@ -33,9 +33,5 @@ public struct OpenAIHealthAlertRulePageResource: Codable, Sendable {
     case hasMore = "has_more"
     case next
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case page = "page"
   }
 }

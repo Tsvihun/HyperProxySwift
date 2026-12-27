@@ -132,6 +132,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case akashMl
       case ai21
       case aionLabs
+      case alchemy
       case alibaba
       case ambient
       case antDigital
@@ -139,7 +140,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case amazonBedrock
       case amazonNova
       case anthropic
-      case anyScale
+      case anyscale
       case arceeAI
       case assemblyAI
       case atlasCloud
@@ -189,6 +190,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case ioNet
       case inferactVLlm
       case inflection
+      case inworld
       case juice
       case kt
       case langChain
@@ -215,6 +217,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case ollama
       case openAI
       case openInference
+      case ornn
       case parallel
       case parasail
       case paretoAlpha
@@ -245,10 +248,12 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case stepFun
       case stealth
       case streamLake
+      case subquadratic
       case switchpoint
       case tencent
       case tenstorrent
       case thinkingMachines
+      case tinfoil
       case together
       case unbiased
       case upstage
@@ -276,6 +281,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .ai21
         case "AionLabs":
           self = .aionLabs
+        case "Alchemy":
+          self = .alchemy
         case "Alibaba":
           self = .alibaba
         case "Ambient":
@@ -290,8 +297,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .amazonNova
         case "Anthropic":
           self = .anthropic
-        case "AnyScale":
-          self = .anyScale
+        case "Anyscale":
+          self = .anyscale
         case "Arcee AI":
           self = .arceeAI
         case "AssemblyAI":
@@ -390,6 +397,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .inferactVLlm
         case "Inflection":
           self = .inflection
+        case "Inworld":
+          self = .inworld
         case "Juice":
           self = .juice
         case "KT":
@@ -442,6 +451,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .openAI
         case "OpenInference":
           self = .openInference
+        case "Ornn":
+          self = .ornn
         case "Parallel":
           self = .parallel
         case "Parasail":
@@ -502,6 +513,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .stealth
         case "StreamLake":
           self = .streamLake
+        case "Subquadratic":
+          self = .subquadratic
         case "Switchpoint":
           self = .switchpoint
         case "Tencent":
@@ -510,6 +523,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .tenstorrent
         case "Thinking Machines":
           self = .thinkingMachines
+        case "Tinfoil":
+          self = .tinfoil
         case "Together":
           self = .together
         case "Unbiased":
@@ -553,6 +568,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "AI21"
         case .aionLabs:
           return "AionLabs"
+        case .alchemy:
+          return "Alchemy"
         case .alibaba:
           return "Alibaba"
         case .ambient:
@@ -567,8 +584,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Amazon Nova"
         case .anthropic:
           return "Anthropic"
-        case .anyScale:
-          return "AnyScale"
+        case .anyscale:
+          return "Anyscale"
         case .arceeAI:
           return "Arcee AI"
         case .assemblyAI:
@@ -667,6 +684,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Inferact vLLM"
         case .inflection:
           return "Inflection"
+        case .inworld:
+          return "Inworld"
         case .juice:
           return "Juice"
         case .kt:
@@ -719,6 +738,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "OpenAI"
         case .openInference:
           return "OpenInference"
+        case .ornn:
+          return "Ornn"
         case .parallel:
           return "Parallel"
         case .parasail:
@@ -779,6 +800,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Stealth"
         case .streamLake:
           return "StreamLake"
+        case .subquadratic:
+          return "Subquadratic"
         case .switchpoint:
           return "Switchpoint"
         case .tencent:
@@ -787,6 +810,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Tenstorrent"
         case .thinkingMachines:
           return "Thinking Machines"
+        case .tinfoil:
+          return "Tinfoil"
         case .together:
           return "Together"
         case .unbiased:
@@ -835,6 +860,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case akashMl
       case ai21
       case aionLabs
+      case alchemy
       case alibaba
       case ambient
       case antDigital
@@ -842,7 +868,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case amazonBedrock
       case amazonNova
       case anthropic
-      case anyScale
+      case anyscale
       case arceeAI
       case assemblyAI
       case atlasCloud
@@ -892,6 +918,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case ioNet
       case inferactVLlm
       case inflection
+      case inworld
       case juice
       case kt
       case langChain
@@ -918,6 +945,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case ollama
       case openAI
       case openInference
+      case ornn
       case parallel
       case parasail
       case paretoAlpha
@@ -948,10 +976,12 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case stepFun
       case stealth
       case streamLake
+      case subquadratic
       case switchpoint
       case tencent
       case tenstorrent
       case thinkingMachines
+      case tinfoil
       case together
       case unbiased
       case upstage
@@ -979,6 +1009,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .ai21
         case "AionLabs":
           self = .aionLabs
+        case "Alchemy":
+          self = .alchemy
         case "Alibaba":
           self = .alibaba
         case "Ambient":
@@ -993,8 +1025,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .amazonNova
         case "Anthropic":
           self = .anthropic
-        case "AnyScale":
-          self = .anyScale
+        case "Anyscale":
+          self = .anyscale
         case "Arcee AI":
           self = .arceeAI
         case "AssemblyAI":
@@ -1093,6 +1125,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .inferactVLlm
         case "Inflection":
           self = .inflection
+        case "Inworld":
+          self = .inworld
         case "Juice":
           self = .juice
         case "KT":
@@ -1145,6 +1179,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .openAI
         case "OpenInference":
           self = .openInference
+        case "Ornn":
+          self = .ornn
         case "Parallel":
           self = .parallel
         case "Parasail":
@@ -1205,6 +1241,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .stealth
         case "StreamLake":
           self = .streamLake
+        case "Subquadratic":
+          self = .subquadratic
         case "Switchpoint":
           self = .switchpoint
         case "Tencent":
@@ -1213,6 +1251,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .tenstorrent
         case "Thinking Machines":
           self = .thinkingMachines
+        case "Tinfoil":
+          self = .tinfoil
         case "Together":
           self = .together
         case "Unbiased":
@@ -1256,6 +1296,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "AI21"
         case .aionLabs:
           return "AionLabs"
+        case .alchemy:
+          return "Alchemy"
         case .alibaba:
           return "Alibaba"
         case .ambient:
@@ -1270,8 +1312,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Amazon Nova"
         case .anthropic:
           return "Anthropic"
-        case .anyScale:
-          return "AnyScale"
+        case .anyscale:
+          return "Anyscale"
         case .arceeAI:
           return "Arcee AI"
         case .assemblyAI:
@@ -1370,6 +1412,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Inferact vLLM"
         case .inflection:
           return "Inflection"
+        case .inworld:
+          return "Inworld"
         case .juice:
           return "Juice"
         case .kt:
@@ -1422,6 +1466,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "OpenAI"
         case .openInference:
           return "OpenInference"
+        case .ornn:
+          return "Ornn"
         case .parallel:
           return "Parallel"
         case .parasail:
@@ -1482,6 +1528,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Stealth"
         case .streamLake:
           return "StreamLake"
+        case .subquadratic:
+          return "Subquadratic"
         case .switchpoint:
           return "Switchpoint"
         case .tencent:
@@ -1490,6 +1538,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Tenstorrent"
         case .thinkingMachines:
           return "Thinking Machines"
+        case .tinfoil:
+          return "Tinfoil"
         case .together:
           return "Together"
         case .unbiased:
@@ -1538,6 +1588,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case akashMl
       case ai21
       case aionLabs
+      case alchemy
       case alibaba
       case ambient
       case antDigital
@@ -1545,7 +1596,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case amazonBedrock
       case amazonNova
       case anthropic
-      case anyScale
+      case anyscale
       case arceeAI
       case assemblyAI
       case atlasCloud
@@ -1595,6 +1646,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case ioNet
       case inferactVLlm
       case inflection
+      case inworld
       case juice
       case kt
       case langChain
@@ -1621,6 +1673,7 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case ollama
       case openAI
       case openInference
+      case ornn
       case parallel
       case parasail
       case paretoAlpha
@@ -1651,10 +1704,12 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
       case stepFun
       case stealth
       case streamLake
+      case subquadratic
       case switchpoint
       case tencent
       case tenstorrent
       case thinkingMachines
+      case tinfoil
       case together
       case unbiased
       case upstage
@@ -1682,6 +1737,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .ai21
         case "AionLabs":
           self = .aionLabs
+        case "Alchemy":
+          self = .alchemy
         case "Alibaba":
           self = .alibaba
         case "Ambient":
@@ -1696,8 +1753,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .amazonNova
         case "Anthropic":
           self = .anthropic
-        case "AnyScale":
-          self = .anyScale
+        case "Anyscale":
+          self = .anyscale
         case "Arcee AI":
           self = .arceeAI
         case "AssemblyAI":
@@ -1796,6 +1853,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .inferactVLlm
         case "Inflection":
           self = .inflection
+        case "Inworld":
+          self = .inworld
         case "Juice":
           self = .juice
         case "KT":
@@ -1848,6 +1907,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .openAI
         case "OpenInference":
           self = .openInference
+        case "Ornn":
+          self = .ornn
         case "Parallel":
           self = .parallel
         case "Parasail":
@@ -1908,6 +1969,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .stealth
         case "StreamLake":
           self = .streamLake
+        case "Subquadratic":
+          self = .subquadratic
         case "Switchpoint":
           self = .switchpoint
         case "Tencent":
@@ -1916,6 +1979,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           self = .tenstorrent
         case "Thinking Machines":
           self = .thinkingMachines
+        case "Tinfoil":
+          self = .tinfoil
         case "Together":
           self = .together
         case "Unbiased":
@@ -1959,6 +2024,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "AI21"
         case .aionLabs:
           return "AionLabs"
+        case .alchemy:
+          return "Alchemy"
         case .alibaba:
           return "Alibaba"
         case .ambient:
@@ -1973,8 +2040,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Amazon Nova"
         case .anthropic:
           return "Anthropic"
-        case .anyScale:
-          return "AnyScale"
+        case .anyscale:
+          return "Anyscale"
         case .arceeAI:
           return "Arcee AI"
         case .assemblyAI:
@@ -2073,6 +2140,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Inferact vLLM"
         case .inflection:
           return "Inflection"
+        case .inworld:
+          return "Inworld"
         case .juice:
           return "Juice"
         case .kt:
@@ -2125,6 +2194,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "OpenAI"
         case .openInference:
           return "OpenInference"
+        case .ornn:
+          return "Ornn"
         case .parallel:
           return "Parallel"
         case .parasail:
@@ -2185,6 +2256,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Stealth"
         case .streamLake:
           return "StreamLake"
+        case .subquadratic:
+          return "Subquadratic"
         case .switchpoint:
           return "Switchpoint"
         case .tencent:
@@ -2193,6 +2266,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
           return "Tenstorrent"
         case .thinkingMachines:
           return "Thinking Machines"
+        case .tinfoil:
+          return "Tinfoil"
         case .together:
           return "Together"
         case .unbiased:
@@ -2240,6 +2315,8 @@ public struct OpenRouterSpeechRequest: Codable, Sendable {
     case mp3 = "mp3"
     case pcm = "pcm"
     case wav = "wav"
+    case opus = "opus"
+    case flac = "flac"
   }
 
   public enum StreamFormat: String, Codable, Hashable, Sendable {

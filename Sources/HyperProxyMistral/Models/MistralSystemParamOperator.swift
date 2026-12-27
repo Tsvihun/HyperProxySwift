@@ -17,4 +17,5 @@ public enum MistralSystemParamOperator: String, Codable, Hashable, Sendable {
   case gte = "gte"
   case lt = "lt"
   case lte = "lte"
+  case inValue = "in"
 }

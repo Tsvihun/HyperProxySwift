@@ -14,7 +14,7 @@ public struct OpenAIAssistantMessageItem: Codable, Sendable {
   public var content: [OpenAIResponseOutputText]
   public var createdAt: Int
   public var id: String
-  public var object: OpenAIAssistantMessageItem.Object
+  public var object: OpenAIChatkitThreadItemObject
   public var threadId: String
   public var kind: OpenAIAssistantMessageItem.Kind
 
@@ -22,9 +22,9 @@ public struct OpenAIAssistantMessageItem: Codable, Sendable {
     content: [OpenAIResponseOutputText],
     createdAt: Int,
     id: String,
-    object: OpenAIAssistantMessageItem.Object,
     threadId: String,
-    kind: OpenAIAssistantMessageItem.Kind
+    object: OpenAIChatkitThreadItemObject = .chatkitThreadItem,
+    kind: OpenAIAssistantMessageItem.Kind = .chatkitAssistantMessage
   ) {
     self.content = content
     self.createdAt = createdAt
@@ -45,9 +45,5 @@ public struct OpenAIAssistantMessageItem: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case chatkitAssistantMessage = "chatkit.assistant_message"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case chatkitThreadItem = "chatkit.thread_item"
   }
 }

@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct OpenAIUpdateAgentParams: Codable, Sendable {
   public var compaction: OpenAICompactionParam?
+  public var defaultEnvironment: OpenAIAgentEnvironmentParam?
   public var experimental: OpenAIExperimentalConfigOverridesParam?
   public var instructions: String?
   public var metadata: [String: String]?
@@ -25,6 +26,7 @@ public struct OpenAIUpdateAgentParams: Codable, Sendable {
 
   public init(
     compaction: OpenAICompactionParam? = nil,
+    defaultEnvironment: OpenAIAgentEnvironmentParam? = nil,
     experimental: OpenAIExperimentalConfigOverridesParam? = nil,
     instructions: String? = nil,
     metadata: [String: String]? = nil,
@@ -37,6 +39,7 @@ public struct OpenAIUpdateAgentParams: Codable, Sendable {
     tools: [OpenAIPersistedAgentToolConfigParam]? = nil
   ) {
     self.compaction = compaction
+    self.defaultEnvironment = defaultEnvironment
     self.experimental = experimental
     self.instructions = instructions
     self.metadata = metadata
@@ -51,6 +54,7 @@ public struct OpenAIUpdateAgentParams: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case compaction
+    case defaultEnvironment = "default_environment"
     case experimental
     case instructions
     case metadata

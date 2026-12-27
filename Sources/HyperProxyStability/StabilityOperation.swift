@@ -15,6 +15,26 @@ public enum StabilityOperation: String, HyperProxyCatalogOperation {
   public static var providerDefinition: HyperProxyProviderDefinition {
     HyperProxyProviders.stability
   }
+  /// `GET v2/fine-tuning`
+  case listFineTunes = "listFineTunes"
+  /// `POST v2/fine-tuning`
+  case createFineTune = "createFineTune"
+  /// `DELETE v2/fine-tuning/{id}`
+  case deleteFineTune = "deleteFineTune"
+  /// `GET v2/fine-tuning/{id}`
+  case getFineTune = "getFineTune"
+  /// `PATCH v2/fine-tuning/{id}`
+  case updateFineTune = "updateFineTune"
+  /// `POST v2/fine-tuning/{id}/cancel`
+  case cancelFineTune = "cancelFineTune"
+  /// `POST v2/fine-tuning/{id}/finalize`
+  case finalizeFineTune = "finalizeFineTune"
+  /// `POST v2/fine-tuning/{id}/profile`
+  case profileFineTune = "profileFineTune"
+  /// `POST v2/fine-tuning/{id}/train`
+  case trainFineTune = "trainFineTune"
+  /// `POST v2/fine-tuning/{id}/uploads`
+  case createFineTuneUploads = "createFineTuneUploads"
   /// `POST v2alpha/generation/stable-image/inpaint`
   case v2alphaGenerationStableImageInpaintPost = "v2alpha.generation.stable-image.inpaint.post"
   /// `POST v2alpha/generation/stable-image/upscale`

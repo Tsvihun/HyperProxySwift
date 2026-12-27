@@ -11,21 +11,25 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsAuthConnectionDependencies: Codable, Sendable {
+  public var environmentVariables: [ElevenLabsDependentEnvironmentVariableIdentifier]?
   public var integrationConnections: [ElevenLabsDependentIntegrationConnectionIdentifier]?
   public var mcpServers: [ElevenLabsAuthConnectionDependencies.McpServersElement]?
   public var tools: [ElevenLabsAuthConnectionDependencies.ToolsElement]?
 
   public init(
+    environmentVariables: [ElevenLabsDependentEnvironmentVariableIdentifier]? = nil,
     integrationConnections: [ElevenLabsDependentIntegrationConnectionIdentifier]? = nil,
     mcpServers: [ElevenLabsAuthConnectionDependencies.McpServersElement]? = nil,
     tools: [ElevenLabsAuthConnectionDependencies.ToolsElement]? = nil
   ) {
+    self.environmentVariables = environmentVariables
     self.integrationConnections = integrationConnections
     self.mcpServers = mcpServers
     self.tools = tools
   }
 
   enum CodingKeys: String, CodingKey {
+    case environmentVariables = "environment_variables"
     case integrationConnections = "integration_connections"
     case mcpServers = "mcp_servers"
     case tools

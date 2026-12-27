@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct MistralWorkflowExecutionResponse: Codable, Sendable {
   public var deploymentName: String?
   public var endTime: String?
+  public var error: MistralExecutionError?
   public var executionId: String
   public var parentExecutionId: String?
   public var result: HyperProxyJSONValue?
@@ -35,6 +36,7 @@ public struct MistralWorkflowExecutionResponse: Codable, Sendable {
     status: MistralWorkflowExecutionStatus?,
     workflowName: String,
     deploymentName: String? = nil,
+    error: MistralExecutionError? = nil,
     parentExecutionId: String? = nil,
     runId: String? = nil,
     searchKeys: [String: String?]? = nil,
@@ -44,6 +46,7 @@ public struct MistralWorkflowExecutionResponse: Codable, Sendable {
   ) {
     self.deploymentName = deploymentName
     self.endTime = endTime
+    self.error = error
     self.executionId = executionId
     self.parentExecutionId = parentExecutionId
     self.result = result
@@ -61,6 +64,7 @@ public struct MistralWorkflowExecutionResponse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case deploymentName = "deployment_name"
     case endTime = "end_time"
+    case error
     case executionId = "execution_id"
     case parentExecutionId = "parent_execution_id"
     case result

@@ -11,26 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaOrgPluginMarketplacesUpdateRequest: Codable, Sendable {
-  public var defaultInstallationPreference:
-    AnthropicBetaOrgPluginMarketplacesUpdateRequest.DefaultInstallationPreference
+  public var defaultInstallationPreference: AnthropicBetaPluginInstallationPreference
 
   public init(
-    defaultInstallationPreference:
-      AnthropicBetaOrgPluginMarketplacesUpdateRequest.DefaultInstallationPreference
+    defaultInstallationPreference: AnthropicBetaPluginInstallationPreference
   ) {
     self.defaultInstallationPreference = defaultInstallationPreference
   }
 
   enum CodingKeys: String, CodingKey {
     case defaultInstallationPreference = "default_installation_preference"
-  }
-
-  public enum DefaultInstallationPreference:
-    String, Codable, Hashable, Sendable
-  {
-    case autoInstall = "auto_install"
-    case available = "available"
-    case notAvailable = "not_available"
-    case requiredValue = "required"
   }
 }

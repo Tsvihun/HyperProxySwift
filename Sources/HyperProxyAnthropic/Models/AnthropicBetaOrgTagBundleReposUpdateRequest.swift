@@ -11,15 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaOrgTagBundleReposUpdateRequest: Codable, Sendable {
+  public var readOnlyRepositories: [String]?
   public var repositories: [String]?
 
   public init(
+    readOnlyRepositories: [String]? = nil,
     repositories: [String]? = nil
   ) {
+    self.readOnlyRepositories = readOnlyRepositories
     self.repositories = repositories
   }
 
   enum CodingKeys: String, CodingKey {
+    case readOnlyRepositories = "read_only_repositories"
     case repositories
   }
 }

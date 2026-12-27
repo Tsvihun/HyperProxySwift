@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterWorkspace: Codable, Sendable {
+  public var apiKeyTagPolicy: OpenRouterWorkspaceApiKeyTagPolicy?
   public var createdAt: String
   public var createdBy: String
   public var defaultGuardrailId: String
@@ -27,6 +28,7 @@ public struct OpenRouterWorkspace: Codable, Sendable {
   public var isObservabilityBroadcastEnabled: Bool?
   public var isObservabilityIoLoggingEnabled: Bool?
   public var name: String
+  public var shadowApiKeyHash: String?
   public var slug: String
   public var updatedAt: String
 
@@ -39,6 +41,7 @@ public struct OpenRouterWorkspace: Codable, Sendable {
     name: String,
     slug: String,
     updatedAt: String,
+    apiKeyTagPolicy: OpenRouterWorkspaceApiKeyTagPolicy? = nil,
     defaultImageModel: String? = nil,
     defaultProviderSort: String? = nil,
     defaultTextModel: String? = nil,
@@ -48,8 +51,10 @@ public struct OpenRouterWorkspace: Codable, Sendable {
     ioLoggingSamplingRate: Double? = nil,
     isDataDiscountLoggingEnabled: Bool? = nil,
     isObservabilityBroadcastEnabled: Bool? = nil,
-    isObservabilityIoLoggingEnabled: Bool? = nil
+    isObservabilityIoLoggingEnabled: Bool? = nil,
+    shadowApiKeyHash: String? = nil
   ) {
+    self.apiKeyTagPolicy = apiKeyTagPolicy
     self.createdAt = createdAt
     self.createdBy = createdBy
     self.defaultGuardrailId = defaultGuardrailId
@@ -66,11 +71,13 @@ public struct OpenRouterWorkspace: Codable, Sendable {
     self.isObservabilityBroadcastEnabled = isObservabilityBroadcastEnabled
     self.isObservabilityIoLoggingEnabled = isObservabilityIoLoggingEnabled
     self.name = name
+    self.shadowApiKeyHash = shadowApiKeyHash
     self.slug = slug
     self.updatedAt = updatedAt
   }
 
   enum CodingKeys: String, CodingKey {
+    case apiKeyTagPolicy = "api_key_tag_policy"
     case createdAt = "created_at"
     case createdBy = "created_by"
     case defaultGuardrailId = "default_guardrail_id"
@@ -87,6 +94,7 @@ public struct OpenRouterWorkspace: Codable, Sendable {
     case isObservabilityBroadcastEnabled = "is_observability_broadcast_enabled"
     case isObservabilityIoLoggingEnabled = "is_observability_io_logging_enabled"
     case name
+    case shadowApiKeyHash = "shadow_api_key_hash"
     case slug
     case updatedAt = "updated_at"
   }

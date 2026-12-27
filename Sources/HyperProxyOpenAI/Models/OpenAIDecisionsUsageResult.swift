@@ -40,8 +40,8 @@ public struct OpenAIDecisionsUsageResult: Codable, Sendable {
   public init(
     inputTokens: Int,
     numModelRequests: Int,
-    object: OpenAIDecisionsUsageResult.Object,
     outputTokens: Int,
+    object: OpenAIDecisionsUsageResult.Object = .organizationUsageDecisionsResult,
     apiKeyId: String? = nil,
     apiSource: OpenAIDecisionsUsageApiSource? = nil,
     batch: Bool? = nil,

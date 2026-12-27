@@ -19,4 +19,5 @@ public enum OpenRouterResponseIncludesEnum: String, Codable, Hashable, Sendable 
   case codeInterpreterCallOutputs = "code_interpreter_call.outputs"
   case webSearchCallResults = "web_search_call.results"
   case webSearchCallActionSources = "web_search_call.action.sources"
+  case messageOutputTextLogprobs = "message.output_text.logprobs"
 }

@@ -84,8 +84,17 @@ public enum OpenRouterInputs: Codable, Sendable {
     case additionalToolsItem(OpenRouterAdditionalToolsItem)
     case agentMessageItem(OpenRouterAgentMessageItem)
     case configurationUpdateItem(OpenRouterConfigurationUpdateItem)
+    case persistentConfigurationUpdateItem(OpenRouterPersistentConfigurationUpdateItem)
+    case reasoningDeadlineItem(OpenRouterReasoningDeadlineItem)
+    case currentTimeReminderItem(OpenRouterCurrentTimeReminderItem)
+    case clockCallItem(OpenRouterClockCallItem)
+    case clockCallOutputItem(OpenRouterClockCallOutputItem)
     case toolSearchCallItem(OpenRouterToolSearchCallItem)
     case toolSearchOutputItem(OpenRouterToolSearchOutputItem)
+    case videoMetadataCallItem(OpenRouterVideoMetadataCallItem)
+    case videoMetadataCallOutputItem(OpenRouterVideoMetadataCallOutputItem)
+    case videoReadCallItem(OpenRouterVideoReadCallItem)
+    case videoReadCallOutputItem(OpenRouterVideoReadCallOutputItem)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -289,11 +298,47 @@ public enum OpenRouterInputs: Codable, Sendable {
         self = .configurationUpdateItem(value)
         return
       }
+      if let value = try? container.decode(OpenRouterPersistentConfigurationUpdateItem.self) {
+        self = .persistentConfigurationUpdateItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterReasoningDeadlineItem.self) {
+        self = .reasoningDeadlineItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterCurrentTimeReminderItem.self) {
+        self = .currentTimeReminderItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterClockCallItem.self) {
+        self = .clockCallItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterClockCallOutputItem.self) {
+        self = .clockCallOutputItem(value)
+        return
+      }
       if let value = try? container.decode(OpenRouterToolSearchCallItem.self) {
         self = .toolSearchCallItem(value)
         return
       }
-      self = .toolSearchOutputItem(try container.decode(OpenRouterToolSearchOutputItem.self))
+      if let value = try? container.decode(OpenRouterToolSearchOutputItem.self) {
+        self = .toolSearchOutputItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterVideoMetadataCallItem.self) {
+        self = .videoMetadataCallItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterVideoMetadataCallOutputItem.self) {
+        self = .videoMetadataCallOutputItem(value)
+        return
+      }
+      if let value = try? container.decode(OpenRouterVideoReadCallItem.self) {
+        self = .videoReadCallItem(value)
+        return
+      }
+      self = .videoReadCallOutputItem(try container.decode(OpenRouterVideoReadCallOutputItem.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -399,9 +444,27 @@ public enum OpenRouterInputs: Codable, Sendable {
         try container.encode(value)
       case .configurationUpdateItem(let value):
         try container.encode(value)
+      case .persistentConfigurationUpdateItem(let value):
+        try container.encode(value)
+      case .reasoningDeadlineItem(let value):
+        try container.encode(value)
+      case .currentTimeReminderItem(let value):
+        try container.encode(value)
+      case .clockCallItem(let value):
+        try container.encode(value)
+      case .clockCallOutputItem(let value):
+        try container.encode(value)
       case .toolSearchCallItem(let value):
         try container.encode(value)
       case .toolSearchOutputItem(let value):
+        try container.encode(value)
+      case .videoMetadataCallItem(let value):
+        try container.encode(value)
+      case .videoMetadataCallOutputItem(let value):
+        try container.encode(value)
+      case .videoReadCallItem(let value):
+        try container.encode(value)
+      case .videoReadCallOutputItem(let value):
         try container.encode(value)
       }
     }

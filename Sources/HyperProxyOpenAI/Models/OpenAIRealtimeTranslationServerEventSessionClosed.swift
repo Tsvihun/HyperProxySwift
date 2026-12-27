@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIRealtimeTranslationServerEventSessionClosed: Codable, Sendable {
   public var eventId: String
-  public var kind: OpenAIRealtimeTranslationServerEventSessionClosed.Kind
+  public var kind: OpenAISessionClosedKind
 
   public init(
     eventId: String,
-    kind: OpenAIRealtimeTranslationServerEventSessionClosed.Kind = .sessionClosed
+    kind: OpenAISessionClosedKind = .sessionClosed
   ) {
     self.eventId = eventId
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIRealtimeTranslationServerEventSessionClosed: Codable, Sendab
   enum CodingKeys: String, CodingKey {
     case eventId = "event_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sessionClosed = "session.closed"
   }
 }

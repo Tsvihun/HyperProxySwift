@@ -13,4 +13,5 @@ import HyperProxyCore
 public enum PerplexityOrchestratorMessagesThinkingDisplay: String, Codable, Hashable, Sendable {
   case summarized = "summarized"
   case omitted = "omitted"
+  case updates = "updates"
 }

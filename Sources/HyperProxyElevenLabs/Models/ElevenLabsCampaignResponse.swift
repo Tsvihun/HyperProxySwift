@@ -20,6 +20,7 @@ public struct ElevenLabsCampaignResponse: Codable, Sendable {
   public var channelConfig: ElevenLabsCampaignResponse.ChannelConfig
   public var counts: ElevenLabsCampaignSummaryCounts
   public var createdAtUnix: Int
+  public var createdByUserId: String
   public var environment: String?
   public var mode: ElevenLabsOutboundMode
   public var policy: ElevenLabsCampaignPolicySnapshot
@@ -40,6 +41,7 @@ public struct ElevenLabsCampaignResponse: Codable, Sendable {
     channelConfig: ElevenLabsCampaignResponse.ChannelConfig,
     counts: ElevenLabsCampaignSummaryCounts,
     createdAtUnix: Int,
+    createdByUserId: String,
     environment: String?,
     mode: ElevenLabsOutboundMode,
     policy: ElevenLabsCampaignPolicySnapshot,
@@ -59,6 +61,7 @@ public struct ElevenLabsCampaignResponse: Codable, Sendable {
     self.channelConfig = channelConfig
     self.counts = counts
     self.createdAtUnix = createdAtUnix
+    self.createdByUserId = createdByUserId
     self.environment = environment
     self.mode = mode
     self.policy = policy
@@ -80,6 +83,7 @@ public struct ElevenLabsCampaignResponse: Codable, Sendable {
     case channelConfig = "channel_config"
     case counts
     case createdAtUnix = "created_at_unix"
+    case createdByUserId = "created_by_user_id"
     case environment
     case mode
     case policy

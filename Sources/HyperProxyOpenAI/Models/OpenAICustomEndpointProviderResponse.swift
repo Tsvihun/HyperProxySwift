@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAICustomEndpointProviderResponse: Codable, Sendable {
   public var endpointUrl: String
   public var signingSecretHint: String
-  public var kind: OpenAICustomEndpointProviderResponse.Kind
+  public var kind: OpenAICustomEndpointKind
 
   public init(
     endpointUrl: String,
     signingSecretHint: String,
-    kind: OpenAICustomEndpointProviderResponse.Kind
+    kind: OpenAICustomEndpointKind = .customEndpoint
   ) {
     self.endpointUrl = endpointUrl
     self.signingSecretHint = signingSecretHint
@@ -29,9 +29,5 @@ public struct OpenAICustomEndpointProviderResponse: Codable, Sendable {
     case endpointUrl = "endpoint_url"
     case signingSecretHint = "signing_secret_hint"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case customEndpoint = "custom_endpoint"
   }
 }

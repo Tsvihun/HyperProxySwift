@@ -15,6 +15,7 @@ public enum ElevenLabsUpdateAuthConnectionRequest: Codable, Sendable {
   case updateBasicAuthRequest(ElevenLabsUpdateBasicAuthRequest)
   case updateBearerAuthRequest(ElevenLabsUpdateBearerAuthRequest)
   case updateOAuth2JwtRequest(ElevenLabsUpdateOAuth2JWTRequest)
+  case updateMtlsAuthRequest(ElevenLabsUpdateMTLSAuthRequest)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -30,7 +31,11 @@ public enum ElevenLabsUpdateAuthConnectionRequest: Codable, Sendable {
       self = .updateBearerAuthRequest(value)
       return
     }
-    self = .updateOAuth2JwtRequest(try container.decode(ElevenLabsUpdateOAuth2JWTRequest.self))
+    if let value = try? container.decode(ElevenLabsUpdateOAuth2JWTRequest.self) {
+      self = .updateOAuth2JwtRequest(value)
+      return
+    }
+    self = .updateMtlsAuthRequest(try container.decode(ElevenLabsUpdateMTLSAuthRequest.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -43,6 +48,8 @@ public enum ElevenLabsUpdateAuthConnectionRequest: Codable, Sendable {
     case .updateBearerAuthRequest(let value):
       try container.encode(value)
     case .updateOAuth2JwtRequest(let value):
+      try container.encode(value)
+    case .updateMtlsAuthRequest(let value):
       try container.encode(value)
     }
   }

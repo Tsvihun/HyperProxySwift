@@ -15,6 +15,7 @@ public struct AnthropicAPIKey: Codable, Sendable {
   public var createdBy: AnthropicAPIKeyCreatedBy?
   public var expiresAt: String?
   public var id: String
+  public var keyType: AnthropicAPIKeyType
   public var name: String
   public var partialKeyHint: String?
   public var principal: AnthropicPrincipal?
@@ -25,6 +26,7 @@ public struct AnthropicAPIKey: Codable, Sendable {
   public init(
     createdAt: String,
     id: String,
+    keyType: AnthropicAPIKeyType,
     name: String,
     scope: AnthropicOrgApiKeyScope,
     status: AnthropicAPIKey.Status,
@@ -38,6 +40,7 @@ public struct AnthropicAPIKey: Codable, Sendable {
     self.createdBy = createdBy
     self.expiresAt = expiresAt
     self.id = id
+    self.keyType = keyType
     self.name = name
     self.partialKeyHint = partialKeyHint
     self.principal = principal
@@ -51,6 +54,7 @@ public struct AnthropicAPIKey: Codable, Sendable {
     case createdBy = "created_by"
     case expiresAt = "expires_at"
     case id
+    case keyType = "key_type"
     case name
     case partialKeyHint = "partial_key_hint"
     case principal

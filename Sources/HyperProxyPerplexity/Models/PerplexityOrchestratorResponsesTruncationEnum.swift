@@ -11,5 +11,6 @@ import Foundation
 import HyperProxyCore
 
 public enum PerplexityOrchestratorResponsesTruncationEnum: String, Codable, Hashable, Sendable {
+  case auto = "auto"
   case disabled = "disabled"
 }

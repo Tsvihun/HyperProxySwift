@@ -14,4 +14,5 @@ public enum MistralChatPlan: String, Codable, Hashable, Sendable {
   case individual = "INDIVIDUAL"
   case edu = "EDU"
   case team = "TEAM"
+  case max = "MAX"
 }

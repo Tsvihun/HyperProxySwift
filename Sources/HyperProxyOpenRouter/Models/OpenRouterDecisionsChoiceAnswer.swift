@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct OpenRouterDecisionsChoiceAnswer: Codable, Sendable {
   public var choice: String
   public var confidence: Double?
+  public var evidence: [OpenRouterDecisionsEvidence]?
   public var probabilities: [String: Double]?
   public var kind: OpenRouterDecisionsChoiceAnswer.Kind
 
@@ -20,10 +21,12 @@ public struct OpenRouterDecisionsChoiceAnswer: Codable, Sendable {
     choice: String,
     kind: OpenRouterDecisionsChoiceAnswer.Kind,
     confidence: Double? = nil,
+    evidence: [OpenRouterDecisionsEvidence]? = nil,
     probabilities: [String: Double]? = nil
   ) {
     self.choice = choice
     self.confidence = confidence
+    self.evidence = evidence
     self.probabilities = probabilities
     self.kind = kind
   }
@@ -31,6 +34,7 @@ public struct OpenRouterDecisionsChoiceAnswer: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case choice
     case confidence
+    case evidence
     case probabilities
     case kind = "type"
   }

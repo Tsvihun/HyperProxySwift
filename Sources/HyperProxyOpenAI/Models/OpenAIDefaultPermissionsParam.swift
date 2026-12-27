@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIDefaultPermissionsParam: Codable, Sendable {
-  public var kind: OpenAIDefaultPermissionsParam.Kind
+  public var kind: OpenAIServiceAccountDefaultKind
 
   public init(
-    kind: OpenAIDefaultPermissionsParam.Kind
+    kind: OpenAIServiceAccountDefaultKind = .serviceAccountDefault
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case serviceAccountDefault = "service_account_default"
   }
 }

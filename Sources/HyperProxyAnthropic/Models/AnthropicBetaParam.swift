@@ -57,23 +57,16 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
   case messageThreads2026_08_12
   case analyticsUsageCost2026_08_24
   case experimentalClaudeTag2026_10_21
-  case messageBatches2024_09_24
-  case promptCaching2024_07_31
-  case pdfs2024_09_25
-  case tokenCounting2024_11_01
-  case tokenEfficientTools2025_02_19
-  case filesApi2025_04_14
-  case extendedCacheTtl2025_04_11
-  case skills2025_10_02
-  case cacheDiagnosis2026_04_07
-  case ceUserManagement2026_07_13
   case adminIpAllowlist2026_10_22
   case ceClaudeCodeManagedSettings2026_10_06
   case ceConnectors2026_09_16
   case ceProjectTags2026_10_09
   case efs2026_10_01
   case googleManagedDataControls2026_09_01
+  case mcpClient2026_11_21
   case platformEfsAttestation2026_11_05
+  case resumption2026_10_08
+  case thinkingDisplayTitles2026_12_01
   case userProfilesBilling2026_10_01
   case custom(String)
 
@@ -171,26 +164,6 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
       self = .analyticsUsageCost2026_08_24
     case "experimental-claude-tag-2026-10-21":
       self = .experimentalClaudeTag2026_10_21
-    case "message-batches-2024-09-24":
-      self = .messageBatches2024_09_24
-    case "prompt-caching-2024-07-31":
-      self = .promptCaching2024_07_31
-    case "pdfs-2024-09-25":
-      self = .pdfs2024_09_25
-    case "token-counting-2024-11-01":
-      self = .tokenCounting2024_11_01
-    case "token-efficient-tools-2025-02-19":
-      self = .tokenEfficientTools2025_02_19
-    case "files-api-2025-04-14":
-      self = .filesApi2025_04_14
-    case "extended-cache-ttl-2025-04-11":
-      self = .extendedCacheTtl2025_04_11
-    case "skills-2025-10-02":
-      self = .skills2025_10_02
-    case "cache-diagnosis-2026-04-07":
-      self = .cacheDiagnosis2026_04_07
-    case "ce-user-management-2026-07-13":
-      self = .ceUserManagement2026_07_13
     case "admin-ip-allowlist-2026-10-22":
       self = .adminIpAllowlist2026_10_22
     case "ce-claude-code-managed-settings-2026-10-06":
@@ -203,8 +176,14 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
       self = .efs2026_10_01
     case "google-managed-data-controls-2026-09-01":
       self = .googleManagedDataControls2026_09_01
+    case "mcp-client-2026-11-21":
+      self = .mcpClient2026_11_21
     case "platform-efs-attestation-2026-11-05":
       self = .platformEfsAttestation2026_11_05
+    case "resumption-2026-10-08":
+      self = .resumption2026_10_08
+    case "thinking-display-titles-2026-12-01":
+      self = .thinkingDisplayTitles2026_12_01
     case "user-profiles-billing-2026-10-01":
       self = .userProfilesBilling2026_10_01
     default:
@@ -306,26 +285,6 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
       return "analytics-usage-cost-2026-08-24"
     case .experimentalClaudeTag2026_10_21:
       return "experimental-claude-tag-2026-10-21"
-    case .messageBatches2024_09_24:
-      return "message-batches-2024-09-24"
-    case .promptCaching2024_07_31:
-      return "prompt-caching-2024-07-31"
-    case .pdfs2024_09_25:
-      return "pdfs-2024-09-25"
-    case .tokenCounting2024_11_01:
-      return "token-counting-2024-11-01"
-    case .tokenEfficientTools2025_02_19:
-      return "token-efficient-tools-2025-02-19"
-    case .filesApi2025_04_14:
-      return "files-api-2025-04-14"
-    case .extendedCacheTtl2025_04_11:
-      return "extended-cache-ttl-2025-04-11"
-    case .skills2025_10_02:
-      return "skills-2025-10-02"
-    case .cacheDiagnosis2026_04_07:
-      return "cache-diagnosis-2026-04-07"
-    case .ceUserManagement2026_07_13:
-      return "ce-user-management-2026-07-13"
     case .adminIpAllowlist2026_10_22:
       return "admin-ip-allowlist-2026-10-22"
     case .ceClaudeCodeManagedSettings2026_10_06:
@@ -338,8 +297,14 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
       return "efs-2026-10-01"
     case .googleManagedDataControls2026_09_01:
       return "google-managed-data-controls-2026-09-01"
+    case .mcpClient2026_11_21:
+      return "mcp-client-2026-11-21"
     case .platformEfsAttestation2026_11_05:
       return "platform-efs-attestation-2026-11-05"
+    case .resumption2026_10_08:
+      return "resumption-2026-10-08"
+    case .thinkingDisplayTitles2026_12_01:
+      return "thinking-display-titles-2026-12-01"
     case .userProfilesBilling2026_10_01:
       return "user-profiles-billing-2026-10-01"
     case .custom(let value):
@@ -404,23 +369,16 @@ public enum AnthropicBetaParam: RawRepresentable, Codable, Hashable, Sendable {
     case messageThreads2026_08_12 = "message-threads-2026-08-12"
     case analyticsUsageCost2026_08_24 = "analytics-usage-cost-2026-08-24"
     case experimentalClaudeTag2026_10_21 = "experimental-claude-tag-2026-10-21"
-    case messageBatches2024_09_24 = "message-batches-2024-09-24"
-    case promptCaching2024_07_31 = "prompt-caching-2024-07-31"
-    case pdfs2024_09_25 = "pdfs-2024-09-25"
-    case tokenCounting2024_11_01 = "token-counting-2024-11-01"
-    case tokenEfficientTools2025_02_19 = "token-efficient-tools-2025-02-19"
-    case filesApi2025_04_14 = "files-api-2025-04-14"
-    case extendedCacheTtl2025_04_11 = "extended-cache-ttl-2025-04-11"
-    case skills2025_10_02 = "skills-2025-10-02"
-    case cacheDiagnosis2026_04_07 = "cache-diagnosis-2026-04-07"
-    case ceUserManagement2026_07_13 = "ce-user-management-2026-07-13"
     case adminIpAllowlist2026_10_22 = "admin-ip-allowlist-2026-10-22"
     case ceClaudeCodeManagedSettings2026_10_06 = "ce-claude-code-managed-settings-2026-10-06"
     case ceConnectors2026_09_16 = "ce-connectors-2026-09-16"
     case ceProjectTags2026_10_09 = "ce-project-tags-2026-10-09"
     case efs2026_10_01 = "efs-2026-10-01"
     case googleManagedDataControls2026_09_01 = "google-managed-data-controls-2026-09-01"
+    case mcpClient2026_11_21 = "mcp-client-2026-11-21"
     case platformEfsAttestation2026_11_05 = "platform-efs-attestation-2026-11-05"
+    case resumption2026_10_08 = "resumption-2026-10-08"
+    case thinkingDisplayTitles2026_12_01 = "thinking-display-titles-2026-12-01"
     case userProfilesBilling2026_10_01 = "user-profiles-billing-2026-10-01"
   }
 }

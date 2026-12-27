@@ -39,6 +39,8 @@ public enum FalOperation: String, HyperProxyCatalogOperation {
   case updateSpendingLock = "updateSpendingLock"
   /// `GET v1/models/billing-events`
   case getBillingEvents = "getBillingEvents"
+  /// `GET v1/organization/audit-events`
+  case listOrganizationAuditEvents = "listOrganizationAuditEvents"
   /// `GET v1/organization/billing-events`
   case getOrganizationBillingEvents = "getOrganizationBillingEvents"
   /// `GET v1/organization/focus`

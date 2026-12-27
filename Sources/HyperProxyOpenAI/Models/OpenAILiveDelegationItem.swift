@@ -15,17 +15,20 @@ public struct OpenAILiveDelegationItem: Codable, Sendable {
   public var responseId: String?
   public var target: OpenAILiveDelegationItem.Target
   public var kind: OpenAILiveDelegationItem.Kind
+  public var videoFrameCount: Int?
 
   public init(
     id: String,
     target: OpenAILiveDelegationItem.Target,
-    kind: OpenAILiveDelegationItem.Kind,
-    responseId: String? = nil
+    kind: OpenAILiveDelegationItem.Kind = .delegation,
+    responseId: String? = nil,
+    videoFrameCount: Int? = nil
   ) {
     self.id = id
     self.responseId = responseId
     self.target = target
     self.kind = kind
+    self.videoFrameCount = videoFrameCount
   }
 
   enum CodingKeys: String, CodingKey {
@@ -33,6 +36,7 @@ public struct OpenAILiveDelegationItem: Codable, Sendable {
     case responseId = "response_id"
     case target
     case kind = "type"
+    case videoFrameCount = "video_frame_count"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

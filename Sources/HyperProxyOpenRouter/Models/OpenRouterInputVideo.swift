@@ -11,22 +11,34 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterInputVideo: Codable, Sendable {
+  public var endOffset: String?
+  public var fps: Double?
   public var processing: OpenRouterInputVideo.Processing?
+  public var startOffset: String?
   public var kind: OpenRouterInputVideo.Kind
   public var videoUrl: String
 
   public init(
     kind: OpenRouterInputVideo.Kind,
     videoUrl: String,
-    processing: OpenRouterInputVideo.Processing? = nil
+    endOffset: String? = nil,
+    fps: Double? = nil,
+    processing: OpenRouterInputVideo.Processing? = nil,
+    startOffset: String? = nil
   ) {
+    self.endOffset = endOffset
+    self.fps = fps
     self.processing = processing
+    self.startOffset = startOffset
     self.kind = kind
     self.videoUrl = videoUrl
   }
 
   enum CodingKeys: String, CodingKey {
+    case endOffset = "end_offset"
+    case fps
     case processing
+    case startOffset = "start_offset"
     case kind = "type"
     case videoUrl = "video_url"
   }

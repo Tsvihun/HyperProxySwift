@@ -11,25 +11,25 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityListFilesParameters: Codable, Sendable {
-  public var afterId: String?
+  public var after: String?
   public var limit: Int?
   public var order: PerplexityListFilesParameters.Order?
   public var purpose: PerplexityListFilesParameters.Purpose?
 
   public init(
-    afterId: String? = nil,
+    after: String? = nil,
     limit: Int? = nil,
     order: PerplexityListFilesParameters.Order? = nil,
     purpose: PerplexityListFilesParameters.Purpose? = nil
   ) {
-    self.afterId = afterId
+    self.after = after
     self.limit = limit
     self.order = order
     self.purpose = purpose
   }
 
   enum CodingKeys: String, CodingKey {
-    case afterId = "after_id"
+    case after
     case limit
     case order
     case purpose

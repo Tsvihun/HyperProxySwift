@@ -34,6 +34,12 @@ public enum PerplexityOperation: String, HyperProxyCatalogOperation {
   case agentCreate = "agent.create"
   /// `GET v1/agent/{id}`
   case retrieveAgent = "retrieveAgent"
+  /// `GET v1/agent/{id}/agents/{agent}`
+  case retrieveAgentChild = "retrieveAgentChild"
+  /// `POST v1/agent/{id}/agents/{agent}/cancel`
+  case cancelAgentChild = "cancelAgentChild"
+  /// `POST v1/agent/{id}/browser/live_view`
+  case createAgentBrowserLiveView = "createAgentBrowserLiveView"
   /// `POST v1/agent/{id}/cancel`
   case cancelAgentResponse = "cancelAgentResponse"
   /// `GET v1/agent/{id}/files`
@@ -102,6 +108,10 @@ public enum PerplexityOperation: String, HyperProxyCatalogOperation {
   case testMonitorWebhook = "testMonitorWebhook"
   /// `POST v1/search`
   case searchCreate = "search.create"
+  /// `POST v1/search/images`
+  case searchImages = "searchImages"
+  /// `POST v1/search/videos`
+  case searchVideos = "searchVideos"
   /// `GET v1/skills`
   case listSkills = "listSkills"
   /// `POST v1/skills`

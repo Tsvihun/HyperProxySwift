@@ -200,6 +200,18 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
     return try await prepared.decoded(TogetherGPUClusterInfo.self)
   }
 
+  public func capacityServiceCheckCapacity(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> TogetherGPUClusterCapacity {
+    let call = self.call(.capacityServiceCheckCapacity)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(TogetherGPUClusterCapacity.self)
+  }
+
   public func sharedVolumeServiceList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

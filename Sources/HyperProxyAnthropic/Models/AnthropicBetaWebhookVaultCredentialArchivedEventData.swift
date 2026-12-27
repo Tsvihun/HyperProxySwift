@@ -14,6 +14,7 @@ public struct AnthropicBetaWebhookVaultCredentialArchivedEventData: Codable, Sen
   public var id: String
   public var organizationId: String
   public var kind: AnthropicBetaWebhookVaultCredentialArchivedEventData.Kind
+  public var vaultCredentialId: String
   public var vaultId: String
   public var workspaceId: String
 
@@ -21,12 +22,14 @@ public struct AnthropicBetaWebhookVaultCredentialArchivedEventData: Codable, Sen
     id: String,
     organizationId: String,
     kind: AnthropicBetaWebhookVaultCredentialArchivedEventData.Kind,
+    vaultCredentialId: String,
     vaultId: String,
     workspaceId: String
   ) {
     self.id = id
     self.organizationId = organizationId
     self.kind = kind
+    self.vaultCredentialId = vaultCredentialId
     self.vaultId = vaultId
     self.workspaceId = workspaceId
   }
@@ -35,6 +38,7 @@ public struct AnthropicBetaWebhookVaultCredentialArchivedEventData: Codable, Sen
     case id
     case organizationId = "organization_id"
     case kind = "type"
+    case vaultCredentialId = "vault_credential_id"
     case vaultId = "vault_id"
     case workspaceId = "workspace_id"
   }

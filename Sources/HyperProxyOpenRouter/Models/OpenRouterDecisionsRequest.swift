@@ -56,6 +56,7 @@ public struct OpenRouterDecisionsRequest: Codable, Sendable {
     case decisionsChoiceQuestion(OpenRouterDecisionsChoiceQuestion)
     case decisionsScoreQuestion(OpenRouterDecisionsScoreQuestion)
     case decisionsBoxQuestion(OpenRouterDecisionsBoxQuestion)
+    case decisionsMultiChoiceQuestion(OpenRouterDecisionsMultiChoiceQuestion)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -71,7 +72,12 @@ public struct OpenRouterDecisionsRequest: Codable, Sendable {
         self = .decisionsScoreQuestion(value)
         return
       }
-      self = .decisionsBoxQuestion(try container.decode(OpenRouterDecisionsBoxQuestion.self))
+      if let value = try? container.decode(OpenRouterDecisionsBoxQuestion.self) {
+        self = .decisionsBoxQuestion(value)
+        return
+      }
+      self = .decisionsMultiChoiceQuestion(
+        try container.decode(OpenRouterDecisionsMultiChoiceQuestion.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -84,6 +90,8 @@ public struct OpenRouterDecisionsRequest: Codable, Sendable {
       case .decisionsScoreQuestion(let value):
         try container.encode(value)
       case .decisionsBoxQuestion(let value):
+        try container.encode(value)
+      case .decisionsMultiChoiceQuestion(let value):
         try container.encode(value)
       }
     }

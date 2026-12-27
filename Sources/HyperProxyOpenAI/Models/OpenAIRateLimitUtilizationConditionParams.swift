@@ -14,11 +14,11 @@ public struct OpenAIRateLimitUtilizationConditionParams: Codable, Sendable {
   public var consecutiveMinutes: Int?
   public var metric: OpenAIRateLimitMetric1
   public var threshold: Double?
-  public var kind: OpenAIRateLimitUtilizationConditionParams.Kind
+  public var kind: OpenAIRateLimitUtilizationKind
 
   public init(
     metric: OpenAIRateLimitMetric1,
-    kind: OpenAIRateLimitUtilizationConditionParams.Kind,
+    kind: OpenAIRateLimitUtilizationKind = .rateLimitUtilization,
     consecutiveMinutes: Int? = nil,
     threshold: Double? = nil
   ) {
@@ -33,9 +33,5 @@ public struct OpenAIRateLimitUtilizationConditionParams: Codable, Sendable {
     case metric
     case threshold
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case rateLimitUtilization = "rate_limit_utilization"
   }
 }

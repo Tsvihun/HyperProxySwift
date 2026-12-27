@@ -16,7 +16,7 @@ public struct OpenAIAzureExternalKeyParams: Codable, Sendable {
   public var name: String
   public var purpose: OpenAIExternalKeyPurpose?
   public var tenantId: String
-  public var kind: OpenAIAzureExternalKeyParams.Kind
+  public var kind: OpenAIAzureKind
   public var vaultUri: String
 
   public init(
@@ -24,7 +24,7 @@ public struct OpenAIAzureExternalKeyParams: Codable, Sendable {
     name: String,
     tenantId: String,
     vaultUri: String,
-    kind: OpenAIAzureExternalKeyParams.Kind = .azure,
+    kind: OpenAIAzureKind = .azure,
     keyVersion: String? = nil,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {
@@ -45,9 +45,5 @@ public struct OpenAIAzureExternalKeyParams: Codable, Sendable {
     case tenantId = "tenant_id"
     case kind = "type"
     case vaultUri = "vault_uri"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case azure = "azure"
   }
 }

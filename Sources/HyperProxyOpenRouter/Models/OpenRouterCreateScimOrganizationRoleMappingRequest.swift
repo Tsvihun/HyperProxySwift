@@ -32,5 +32,6 @@ public struct OpenRouterCreateScimOrganizationRoleMappingRequest: Codable, Senda
   {
     case admin = "admin"
     case member = "member"
+    case viewer = "viewer"
   }
 }

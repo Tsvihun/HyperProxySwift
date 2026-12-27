@@ -24,9 +24,9 @@ public struct OpenAITypedOrganizationResource: Codable, Sendable {
     description: String?,
     id: String,
     name: String?,
-    object: OpenAITypedOrganizationResource.Object,
     personal: Bool,
-    title: String?
+    title: String?,
+    object: OpenAITypedOrganizationResource.Object = .organization
   ) {
     self.createdAt = createdAt
     self.description = description

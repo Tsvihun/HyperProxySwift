@@ -11,19 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexitySearchResultsEvent: Codable, Sendable {
-  public var results: [PerplexitySearchResult]
+  public var callId: String
+  public var results: [PerplexitySearchResult]?
   public var sequenceNumber: Int64
   public var thought: String?
   public var kind: PerplexityEventType
   public var usage: PerplexityResponsesUsage?
 
   public init(
-    results: [PerplexitySearchResult],
+    callId: String,
+    results: [PerplexitySearchResult]?,
     sequenceNumber: Int64,
     kind: PerplexityEventType,
     thought: String? = nil,
     usage: PerplexityResponsesUsage? = nil
   ) {
+    self.callId = callId
     self.results = results
     self.sequenceNumber = sequenceNumber
     self.thought = thought
@@ -32,6 +35,7 @@ public struct PerplexitySearchResultsEvent: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case callId = "call_id"
     case results
     case sequenceNumber = "sequence_number"
     case thought

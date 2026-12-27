@@ -13,12 +13,13 @@ import HyperProxyCore
 public struct ElevenLabsGetTicketResponse: Codable, Sendable {
   public var assignee: ElevenLabsGetTicketResponseAssigneeVariant?
   public var createdAtUnixSecs: Int
+  public var customFields: [String: String]
   public var deadlineAtUnixSecs: Int?
   public var description: String?
   public var events: [ElevenLabsGetTicketResponse.EventsElement]
   public var id: String
   public var priority: ElevenLabsTicketPriority?
-  public var requester: ElevenLabsTicketRequesterResponse
+  public var requester: ElevenLabsTicketRequesterResponse?
   public var secondaryAssignee: ElevenLabsGetTicketResponseSecondaryAssigneeVariant?
   public var sla: ElevenLabsTicketSLASummaryResponse?
   public var status: ElevenLabsTicketStatus
@@ -30,12 +31,13 @@ public struct ElevenLabsGetTicketResponse: Codable, Sendable {
   public init(
     assignee: ElevenLabsGetTicketResponseAssigneeVariant?,
     createdAtUnixSecs: Int,
+    customFields: [String: String],
     deadlineAtUnixSecs: Int?,
     description: String?,
     events: [ElevenLabsGetTicketResponse.EventsElement],
     id: String,
     priority: ElevenLabsTicketPriority?,
-    requester: ElevenLabsTicketRequesterResponse,
+    requester: ElevenLabsTicketRequesterResponse?,
     secondaryAssignee: ElevenLabsGetTicketResponseSecondaryAssigneeVariant?,
     sla: ElevenLabsTicketSLASummaryResponse?,
     status: ElevenLabsTicketStatus,
@@ -46,6 +48,7 @@ public struct ElevenLabsGetTicketResponse: Codable, Sendable {
   ) {
     self.assignee = assignee
     self.createdAtUnixSecs = createdAtUnixSecs
+    self.customFields = customFields
     self.deadlineAtUnixSecs = deadlineAtUnixSecs
     self.description = description
     self.events = events
@@ -64,6 +67,7 @@ public struct ElevenLabsGetTicketResponse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case assignee
     case createdAtUnixSecs = "created_at_unix_secs"
+    case customFields = "custom_fields"
     case deadlineAtUnixSecs = "deadline_at_unix_secs"
     case description
     case events
@@ -93,6 +97,7 @@ public struct ElevenLabsGetTicketResponse: Codable, Sendable {
     case ticketStatusChangedEventResponse(ElevenLabsTicketStatusChangedEventResponse)
     case ticketDeadlineChangedEventResponse(ElevenLabsTicketDeadlineChangedEventResponse)
     case ticketTagIdsChangedEventResponse(ElevenLabsTicketTagIdsChangedEventResponse)
+    case ticketCustomFieldChangedEventResponse(ElevenLabsTicketCustomFieldChangedEventResponse)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -142,8 +147,12 @@ public struct ElevenLabsGetTicketResponse: Codable, Sendable {
         self = .ticketDeadlineChangedEventResponse(value)
         return
       }
-      self = .ticketTagIdsChangedEventResponse(
-        try container.decode(ElevenLabsTicketTagIdsChangedEventResponse.self))
+      if let value = try? container.decode(ElevenLabsTicketTagIdsChangedEventResponse.self) {
+        self = .ticketTagIdsChangedEventResponse(value)
+        return
+      }
+      self = .ticketCustomFieldChangedEventResponse(
+        try container.decode(ElevenLabsTicketCustomFieldChangedEventResponse.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -172,6 +181,8 @@ public struct ElevenLabsGetTicketResponse: Codable, Sendable {
       case .ticketDeadlineChangedEventResponse(let value):
         try container.encode(value)
       case .ticketTagIdsChangedEventResponse(let value):
+        try container.encode(value)
+      case .ticketCustomFieldChangedEventResponse(let value):
         try container.encode(value)
       }
     }

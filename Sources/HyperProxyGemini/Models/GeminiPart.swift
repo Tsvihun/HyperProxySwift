@@ -107,5 +107,6 @@ public struct GeminiPart: Codable, Sendable {
     case mediaProcessingUnspecified = "MEDIA_PROCESSING_UNSPECIFIED"
     case staticValue = "STATIC"
     case agentic = "AGENTIC"
+    case auto = "AUTO"
   }
 }

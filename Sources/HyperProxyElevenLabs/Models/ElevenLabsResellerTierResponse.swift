@@ -85,5 +85,17 @@ public struct ElevenLabsResellerTierResponse: Codable, Sendable {
     case kes = "KES"
     case pkr = "PKR"
     case gel = "GEL"
+    case uyu = "UYU"
+    case crc = "CRC"
+    case gtq = "GTQ"
+    case bob = "BOB"
+    case pyg = "PYG"
+    case mad = "MAD"
+    case jod = "JOD"
+    case bhd = "BHD"
+    case omr = "OMR"
+    case zmw = "ZMW"
+    case mkd = "MKD"
+    case npr = "NPR"
   }
 }

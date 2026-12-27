@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct AnthropicBetaDeletedRBACGroup: Codable, Sendable {
   public var id: String
+  public var rbacGroupId: String
   public var kind: AnthropicBetaDeletedRBACGroup.Kind
 
   public init(
     id: String,
+    rbacGroupId: String,
     kind: AnthropicBetaDeletedRBACGroup.Kind
   ) {
     self.id = id
+    self.rbacGroupId = rbacGroupId
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case id
+    case rbacGroupId = "rbac_group_id"
     case kind = "type"
   }
 

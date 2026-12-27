@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIProject: Codable, Sendable {
+  public var accessPrograms: OpenAIPublicProjectAccessPrograms?
   public var archivedAt: Int?
   public var createdAt: Int
   public var externalKeyId: String?
@@ -24,12 +25,14 @@ public struct OpenAIProject: Codable, Sendable {
     createdAt: Int,
     id: String,
     object: OpenAIProject.Object = .organizationProject,
+    accessPrograms: OpenAIPublicProjectAccessPrograms? = nil,
     archivedAt: Int? = nil,
     externalKeyId: String? = nil,
     name: String? = nil,
     residency: OpenAIPublicProjectResidency? = nil,
     status: String? = nil
   ) {
+    self.accessPrograms = accessPrograms
     self.archivedAt = archivedAt
     self.createdAt = createdAt
     self.externalKeyId = externalKeyId
@@ -41,6 +44,7 @@ public struct OpenAIProject: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case accessPrograms = "access_programs"
     case archivedAt = "archived_at"
     case createdAt = "created_at"
     case externalKeyId = "external_key_id"

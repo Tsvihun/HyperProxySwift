@@ -18,7 +18,7 @@ public struct OpenAIProjectServiceTierSettingsResource: Codable, Sendable {
   public init(
     defaultValue: OpenAIProjectDefaultServiceTier,
     enabledTiers: OpenAIProjectServiceTierSettingsResource.EnabledTiers,
-    object: OpenAIProjectServiceTierSettingsResource.Object
+    object: OpenAIProjectServiceTierSettingsResource.Object = .projectServiceTierSettings
   ) {
     self.defaultValue = defaultValue
     self.enabledTiers = enabledTiers
@@ -29,6 +29,10 @@ public struct OpenAIProjectServiceTierSettingsResource: Codable, Sendable {
     case defaultValue = "default"
     case enabledTiers = "enabled_tiers"
     case object
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case projectServiceTierSettings = "project.service_tier_settings"
   }
 
   public enum EnabledTiers: Codable, Sendable {
@@ -64,10 +68,6 @@ public struct OpenAIProjectServiceTierSettingsResource: Codable, Sendable {
     {
       case all = "all"
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case projectServiceTierSettings = "project.service_tier_settings"
   }
 }
 

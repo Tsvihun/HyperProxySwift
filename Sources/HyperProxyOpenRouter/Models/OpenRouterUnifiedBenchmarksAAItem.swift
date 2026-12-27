@@ -12,6 +12,8 @@ import HyperProxyCore
 
 public struct OpenRouterUnifiedBenchmarksAAItem: Codable, Sendable {
   public var agenticIndex: Double
+  public var codingAgentIndex: Double
+  public var codingAgentName: String
   public var codingIndex: Double
   public var cyberIndex: Double
   public var decisionIndex: Double
@@ -31,6 +33,8 @@ public struct OpenRouterUnifiedBenchmarksAAItem: Codable, Sendable {
 
   public init(
     agenticIndex: Double,
+    codingAgentIndex: Double,
+    codingAgentName: String,
     codingIndex: Double,
     cyberIndex: Double,
     decisionIndex: Double,
@@ -49,6 +53,8 @@ public struct OpenRouterUnifiedBenchmarksAAItem: Codable, Sendable {
     strategyAndOpsIndex: Double
   ) {
     self.agenticIndex = agenticIndex
+    self.codingAgentIndex = codingAgentIndex
+    self.codingAgentName = codingAgentName
     self.codingIndex = codingIndex
     self.cyberIndex = cyberIndex
     self.decisionIndex = decisionIndex
@@ -69,6 +75,8 @@ public struct OpenRouterUnifiedBenchmarksAAItem: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case agenticIndex = "agentic_index"
+    case codingAgentIndex = "coding_agent_index"
+    case codingAgentName = "coding_agent_name"
     case codingIndex = "coding_index"
     case cyberIndex = "cyber_index"
     case decisionIndex = "decision_index"

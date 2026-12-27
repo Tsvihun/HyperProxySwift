@@ -41,5 +41,6 @@ public struct PerplexityCreateBatchRequest: Codable, Sendable {
 
   public enum Endpoint: String, Codable, Hashable, Sendable {
     case v1Responses = "/v1/responses"
+    case v1Decisions = "/v1/decisions"
   }
 }

@@ -32,6 +32,7 @@ public struct OpenRouterOAuthErrorResponse: Codable, Sendable {
     case invalidGrant = "invalid_grant"
     case unsupportedGrantType = "unsupported_grant_type"
     case invalidScope = "invalid_scope"
+    case invalidTarget = "invalid_target"
     case serverError = "server_error"
     case temporarilyUnavailable = "temporarily_unavailable"
   }

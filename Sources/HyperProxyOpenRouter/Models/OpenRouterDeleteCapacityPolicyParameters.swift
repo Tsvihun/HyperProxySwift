@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenRouterDeleteCapacityPolicyParameters: Codable, Sendable {
   public var id: String
-  public var workspaceId: String
+  public var workspaceId: String?
 
   public init(
     id: String,
-    workspaceId: String
+    workspaceId: String? = nil
   ) {
     self.id = id
     self.workspaceId = workspaceId

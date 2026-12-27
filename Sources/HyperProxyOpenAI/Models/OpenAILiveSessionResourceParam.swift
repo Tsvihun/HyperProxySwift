@@ -20,6 +20,7 @@ public struct OpenAILiveSessionResourceParam: Codable, Sendable {
   public var instructions: String?
   public var model: OpenAIModelIdsLive
   public var safetyIdentifier: String?
+  public var speechEagerness: OpenAILiveSpeechEagerness
   public var status: OpenAILiveSessionResourceParam.Status
   public var store: Bool?
   public var triggers: [OpenAILiveDecisionTriggerInputParam]?
@@ -28,7 +29,8 @@ public struct OpenAILiveSessionResourceParam: Codable, Sendable {
     expiresAt: Int,
     id: String,
     model: OpenAIModelIdsLive,
-    status: OpenAILiveSessionResourceParam.Status,
+    speechEagerness: OpenAILiveSpeechEagerness,
+    status: OpenAILiveSessionResourceParam.Status = .active,
     audio: OpenAILiveInitialSessionAudioParam? = nil,
     client: OpenAILiveClientConfigParam? = nil,
     delegation: OpenAILiveSessionResourceParamDelegationVariant? = nil,
@@ -47,6 +49,7 @@ public struct OpenAILiveSessionResourceParam: Codable, Sendable {
     self.instructions = instructions
     self.model = model
     self.safetyIdentifier = safetyIdentifier
+    self.speechEagerness = speechEagerness
     self.status = status
     self.store = store
     self.triggers = triggers
@@ -62,6 +65,7 @@ public struct OpenAILiveSessionResourceParam: Codable, Sendable {
     case instructions
     case model
     case safetyIdentifier = "safety_identifier"
+    case speechEagerness = "speech_eagerness"
     case status
     case store
     case triggers

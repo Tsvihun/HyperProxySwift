@@ -14,12 +14,12 @@ public struct OpenAILiveDecisionChoiceQuestionParam: Codable, Sendable {
   public var choices: [OpenAILiveDecisionChoiceParam]
   public var instructions: OpenAILiveDecisionChoiceQuestionParam.Instructions
   public var name: String?
-  public var kind: OpenAILiveDecisionChoiceQuestionParam.Kind
+  public var kind: OpenAIChoiceKind
 
   public init(
     choices: [OpenAILiveDecisionChoiceParam],
     instructions: OpenAILiveDecisionChoiceQuestionParam.Instructions,
-    kind: OpenAILiveDecisionChoiceQuestionParam.Kind,
+    kind: OpenAIChoiceKind = .choice,
     name: String? = nil
   ) {
     self.choices = choices
@@ -91,10 +91,6 @@ public struct OpenAILiveDecisionChoiceQuestionParam: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case choice = "choice"
   }
 }
 

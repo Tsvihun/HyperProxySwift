@@ -14,13 +14,13 @@ public struct OpenAIResponsesWebSocketUserMessage: Codable, Sendable {
   public var content: OpenAIResponsesWebSocketUserMessage.Content
   public var role: OpenAIResponsesWebSocketUserMessage.Role
   public var status: OpenAIResponsesWebSocketUserMessage.Status?
-  public var kind: OpenAIResponsesWebSocketUserMessage.Kind?
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAIResponsesWebSocketUserMessage.Content,
     role: OpenAIResponsesWebSocketUserMessage.Role,
     status: OpenAIResponsesWebSocketUserMessage.Status? = nil,
-    kind: OpenAIResponsesWebSocketUserMessage.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.role = role
@@ -84,10 +84,6 @@ public struct OpenAIResponsesWebSocketUserMessage: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

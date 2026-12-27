@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsPromptEvaluationCriteria: Codable, Sendable {
   public var conversationGoalPrompt: String
   public var id: String
-  public var llm: ElevenLabsLLM?
+  public var llm: ElevenLabsAnalysisLLM?
   public var maxScore: Int?
   public var name: String
   public var scope: ElevenLabsAnalysisScope?
@@ -26,7 +26,7 @@ public struct ElevenLabsPromptEvaluationCriteria: Codable, Sendable {
     conversationGoalPrompt: String,
     id: String,
     name: String,
-    llm: ElevenLabsLLM? = nil,
+    llm: ElevenLabsAnalysisLLM? = nil,
     maxScore: Int? = nil,
     scope: ElevenLabsAnalysisScope? = nil,
     scoreInstructions: String? = nil,

@@ -21,7 +21,7 @@ public struct OpenAILiveDelegationCreated: Codable, Sendable {
     delegation: OpenAILiveDelegationItem,
     eventId: String,
     offsetMs: Int,
-    kind: OpenAILiveDelegationCreated.Kind,
+    kind: OpenAILiveDelegationCreated.Kind = .sessionDelegationCreated,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

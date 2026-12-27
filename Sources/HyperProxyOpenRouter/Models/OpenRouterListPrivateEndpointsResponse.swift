@@ -11,10 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterListPrivateEndpointsResponse: Codable, Sendable {
-  public var data: [OpenRouterPrivateEndpointSummary]
+  public var data: [OpenRouterPrivateEndpointListItem]
 
   public init(
-    data: [OpenRouterPrivateEndpointSummary]
+    data: [OpenRouterPrivateEndpointListItem]
   ) {
     self.data = data
   }

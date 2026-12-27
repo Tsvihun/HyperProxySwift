@@ -12,18 +12,22 @@ import HyperProxyCore
 
 public struct ElevenLabsResellerLLMTokenUsage: Codable, Sendable {
   public var chargeType: ElevenLabsLLMChargeType
+  public var model: ElevenLabsLLM?
   public var quantity: Double
 
   public init(
     chargeType: ElevenLabsLLMChargeType,
+    model: ElevenLabsLLM?,
     quantity: Double
   ) {
     self.chargeType = chargeType
+    self.model = model
     self.quantity = quantity
   }
 
   enum CodingKeys: String, CodingKey {
     case chargeType = "charge_type"
+    case model
     case quantity
   }
 }

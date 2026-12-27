@@ -14,6 +14,7 @@ public struct OpenRouterReasoningConfigVariant: Codable, Sendable {
   public var context: OpenRouterReasoningContext?
   public var effort: OpenRouterReasoningEffort?
   public var enabled: Bool?
+  public var experimental: OpenRouterExperimentalReasoning?
   public var maxTokens: Int?
   public var mode: OpenRouterReasoningMode?
   public var summary: OpenRouterReasoningSummaryVerbosity?
@@ -22,6 +23,7 @@ public struct OpenRouterReasoningConfigVariant: Codable, Sendable {
     context: OpenRouterReasoningContext? = nil,
     effort: OpenRouterReasoningEffort? = nil,
     enabled: Bool? = nil,
+    experimental: OpenRouterExperimentalReasoning? = nil,
     maxTokens: Int? = nil,
     mode: OpenRouterReasoningMode? = nil,
     summary: OpenRouterReasoningSummaryVerbosity? = nil
@@ -29,6 +31,7 @@ public struct OpenRouterReasoningConfigVariant: Codable, Sendable {
     self.context = context
     self.effort = effort
     self.enabled = enabled
+    self.experimental = experimental
     self.maxTokens = maxTokens
     self.mode = mode
     self.summary = summary
@@ -38,6 +41,7 @@ public struct OpenRouterReasoningConfigVariant: Codable, Sendable {
     case context
     case effort
     case enabled
+    case experimental
     case maxTokens = "max_tokens"
     case mode
     case summary

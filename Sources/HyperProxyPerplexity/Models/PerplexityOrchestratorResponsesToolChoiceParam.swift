@@ -14,6 +14,7 @@ public enum PerplexityOrchestratorResponsesToolChoiceParam: Codable, Sendable {
   case orchestratorResponsesSpecificToolChoiceParam(
     PerplexityOrchestratorResponsesSpecificToolChoiceParam)
   case orchestratorResponsesToolChoiceValueEnum(PerplexityOrchestratorResponsesToolChoiceValueEnum)
+  case orchestratorResponsesAllowedToolsParam(PerplexityOrchestratorResponsesAllowedToolsParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -23,8 +24,12 @@ public enum PerplexityOrchestratorResponsesToolChoiceParam: Codable, Sendable {
       self = .orchestratorResponsesSpecificToolChoiceParam(value)
       return
     }
-    self = .orchestratorResponsesToolChoiceValueEnum(
-      try container.decode(PerplexityOrchestratorResponsesToolChoiceValueEnum.self))
+    if let value = try? container.decode(PerplexityOrchestratorResponsesToolChoiceValueEnum.self) {
+      self = .orchestratorResponsesToolChoiceValueEnum(value)
+      return
+    }
+    self = .orchestratorResponsesAllowedToolsParam(
+      try container.decode(PerplexityOrchestratorResponsesAllowedToolsParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -33,6 +38,8 @@ public enum PerplexityOrchestratorResponsesToolChoiceParam: Codable, Sendable {
     case .orchestratorResponsesSpecificToolChoiceParam(let value):
       try container.encode(value)
     case .orchestratorResponsesToolChoiceValueEnum(let value):
+      try container.encode(value)
+    case .orchestratorResponsesAllowedToolsParam(let value):
       try container.encode(value)
     }
   }

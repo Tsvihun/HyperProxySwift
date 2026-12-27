@@ -12,14 +12,18 @@ import HyperProxyCore
 
 public struct MistralUpdateServiceAccountRequest: Codable, Sendable {
   public var description: String?
+  public var roleIds: [String]?
 
   public init(
-    description: String? = nil
+    description: String? = nil,
+    roleIds: [String]? = nil
   ) {
     self.description = description
+    self.roleIds = roleIds
   }
 
   enum CodingKeys: String, CodingKey {
     case description
+    case roleIds = "role_ids"
   }
 }

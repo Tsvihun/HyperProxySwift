@@ -16,7 +16,7 @@ public struct OpenAIUserMessageItem: Codable, Sendable {
   public var createdAt: Int
   public var id: String
   public var inferenceOptions: OpenAIInferenceOptions?
-  public var object: OpenAIUserMessageItem.Object
+  public var object: OpenAIChatkitThreadItemObject
   public var threadId: String
   public var kind: OpenAIUserMessageItem.Kind
 
@@ -26,9 +26,9 @@ public struct OpenAIUserMessageItem: Codable, Sendable {
     createdAt: Int,
     id: String,
     inferenceOptions: OpenAIInferenceOptions?,
-    object: OpenAIUserMessageItem.Object,
     threadId: String,
-    kind: OpenAIUserMessageItem.Kind
+    object: OpenAIChatkitThreadItemObject = .chatkitThreadItem,
+    kind: OpenAIUserMessageItem.Kind = .chatkitUserMessage
   ) {
     self.attachments = attachments
     self.content = content
@@ -49,6 +49,10 @@ public struct OpenAIUserMessageItem: Codable, Sendable {
     case object
     case threadId = "thread_id"
     case kind = "type"
+  }
+
+  public enum Kind: String, Codable, Hashable, Sendable {
+    case chatkitUserMessage = "chatkit.user_message"
   }
 
   public enum ContentElement: Codable, Sendable {
@@ -73,13 +77,5 @@ public struct OpenAIUserMessageItem: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case chatkitUserMessage = "chatkit.user_message"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case chatkitThreadItem = "chatkit.thread_item"
   }
 }

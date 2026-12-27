@@ -14,5 +14,6 @@ public enum PerplexityOrchestratorChatServiceTier: String, Codable, Hashable, Se
   case auto = "auto"
   case defaultValue = "default"
   case flex = "flex"
+  case fast = "fast"
   case priority = "priority"
 }

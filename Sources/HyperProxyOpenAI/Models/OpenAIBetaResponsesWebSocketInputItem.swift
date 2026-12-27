@@ -13,6 +13,8 @@ import HyperProxyCore
 public enum OpenAIBetaResponsesWebSocketInputItem: Codable, Sendable {
   case openAIBetaInputItem(OpenAIBetaInputItem)
   case betaResponsesWebSocketUserMessage(OpenAIBetaResponsesWebSocketUserMessage)
+  case betaResponsesFunctionCallOutputItemParam(OpenAIBetaResponsesFunctionCallOutputItemParam)
+  case betaResponsesCustomToolCallOutputItemParam(OpenAIBetaResponsesCustomToolCallOutputItemParam)
   case betaVideoInputItemParam(OpenAIBetaVideoInputItemParam)
   case betaEasyInputMessage(OpenAIBetaEasyInputMessage)
 
@@ -24,6 +26,14 @@ public enum OpenAIBetaResponsesWebSocketInputItem: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAIBetaResponsesWebSocketUserMessage.self) {
       self = .betaResponsesWebSocketUserMessage(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaResponsesFunctionCallOutputItemParam.self) {
+      self = .betaResponsesFunctionCallOutputItemParam(value)
+      return
+    }
+    if let value = try? container.decode(OpenAIBetaResponsesCustomToolCallOutputItemParam.self) {
+      self = .betaResponsesCustomToolCallOutputItemParam(value)
       return
     }
     if let value = try? container.decode(OpenAIBetaVideoInputItemParam.self) {
@@ -39,6 +49,10 @@ public enum OpenAIBetaResponsesWebSocketInputItem: Codable, Sendable {
     case .openAIBetaInputItem(let value):
       try container.encode(value)
     case .betaResponsesWebSocketUserMessage(let value):
+      try container.encode(value)
+    case .betaResponsesFunctionCallOutputItemParam(let value):
+      try container.encode(value)
+    case .betaResponsesCustomToolCallOutputItemParam(let value):
       try container.encode(value)
     case .betaVideoInputItemParam(let value):
       try container.encode(value)

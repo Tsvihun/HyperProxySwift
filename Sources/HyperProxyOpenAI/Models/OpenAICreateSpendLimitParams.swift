@@ -11,14 +11,14 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAICreateSpendLimitParams: Codable, Sendable {
-  public var currency: OpenAICreateSpendLimitParams.Currency
-  public var interval: OpenAICreateSpendLimitParams.Interval
+  public var currency: OpenAIUSDCurrency
+  public var interval: OpenAIMonthInterval
   public var thresholdAmount: Int
 
   public init(
-    currency: OpenAICreateSpendLimitParams.Currency,
-    interval: OpenAICreateSpendLimitParams.Interval,
-    thresholdAmount: Int
+    thresholdAmount: Int,
+    currency: OpenAIUSDCurrency = .usd,
+    interval: OpenAIMonthInterval = .month
   ) {
     self.currency = currency
     self.interval = interval
@@ -29,13 +29,5 @@ public struct OpenAICreateSpendLimitParams: Codable, Sendable {
     case currency
     case interval
     case thresholdAmount = "threshold_amount"
-  }
-
-  public enum Currency: String, Codable, Hashable, Sendable {
-    case usd = "USD"
-  }
-
-  public enum Interval: String, Codable, Hashable, Sendable {
-    case month = "month"
   }
 }

@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaEnvironmentDeleteResponse: Codable, Sendable {
+  public var environmentId: String
   public var id: String
   public var kind: AnthropicBetaEnvironmentDeleteResponse.Kind
 
   public init(
+    environmentId: String,
     id: String,
     kind: AnthropicBetaEnvironmentDeleteResponse.Kind
   ) {
+    self.environmentId = environmentId
     self.id = id
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case environmentId = "environment_id"
     case id
     case kind = "type"
   }

@@ -14,15 +14,15 @@ public struct OpenAIErrorRateMeasurement: Codable, Sendable {
   public var errorCount: Int
   public var requestCount: Int
   public var threshold: Double
-  public var kind: OpenAIErrorRateMeasurement.Kind
+  public var kind: OpenAIErrorRateKind
   public var value: Double
 
   public init(
     errorCount: Int,
     requestCount: Int,
     threshold: Double,
-    kind: OpenAIErrorRateMeasurement.Kind,
-    value: Double
+    value: Double,
+    kind: OpenAIErrorRateKind = .errorRate
   ) {
     self.errorCount = errorCount
     self.requestCount = requestCount
@@ -37,9 +37,5 @@ public struct OpenAIErrorRateMeasurement: Codable, Sendable {
     case threshold
     case kind = "type"
     case value
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case errorRate = "error_rate"
   }
 }

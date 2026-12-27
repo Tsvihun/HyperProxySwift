@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct OpenAIWebhookEndpointTestResultResource: Codable, Sendable {
   public var eventType: String
-  public var object: OpenAIWebhookEndpointTestResultResource.Object
+  public var object: OpenAIWebhookEndpointTestObject
   public var statusCode: Int
   public var success: OpenAIWebhookEndpointTestResultResource.Success
   public var webhookEndpointId: String
@@ -21,7 +21,7 @@ public struct OpenAIWebhookEndpointTestResultResource: Codable, Sendable {
     eventType: String,
     statusCode: Int,
     webhookEndpointId: String,
-    object: OpenAIWebhookEndpointTestResultResource.Object = .webhookEndpointTest,
+    object: OpenAIWebhookEndpointTestObject = .webhookEndpointTest,
     success: OpenAIWebhookEndpointTestResultResource.Success = .booleanTrue
   ) {
     self.eventType = eventType
@@ -37,10 +37,6 @@ public struct OpenAIWebhookEndpointTestResultResource: Codable, Sendable {
     case statusCode = "status_code"
     case success
     case webhookEndpointId = "webhook_endpoint_id"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case webhookEndpointTest = "webhook_endpoint.test"
   }
 
   public enum Success: Codable, Sendable {

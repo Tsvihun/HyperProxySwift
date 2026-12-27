@@ -14,12 +14,12 @@ public struct OpenAILiveSessionUpdated: Codable, Sendable {
   public var clientEventId: String?
   public var eventId: String
   public var session: OpenAILiveSessionResourceParam
-  public var kind: OpenAILiveSessionUpdated.Kind
+  public var kind: OpenAISessionUpdatedKind
 
   public init(
     eventId: String,
     session: OpenAILiveSessionResourceParam,
-    kind: OpenAILiveSessionUpdated.Kind,
+    kind: OpenAISessionUpdatedKind = .sessionUpdated,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId
@@ -33,9 +33,5 @@ public struct OpenAILiveSessionUpdated: Codable, Sendable {
     case eventId = "event_id"
     case session
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sessionUpdated = "session.updated"
   }
 }

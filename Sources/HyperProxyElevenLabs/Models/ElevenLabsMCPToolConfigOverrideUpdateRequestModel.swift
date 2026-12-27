@@ -17,6 +17,7 @@ public struct ElevenLabsMCPToolConfigOverrideUpdateRequestModel: Codable, Sendab
   public var forcePreToolSpeech: Bool?
   public var inputOverrides: [String: ElevenLabsMCPToolUpdateInputOverrideValue]?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
   public var responseMocks: [ElevenLabsToolResponseMockConfigInput]?
   public var responseTimeoutSecs: Int?
@@ -31,6 +32,7 @@ public struct ElevenLabsMCPToolConfigOverrideUpdateRequestModel: Codable, Sendab
     inputOverrides: [String:
       ElevenLabsMCPToolUpdateInputOverrideValue]? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     responseMocks: [ElevenLabsToolResponseMockConfigInput]? = nil,
     responseTimeoutSecs: Int? = nil,
@@ -43,6 +45,7 @@ public struct ElevenLabsMCPToolConfigOverrideUpdateRequestModel: Codable, Sendab
     self.forcePreToolSpeech = forcePreToolSpeech
     self.inputOverrides = inputOverrides
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.preToolSpeech = preToolSpeech
     self.responseMocks = responseMocks
     self.responseTimeoutSecs = responseTimeoutSecs
@@ -57,6 +60,7 @@ public struct ElevenLabsMCPToolConfigOverrideUpdateRequestModel: Codable, Sendab
     case forcePreToolSpeech = "force_pre_tool_speech"
     case inputOverrides = "input_overrides"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case preToolSpeech = "pre_tool_speech"
     case responseMocks = "response_mocks"
     case responseTimeoutSecs = "response_timeout_secs"

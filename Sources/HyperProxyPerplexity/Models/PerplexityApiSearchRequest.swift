@@ -15,6 +15,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
   public var displayServerTime: Bool?
   public var lastUpdatedAfterFilter: String?
   public var lastUpdatedBeforeFilter: String?
+  public var latitude: Double?
+  public var longitude: Double?
   public var maxResults: Int?
   public var maxTokensPerPage: Int?
   public var query: PerplexityApiSearchRequestQuery
@@ -32,6 +34,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     displayServerTime: Bool? = nil,
     lastUpdatedAfterFilter: String? = nil,
     lastUpdatedBeforeFilter: String? = nil,
+    latitude: Double? = nil,
+    longitude: Double? = nil,
     maxResults: Int? = nil,
     maxTokensPerPage: Int? = nil,
     searchAfterDateFilter: String? = nil,
@@ -46,6 +50,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     self.displayServerTime = displayServerTime
     self.lastUpdatedAfterFilter = lastUpdatedAfterFilter
     self.lastUpdatedBeforeFilter = lastUpdatedBeforeFilter
+    self.latitude = latitude
+    self.longitude = longitude
     self.maxResults = maxResults
     self.maxTokensPerPage = maxTokensPerPage
     self.query = query
@@ -63,6 +69,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     case displayServerTime = "display_server_time"
     case lastUpdatedAfterFilter = "last_updated_after_filter"
     case lastUpdatedBeforeFilter = "last_updated_before_filter"
+    case latitude
+    case longitude
     case maxResults = "max_results"
     case maxTokensPerPage = "max_tokens_per_page"
     case query
@@ -75,9 +83,11 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     case snapshotAsOf = "snapshot_as_of"
   }
 
-  public struct WithCountryAndDisplayServerTimeAndMaxResults: Codable, Sendable {
+  public struct WithCountryAndDisplayServerTimeAndLatitude: Codable, Sendable {
     public var country: String?
     public var displayServerTime: Bool?
+    public var latitude: Double?
+    public var longitude: Double?
     public var maxResults: Int?
     public var maxTokensPerPage: Int?
     public var query: PerplexityApiSearchRequestQuery
@@ -89,6 +99,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
       query: PerplexityApiSearchRequestQuery,
       country: String? = nil,
       displayServerTime: Bool? = nil,
+      latitude: Double? = nil,
+      longitude: Double? = nil,
       maxResults: Int? = nil,
       maxTokensPerPage: Int? = nil,
       searchLanguageFilter: [String]? = nil,
@@ -97,6 +109,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     ) {
       self.country = country
       self.displayServerTime = displayServerTime
+      self.latitude = latitude
+      self.longitude = longitude
       self.maxResults = maxResults
       self.maxTokensPerPage = maxTokensPerPage
       self.query = query
@@ -108,6 +122,8 @@ public struct PerplexityApiSearchRequest: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case country
       case displayServerTime = "display_server_time"
+      case latitude
+      case longitude
       case maxResults = "max_results"
       case maxTokensPerPage = "max_tokens_per_page"
       case query

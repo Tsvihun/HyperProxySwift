@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityCreateMonitorRequest: Codable, Sendable {
+  public var allowBackfill: Bool?
   public var goal: String?
   public var metadata: PerplexityMonitorMetadata?
   public var name: String
@@ -22,10 +23,12 @@ public struct PerplexityCreateMonitorRequest: Codable, Sendable {
     name: String,
     schedule: PerplexityMonitorScheduleRequest,
     targets: PerplexityMonitorTargets,
+    allowBackfill: Bool? = nil,
     goal: String? = nil,
     metadata: PerplexityMonitorMetadata? = nil,
     webhook: PerplexityMonitorWebhookRequest? = nil
   ) {
+    self.allowBackfill = allowBackfill
     self.goal = goal
     self.metadata = metadata
     self.name = name
@@ -35,6 +38,7 @@ public struct PerplexityCreateMonitorRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowBackfill = "allow_backfill"
     case goal
     case metadata
     case name

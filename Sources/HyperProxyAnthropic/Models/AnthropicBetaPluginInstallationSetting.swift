@@ -12,17 +12,17 @@ import HyperProxyCore
 
 public struct AnthropicBetaPluginInstallationSetting: Codable, Sendable {
   public var createdAt: String
-  public var installationPreference: AnthropicBetaPluginInstallationSetting.InstallationPreference
+  public var installationPreference: AnthropicBetaPluginInstallationPreference
   public var pluginId: String
-  public var target: AnthropicBetaOrgPluginsPluginInstallationSettingTarget
+  public var target: AnthropicBetaPluginInstallationTarget
   public var kind: AnthropicBetaPluginInstallationSetting.Kind
   public var updatedAt: String
 
   public init(
     createdAt: String,
-    installationPreference: AnthropicBetaPluginInstallationSetting.InstallationPreference,
+    installationPreference: AnthropicBetaPluginInstallationPreference,
     pluginId: String,
-    target: AnthropicBetaOrgPluginsPluginInstallationSettingTarget,
+    target: AnthropicBetaPluginInstallationTarget,
     kind: AnthropicBetaPluginInstallationSetting.Kind,
     updatedAt: String
   ) {
@@ -41,15 +41,6 @@ public struct AnthropicBetaPluginInstallationSetting: Codable, Sendable {
     case target
     case kind = "type"
     case updatedAt = "updated_at"
-  }
-
-  public enum InstallationPreference: String, Codable, Hashable,
-    Sendable
-  {
-    case autoInstall = "auto_install"
-    case available = "available"
-    case notAvailable = "not_available"
-    case requiredValue = "required"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

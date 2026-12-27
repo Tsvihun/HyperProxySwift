@@ -14,12 +14,12 @@ public struct OpenAILiveErrorEvent: Codable, Sendable {
   public var clientEventId: String?
   public var error: OpenAILiveLiveError
   public var eventId: String
-  public var kind: OpenAILiveErrorEvent.Kind
+  public var kind: OpenAIErrorKind
 
   public init(
     error: OpenAILiveLiveError,
     eventId: String,
-    kind: OpenAILiveErrorEvent.Kind,
+    kind: OpenAIErrorKind = .error,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId
@@ -33,9 +33,5 @@ public struct OpenAILiveErrorEvent: Codable, Sendable {
     case error
     case eventId = "event_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case error = "error"
   }
 }

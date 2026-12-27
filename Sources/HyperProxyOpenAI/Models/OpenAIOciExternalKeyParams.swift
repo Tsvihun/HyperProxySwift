@@ -16,7 +16,7 @@ public struct OpenAIOciExternalKeyParams: Codable, Sendable {
   public var name: String
   public var purpose: OpenAIExternalKeyPurpose?
   public var region: String
-  public var kind: OpenAIOciExternalKeyParams.Kind
+  public var kind: OpenAIOciKind
   public var vaultOcid: String
 
   public init(
@@ -24,7 +24,7 @@ public struct OpenAIOciExternalKeyParams: Codable, Sendable {
     name: String,
     region: String,
     vaultOcid: String,
-    kind: OpenAIOciExternalKeyParams.Kind = .oci,
+    kind: OpenAIOciKind = .oci,
     keyVersionOcid: String? = nil,
     purpose: OpenAIExternalKeyPurpose? = nil
   ) {
@@ -45,9 +45,5 @@ public struct OpenAIOciExternalKeyParams: Codable, Sendable {
     case region
     case kind = "type"
     case vaultOcid = "vault_ocid"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case oci = "oci"
   }
 }

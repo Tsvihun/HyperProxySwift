@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIAwsExternalStorageProviderParams: Codable, Sendable {
   public var bucket: String
   public var roleArn: String
-  public var kind: OpenAIAwsExternalStorageProviderParams.Kind
+  public var kind: OpenAIAwsKind
 
   public init(
     bucket: String,
     roleArn: String,
-    kind: OpenAIAwsExternalStorageProviderParams.Kind
+    kind: OpenAIAwsKind = .aws
   ) {
     self.bucket = bucket
     self.roleArn = roleArn
@@ -29,9 +29,5 @@ public struct OpenAIAwsExternalStorageProviderParams: Codable, Sendable {
     case bucket
     case roleArn = "role_arn"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case aws = "aws"
   }
 }

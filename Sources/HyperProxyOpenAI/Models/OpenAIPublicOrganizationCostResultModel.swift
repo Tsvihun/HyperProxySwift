@@ -16,8 +16,10 @@ public struct OpenAIPublicOrganizationCostResultModel: Codable, Sendable {
   public var apiSource: String?
   public var completionWindow: OpenAIReportedCompletionWindow?
   public var lineItem: String?
+  public var listAmount: OpenAIOrganizationCostAmountModel?
   public var model: String?
-  public var object: OpenAIPublicOrganizationCostResultModel.Object
+  public var modelFamily: String?
+  public var object: OpenAIOrganizationCostsResultObject
   public var projectId: String?
   public var quantity: Double?
   public var quantityUnit: OpenAIOrganizationCostQuantityUnit?
@@ -27,12 +29,14 @@ public struct OpenAIPublicOrganizationCostResultModel: Codable, Sendable {
   public init(
     amount: OpenAIOrganizationCostAmountModel,
     lineItem: String?,
-    object: OpenAIPublicOrganizationCostResultModel.Object,
     projectId: String?,
+    object: OpenAIOrganizationCostsResultObject = .organizationCostsResult,
     apiKeyId: String? = nil,
     apiSource: String? = nil,
     completionWindow: OpenAIReportedCompletionWindow? = nil,
+    listAmount: OpenAIOrganizationCostAmountModel? = nil,
     model: String? = nil,
+    modelFamily: String? = nil,
     quantity: Double? = nil,
     quantityUnit: OpenAIOrganizationCostQuantityUnit? = nil,
     tokenType: String? = nil,
@@ -43,7 +47,9 @@ public struct OpenAIPublicOrganizationCostResultModel: Codable, Sendable {
     self.apiSource = apiSource
     self.completionWindow = completionWindow
     self.lineItem = lineItem
+    self.listAmount = listAmount
     self.model = model
+    self.modelFamily = modelFamily
     self.object = object
     self.projectId = projectId
     self.quantity = quantity
@@ -58,16 +64,14 @@ public struct OpenAIPublicOrganizationCostResultModel: Codable, Sendable {
     case apiSource = "api_source"
     case completionWindow = "completion_window"
     case lineItem = "line_item"
+    case listAmount = "list_amount"
     case model
+    case modelFamily = "model_family"
     case object
     case projectId = "project_id"
     case quantity
     case quantityUnit = "quantity_unit"
     case tokenType = "token_type"
     case userId = "user_id"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationCostsResult = "organization.costs.result"
   }
 }

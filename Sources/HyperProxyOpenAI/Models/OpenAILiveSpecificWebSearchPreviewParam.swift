@@ -14,7 +14,7 @@ public struct OpenAILiveSpecificWebSearchPreviewParam: Codable, Sendable {
   public var kind: OpenAILiveSpecificWebSearchPreviewParam.Kind
 
   public init(
-    kind: OpenAILiveSpecificWebSearchPreviewParam.Kind
+    kind: OpenAILiveSpecificWebSearchPreviewParam.Kind = .webSearchPreview
   ) {
     self.kind = kind
   }

@@ -80,6 +80,18 @@ extension AnthropicAdminCalls {
     return try await call.decoded(AnthropicBetaComplianceReviewNoticesListResponse.self)
   }
 
+  public func organizationAcademyEnrollmentsList(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicOrgAcademyEnrollmentsListResponse {
+    let call = self.service.call(.organizationAcademyEnrollmentsList)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicOrgAcademyEnrollmentsListResponse.self)
+  }
+
   public func organizationAnalyticsAppsChatProjectsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
@@ -484,6 +496,166 @@ extension AnthropicAdminCalls {
     return try await call.decoded(AnthropicBetaOrgCodeSettingsRbacGroupsListResponse.self)
   }
 
+  public func betaOrganizationClaudeTagBundlesCredentialsRetrieve(
+    bundleId: String,
+    credentialId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicTagCredential {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesCredentialsRetrieve)
+      .path("bundle_id", bundleId)
+      .path("credential_id", credentialId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicTagCredential.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesCredentialsUpdate(
+    _ body: AnthropicBetaOrgClaudeTagBundlesCredentialsUpdateRequest,
+    bundleId: String,
+    credentialId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicTagCredential {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesCredentialsUpdate)
+      .path("bundle_id", bundleId)
+      .path("credential_id", credentialId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicTagCredential.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesCredentialsDelete(
+    bundleId: String,
+    credentialId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagDeletedBundleCredential {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesCredentialsDelete)
+      .path("bundle_id", bundleId)
+      .path("credential_id", credentialId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaClaudeTagDeletedBundleCredential.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesCredentialsList(
+    bundleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaOrgClaudeTagBundlesCredentialsListResponse {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesCredentialsList)
+      .path("bundle_id", bundleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaOrgClaudeTagBundlesCredentialsListResponse.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesCredentialsCreate(
+    _ body: AnthropicBetaOrgClaudeTagBundlesCredentialsCreateRequest,
+    bundleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicTagCredential {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesCredentialsCreate)
+      .path("bundle_id", bundleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicTagCredential.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesDomainsRetrieve(
+    bundleId: String,
+    domainId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagBundleDomain {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesDomainsRetrieve)
+      .path("bundle_id", bundleId)
+      .path("domain_id", domainId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaClaudeTagBundleDomain.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesDomainsUpdate(
+    _ body: AnthropicBetaOrgClaudeTagBundlesDomainsUpdateRequest,
+    bundleId: String,
+    domainId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagBundleDomain {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesDomainsUpdate)
+      .path("bundle_id", bundleId)
+      .path("domain_id", domainId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeTagBundleDomain.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesDomainsDelete(
+    bundleId: String,
+    domainId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagDeletedBundleDomain {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesDomainsDelete)
+      .path("bundle_id", bundleId)
+      .path("domain_id", domainId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaClaudeTagDeletedBundleDomain.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesDomainsList(
+    bundleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaOrgClaudeTagBundlesDomainsListResponse {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesDomainsList)
+      .path("bundle_id", bundleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicBetaOrgClaudeTagBundlesDomainsListResponse.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesDomainsCreate(
+    _ body: AnthropicBetaOrgClaudeTagBundlesDomainsCreateRequest,
+    bundleId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagBundleDomain {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesDomainsCreate)
+      .path("bundle_id", bundleId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeTagBundleDomain.self)
+  }
+
   public func betaOrganizationClaudeTagBundlesPluginsRetrieve(
     bundleId: String,
     query: [URLQueryItem] = [],
@@ -646,6 +818,20 @@ extension AnthropicAdminCalls {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(AnthropicBetaOrgClaudeTagBundlesListResponse.self)
+  }
+
+  public func betaOrganizationClaudeTagBundlesCreate(
+    _ body: AnthropicBetaOrgClaudeTagBundlesCreateRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicBetaClaudeTagBundle {
+    let call = self.service.call(.betaOrganizationClaudeTagBundlesCreate)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicBetaClaudeTagBundle.self)
   }
 
   public func betaOrganizationClaudeTagSlackChannelsRetrieve(
@@ -1408,224 +1594,224 @@ extension AnthropicAdminCalls {
     return try await call.decoded(AnthropicOrgInfo.self)
   }
 
-  public func betaOrganizationPluginMarketplacesValidateRepository(
-    _ body: AnthropicBetaOrgPluginMarketplacesValidateRepoRequest,
+  public func organizationPluginMarketplacesList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPluginMarketplaceValidationReport {
-    let call = self.service.call(.betaOrganizationPluginMarketplacesValidateRepository)
+  ) async throws -> AnthropicOrgPluginMarketplacesListResponse {
+    let call = self.service.call(.organizationPluginMarketplacesList)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicOrgPluginMarketplacesListResponse.self)
+  }
+
+  public func organizationPluginMarketplacesValidateRepository(
+    _ body: AnthropicOrgPluginMarketplacesValidateRepositoryRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicPluginMarketplaceValidationReport {
+    let call = self.service.call(.organizationPluginMarketplacesValidateRepository)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaPluginMarketplaceValidationReport.self)
+    return try await prepared.decoded(AnthropicPluginMarketplaceValidationReport.self)
   }
 
-  public func betaOrganizationPluginMarketplacesRetrieve(
+  public func organizationPluginMarketplacesRetrieve(
     marketplaceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPluginMarketplace {
-    let call = self.service.call(.betaOrganizationPluginMarketplacesRetrieve)
+  ) async throws -> AnthropicPluginMarketplace {
+    let call = self.service.call(.organizationPluginMarketplacesRetrieve)
       .path("marketplace_id", marketplaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaPluginMarketplace.self)
+    return try await call.decoded(AnthropicPluginMarketplace.self)
   }
 
-  public func betaOrganizationPluginMarketplacesUpdate(
-    _ body: AnthropicBetaOrgPluginMarketplacesUpdateRequest,
+  public func organizationPluginMarketplacesUpdate(
+    _ body: AnthropicOrgPluginMarketplacesUpdateRequest,
     marketplaceId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPluginMarketplace {
-    let call = self.service.call(.betaOrganizationPluginMarketplacesUpdate)
+  ) async throws -> AnthropicPluginMarketplace {
+    let call = self.service.call(.organizationPluginMarketplacesUpdate)
       .path("marketplace_id", marketplaceId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaPluginMarketplace.self)
+    return try await prepared.decoded(AnthropicPluginMarketplace.self)
   }
 
-  public func betaOrganizationPluginMarketplacesList(
+  public func organizationPluginsList(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgPluginMarketplacesListResponse {
-    let call = self.service.call(.betaOrganizationPluginMarketplacesList)
+  ) async throws -> AnthropicOrgPluginsListResponse {
+    let call = self.service.call(.organizationPluginsList)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgPluginMarketplacesListResponse.self)
+    return try await call.decoded(AnthropicOrgPluginsListResponse.self)
   }
 
-  public func betaOrganizationPluginsInstallationSettingsSet(
-    _ body: AnthropicBetaOrgPluginsInstallationSettingsSetRequest,
+  public func organizationPluginsRetrieve(
+    pluginId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicPlugin {
+    let call = self.service.call(.organizationPluginsRetrieve)
+      .path("plugin_id", pluginId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicPlugin.self)
+  }
+
+  public func organizationPluginsUpdate(
+    _ body: AnthropicOrgPluginsUpdateRequest,
+    pluginId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicPlugin {
+    let call = self.service.call(.organizationPluginsUpdate)
+      .path("plugin_id", pluginId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicPlugin.self)
+  }
+
+  public func organizationPluginsDelete(
+    pluginId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicDeletedPlugin {
+    let call = self.service.call(.organizationPluginsDelete)
+      .path("plugin_id", pluginId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicDeletedPlugin.self)
+  }
+
+  public func organizationPluginsInstallationSettingsList(
+    pluginId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicOrgPluginsInstallationSettingsListResponse {
+    let call = self.service.call(.organizationPluginsInstallationSettingsList)
+      .path("plugin_id", pluginId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicOrgPluginsInstallationSettingsListResponse.self)
+  }
+
+  public func organizationPluginsInstallationSettingsUpdate(
+    _ body: AnthropicOrgPluginsInstallationSettingsUpdateRequest,
     pluginId: String,
     target: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPluginInstallationSetting {
-    let call = self.service.call(.betaOrganizationPluginsInstallationSettingsSet)
+  ) async throws -> AnthropicPluginInstallationSetting {
+    let call = self.service.call(.organizationPluginsInstallationSettingsUpdate)
       .path("plugin_id", pluginId)
       .path("target", target)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaPluginInstallationSetting.self)
+    return try await prepared.decoded(AnthropicPluginInstallationSetting.self)
   }
 
-  public func betaOrganizationPluginsInstallationSettingsRemove(
+  public func organizationPluginsInstallationSettingsRemove(
     pluginId: String,
     target: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaDeletedPluginInstallationSetting {
-    let call = self.service.call(.betaOrganizationPluginsInstallationSettingsRemove)
+  ) async throws -> AnthropicDeletedPluginInstallationSetting {
+    let call = self.service.call(.organizationPluginsInstallationSettingsRemove)
       .path("plugin_id", pluginId)
       .path("target", target)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaDeletedPluginInstallationSetting.self)
+    return try await call.decoded(AnthropicDeletedPluginInstallationSetting.self)
   }
 
-  public func betaOrganizationPluginsInstallationSettingsList(
+  public func organizationPluginsSharesList(
     pluginId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgPluginsInstallationSettingsListResponse {
-    let call = self.service.call(.betaOrganizationPluginsInstallationSettingsList)
+  ) async throws -> AnthropicOrgPluginsSharesListResponse {
+    let call = self.service.call(.organizationPluginsSharesList)
       .path("plugin_id", pluginId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgPluginsInstallationSettingsListResponse.self)
+    return try await call.decoded(AnthropicOrgPluginsSharesListResponse.self)
   }
 
-  public func betaOrganizationPluginsSharesList(
+  public func organizationPluginsVersionsList(
     pluginId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgPluginsSharesListResponse {
-    let call = self.service.call(.betaOrganizationPluginsSharesList)
+  ) async throws -> AnthropicOrgPluginsVersionsListResponse {
+    let call = self.service.call(.organizationPluginsVersionsList)
       .path("plugin_id", pluginId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgPluginsSharesListResponse.self)
+    return try await call.decoded(AnthropicOrgPluginsVersionsListResponse.self)
   }
 
-  public func betaOrganizationPluginsVersionsDownload(
+  public func organizationPluginsVersionsRetrieve(
+    pluginId: String,
+    version: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicPluginVersion {
+    let call = self.service.call(.organizationPluginsVersionsRetrieve)
+      .path("plugin_id", pluginId)
+      .path("version", version)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicPluginVersion.self)
+  }
+
+  public func organizationPluginsVersionsDownload(
     pluginId: String,
     version: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
   ) throws -> AsyncThrowingStream<Data, Error> {
-    let call = self.service.call(.betaOrganizationPluginsVersionsDownload)
+    let call = self.service.call(.organizationPluginsVersionsDownload)
       .path("plugin_id", pluginId)
       .path("version", version)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     return try call.bytes()
-  }
-
-  public func betaOrganizationPluginsVersionsRetrieve(
-    pluginId: String,
-    version: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPluginVersion {
-    let call = self.service.call(.betaOrganizationPluginsVersionsRetrieve)
-      .path("plugin_id", pluginId)
-      .path("version", version)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaPluginVersion.self)
-  }
-
-  public func betaOrganizationPluginsVersionsList(
-    pluginId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgPluginsVersionsListResponse {
-    let call = self.service.call(.betaOrganizationPluginsVersionsList)
-      .path("plugin_id", pluginId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgPluginsVersionsListResponse.self)
-  }
-
-  public func betaOrganizationPluginsRetrieve(
-    pluginId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPlugin {
-    let call = self.service.call(.betaOrganizationPluginsRetrieve)
-      .path("plugin_id", pluginId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaPlugin.self)
-  }
-
-  public func betaOrganizationPluginsUpdate(
-    _ body: AnthropicBetaOrgPluginsUpdateRequest,
-    pluginId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaPlugin {
-    let call = self.service.call(.betaOrganizationPluginsUpdate)
-      .path("plugin_id", pluginId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaPlugin.self)
-  }
-
-  public func betaOrganizationPluginsDelete(
-    pluginId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaDeletedPlugin {
-    let call = self.service.call(.betaOrganizationPluginsDelete)
-      .path("plugin_id", pluginId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaDeletedPlugin.self)
-  }
-
-  public func betaOrganizationPluginsList(
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgPluginsListResponse {
-    let call = self.service.call(.betaOrganizationPluginsList)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgPluginsListResponse.self)
   }
 
   public func betaOrganizationProvidersGoogleProjectsDataControlsRetrieve(
@@ -2066,134 +2252,134 @@ extension AnthropicAdminCalls {
     return try await prepared.decoded(AnthropicBetaSpendLimit.self)
   }
 
-  public func betaOrganizationTelemetryDestinationsTest(
+  public func organizationTelemetryDestinationsList(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicOrgTelemetryDestinationsListResponse {
+    let call = self.service.call(.organizationTelemetryDestinationsList)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicOrgTelemetryDestinationsListResponse.self)
+  }
+
+  public func organizationTelemetryDestinationsCreate(
+    _ body: AnthropicOrgTelemetryDestinationsCreateRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicTelemetryDestination {
+    let call = self.service.call(.organizationTelemetryDestinationsCreate)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(AnthropicTelemetryDestination.self)
+  }
+
+  public func organizationTelemetryDestinationsRetrieve(
     destinationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaTelemetryDestinationTestResponse {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsTest)
+  ) async throws -> AnthropicTelemetryDestination {
+    let call = self.service.call(.organizationTelemetryDestinationsRetrieve)
       .path("destination_id", destinationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaTelemetryDestinationTestResponse.self)
+    return try await call.decoded(AnthropicTelemetryDestination.self)
   }
 
-  public func betaOrganizationTelemetryDestinationsWorkspacesAdd(
-    destinationId: String,
-    workspaceId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaTelemetryDestinationWorkspace {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsWorkspacesAdd)
-      .path("destination_id", destinationId)
-      .path("workspace_id", workspaceId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaTelemetryDestinationWorkspace.self)
-  }
-
-  public func betaOrganizationTelemetryDestinationsWorkspacesRemove(
-    destinationId: String,
-    workspaceId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaDeletedTelemetryDestinationWorkspace {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsWorkspacesRemove)
-      .path("destination_id", destinationId)
-      .path("workspace_id", workspaceId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaDeletedTelemetryDestinationWorkspace.self)
-  }
-
-  public func betaOrganizationTelemetryDestinationsWorkspacesList(
+  public func organizationTelemetryDestinationsUpdate(
+    _ body: AnthropicOrgTelemetryDestinationsUpdateRequest,
     destinationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgTelemetryWorkspacesListResponse {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsWorkspacesList)
-      .path("destination_id", destinationId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgTelemetryWorkspacesListResponse.self)
-  }
-
-  public func betaOrganizationTelemetryDestinationsRetrieve(
-    destinationId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaTelemetryDestination {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsRetrieve)
-      .path("destination_id", destinationId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(AnthropicBetaTelemetryDestination.self)
-  }
-
-  public func betaOrganizationTelemetryDestinationsUpdate(
-    _ body: AnthropicBetaOrgTelemetryDestinationsUpdateRequest,
-    destinationId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaTelemetryDestination {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsUpdate)
+  ) async throws -> AnthropicTelemetryDestination {
+    let call = self.service.call(.organizationTelemetryDestinationsUpdate)
       .path("destination_id", destinationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
     let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaTelemetryDestination.self)
+    return try await prepared.decoded(AnthropicTelemetryDestination.self)
   }
 
-  public func betaOrganizationTelemetryDestinationsDelete(
+  public func organizationTelemetryDestinationsDelete(
     destinationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaDeletedTelemetryDestination {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsDelete)
+  ) async throws -> AnthropicDeletedTelemetryDestination {
+    let call = self.service.call(.organizationTelemetryDestinationsDelete)
       .path("destination_id", destinationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaDeletedTelemetryDestination.self)
+    return try await call.decoded(AnthropicDeletedTelemetryDestination.self)
   }
 
-  public func betaOrganizationTelemetryDestinationsList(
+  public func organizationTelemetryDestinationsTest(
+    destinationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaOrgTelemetryDestinationsListResponse {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsList)
+  ) async throws -> AnthropicTelemetryDestinationTestResponse {
+    let call = self.service.call(.organizationTelemetryDestinationsTest)
+      .path("destination_id", destinationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    return try await call.decoded(AnthropicBetaOrgTelemetryDestinationsListResponse.self)
+    return try await call.decoded(AnthropicTelemetryDestinationTestResponse.self)
   }
 
-  public func betaOrganizationTelemetryDestinationsCreate(
-    _ body: AnthropicBetaOrgTelemetryDestinationsCreateRequest,
+  public func organizationTelemetryDestinationsWorkspacesList(
+    destinationId: String,
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],
     timeout: TimeInterval? = nil
-  ) async throws -> AnthropicBetaTelemetryDestination {
-    let call = self.service.call(.betaOrganizationTelemetryDestinationsCreate)
+  ) async throws -> AnthropicOrgTelemetryDestinationsWorkspacesListResponse {
+    let call = self.service.call(.organizationTelemetryDestinationsWorkspacesList)
+      .path("destination_id", destinationId)
       .query(query)
       .headers(headers)
       .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(AnthropicBetaTelemetryDestination.self)
+    return try await call.decoded(AnthropicOrgTelemetryDestinationsWorkspacesListResponse.self)
+  }
+
+  public func organizationTelemetryDestinationsWorkspacesAdd(
+    destinationId: String,
+    workspaceId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicTelemetryDestinationWorkspace {
+    let call = self.service.call(.organizationTelemetryDestinationsWorkspacesAdd)
+      .path("destination_id", destinationId)
+      .path("workspace_id", workspaceId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicTelemetryDestinationWorkspace.self)
+  }
+
+  public func organizationTelemetryDestinationsWorkspacesRemove(
+    destinationId: String,
+    workspaceId: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> AnthropicDeletedTelemetryDestinationWorkspace {
+    let call = self.service.call(.organizationTelemetryDestinationsWorkspacesRemove)
+      .path("destination_id", destinationId)
+      .path("workspace_id", workspaceId)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(AnthropicDeletedTelemetryDestinationWorkspace.self)
   }
 
   public func betaArchiveOrganizationTunnel(

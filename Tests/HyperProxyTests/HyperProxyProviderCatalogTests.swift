@@ -159,10 +159,11 @@ struct HyperProxyProviderCatalogTests {
     )
     #expect(deepSeekMessages.surface == "anthropic-compatible")
 
-    #expect(HyperProxyProviders.bfl.routes.count == 39)
+    #expect(HyperProxyProviders.bfl.routes.count == 40)
     let bflPaths = Set(HyperProxyProviders.bfl.routes.map(\.pathTemplate))
     #expect(bflPaths.contains("v1/flux-3.1-image"))
     #expect(bflPaths.contains("v1/flux-3.1-video"))
+    #expect(bflPaths.contains("v1/flux-tools/video-upscale-v2"))
     #expect(
       Set(HyperProxyProviders.bfl.routes.compactMap(\.upstreamBaseURL)) == [
         "https://api.bfl.ai"

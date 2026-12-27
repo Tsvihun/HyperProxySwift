@@ -19,7 +19,7 @@ public struct OpenAILiveTransportCallError: Codable, Sendable {
   public init(
     code: String,
     message: String,
-    kind: OpenAILiveTransportCallError.Kind,
+    kind: OpenAILiveTransportCallError.Kind = .callError,
     param: String? = nil
   ) {
     self.code = code

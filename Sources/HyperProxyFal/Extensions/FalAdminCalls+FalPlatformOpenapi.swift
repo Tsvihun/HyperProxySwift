@@ -160,6 +160,18 @@ extension FalAdminCalls {
     return try await call.decoded(FalGetBillingEventsResponse.self)
   }
 
+  public func listOrganizationAuditEvents(
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> FalListOrganizationAuditEventsResponse {
+    let call = self.service.call(.listOrganizationAuditEvents)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(FalListOrganizationAuditEventsResponse.self)
+  }
+
   public func getOrganizationBillingEvents(
     query: [URLQueryItem] = [],
     headers: [String: String] = [:],

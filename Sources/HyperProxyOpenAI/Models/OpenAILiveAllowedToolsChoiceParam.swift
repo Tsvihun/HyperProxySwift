@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAILiveAllowedToolsChoiceParam: Codable, Sendable {
   public var mode: OpenAILiveToolChoiceValueEnum?
   public var tools: [OpenAILiveAllowedToolsChoiceParam.ToolsElement]
-  public var kind: OpenAILiveAllowedToolsChoiceParam.Kind
+  public var kind: OpenAIAllowedToolsKind
 
   public init(
     tools: [OpenAILiveAllowedToolsChoiceParam.ToolsElement],
-    kind: OpenAILiveAllowedToolsChoiceParam.Kind,
+    kind: OpenAIAllowedToolsKind = .allowedTools,
     mode: OpenAILiveToolChoiceValueEnum? = nil
   ) {
     self.mode = mode
@@ -29,10 +29,6 @@ public struct OpenAILiveAllowedToolsChoiceParam: Codable, Sendable {
     case mode
     case tools
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case allowedTools = "allowed_tools"
   }
 
   public enum ToolsElement: Codable, Sendable {

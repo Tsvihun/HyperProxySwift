@@ -41,6 +41,7 @@ public struct ElevenLabsTicketArchivedEventResponse: Codable, Sendable {
 
   public enum Author: Codable, Sendable {
     case ticketEventRequesterAuthorResponse(ElevenLabsTicketEventRequesterAuthorResponse)
+    case ticketEventThirdPartyAuthorResponse(ElevenLabsTicketEventThirdPartyAuthorResponse)
     case ticketEventAIAgentAuthorResponse(ElevenLabsTicketEventAIAgentAuthorResponse)
     case ticketEventHumanAgentAuthorResponse(ElevenLabsTicketEventHumanAgentAuthorResponse)
 
@@ -48,6 +49,10 @@ public struct ElevenLabsTicketArchivedEventResponse: Codable, Sendable {
       let container = try decoder.singleValueContainer()
       if let value = try? container.decode(ElevenLabsTicketEventRequesterAuthorResponse.self) {
         self = .ticketEventRequesterAuthorResponse(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsTicketEventThirdPartyAuthorResponse.self) {
+        self = .ticketEventThirdPartyAuthorResponse(value)
         return
       }
       if let value = try? container.decode(ElevenLabsTicketEventAIAgentAuthorResponse.self) {
@@ -62,6 +67,8 @@ public struct ElevenLabsTicketArchivedEventResponse: Codable, Sendable {
       var container = encoder.singleValueContainer()
       switch self {
       case .ticketEventRequesterAuthorResponse(let value):
+        try container.encode(value)
+      case .ticketEventThirdPartyAuthorResponse(let value):
         try container.encode(value)
       case .ticketEventAIAgentAuthorResponse(let value):
         try container.encode(value)

@@ -20,7 +20,7 @@ public struct OpenAILiveTransportFailed: Codable, Sendable {
     error: OpenAILiveTransportCallError,
     eventId: String,
     sessionId: String,
-    kind: OpenAILiveTransportFailed.Kind
+    kind: OpenAILiveTransportFailed.Kind = .transportFailed
   ) {
     self.error = error
     self.eventId = eventId

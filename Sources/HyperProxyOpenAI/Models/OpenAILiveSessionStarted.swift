@@ -19,7 +19,7 @@ public struct OpenAILiveSessionStarted: Codable, Sendable {
   public init(
     eventId: String,
     session: OpenAILiveSessionResourceParam,
-    kind: OpenAILiveSessionStarted.Kind,
+    kind: OpenAILiveSessionStarted.Kind = .sessionStarted,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

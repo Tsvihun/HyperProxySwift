@@ -22,10 +22,10 @@ public struct OpenAILiveMCPToolInputParam: Codable, Sendable {
   public var serverLabel: String?
   public var serverUrl: String?
   public var tunnelId: String?
-  public var kind: OpenAILiveMCPToolInputParam.Kind
+  public var kind: OpenAIMcpKind
 
   public init(
-    kind: OpenAILiveMCPToolInputParam.Kind,
+    kind: OpenAIMcpKind = .mcp,
     allowedCallers: [OpenAILiveCallableToolAllowedCaller]? = nil,
     allowedTools: OpenAILiveMCPToolInputParamAllowedToolsVariant? = nil,
     authorization: String? = nil,
@@ -65,9 +65,5 @@ public struct OpenAILiveMCPToolInputParam: Codable, Sendable {
     case serverUrl = "server_url"
     case tunnelId = "tunnel_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case mcp = "mcp"
   }
 }

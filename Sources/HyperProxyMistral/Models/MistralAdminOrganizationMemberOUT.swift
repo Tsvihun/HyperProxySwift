@@ -20,6 +20,7 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
   public var rawRole: MistralStaticOrganizationRoles
   public var rawRoles: [MistralStaticOrganizationRoles]
   public var role: String
+  public var roleNames: [String]
   public var roles: [String]
   public var status: MistralMemberStatus?
   public var subscriptionTypes: [MistralAdminOrganizationMemberOUTSubscriptionTypesItem]?
@@ -36,6 +37,7 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
     rawRole: MistralStaticOrganizationRoles,
     rawRoles: [MistralStaticOrganizationRoles],
     role: String,
+    roleNames: [String],
     roles: [String],
     uuid: String,
     isSsoOutsider: Bool? = nil,
@@ -55,6 +57,7 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
     self.rawRole = rawRole
     self.rawRoles = rawRoles
     self.role = role
+    self.roleNames = roleNames
     self.roles = roles
     self.status = status
     self.subscriptionTypes = subscriptionTypes
@@ -74,6 +77,7 @@ public struct MistralAdminOrganizationMemberOUT: Codable, Sendable {
     case rawRole = "raw_role"
     case rawRoles = "raw_roles"
     case role
+    case roleNames = "role_names"
     case roles
     case status
     case subscriptionTypes = "subscription_types"

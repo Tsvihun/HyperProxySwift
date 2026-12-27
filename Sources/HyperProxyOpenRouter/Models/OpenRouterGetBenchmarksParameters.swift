@@ -94,6 +94,7 @@ public struct OpenRouterGetBenchmarksParameters: Codable, Sendable {
     case cyber = "cyber"
     case multilingual = "multilingual"
     case decision = "decision"
+    case codingAgent = "coding-agent"
     case search = "search"
   }
 }

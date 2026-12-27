@@ -11,7 +11,21 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAISessionEvent: Codable, Sendable {
+  case sessionEventAgentSessionOutcomeSet(OpenAISessionEventAgentSessionOutcomeSet)
+  case sessionEventAgentSessionOutcomeCleared(OpenAISessionEventAgentSessionOutcomeCleared)
+  case sessionEventAgentSessionOutcomeEvaluationStarted(
+    OpenAISessionEventAgentSessionOutcomeEvaluationStarted)
+  case sessionEventAgentSessionOutcomeEvaluationHeartbeat(
+    OpenAISessionEventAgentSessionOutcomeEvaluationHeartbeat)
+  case sessionEventAgentSessionOutcomeEvaluationCompleted(
+    OpenAISessionEventAgentSessionOutcomeEvaluationCompleted)
+  case sessionEventAgentSessionOutcomeEvaluationFailed(
+    OpenAISessionEventAgentSessionOutcomeEvaluationFailed)
+  case agentOutcomeEvaluationInterrupted(
+    OpenAIAgentOutcomeEvaluationInterrupted)
   case sessionEventError(OpenAISessionEventError)
+  case sessionEventAgentSessionBudgetConsumedPercentage(
+    OpenAISessionEventAgentSessionBudgetConsumedPercentage)
   case sessionEventAgentSessionEnvironmentReady(OpenAISessionEventAgentSessionEnvironmentReady)
   case sessionEventAgentSessionEnvironmentSuspended(
     OpenAISessionEventAgentSessionEnvironmentSuspended)
@@ -60,8 +74,51 @@ public enum OpenAISessionEvent: Codable, Sendable {
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
+    if let value = try? container.decode(OpenAISessionEventAgentSessionOutcomeSet.self) {
+      self = .sessionEventAgentSessionOutcomeSet(value)
+      return
+    }
+    if let value = try? container.decode(OpenAISessionEventAgentSessionOutcomeCleared.self) {
+      self = .sessionEventAgentSessionOutcomeCleared(value)
+      return
+    }
+    if let value = try? container.decode(
+      OpenAISessionEventAgentSessionOutcomeEvaluationStarted.self)
+    {
+      self = .sessionEventAgentSessionOutcomeEvaluationStarted(value)
+      return
+    }
+    if let value = try? container.decode(
+      OpenAISessionEventAgentSessionOutcomeEvaluationHeartbeat.self)
+    {
+      self = .sessionEventAgentSessionOutcomeEvaluationHeartbeat(value)
+      return
+    }
+    if let value = try? container.decode(
+      OpenAISessionEventAgentSessionOutcomeEvaluationCompleted.self)
+    {
+      self = .sessionEventAgentSessionOutcomeEvaluationCompleted(value)
+      return
+    }
+    if let value = try? container.decode(OpenAISessionEventAgentSessionOutcomeEvaluationFailed.self)
+    {
+      self = .sessionEventAgentSessionOutcomeEvaluationFailed(value)
+      return
+    }
+    if let value = try? container.decode(
+      OpenAIAgentOutcomeEvaluationInterrupted.self)
+    {
+      self = .agentOutcomeEvaluationInterrupted(value)
+      return
+    }
     if let value = try? container.decode(OpenAISessionEventError.self) {
       self = .sessionEventError(value)
+      return
+    }
+    if let value = try? container.decode(
+      OpenAISessionEventAgentSessionBudgetConsumedPercentage.self)
+    {
+      self = .sessionEventAgentSessionBudgetConsumedPercentage(value)
       return
     }
     if let value = try? container.decode(OpenAISessionEventAgentSessionEnvironmentReady.self) {
@@ -212,7 +269,23 @@ public enum OpenAISessionEvent: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
+    case .sessionEventAgentSessionOutcomeSet(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionOutcomeCleared(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionOutcomeEvaluationStarted(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionOutcomeEvaluationHeartbeat(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionOutcomeEvaluationCompleted(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionOutcomeEvaluationFailed(let value):
+      try container.encode(value)
+    case .agentOutcomeEvaluationInterrupted(let value):
+      try container.encode(value)
     case .sessionEventError(let value):
+      try container.encode(value)
+    case .sessionEventAgentSessionBudgetConsumedPercentage(let value):
       try container.encode(value)
     case .sessionEventAgentSessionEnvironmentReady(let value):
       try container.encode(value)

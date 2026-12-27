@@ -44,18 +44,22 @@ public struct OpenAIWebhookLiveTransportConnected: Codable, Sendable {
   }
 
   public struct DataValue: Codable, Sendable {
+    public var app: OpenAILiveConnectionApp?
     public var sessionId: String
     public var kind: OpenAIWebhookLiveTransportConnected.DataValue.Kind
 
     public init(
       sessionId: String,
-      kind: OpenAIWebhookLiveTransportConnected.DataValue.Kind
+      kind: OpenAIWebhookLiveTransportConnected.DataValue.Kind,
+      app: OpenAILiveConnectionApp? = nil
     ) {
+      self.app = app
       self.sessionId = sessionId
       self.kind = kind
     }
 
     enum CodingKeys: String, CodingKey {
+      case app
       case sessionId = "session_id"
       case kind = "type"
     }

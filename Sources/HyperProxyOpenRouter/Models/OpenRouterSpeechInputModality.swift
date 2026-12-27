@@ -49,18 +49,22 @@ public enum OpenRouterSpeechInputModality: Codable, Sendable {
   }
 
   public struct Text: Codable, Sendable {
+    public var maxCharacters: Int?
     public var turns: OpenRouterSpeechInputModality.Text.Turns?
     public var kind: OpenRouterSpeechInputModality.Text.Kind
 
     public init(
       kind: OpenRouterSpeechInputModality.Text.Kind,
+      maxCharacters: Int? = nil,
       turns: OpenRouterSpeechInputModality.Text.Turns? = nil
     ) {
+      self.maxCharacters = maxCharacters
       self.turns = turns
       self.kind = kind
     }
 
     enum CodingKeys: String, CodingKey {
+      case maxCharacters = "max_characters"
       case turns
       case kind = "type"
     }

@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct OpenAIWidgetMessageItem: Codable, Sendable {
   public var createdAt: Int
   public var id: String
-  public var object: OpenAIWidgetMessageItem.Object
+  public var object: OpenAIChatkitThreadItemObject
   public var threadId: String
   public var kind: OpenAIWidgetMessageItem.Kind
   public var widget: String
@@ -21,10 +21,10 @@ public struct OpenAIWidgetMessageItem: Codable, Sendable {
   public init(
     createdAt: Int,
     id: String,
-    object: OpenAIWidgetMessageItem.Object,
     threadId: String,
-    kind: OpenAIWidgetMessageItem.Kind,
-    widget: String
+    widget: String,
+    object: OpenAIChatkitThreadItemObject = .chatkitThreadItem,
+    kind: OpenAIWidgetMessageItem.Kind = .chatkitWidget
   ) {
     self.createdAt = createdAt
     self.id = id
@@ -45,9 +45,5 @@ public struct OpenAIWidgetMessageItem: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case chatkitWidget = "chatkit.widget"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case chatkitThreadItem = "chatkit.thread_item"
   }
 }

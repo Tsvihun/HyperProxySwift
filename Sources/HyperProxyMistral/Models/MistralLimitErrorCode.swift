@@ -23,8 +23,10 @@ public enum MistralLimitErrorCode: Int, Codable, Hashable, Sendable {
   case value40010 = 40010
   case value40011 = 40011
   case value40012 = 40012
+  case value40013 = 40013
   case value40020 = 40020
   case value40021 = 40021
   case value40030 = 40030
   case value40031 = 40031
+  case value40040 = 40040
 }

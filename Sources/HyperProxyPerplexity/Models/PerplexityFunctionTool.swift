@@ -12,7 +12,7 @@ import HyperProxyCore
 
 public struct PerplexityFunctionTool: Codable, Sendable {
   public var allowedCallers: PerplexityAllowedToolCallers?
-  public var description: String?
+  public var description: String
   public var name: String
   public var outputSchema: [String: HyperProxyJSONValue]?
   public var parameters: [String: HyperProxyJSONValue]?
@@ -20,10 +20,10 @@ public struct PerplexityFunctionTool: Codable, Sendable {
   public var kind: PerplexityFunctionTool.Kind
 
   public init(
+    description: String,
     name: String,
     kind: PerplexityFunctionTool.Kind,
     allowedCallers: PerplexityAllowedToolCallers? = nil,
-    description: String? = nil,
     outputSchema: [String: HyperProxyJSONValue]? = nil,
     parameters: [String: HyperProxyJSONValue]? = nil,
     strict: Bool? = nil

@@ -40,6 +40,10 @@ public struct OpenAIAdminCalls: Sendable {
   public var adminApiKeysGet: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.adminApiKeysGet)
   }
+  /// `GET v1/organization/api_key_expiry_policy`
+  public var getOrganizationApiKeyExpiryPolicy: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.getOrganizationApiKeyExpiryPolicy)
+  }
   /// `GET v1/organization/api_key_settings`
   public var retrieveorganizationApIkeysettings: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.retrieveorganizationApIkeysettings)
@@ -245,6 +249,10 @@ public struct OpenAIAdminCalls: Sendable {
   /// `POST v1/organization/projects/{project_id}`
   public var modifyProject: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.modifyProject)
+  }
+  /// `GET v1/organization/projects/{project_id}/api_key_expiry_policy`
+  public var getProjectApiKeyExpiryPolicy: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.getProjectApiKeyExpiryPolicy)
   }
   /// `GET v1/organization/projects/{project_id}/api_keys`
   public var listProjectApiKeys: HyperProxyProviderCall<OpenAIOperation> {
@@ -589,6 +597,39 @@ public struct OpenAIAdminCalls: Sendable {
   /// `GET v1/organization/users/{user_id}/roles/{role_id}`
   public var retrieveUserRole: HyperProxyProviderCall<OpenAIOperation> {
     self.service.call(.retrieveUserRole)
+  }
+  /// `GET v1/organization/webhook_endpoints`
+  public var listOrganizationWebhookEndpoints: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.listOrganizationWebhookEndpoints)
+  }
+  /// `POST v1/organization/webhook_endpoints`
+  public var createOrganizationWebhookEndpoint: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.createOrganizationWebhookEndpoint)
+  }
+  /// `DELETE v1/organization/webhook_endpoints/{webhook_endpoint_id}`
+  public var deleteOrganizationWebhookEndpoint: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.deleteOrganizationWebhookEndpoint)
+  }
+  /// `GET v1/organization/webhook_endpoints/{webhook_endpoint_id}`
+  public var retrieveOrganizationWebhookEndpoint: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.retrieveOrganizationWebhookEndpoint)
+  }
+  /// `POST v1/organization/webhook_endpoints/{webhook_endpoint_id}`
+  public var updateOrganizationWebhookEndpoint: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.updateOrganizationWebhookEndpoint)
+  }
+  /// `POST v1/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret`
+  public var rotateOrganizationWebhookEndpointSigningSecret: HyperProxyProviderCall<OpenAIOperation>
+  {
+    self.service.call(.rotateOrganizationWebhookEndpointSigningSecret)
+  }
+  /// `POST v1/organization/webhook_endpoints/{webhook_endpoint_id}/test`
+  public var testOrganizationWebhookEndpoint: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.testOrganizationWebhookEndpoint)
+  }
+  /// `GET v1/organization/webhook_event_types`
+  public var listOrganizationWebhookEventTypes: HyperProxyProviderCall<OpenAIOperation> {
+    self.service.call(.listOrganizationWebhookEventTypes)
   }
   /// `GET v1/organization/workload_identity_providers`
   public var listPlatformworkloadidentityproviders: HyperProxyProviderCall<OpenAIOperation> {

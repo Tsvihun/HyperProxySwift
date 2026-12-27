@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsVoicemailDetectionToolConfig: Codable, Sendable {
+  public var followUpToolId: String?
   public var systemToolType: ElevenLabsVoicemailDetectionToolConfig.SystemToolType?
   public var voicemailMessage: String?
 
   public init(
+    followUpToolId: String? = nil,
     systemToolType: ElevenLabsVoicemailDetectionToolConfig.SystemToolType? = nil,
     voicemailMessage: String? = nil
   ) {
+    self.followUpToolId = followUpToolId
     self.systemToolType = systemToolType
     self.voicemailMessage = voicemailMessage
   }
 
   enum CodingKeys: String, CodingKey {
+    case followUpToolId = "follow_up_tool_id"
     case systemToolType = "system_tool_type"
     case voicemailMessage = "voicemail_message"
   }

@@ -14,7 +14,9 @@ public struct AnthropicOrgApiKeysListParameters: Codable, Sendable {
   public var afterId: String?
   public var beforeId: String?
   public var createdByUserId: String?
+  public var keyTypes: [AnthropicAPIKeyType]?
   public var limit: Int?
+  public var principalIds: [String]?
   public var status: AnthropicOrgApiKeysListParameters.Status?
   public var workspaceId: String?
 
@@ -22,14 +24,18 @@ public struct AnthropicOrgApiKeysListParameters: Codable, Sendable {
     afterId: String? = nil,
     beforeId: String? = nil,
     createdByUserId: String? = nil,
+    keyTypes: [AnthropicAPIKeyType]? = nil,
     limit: Int? = nil,
+    principalIds: [String]? = nil,
     status: AnthropicOrgApiKeysListParameters.Status? = nil,
     workspaceId: String? = nil
   ) {
     self.afterId = afterId
     self.beforeId = beforeId
     self.createdByUserId = createdByUserId
+    self.keyTypes = keyTypes
     self.limit = limit
+    self.principalIds = principalIds
     self.status = status
     self.workspaceId = workspaceId
   }
@@ -38,7 +44,9 @@ public struct AnthropicOrgApiKeysListParameters: Codable, Sendable {
     case afterId = "after_id"
     case beforeId = "before_id"
     case createdByUserId = "created_by_user_id"
+    case keyTypes = "key_types"
     case limit
+    case principalIds = "principal_ids"
     case status
     case workspaceId = "workspace_id"
   }

@@ -14,13 +14,13 @@ public struct OpenAIPublicDecisionsUsageResponseResource: Codable, Sendable {
   public var data: [OpenAIDecisionsUsageBucket]
   public var hasMore: Bool
   public var nextPage: String?
-  public var object: OpenAIPublicDecisionsUsageResponseResource.Object
+  public var object: OpenAIPageObject
 
   public init(
     data: [OpenAIDecisionsUsageBucket],
     hasMore: Bool,
     nextPage: String?,
-    object: OpenAIPublicDecisionsUsageResponseResource.Object
+    object: OpenAIPageObject = .page
   ) {
     self.data = data
     self.hasMore = hasMore
@@ -33,9 +33,5 @@ public struct OpenAIPublicDecisionsUsageResponseResource: Codable, Sendable {
     case hasMore = "has_more"
     case nextPage = "next_page"
     case object
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case page = "page"
   }
 }

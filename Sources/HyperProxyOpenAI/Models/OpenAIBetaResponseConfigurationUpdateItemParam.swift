@@ -15,6 +15,7 @@ public struct OpenAIBetaResponseConfigurationUpdateItemParam: Codable, Sendable 
   public var id: String?
   public var reasoning: OpenAIBetaResponseConfigurationUpdateItemParam.Reasoning?
   public var text: OpenAIBetaResponseConfigurationUpdateItemParam.Text?
+  public var tools: OpenAIBetaConfigurationToolUpdate?
   public var kind: OpenAIConfigurationUpdateKind
 
   public init(
@@ -22,12 +23,14 @@ public struct OpenAIBetaResponseConfigurationUpdateItemParam: Codable, Sendable 
     agent: OpenAIBetaAgentTagParam? = nil,
     id: String? = nil,
     reasoning: OpenAIBetaResponseConfigurationUpdateItemParam.Reasoning? = nil,
-    text: OpenAIBetaResponseConfigurationUpdateItemParam.Text? = nil
+    text: OpenAIBetaResponseConfigurationUpdateItemParam.Text? = nil,
+    tools: OpenAIBetaConfigurationToolUpdate? = nil
   ) {
     self.agent = agent
     self.id = id
     self.reasoning = reasoning
     self.text = text
+    self.tools = tools
     self.kind = kind
   }
 
@@ -36,6 +39,7 @@ public struct OpenAIBetaResponseConfigurationUpdateItemParam: Codable, Sendable 
     case id
     case reasoning
     case text
+    case tools
     case kind = "type"
   }
 

@@ -11,42 +11,36 @@ import Foundation
 import HyperProxyCore
 
 public struct MistralAdminLimitIn: Codable, Sendable {
-  public var amount: Int?
+  public var amount: Int
   public var anchor: MistralLimitAnchor?
   public var anchorAt: String?
   public var emailAdmins: Bool?
   public var emailUser: Bool?
-  public var groupKind: MistralGroupLimitKind?
   public var period: MistralLimitPeriod
   public var periodCount: Int?
   public var product: MistralLimitProduct?
-  public var scope: MistralLimitScope
-  public var subjectId: String?
+  public var target: MistralLimitTarget
 
   public init(
-    amount: Int?,
+    amount: Int,
     period: MistralLimitPeriod,
-    scope: MistralLimitScope,
+    target: MistralLimitTarget,
     anchor: MistralLimitAnchor? = nil,
     anchorAt: String? = nil,
     emailAdmins: Bool? = nil,
     emailUser: Bool? = nil,
-    groupKind: MistralGroupLimitKind? = nil,
     periodCount: Int? = nil,
-    product: MistralLimitProduct? = nil,
-    subjectId: String? = nil
+    product: MistralLimitProduct? = nil
   ) {
     self.amount = amount
     self.anchor = anchor
     self.anchorAt = anchorAt
     self.emailAdmins = emailAdmins
     self.emailUser = emailUser
-    self.groupKind = groupKind
     self.period = period
     self.periodCount = periodCount
     self.product = product
-    self.scope = scope
-    self.subjectId = subjectId
+    self.target = target
   }
 
   enum CodingKeys: String, CodingKey {
@@ -55,11 +49,9 @@ public struct MistralAdminLimitIn: Codable, Sendable {
     case anchorAt = "anchor_at"
     case emailAdmins = "email_admins"
     case emailUser = "email_user"
-    case groupKind = "group_kind"
     case period
     case periodCount = "period_count"
     case product
-    case scope
-    case subjectId = "subject_id"
+    case target
   }
 }

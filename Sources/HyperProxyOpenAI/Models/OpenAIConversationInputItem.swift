@@ -35,7 +35,7 @@ public enum OpenAIConversationInputItem: Codable, Sendable {
   case mcpApprovalRequest(OpenAIMCPApprovalRequest)
   case mcpApprovalResponse(OpenAIMCPApprovalResponse)
   case mcpToolCall(OpenAIMCPToolCall)
-  case customToolCallOutput(OpenAICustomToolCallOutput)
+  case openAICustomToolCallOutput(OpenAICustomToolCallOutput)
   case customToolCall(OpenAICustomToolCall)
   case compactionTriggerItemParam(OpenAICompactionTriggerItemParam)
   case itemReferenceParam(OpenAIItemReferenceParam)
@@ -141,7 +141,7 @@ public enum OpenAIConversationInputItem: Codable, Sendable {
       return
     }
     if let value = try? container.decode(OpenAICustomToolCallOutput.self) {
-      self = .customToolCallOutput(value)
+      self = .openAICustomToolCallOutput(value)
       return
     }
     if let value = try? container.decode(OpenAICustomToolCall.self) {
@@ -214,7 +214,7 @@ public enum OpenAIConversationInputItem: Codable, Sendable {
       try container.encode(value)
     case .mcpToolCall(let value):
       try container.encode(value)
-    case .customToolCallOutput(let value):
+    case .openAICustomToolCallOutput(let value):
       try container.encode(value)
     case .customToolCall(let value):
       try container.encode(value)

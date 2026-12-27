@@ -21,7 +21,7 @@ public struct OpenAILiveInfoEvent: Codable, Sendable {
     code: String,
     eventId: String,
     message: String,
-    kind: OpenAILiveInfoEvent.Kind,
+    kind: OpenAILiveInfoEvent.Kind = .info,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

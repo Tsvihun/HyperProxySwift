@@ -27,6 +27,8 @@ public struct AnthropicBetaMessageCreateParamsBase: Codable, Sendable {
   public var metadata: AnthropicBetaMetadataParam?
   public var model: AnthropicModelParam
   public var outputConfig: AnthropicBetaOutputConfigParam?
+  public var resumption: AnthropicBetaResumptionParam?
+  public var serverTimeoutMinutes: Int?
   public var serviceTier: AnthropicBetaMessageCreateParamsBase.ServiceTier?
   public var speed: AnthropicBetaMessageCreateParamsBase.Speed?
   public var stopSequences: [String]?
@@ -55,6 +57,8 @@ public struct AnthropicBetaMessageCreateParamsBase: Codable, Sendable {
     mcpServers: [AnthropicBetaRequestMCPServerURLDefinitionParam]? = nil,
     metadata: AnthropicBetaMetadataParam? = nil,
     outputConfig: AnthropicBetaOutputConfigParam? = nil,
+    resumption: AnthropicBetaResumptionParam? = nil,
+    serverTimeoutMinutes: Int? = nil,
     serviceTier: AnthropicBetaMessageCreateParamsBase.ServiceTier? = nil,
     speed: AnthropicBetaMessageCreateParamsBase.Speed? = nil,
     stopSequences: [String]? = nil,
@@ -82,6 +86,8 @@ public struct AnthropicBetaMessageCreateParamsBase: Codable, Sendable {
     self.metadata = metadata
     self.model = model
     self.outputConfig = outputConfig
+    self.resumption = resumption
+    self.serverTimeoutMinutes = serverTimeoutMinutes
     self.serviceTier = serviceTier
     self.speed = speed
     self.stopSequences = stopSequences
@@ -111,6 +117,8 @@ public struct AnthropicBetaMessageCreateParamsBase: Codable, Sendable {
     case metadata
     case model
     case outputConfig = "output_config"
+    case resumption
+    case serverTimeoutMinutes = "server_timeout_minutes"
     case serviceTier = "service_tier"
     case speed
     case stopSequences = "stop_sequences"

@@ -15,6 +15,7 @@ public struct MistralPromptsListParameters: Codable, Sendable {
   public var fields: [String]?
   public var pageSize: Int?
   public var pageToken: String?
+  public var search: String?
   public var sortDirectionDotted: MistralListSortDirection?
   public var sortField: MistralListSortField?
   public var sortBy: String?
@@ -25,6 +26,7 @@ public struct MistralPromptsListParameters: Codable, Sendable {
     fields: [String]? = nil,
     pageSize: Int? = nil,
     pageToken: String? = nil,
+    search: String? = nil,
     sortDirectionDotted: MistralListSortDirection? = nil,
     sortField: MistralListSortField? = nil,
     sortBy: String? = nil,
@@ -34,6 +36,7 @@ public struct MistralPromptsListParameters: Codable, Sendable {
     self.fields = fields
     self.pageSize = pageSize
     self.pageToken = pageToken
+    self.search = search
     self.sortDirectionDotted = sortDirectionDotted
     self.sortField = sortField
     self.sortBy = sortBy
@@ -45,6 +48,7 @@ public struct MistralPromptsListParameters: Codable, Sendable {
     case fields
     case pageSize
     case pageToken
+    case search
     case sortDirectionDotted = "sort.direction"
     case sortField = "sort.field"
     case sortBy = "sort_by"

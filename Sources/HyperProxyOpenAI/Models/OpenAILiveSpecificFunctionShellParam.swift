@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveSpecificFunctionShellParam: Codable, Sendable {
-  public var kind: OpenAILiveSpecificFunctionShellParam.Kind
+  public var kind: OpenAIShellKind
 
   public init(
-    kind: OpenAILiveSpecificFunctionShellParam.Kind
+    kind: OpenAIShellKind = .shell
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case shell = "shell"
   }
 }

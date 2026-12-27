@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct PerplexityPeopleSearchResultsOutputItem: Codable, Sendable {
   public var queries: [String]?
-  public var results: [PerplexitySearchResult]
+  public var results: [PerplexitySearchResult]?
   public var kind: PerplexityPeopleSearchResultsOutputItem.Kind
 
   public init(
-    results: [PerplexitySearchResult],
+    results: [PerplexitySearchResult]?,
     kind: PerplexityPeopleSearchResultsOutputItem.Kind,
     queries: [String]? = nil
   ) {

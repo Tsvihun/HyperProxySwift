@@ -13,14 +13,14 @@ import HyperProxyCore
 public struct OpenAILiveDecisionStoredDeveloperMessageParam: Codable, Sendable {
   public var content: OpenAILiveDecisionStoredDeveloperMessageParam.Content
   public var id: String
-  public var role: OpenAILiveDecisionStoredDeveloperMessageParam.Role
-  public var kind: OpenAILiveDecisionStoredDeveloperMessageParam.Kind?
+  public var role: OpenAIDeveloperRole
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAILiveDecisionStoredDeveloperMessageParam.Content,
     id: String,
-    role: OpenAILiveDecisionStoredDeveloperMessageParam.Role,
-    kind: OpenAILiveDecisionStoredDeveloperMessageParam.Kind? = nil
+    role: OpenAIDeveloperRole = .developer,
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.id = id
@@ -58,14 +58,6 @@ public struct OpenAILiveDecisionStoredDeveloperMessageParam: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case developer = "developer"
   }
 }
 

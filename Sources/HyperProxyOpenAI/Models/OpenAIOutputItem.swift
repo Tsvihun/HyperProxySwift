@@ -45,6 +45,7 @@ public enum OpenAIOutputItem: Codable, Sendable {
   case videoMetadataCallOutput(OpenAIVideoMetadataCallOutput)
   case videoReadCall(OpenAIVideoReadCall)
   case videoReadCallOutput(OpenAIVideoReadCallOutput)
+  case responseConfigurationUpdate(OpenAIResponseConfigurationUpdate)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -180,7 +181,12 @@ public enum OpenAIOutputItem: Codable, Sendable {
       self = .videoReadCall(value)
       return
     }
-    self = .videoReadCallOutput(try container.decode(OpenAIVideoReadCallOutput.self))
+    if let value = try? container.decode(OpenAIVideoReadCallOutput.self) {
+      self = .videoReadCallOutput(value)
+      return
+    }
+    self = .responseConfigurationUpdate(
+      try container.decode(OpenAIResponseConfigurationUpdate.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -253,6 +259,8 @@ public enum OpenAIOutputItem: Codable, Sendable {
     case .videoReadCall(let value):
       try container.encode(value)
     case .videoReadCallOutput(let value):
+      try container.encode(value)
+    case .responseConfigurationUpdate(let value):
       try container.encode(value)
     }
   }

@@ -18,6 +18,7 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
   public var forcePreToolSpeech: Bool?
   public var humanDescription: String?
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var name: String
   public var params: ElevenLabsSMBToolConfig.Params
   public var preToolSpeech: ElevenLabsPreToolSpeechMode?
@@ -37,6 +38,7 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
     forcePreToolSpeech: Bool? = nil,
     humanDescription: String? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
     responseTimeoutSecs: Int? = nil,
     toolCallSound: ElevenLabsToolCallSoundType? = nil,
@@ -51,6 +53,7 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
     self.forcePreToolSpeech = forcePreToolSpeech
     self.humanDescription = humanDescription
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.name = name
     self.params = params
     self.preToolSpeech = preToolSpeech
@@ -69,6 +72,7 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
     case forcePreToolSpeech = "force_pre_tool_speech"
     case humanDescription = "human_description"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case name
     case params
     case preToolSpeech = "pre_tool_speech"
@@ -113,7 +117,6 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
     case getClientOrdersParams(ElevenLabsGetClientOrdersParams)
     case updateOrderParams(ElevenLabsUpdateOrderParams)
     case cancelOrderParams(ElevenLabsCancelOrderParams)
-    case listGroupSessionsParams(ElevenLabsListGroupSessionsParams)
     case scheduleGroupSessionParams(ElevenLabsScheduleGroupSessionParams)
     case registerForGroupSessionParams(ElevenLabsRegisterForGroupSessionParams)
     case cancelGroupSessionRegistrationParams(ElevenLabsCancelGroupSessionRegistrationParams)
@@ -312,10 +315,6 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
       }
       if let value = try? container.decode(ElevenLabsCancelOrderParams.self) {
         self = .cancelOrderParams(value)
-        return
-      }
-      if let value = try? container.decode(ElevenLabsListGroupSessionsParams.self) {
-        self = .listGroupSessionsParams(value)
         return
       }
       if let value = try? container.decode(ElevenLabsScheduleGroupSessionParams.self) {
@@ -656,8 +655,6 @@ public struct ElevenLabsSMBToolConfig: Codable, Sendable {
       case .updateOrderParams(let value):
         try container.encode(value)
       case .cancelOrderParams(let value):
-        try container.encode(value)
-      case .listGroupSessionsParams(let value):
         try container.encode(value)
       case .scheduleGroupSessionParams(let value):
         try container.encode(value)

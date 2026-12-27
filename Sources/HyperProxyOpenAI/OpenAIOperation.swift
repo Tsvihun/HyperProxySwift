@@ -25,6 +25,8 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case adminApiKeysDelete = "admin.api.keys.delete"
   /// `GET v1/organization/admin_api_keys/{key_id}`
   case adminApiKeysGet = "admin.api.keys.get"
+  /// `GET v1/organization/api_key_expiry_policy`
+  case getOrganizationApiKeyExpiryPolicy = "GetOrganizationApiKeyExpiryPolicy"
   /// `GET v1/organization/api_key_settings`
   case retrieveorganizationApIkeysettings = "RetrieveorganizationAPIkeysettings"
   /// `POST v1/organization/api_key_settings`
@@ -128,6 +130,8 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case retrieveProject = "retrieve.project"
   /// `POST v1/organization/projects/{project_id}`
   case modifyProject = "modify.project"
+  /// `GET v1/organization/projects/{project_id}/api_key_expiry_policy`
+  case getProjectApiKeyExpiryPolicy = "GetProjectApiKeyExpiryPolicy"
   /// `GET v1/organization/projects/{project_id}/api_keys`
   case listProjectApiKeys = "list.project.api.keys"
   /// `DELETE v1/organization/projects/{project_id}/api_keys/{api_key_id}`
@@ -300,6 +304,23 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case unassignUserRole = "unassign.user.role"
   /// `GET v1/organization/users/{user_id}/roles/{role_id}`
   case retrieveUserRole = "retrieve.user.role"
+  /// `GET v1/organization/webhook_endpoints`
+  case listOrganizationWebhookEndpoints = "ListOrganizationWebhookEndpoints"
+  /// `POST v1/organization/webhook_endpoints`
+  case createOrganizationWebhookEndpoint = "CreateOrganizationWebhookEndpoint"
+  /// `DELETE v1/organization/webhook_endpoints/{webhook_endpoint_id}`
+  case deleteOrganizationWebhookEndpoint = "DeleteOrganizationWebhookEndpoint"
+  /// `GET v1/organization/webhook_endpoints/{webhook_endpoint_id}`
+  case retrieveOrganizationWebhookEndpoint = "RetrieveOrganizationWebhookEndpoint"
+  /// `POST v1/organization/webhook_endpoints/{webhook_endpoint_id}`
+  case updateOrganizationWebhookEndpoint = "UpdateOrganizationWebhookEndpoint"
+  /// `POST v1/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret`
+  case rotateOrganizationWebhookEndpointSigningSecret =
+    "RotateOrganizationWebhookEndpointSigningSecret"
+  /// `POST v1/organization/webhook_endpoints/{webhook_endpoint_id}/test`
+  case testOrganizationWebhookEndpoint = "TestOrganizationWebhookEndpoint"
+  /// `GET v1/organization/webhook_event_types`
+  case listOrganizationWebhookEventTypes = "ListOrganizationWebhookEventTypes"
   /// `GET v1/organization/workload_identity_providers`
   case listPlatformworkloadidentityproviders = "ListPlatformworkloadidentityproviders"
   /// `POST v1/organization/workload_identity_providers`
@@ -437,6 +458,10 @@ public enum OpenAIOperation: String, HyperProxyCatalogOperation {
   case createAgentSessionEvents = "createAgentSessionEvents"
   /// `GET v1/agents/sessions/{session_id}/items`
   case listAgentSessionItems = "listAgentSessionItems"
+  /// `GET v1/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations`
+  case listAgentSessionOutcomeEvaluations = "listAgentSessionOutcomeEvaluations"
+  /// `GET v1/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}`
+  case getAgentSessionOutcomeEvaluation = "getAgentSessionOutcomeEvaluation"
   /// `GET v1/agents/sessions/{session_id}/subagents`
   case listAgentSessionSubagents = "listAgentSessionSubagents"
   /// `GET v1/agents/sessions/{session_id}/subagents/{subagent_id}`

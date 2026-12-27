@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaRawContentBlockStopEvent: Codable, Sendable {
+  public var incomplete: Bool?
   public var index: Int
   public var kind: AnthropicBetaRawContentBlockStopEvent.Kind
 
   public init(
     index: Int,
-    kind: AnthropicBetaRawContentBlockStopEvent.Kind
+    kind: AnthropicBetaRawContentBlockStopEvent.Kind,
+    incomplete: Bool? = nil
   ) {
+    self.incomplete = incomplete
     self.index = index
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case incomplete
     case index
     case kind = "type"
   }

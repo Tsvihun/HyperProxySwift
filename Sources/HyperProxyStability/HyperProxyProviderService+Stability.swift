@@ -13,6 +13,46 @@ import Foundation
 
 /// Discoverable calls for every operation in the official provider snapshot.
 extension HyperProxyProviderService where Operation == StabilityOperation {
+  /// `GET v2/fine-tuning`
+  public var listFineTunes: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.listFineTunes)
+  }
+  /// `POST v2/fine-tuning`
+  public var createFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.createFineTune)
+  }
+  /// `DELETE v2/fine-tuning/{id}`
+  public var deleteFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.deleteFineTune)
+  }
+  /// `GET v2/fine-tuning/{id}`
+  public var getFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.getFineTune)
+  }
+  /// `PATCH v2/fine-tuning/{id}`
+  public var updateFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.updateFineTune)
+  }
+  /// `POST v2/fine-tuning/{id}/cancel`
+  public var cancelFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.cancelFineTune)
+  }
+  /// `POST v2/fine-tuning/{id}/finalize`
+  public var finalizeFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.finalizeFineTune)
+  }
+  /// `POST v2/fine-tuning/{id}/profile`
+  public var profileFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.profileFineTune)
+  }
+  /// `POST v2/fine-tuning/{id}/train`
+  public var trainFineTune: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.trainFineTune)
+  }
+  /// `POST v2/fine-tuning/{id}/uploads`
+  public var createFineTuneUploads: HyperProxyProviderCall<StabilityOperation> {
+    self.call(.createFineTuneUploads)
+  }
   /// `POST v2alpha/generation/stable-image/inpaint`
   public var v2alphaGenerationStableImageInpaintPost: HyperProxyProviderCall<StabilityOperation> {
     self.call(.v2alphaGenerationStableImageInpaintPost)

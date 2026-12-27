@@ -21,6 +21,7 @@ public struct ElevenLabsApiIntegrationWebhookToolConfigOutput: Codable, Sendable
   public var executionMode: ElevenLabsToolExecutionMode
   public var forcePreToolSpeech: Bool
   public var interruptionMode: ElevenLabsToolInterruptionMode
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var name: String
   public var preToolSpeech: ElevenLabsPreToolSpeechMode
   public var responseTimeoutSecs: Int
@@ -41,6 +42,7 @@ public struct ElevenLabsApiIntegrationWebhookToolConfigOutput: Codable, Sendable
     executionMode: ElevenLabsToolExecutionMode,
     forcePreToolSpeech: Bool,
     interruptionMode: ElevenLabsToolInterruptionMode,
+    largeResultHandling: ElevenLabsLargeResultHandling?,
     name: String,
     preToolSpeech: ElevenLabsPreToolSpeechMode,
     responseTimeoutSecs: Int,
@@ -60,6 +62,7 @@ public struct ElevenLabsApiIntegrationWebhookToolConfigOutput: Codable, Sendable
     self.executionMode = executionMode
     self.forcePreToolSpeech = forcePreToolSpeech
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.name = name
     self.preToolSpeech = preToolSpeech
     self.responseTimeoutSecs = responseTimeoutSecs
@@ -81,6 +84,7 @@ public struct ElevenLabsApiIntegrationWebhookToolConfigOutput: Codable, Sendable
     case executionMode = "execution_mode"
     case forcePreToolSpeech = "force_pre_tool_speech"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case name
     case preToolSpeech = "pre_tool_speech"
     case responseTimeoutSecs = "response_timeout_secs"

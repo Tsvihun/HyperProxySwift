@@ -16,10 +16,13 @@ public struct MistralDeploymentWorkerSpecInput: Codable, Sendable {
   public var buildDirectory: String?
   public var dockerfilePath: String?
   public var githubUrl: String?
+  public var image: String?
+  public var registrySecret: String?
   public var repositoryUrl: String?
   public var requestedRoles: [String]?
   public var revision: String?
   public var secrets: [MistralDeploymentSecretBinding]?
+  public var skipSubmodules: Bool?
 
   public init(
     archiveId: String? = nil,
@@ -27,20 +30,26 @@ public struct MistralDeploymentWorkerSpecInput: Codable, Sendable {
     buildDirectory: String? = nil,
     dockerfilePath: String? = nil,
     githubUrl: String? = nil,
+    image: String? = nil,
+    registrySecret: String? = nil,
     repositoryUrl: String? = nil,
     requestedRoles: [String]? = nil,
     revision: String? = nil,
-    secrets: [MistralDeploymentSecretBinding]? = nil
+    secrets: [MistralDeploymentSecretBinding]? = nil,
+    skipSubmodules: Bool? = nil
   ) {
     self.archiveId = archiveId
     self.backendSpec = backendSpec
     self.buildDirectory = buildDirectory
     self.dockerfilePath = dockerfilePath
     self.githubUrl = githubUrl
+    self.image = image
+    self.registrySecret = registrySecret
     self.repositoryUrl = repositoryUrl
     self.requestedRoles = requestedRoles
     self.revision = revision
     self.secrets = secrets
+    self.skipSubmodules = skipSubmodules
   }
 
   enum CodingKeys: String, CodingKey {
@@ -49,9 +58,12 @@ public struct MistralDeploymentWorkerSpecInput: Codable, Sendable {
     case buildDirectory = "build_directory"
     case dockerfilePath = "dockerfile_path"
     case githubUrl = "github_url"
+    case image
+    case registrySecret = "registry_secret"
     case repositoryUrl = "repository_url"
     case requestedRoles = "requested_roles"
     case revision
     case secrets
+    case skipSubmodules = "skip_submodules"
   }
 }

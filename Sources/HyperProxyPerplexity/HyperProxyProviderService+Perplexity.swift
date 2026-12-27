@@ -45,6 +45,18 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
   public var retrieveAgent: HyperProxyProviderCall<PerplexityOperation> {
     self.call(.retrieveAgent)
   }
+  /// `GET v1/agent/{id}/agents/{agent}`
+  public var retrieveAgentChild: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.retrieveAgentChild)
+  }
+  /// `POST v1/agent/{id}/agents/{agent}/cancel`
+  public var cancelAgentChild: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.cancelAgentChild)
+  }
+  /// `POST v1/agent/{id}/browser/live_view`
+  public var createAgentBrowserLiveView: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.createAgentBrowserLiveView)
+  }
   /// `POST v1/agent/{id}/cancel`
   public var cancelAgentResponse: HyperProxyProviderCall<PerplexityOperation> {
     self.call(.cancelAgentResponse)
@@ -180,6 +192,14 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
   /// `POST v1/search`
   public var searchCreate: HyperProxyProviderCall<PerplexityOperation> {
     self.call(.searchCreate)
+  }
+  /// `POST v1/search/images`
+  public var searchImages: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.searchImages)
+  }
+  /// `POST v1/search/videos`
+  public var searchVideos: HyperProxyProviderCall<PerplexityOperation> {
+    self.call(.searchVideos)
   }
   /// `GET v1/skills`
   public var listSkills: HyperProxyProviderCall<PerplexityOperation> {

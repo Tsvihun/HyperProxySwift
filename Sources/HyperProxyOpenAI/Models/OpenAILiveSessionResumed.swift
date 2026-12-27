@@ -17,7 +17,7 @@ public struct OpenAILiveSessionResumed: Codable, Sendable {
 
   public init(
     eventId: String,
-    kind: OpenAILiveSessionResumed.Kind,
+    kind: OpenAILiveSessionResumed.Kind = .sessionResumed,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

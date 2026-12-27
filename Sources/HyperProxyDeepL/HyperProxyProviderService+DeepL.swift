@@ -13,14 +13,6 @@ import Foundation
 
 /// Discoverable calls for every operation in the official provider snapshot.
 extension HyperProxyProviderService where Operation == DeepLOperation {
-  /// `POST v1/jobs/voice/translate`
-  public var createVoiceTranslateJob: HyperProxyProviderCall<DeepLOperation> {
-    self.call(.createVoiceTranslateJob)
-  }
-  /// `GET v1/jobs/voice/translate/{job_id}`
-  public var getVoiceTranslateJobStatus: HyperProxyProviderCall<DeepLOperation> {
-    self.call(.getVoiceTranslateJobStatus)
-  }
   /// `GET v1/quality-evaluations/{job_id}`
   public var pollQualityEvaluation: HyperProxyProviderCall<DeepLOperation> {
     self.call(.pollQualityEvaluation)

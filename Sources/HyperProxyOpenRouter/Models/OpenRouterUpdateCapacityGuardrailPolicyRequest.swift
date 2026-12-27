@@ -12,23 +12,23 @@ import HyperProxyCore
 
 public struct OpenRouterUpdateCapacityGuardrailPolicyRequest: Codable, Sendable {
   public var apiKeyHashes: [String]?
-  public var config: OpenRouterGuardrailCapacityPolicyConfig
+  public var config: OpenRouterGuardrailCapacityPolicyAuthoringConfig
   public var isWorkspaceDefault: Bool?
   public var memberIds: [String]?
   public var name: String
   public var optedOutApiKeyHashes: [String]?
   public var optedOutMemberIds: [String]?
-  public var workspaceId: String
+  public var workspaceId: String?
 
   public init(
-    config: OpenRouterGuardrailCapacityPolicyConfig,
+    config: OpenRouterGuardrailCapacityPolicyAuthoringConfig,
     name: String,
-    workspaceId: String,
     apiKeyHashes: [String]? = nil,
     isWorkspaceDefault: Bool? = nil,
     memberIds: [String]? = nil,
     optedOutApiKeyHashes: [String]? = nil,
-    optedOutMemberIds: [String]? = nil
+    optedOutMemberIds: [String]? = nil,
+    workspaceId: String? = nil
   ) {
     self.apiKeyHashes = apiKeyHashes
     self.config = config

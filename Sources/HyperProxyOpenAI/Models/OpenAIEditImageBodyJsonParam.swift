@@ -13,9 +13,10 @@ import HyperProxyCore
 public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
   public var background: OpenAIEditImageBodyJsonParam.Background?
   public var complexity: OpenAIComplexity?
+  public var encryptedEditState: String?
   public var frameCount: Int?
   public var frameDurationMs: Int?
-  public var images: [OpenAIImageRefParam]
+  public var images: [OpenAIImageRefParam]?
   public var inputFidelity: OpenAIEditImageBodyJsonParam.InputFidelity?
   public var markup: OpenAIImageRefParam?
   public var mask: OpenAIImageRefParam?
@@ -25,21 +26,24 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
   public var outputCompression: Int?
   public var outputFormat: OpenAIImagesApiOutputFormat?
   public var partialImages: Int?
+  public var previousRequestId: String?
   public var prompt: String
   public var quality: OpenAIEditImageBodyJsonParam.Quality?
   public var safetyIdentifier: String?
   public var size: OpenAIEditImageBodyJsonParam.Size?
+  public var store: Bool?
   public var stream: Bool?
   public var svg: OpenAISvgParam?
   public var user: String?
 
   public init(
-    images: [OpenAIImageRefParam],
     prompt: String,
     background: OpenAIEditImageBodyJsonParam.Background? = nil,
     complexity: OpenAIComplexity? = nil,
+    encryptedEditState: String? = nil,
     frameCount: Int? = nil,
     frameDurationMs: Int? = nil,
+    images: [OpenAIImageRefParam]? = nil,
     inputFidelity: OpenAIEditImageBodyJsonParam.InputFidelity? = nil,
     markup: OpenAIImageRefParam? = nil,
     mask: OpenAIImageRefParam? = nil,
@@ -49,15 +53,18 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     outputCompression: Int? = nil,
     outputFormat: OpenAIImagesApiOutputFormat? = nil,
     partialImages: Int? = nil,
+    previousRequestId: String? = nil,
     quality: OpenAIEditImageBodyJsonParam.Quality? = nil,
     safetyIdentifier: String? = nil,
     size: OpenAIEditImageBodyJsonParam.Size? = nil,
+    store: Bool? = nil,
     stream: Bool? = nil,
     svg: OpenAISvgParam? = nil,
     user: String? = nil
   ) {
     self.background = background
     self.complexity = complexity
+    self.encryptedEditState = encryptedEditState
     self.frameCount = frameCount
     self.frameDurationMs = frameDurationMs
     self.images = images
@@ -70,10 +77,12 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     self.outputCompression = outputCompression
     self.outputFormat = outputFormat
     self.partialImages = partialImages
+    self.previousRequestId = previousRequestId
     self.prompt = prompt
     self.quality = quality
     self.safetyIdentifier = safetyIdentifier
     self.size = size
+    self.store = store
     self.stream = stream
     self.svg = svg
     self.user = user
@@ -82,6 +91,7 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case background
     case complexity
+    case encryptedEditState = "encrypted_edit_state"
     case frameCount = "frame_count"
     case frameDurationMs = "frame_duration_ms"
     case images
@@ -94,10 +104,12 @@ public struct OpenAIEditImageBodyJsonParam: Codable, Sendable {
     case outputCompression = "output_compression"
     case outputFormat = "output_format"
     case partialImages = "partial_images"
+    case previousRequestId = "previous_request_id"
     case prompt
     case quality
     case safetyIdentifier = "safety_identifier"
     case size
+    case store
     case stream
     case svg
     case user

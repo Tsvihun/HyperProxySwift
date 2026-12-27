@@ -157,6 +157,10 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   public var getSessionCost: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.getSessionCost)
   }
+  /// `POST api/v1/decisions`
+  public var createDecisions: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.createDecisions)
+  }
   /// `POST api/v1/embeddings`
   public var embeddingsCreate: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.embeddingsCreate)
@@ -165,6 +169,10 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   public var listEmbeddingsModels: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.listEmbeddingsModels)
   }
+  /// `POST api/v1/feedback`
+  public var submitProductFeedback: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.submitProductFeedback)
+  }
   /// `GET api/v1/files`
   public var listFiles: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.listFiles)
@@ -172,6 +180,10 @@ extension HyperProxyProviderService where Operation == OpenRouterOperation {
   /// `POST api/v1/files`
   public var uploadFile: HyperProxyProviderCall<OpenRouterOperation> {
     self.call(.uploadFile)
+  }
+  /// `GET api/v1/files/usage`
+  public var getFilesUsage: HyperProxyProviderCall<OpenRouterOperation> {
+    self.call(.getFilesUsage)
   }
   /// `DELETE api/v1/files/{file_id}`
   public var deleteFile: HyperProxyProviderCall<OpenRouterOperation> {

@@ -11,8 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
+  public var disableVoiceCloning: Bool?
   public var file: String?
   public var keyterms: [String]?
+  public var lipsync: Bool?
   public var modelId: ElevenLabsCreateDubbingProjectRequest.ModelId?
   public var priority: Int?
   public var reference: String?
@@ -23,8 +25,10 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
   public var webhookIds: [String]?
 
   public init(
+    disableVoiceCloning: Bool? = nil,
     file: String? = nil,
     keyterms: [String]? = nil,
+    lipsync: Bool? = nil,
     modelId: ElevenLabsCreateDubbingProjectRequest.ModelId? = nil,
     priority: Int? = nil,
     reference: String? = nil,
@@ -34,8 +38,10 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
     transcript: String? = nil,
     webhookIds: [String]? = nil
   ) {
+    self.disableVoiceCloning = disableVoiceCloning
     self.file = file
     self.keyterms = keyterms
+    self.lipsync = lipsync
     self.modelId = modelId
     self.priority = priority
     self.reference = reference
@@ -47,8 +53,10 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case disableVoiceCloning = "disable_voice_cloning"
     case file
     case keyterms
+    case lipsync
     case modelId = "model_id"
     case priority
     case reference
@@ -64,6 +72,7 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
   {
     case dubbingV1
     case dubbingV2
+    case dubbingV2_5
     case custom(String)
 
     public init(rawValue: String) {
@@ -72,6 +81,8 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
         self = .dubbingV1
       case "dubbing_v2":
         self = .dubbingV2
+      case "dubbing_v2.5":
+        self = .dubbingV2_5
       default:
         self = .custom(rawValue)
       }
@@ -83,6 +94,8 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
         return "dubbing_v1"
       case .dubbingV2:
         return "dubbing_v2"
+      case .dubbingV2_5:
+        return "dubbing_v2.5"
       case .custom(let value):
         return value
       }
@@ -103,6 +116,7 @@ public struct ElevenLabsCreateDubbingProjectRequest: Codable, Sendable {
     {
       case dubbingV1 = "dubbing_v1"
       case dubbingV2 = "dubbing_v2"
+      case dubbingV2_5 = "dubbing_v2.5"
     }
   }
 }

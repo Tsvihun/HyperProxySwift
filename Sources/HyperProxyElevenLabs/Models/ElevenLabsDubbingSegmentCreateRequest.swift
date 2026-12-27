@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsDubbingSegmentCreateRequest: Codable, Sendable {
+  public var disabled: Bool?
   public var endS: Double
   public var speakerId: String
   public var startS: Double
@@ -20,8 +21,10 @@ public struct ElevenLabsDubbingSegmentCreateRequest: Codable, Sendable {
     endS: Double,
     speakerId: String,
     startS: Double,
-    text: String
+    text: String,
+    disabled: Bool? = nil
   ) {
+    self.disabled = disabled
     self.endS = endS
     self.speakerId = speakerId
     self.startS = startS
@@ -29,6 +32,7 @@ public struct ElevenLabsDubbingSegmentCreateRequest: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case disabled
     case endS = "end_s"
     case speakerId = "speaker_id"
     case startS = "start_s"

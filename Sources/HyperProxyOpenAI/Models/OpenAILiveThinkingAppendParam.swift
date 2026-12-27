@@ -19,7 +19,7 @@ public struct OpenAILiveThinkingAppendParam: Codable, Sendable {
   public init(
     content: String,
     delegationId: String?,
-    kind: OpenAILiveThinkingAppendParam.Kind,
+    kind: OpenAILiveThinkingAppendParam.Kind = .sessionThinkingAppend,
     eventId: String? = nil
   ) {
     self.content = content

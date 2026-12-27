@@ -21,6 +21,16 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case getAnalyticsMeta = "getAnalyticsMeta"
   /// `POST api/v1/analytics/query`
   case queryAnalytics = "queryAnalytics"
+  /// `GET api/v1/api-key-tags`
+  case listApiKeyTags = "listApiKeyTags"
+  /// `POST api/v1/api-key-tags`
+  case createApiKeyTag = "createApiKeyTag"
+  /// `DELETE api/v1/api-key-tags/{key}`
+  case deleteApiKeyTag = "deleteApiKeyTag"
+  /// `GET api/v1/api-key-tags/{key}`
+  case getApiKeyTag = "getApiKeyTag"
+  /// `PATCH api/v1/api-key-tags/{key}`
+  case updateApiKeyTag = "updateApiKeyTag"
   /// `GET api/v1/byok`
   case listByokKeys = "listBYOKKeys"
   /// `POST api/v1/byok`
@@ -201,6 +211,18 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case getProviderRoutingConfig = "getProviderRoutingConfig"
   /// `PATCH api/v1/routing/provider-configs/{workspace_id}`
   case updateProviderRoutingConfig = "updateProviderRoutingConfig"
+  /// `GET api/v1/routing/shadow-rules`
+  case listShadowRules = "listShadowRules"
+  /// `POST api/v1/routing/shadow-rules`
+  case createShadowRule = "createShadowRule"
+  /// `GET api/v1/routing/shadow-rules/targets`
+  case listShadowRuleTargets = "listShadowRuleTargets"
+  /// `DELETE api/v1/routing/shadow-rules/{id}`
+  case deleteShadowRule = "deleteShadowRule"
+  /// `GET api/v1/routing/shadow-rules/{id}`
+  case getShadowRule = "getShadowRule"
+  /// `PATCH api/v1/routing/shadow-rules/{id}`
+  case updateShadowRule = "updateShadowRule"
   /// `GET api/v1/scim/group-mappings`
   case listScimGroupMappings = "listScimGroupMappings"
   /// `POST api/v1/scim/group-mappings`
@@ -319,14 +341,20 @@ public enum OpenRouterOperation: String, HyperProxyCatalogOperation {
   case getRankingsDaily = "getRankingsDaily"
   /// `GET api/v1/datasets/session-cost`
   case getSessionCost = "getSessionCost"
+  /// `POST api/v1/decisions`
+  case createDecisions = "createDecisions"
   /// `POST api/v1/embeddings`
   case embeddingsCreate = "embeddings.create"
   /// `GET api/v1/embeddings/models`
   case listEmbeddingsModels = "listEmbeddingsModels"
+  /// `POST api/v1/feedback`
+  case submitProductFeedback = "submitProductFeedback"
   /// `GET api/v1/files`
   case listFiles = "listFiles"
   /// `POST api/v1/files`
   case uploadFile = "uploadFile"
+  /// `GET api/v1/files/usage`
+  case getFilesUsage = "getFilesUsage"
   /// `DELETE api/v1/files/{file_id}`
   case deleteFile = "deleteFile"
   /// `GET api/v1/files/{file_id}`

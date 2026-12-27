@@ -1,0 +1,17 @@
+//
+//  AnthropicPluginReach.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public enum AnthropicPluginReach: String, Codable, Hashable, Sendable {
+  case contained = "contained"
+  case privileged = "privileged"
+  case remote = "remote"
+}

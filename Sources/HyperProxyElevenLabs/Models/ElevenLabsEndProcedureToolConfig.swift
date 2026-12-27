@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsEndProcedureToolConfig: Codable, Sendable {
+  public var completionBehavior: ElevenLabsEndProcedureCompletionBehavior?
   public var procedures: [String: ElevenLabsEndProcedureToolConfig.ProceduresValue]?
   public var systemToolType: ElevenLabsEndProcedureToolConfig.SystemToolType?
 
   public init(
+    completionBehavior: ElevenLabsEndProcedureCompletionBehavior? = nil,
     procedures: [String: ElevenLabsEndProcedureToolConfig.ProceduresValue]? = nil,
     systemToolType: ElevenLabsEndProcedureToolConfig.SystemToolType? = nil
   ) {
+    self.completionBehavior = completionBehavior
     self.procedures = procedures
     self.systemToolType = systemToolType
   }
 
   enum CodingKeys: String, CodingKey {
+    case completionBehavior = "completion_behavior"
     case procedures
     case systemToolType = "system_tool_type"
   }

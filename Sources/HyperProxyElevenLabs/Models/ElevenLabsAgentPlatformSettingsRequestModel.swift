@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsAgentPlatformSettingsRequestModel: Codable, Sendable {
   public var alerting: ElevenLabsAlertingSettings?
   public var analysisItems: ElevenLabsAgentAnalysisItemsInput?
-  public var analysisLlm: ElevenLabsLLM?
+  public var analysisLlm: ElevenLabsAnalysisLLM?
   public var archived: Bool?
   public var auth: ElevenLabsAuthSettings?
   public var autoTranslateTranscriptToAppLanguage: Bool?
@@ -36,7 +36,7 @@ public struct ElevenLabsAgentPlatformSettingsRequestModel: Codable, Sendable {
   public init(
     alerting: ElevenLabsAlertingSettings? = nil,
     analysisItems: ElevenLabsAgentAnalysisItemsInput? = nil,
-    analysisLlm: ElevenLabsLLM? = nil,
+    analysisLlm: ElevenLabsAnalysisLLM? = nil,
     archived: Bool? = nil,
     auth: ElevenLabsAuthSettings? = nil,
     autoTranslateTranscriptToAppLanguage: Bool? = nil,

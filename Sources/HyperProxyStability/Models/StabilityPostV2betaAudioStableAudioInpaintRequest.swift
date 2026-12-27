@@ -14,6 +14,7 @@ public struct StabilityPostV2betaAudioStableAudioInpaintRequest: Codable, Sendab
   public var audio: String
   public var cfgScale: Double?
   public var duration: Double?
+  public var fineTunes: String?
   public var maskEnd: Double?
   public var maskStart: Double?
   public var model: StabilityPostV2betaAudioStableAudioInpaintRequest.Model?
@@ -27,6 +28,7 @@ public struct StabilityPostV2betaAudioStableAudioInpaintRequest: Codable, Sendab
     prompt: String,
     cfgScale: Double? = nil,
     duration: Double? = nil,
+    fineTunes: String? = nil,
     maskEnd: Double? = nil,
     maskStart: Double? = nil,
     model: StabilityPostV2betaAudioStableAudioInpaintRequest.Model? = nil,
@@ -37,6 +39,7 @@ public struct StabilityPostV2betaAudioStableAudioInpaintRequest: Codable, Sendab
     self.audio = audio
     self.cfgScale = cfgScale
     self.duration = duration
+    self.fineTunes = fineTunes
     self.maskEnd = maskEnd
     self.maskStart = maskStart
     self.model = model
@@ -50,6 +53,7 @@ public struct StabilityPostV2betaAudioStableAudioInpaintRequest: Codable, Sendab
     case audio
     case cfgScale = "cfg_scale"
     case duration
+    case fineTunes = "fine_tunes"
     case maskEnd = "mask_end"
     case maskStart = "mask_start"
     case model

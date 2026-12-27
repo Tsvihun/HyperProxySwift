@@ -38,6 +38,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
     public var id: String
     public var isByok: Bool
     public var latency: Double
+    public var metadata: [String: String]?
     public var model: String
     public var moderationLatency: Double
     public var nativeFinishReason: String
@@ -118,6 +119,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       webSearchEngine: String,
       workspaceId: String,
       billedDurationMs: Int? = nil,
+      metadata: [String: String]? = nil,
       requestId: String? = nil,
       responseCacheSourceId: String? = nil,
       sessionId: String? = nil,
@@ -139,6 +141,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       self.id = id
       self.isByok = isByok
       self.latency = latency
+      self.metadata = metadata
       self.model = model
       self.moderationLatency = moderationLatency
       self.nativeFinishReason = nativeFinishReason
@@ -191,6 +194,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       case id
       case isByok = "is_byok"
       case latency
+      case metadata
       case model
       case moderationLatency = "moderation_latency"
       case nativeFinishReason = "native_finish_reason"
@@ -235,6 +239,7 @@ public struct OpenRouterGenerationResponse: Codable, Sendable {
       case decisions = "decisions"
       case extractions = "extractions"
       case video = "video"
+      case value3d = "3d"
       case tts = "tts"
       case stt = "stt"
       case image = "image"

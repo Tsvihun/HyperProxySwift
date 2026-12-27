@@ -18,7 +18,7 @@ public struct OpenAILiveTransportDTMFReceived: Codable, Sendable {
   public init(
     event: String,
     eventId: String,
-    kind: OpenAILiveTransportDTMFReceived.Kind
+    kind: OpenAILiveTransportDTMFReceived.Kind = .transportDtmfReceived
   ) {
     self.event = event
     self.eventId = eventId

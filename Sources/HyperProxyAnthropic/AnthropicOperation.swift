@@ -25,6 +25,8 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   case betaComplianceReviewItemsRetrieve = "beta.compliance.review.items.retrieve"
   /// `GET v1/compliance/review/notices`
   case betaComplianceReviewNoticesList = "beta.compliance.review.notices.list"
+  /// `GET v1/organizations/academy/enrollments`
+  case organizationAcademyEnrollmentsList = "organization.academy.enrollments.list"
   /// `GET v1/organizations/analytics/apps/chat/projects`
   case organizationAnalyticsAppsChatProjectsList = "organization.analytics.apps.chat.projects.list"
   /// `GET v1/organizations/analytics/artifacts`
@@ -102,10 +104,42 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
     "beta.organization.claude.code.managed.settings.rbac.groups.set"
   /// `GET v1/organizations/claude_tag/bundles`
   case betaOrganizationClaudeTagBundlesList = "beta.organization.claude.tag.bundles.list"
+  /// `POST v1/organizations/claude_tag/bundles`
+  case betaOrganizationClaudeTagBundlesCreate = "beta.organization.claude.tag.bundles.create"
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}`
   case betaOrganizationClaudeTagBundlesRetrieve = "beta.organization.claude.tag.bundles.retrieve"
   /// `POST v1/organizations/claude_tag/bundles/{bundle_id}`
   case betaOrganizationClaudeTagBundlesUpdate = "beta.organization.claude.tag.bundles.update"
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+  case betaOrganizationClaudeTagBundlesCredentialsList =
+    "beta.organization.claude.tag.bundles.credentials.list"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+  case betaOrganizationClaudeTagBundlesCredentialsCreate =
+    "beta.organization.claude.tag.bundles.credentials.create"
+  /// `DELETE v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+  case betaOrganizationClaudeTagBundlesCredentialsDelete =
+    "beta.organization.claude.tag.bundles.credentials.delete"
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+  case betaOrganizationClaudeTagBundlesCredentialsRetrieve =
+    "beta.organization.claude.tag.bundles.credentials.retrieve"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+  case betaOrganizationClaudeTagBundlesCredentialsUpdate =
+    "beta.organization.claude.tag.bundles.credentials.update"
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+  case betaOrganizationClaudeTagBundlesDomainsList =
+    "beta.organization.claude.tag.bundles.domains.list"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+  case betaOrganizationClaudeTagBundlesDomainsCreate =
+    "beta.organization.claude.tag.bundles.domains.create"
+  /// `DELETE v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+  case betaOrganizationClaudeTagBundlesDomainsDelete =
+    "beta.organization.claude.tag.bundles.domains.delete"
+  /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+  case betaOrganizationClaudeTagBundlesDomainsRetrieve =
+    "beta.organization.claude.tag.bundles.domains.retrieve"
+  /// `POST v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+  case betaOrganizationClaudeTagBundlesDomainsUpdate =
+    "beta.organization.claude.tag.bundles.domains.update"
   /// `GET v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
   case betaOrganizationClaudeTagBundlesPluginsRetrieve =
     "beta.organization.claude.tag.bundles.plugins.retrieve"
@@ -254,46 +288,46 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/organizations/me`
   case organizationRetrieve = "organization.retrieve"
   /// `GET v1/organizations/plugin_marketplaces`
-  case betaOrganizationPluginMarketplacesList = "beta.organization.plugin.marketplaces.list"
+  case organizationPluginMarketplacesList = "organization.plugin.marketplaces.list"
   /// `POST v1/organizations/plugin_marketplaces/validate_archive`
-  case betaOrganizationPluginMarketplacesValidateArchive =
-    "beta.organization.plugin.marketplaces.validate.archive"
+  case organizationPluginMarketplacesValidateArchive =
+    "organization.plugin.marketplaces.validate.archive"
   /// `POST v1/organizations/plugin_marketplaces/validate_repository`
-  case betaOrganizationPluginMarketplacesValidateRepository =
-    "beta.organization.plugin.marketplaces.validate.repository"
+  case organizationPluginMarketplacesValidateRepository =
+    "organization.plugin.marketplaces.validate.repository"
   /// `GET v1/organizations/plugin_marketplaces/{marketplace_id}`
-  case betaOrganizationPluginMarketplacesRetrieve = "beta.organization.plugin.marketplaces.retrieve"
+  case organizationPluginMarketplacesRetrieve = "organization.plugin.marketplaces.retrieve"
   /// `POST v1/organizations/plugin_marketplaces/{marketplace_id}`
-  case betaOrganizationPluginMarketplacesUpdate = "beta.organization.plugin.marketplaces.update"
+  case organizationPluginMarketplacesUpdate = "organization.plugin.marketplaces.update"
   /// `GET v1/organizations/plugins`
-  case betaOrganizationPluginsList = "beta.organization.plugins.list"
+  case organizationPluginsList = "organization.plugins.list"
   /// `POST v1/organizations/plugins`
-  case betaOrganizationPluginsCreate = "beta.organization.plugins.create"
+  case organizationPluginsCreate = "organization.plugins.create"
   /// `DELETE v1/organizations/plugins/{plugin_id}`
-  case betaOrganizationPluginsDelete = "beta.organization.plugins.delete"
+  case organizationPluginsDelete = "organization.plugins.delete"
   /// `GET v1/organizations/plugins/{plugin_id}`
-  case betaOrganizationPluginsRetrieve = "beta.organization.plugins.retrieve"
+  case organizationPluginsRetrieve = "organization.plugins.retrieve"
   /// `POST v1/organizations/plugins/{plugin_id}`
-  case betaOrganizationPluginsUpdate = "beta.organization.plugins.update"
+  case organizationPluginsUpdate = "organization.plugins.update"
   /// `GET v1/organizations/plugins/{plugin_id}/installation_settings`
-  case betaOrganizationPluginsInstallationSettingsList =
-    "beta.organization.plugins.installation.settings.list"
+  case organizationPluginsInstallationSettingsList =
+    "organization.plugins.installation.settings.list"
   /// `DELETE v1/organizations/plugins/{plugin_id}/installation_settings/{target}`
-  case betaOrganizationPluginsInstallationSettingsRemove =
-    "beta.organization.plugins.installation.settings.remove"
+  case organizationPluginsInstallationSettingsRemove =
+    "organization.plugins.installation.settings.remove"
   /// `POST v1/organizations/plugins/{plugin_id}/installation_settings/{target}`
-  case betaOrganizationPluginsInstallationSettingsSet =
-    "beta.organization.plugins.installation.settings.set"
+  case organizationPluginsInstallationSettingsUpdate =
+    "organization.plugins.installation.settings.update"
   /// `GET v1/organizations/plugins/{plugin_id}/shares`
-  case betaOrganizationPluginsSharesList = "beta.organization.plugins.shares.list"
+  case organizationPluginsSharesList = "organization.plugins.shares.list"
   /// `GET v1/organizations/plugins/{plugin_id}/versions`
-  case betaOrganizationPluginsVersionsList = "beta.organization.plugins.versions.list"
+  case organizationPluginsVersionsList = "organization.plugins.versions.list"
   /// `POST v1/organizations/plugins/{plugin_id}/versions`
-  case betaOrganizationPluginsVersionsCreate = "beta.organization.plugins.versions.create"
+  case organizationPluginsVersionsCreate = "organization.plugins.versions.create"
   /// `GET v1/organizations/plugins/{plugin_id}/versions/{version}`
-  case betaOrganizationPluginsVersionsRetrieve = "beta.organization.plugins.versions.retrieve"
+  case organizationPluginsVersionsRetrieve = "organization.plugins.versions.retrieve"
   /// `GET v1/organizations/plugins/{plugin_id}/versions/{version}/content`
-  case betaOrganizationPluginsVersionsDownload = "beta.organization.plugins.versions.download"
+  case organizationPluginsVersionsDownload = "organization.plugins.versions.download"
   /// `GET v1/organizations/providers/google/projects/{project_number}/data_controls`
   case betaOrganizationProvidersGoogleProjectsDataControlsRetrieve =
     "beta.organization.providers.google.projects.data.controls.retrieve"
@@ -364,30 +398,26 @@ public enum AnthropicOperation: String, HyperProxyCatalogOperation {
   /// `GET v1/organizations/spend_limits/{spend_limit_id}`
   case betaOrganizationSpendLimitsRetrieve = "beta.organization.spend.limits.retrieve"
   /// `GET v1/organizations/telemetry_destinations`
-  case betaOrganizationTelemetryDestinationsList = "beta.organization.telemetry.destinations.list"
+  case organizationTelemetryDestinationsList = "organization.telemetry.destinations.list"
   /// `POST v1/organizations/telemetry_destinations`
-  case betaOrganizationTelemetryDestinationsCreate =
-    "beta.organization.telemetry.destinations.create"
+  case organizationTelemetryDestinationsCreate = "organization.telemetry.destinations.create"
   /// `DELETE v1/organizations/telemetry_destinations/{destination_id}`
-  case betaOrganizationTelemetryDestinationsDelete =
-    "beta.organization.telemetry.destinations.delete"
+  case organizationTelemetryDestinationsDelete = "organization.telemetry.destinations.delete"
   /// `GET v1/organizations/telemetry_destinations/{destination_id}`
-  case betaOrganizationTelemetryDestinationsRetrieve =
-    "beta.organization.telemetry.destinations.retrieve"
+  case organizationTelemetryDestinationsRetrieve = "organization.telemetry.destinations.retrieve"
   /// `POST v1/organizations/telemetry_destinations/{destination_id}`
-  case betaOrganizationTelemetryDestinationsUpdate =
-    "beta.organization.telemetry.destinations.update"
+  case organizationTelemetryDestinationsUpdate = "organization.telemetry.destinations.update"
   /// `POST v1/organizations/telemetry_destinations/{destination_id}/test`
-  case betaOrganizationTelemetryDestinationsTest = "beta.organization.telemetry.destinations.test"
+  case organizationTelemetryDestinationsTest = "organization.telemetry.destinations.test"
   /// `GET v1/organizations/telemetry_destinations/{destination_id}/workspaces`
-  case betaOrganizationTelemetryDestinationsWorkspacesList =
-    "beta.organization.telemetry.destinations.workspaces.list"
+  case organizationTelemetryDestinationsWorkspacesList =
+    "organization.telemetry.destinations.workspaces.list"
   /// `DELETE v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`
-  case betaOrganizationTelemetryDestinationsWorkspacesRemove =
-    "beta.organization.telemetry.destinations.workspaces.remove"
+  case organizationTelemetryDestinationsWorkspacesRemove =
+    "organization.telemetry.destinations.workspaces.remove"
   /// `POST v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`
-  case betaOrganizationTelemetryDestinationsWorkspacesAdd =
-    "beta.organization.telemetry.destinations.workspaces.add"
+  case organizationTelemetryDestinationsWorkspacesAdd =
+    "organization.telemetry.destinations.workspaces.add"
   /// `GET v1/organizations/tunnels`
   case betaListOrganizationTunnels = "beta.list.tunnels.v1.organizations.tunnels.get"
   /// `GET v1/organizations/tunnels/{tunnel_id}`

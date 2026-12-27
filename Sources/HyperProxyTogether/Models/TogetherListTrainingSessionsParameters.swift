@@ -15,6 +15,7 @@ public struct TogetherListTrainingSessionsParameters: Codable, Sendable {
   public var createdBy: String?
   public var limit: Int?
   public var modelResourcesId: String?
+  public var orderBy: TogetherListTrainingSessionsParameters.OrderBy?
   public var status: [TogetherListTrainingSessionsParameters.StatusElement]?
 
   public init(
@@ -22,12 +23,14 @@ public struct TogetherListTrainingSessionsParameters: Codable, Sendable {
     createdBy: String? = nil,
     limit: Int? = nil,
     modelResourcesId: String? = nil,
+    orderBy: TogetherListTrainingSessionsParameters.OrderBy? = nil,
     status: [TogetherListTrainingSessionsParameters.StatusElement]? = nil
   ) {
     self.after = after
     self.createdBy = createdBy
     self.limit = limit
     self.modelResourcesId = modelResourcesId
+    self.orderBy = orderBy
     self.status = status
   }
 
@@ -36,7 +39,17 @@ public struct TogetherListTrainingSessionsParameters: Codable, Sendable {
     case createdBy = "created_by"
     case limit
     case modelResourcesId = "model_resources_id"
+    case orderBy = "order_by"
     case status
+  }
+
+  public enum OrderBy: String, Codable, Hashable, Sendable {
+    case createdAt = "created_at"
+    case createdAtAsc = "created_at asc"
+    case createdAtDesc = "created_at desc"
+    case updatedAt = "updated_at"
+    case updatedAtAsc = "updated_at asc"
+    case updatedAtDesc = "updated_at desc"
   }
 
   public enum StatusElement: String, Codable, Hashable, Sendable {

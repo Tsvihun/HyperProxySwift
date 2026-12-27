@@ -16,7 +16,9 @@ public enum AnthropicBetaStopReason: String, Codable, Hashable, Sendable {
   case stopSequence = "stop_sequence"
   case toolUse = "tool_use"
   case pauseTurn = "pause_turn"
+  case serverTimeout = "server_timeout"
   case compaction = "compaction"
   case refusal = "refusal"
   case modelContextWindowExceeded = "model_context_window_exceeded"
+  case schemaEnforcementFailed = "schema_enforcement_failed"
 }

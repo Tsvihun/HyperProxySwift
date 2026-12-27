@@ -17,13 +17,13 @@ public struct AnthropicBetaToolParam: Codable, Sendable {
   public var description: String?
   public var eagerInputStreaming: Bool?
   public var inputExamples: [[String: HyperProxyJSONValue]]?
-  public var inputSchema: AnthropicBetaInputSchema
+  public var inputSchema: AnthropicBetaToolParamInputSchema
   public var name: String
   public var strict: Bool?
   public var kind: AnthropicBetaToolParam.Kind?
 
   public init(
-    inputSchema: AnthropicBetaInputSchema,
+    inputSchema: AnthropicBetaToolParamInputSchema,
     name: String,
     allowedCallers: [AnthropicBetaToolParam.AllowedCallersElement]? = nil,
     cacheControl: AnthropicBetaCacheControlEphemeralParam? = nil,

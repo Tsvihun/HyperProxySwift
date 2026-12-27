@@ -12,12 +12,12 @@ import HyperProxyCore
 
 public struct AnthropicBetaDeletedPluginInstallationSetting: Codable, Sendable {
   public var pluginId: String
-  public var target: AnthropicBetaOrgPluginsDeletedInstallSettingTarget
+  public var target: AnthropicBetaPluginInstallationTarget
   public var kind: AnthropicBetaDeletedPluginInstallationSetting.Kind
 
   public init(
     pluginId: String,
-    target: AnthropicBetaOrgPluginsDeletedInstallSettingTarget,
+    target: AnthropicBetaPluginInstallationTarget,
     kind: AnthropicBetaDeletedPluginInstallationSetting.Kind
   ) {
     self.pluginId = pluginId

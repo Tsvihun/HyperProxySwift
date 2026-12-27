@@ -12,9 +12,10 @@ import HyperProxyCore
 
 public struct OpenAICreateAgentSessionParams: Codable, Sendable {
   public var accessPrograms: OpenAIAccessProgramsParam2?
-  public var agent: OpenAISessionAgentConfigParam?
+  public var agent: OpenAIBetaSessionAgentParam?
   public var agentId: String?
-  public var environment: OpenAIEnvironmentParam
+  public var environment: OpenAIEnvironmentParam?
+  public var events: [OpenAISessionInputParam]?
   public var expiresAfter: OpenAISessionExpirationParam?
   public var input: OpenAICreateSessionInputParam?
   public var metadata: [String: String]?
@@ -26,10 +27,11 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
   public var vaultIds: [String]?
 
   public init(
-    environment: OpenAIEnvironmentParam,
     accessPrograms: OpenAIAccessProgramsParam2? = nil,
-    agent: OpenAISessionAgentConfigParam? = nil,
+    agent: OpenAIBetaSessionAgentParam? = nil,
     agentId: String? = nil,
+    environment: OpenAIEnvironmentParam? = nil,
+    events: [OpenAISessionInputParam]? = nil,
     expiresAfter: OpenAISessionExpirationParam? = nil,
     input: OpenAICreateSessionInputParam? = nil,
     metadata: [String: String]? = nil,
@@ -44,6 +46,7 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
     self.agent = agent
     self.agentId = agentId
     self.environment = environment
+    self.events = events
     self.expiresAfter = expiresAfter
     self.input = input
     self.metadata = metadata
@@ -60,6 +63,7 @@ public struct OpenAICreateAgentSessionParams: Codable, Sendable {
     case agent
     case agentId = "agent_id"
     case environment
+    case events
     case expiresAfter = "expires_after"
     case input
     case metadata

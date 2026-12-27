@@ -25,6 +25,7 @@ public struct OpenRouterUpdateGuardrailRequest: Codable, Sendable {
   public var enableFreeModelTraining: Bool?
   public var enablePaidModelTraining: Bool?
   public var enforceFirstPartyHarnessModels: Bool?
+  public var enforceVerifiedZdr: Bool?
   public var enforceZdr: Bool?
   public var enforceZdrAnthropic: Bool?
   public var enforceZdrGoogle: Bool?
@@ -53,6 +54,7 @@ public struct OpenRouterUpdateGuardrailRequest: Codable, Sendable {
     enableFreeModelTraining: Bool? = nil,
     enablePaidModelTraining: Bool? = nil,
     enforceFirstPartyHarnessModels: Bool? = nil,
+    enforceVerifiedZdr: Bool? = nil,
     enforceZdr: Bool? = nil,
     enforceZdrAnthropic: Bool? = nil,
     enforceZdrGoogle: Bool? = nil,
@@ -80,6 +82,7 @@ public struct OpenRouterUpdateGuardrailRequest: Codable, Sendable {
     self.enableFreeModelTraining = enableFreeModelTraining
     self.enablePaidModelTraining = enablePaidModelTraining
     self.enforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels
+    self.enforceVerifiedZdr = enforceVerifiedZdr
     self.enforceZdr = enforceZdr
     self.enforceZdrAnthropic = enforceZdrAnthropic
     self.enforceZdrGoogle = enforceZdrGoogle
@@ -109,6 +112,7 @@ public struct OpenRouterUpdateGuardrailRequest: Codable, Sendable {
     case enableFreeModelTraining = "enable_free_model_training"
     case enablePaidModelTraining = "enable_paid_model_training"
     case enforceFirstPartyHarnessModels = "enforce_first_party_harness_models"
+    case enforceVerifiedZdr = "enforce_verified_zdr"
     case enforceZdr = "enforce_zdr"
     case enforceZdrAnthropic = "enforce_zdr_anthropic"
     case enforceZdrGoogle = "enforce_zdr_google"

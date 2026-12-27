@@ -17,6 +17,7 @@ public struct OpenAILiveCallAcceptSession: Codable, Sendable {
   public var instructions: String?
   public var model: OpenAIModelIdsLive
   public var safetyIdentifier: String?
+  public var speechEagerness: OpenAILiveSpeechEagerness?
   public var store: Bool?
   public var triggers: OpenAITriggers?
   public var kind: OpenAILiveCallAcceptSession.Kind
@@ -29,6 +30,7 @@ public struct OpenAILiveCallAcceptSession: Codable, Sendable {
     input: OpenAIInput? = nil,
     instructions: String? = nil,
     safetyIdentifier: String? = nil,
+    speechEagerness: OpenAILiveSpeechEagerness? = nil,
     store: Bool? = nil,
     triggers: OpenAITriggers? = nil
   ) {
@@ -38,6 +40,7 @@ public struct OpenAILiveCallAcceptSession: Codable, Sendable {
     self.instructions = instructions
     self.model = model
     self.safetyIdentifier = safetyIdentifier
+    self.speechEagerness = speechEagerness
     self.store = store
     self.triggers = triggers
     self.kind = kind
@@ -50,6 +53,7 @@ public struct OpenAILiveCallAcceptSession: Codable, Sendable {
     case instructions
     case model
     case safetyIdentifier = "safety_identifier"
+    case speechEagerness = "speech_eagerness"
     case store
     case triggers
     case kind = "type"

@@ -11,15 +11,19 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterUpdateOrganizationSettingsRequest: Codable, Sendable {
-  public var isFilteredModelCatalogEnabled: Bool
+  public var apiKeyTagPolicy: OpenRouterApiKeyTagPolicyRequest?
+  public var isFilteredModelCatalogEnabled: Bool?
 
   public init(
-    isFilteredModelCatalogEnabled: Bool
+    apiKeyTagPolicy: OpenRouterApiKeyTagPolicyRequest? = nil,
+    isFilteredModelCatalogEnabled: Bool? = nil
   ) {
+    self.apiKeyTagPolicy = apiKeyTagPolicy
     self.isFilteredModelCatalogEnabled = isFilteredModelCatalogEnabled
   }
 
   enum CodingKeys: String, CodingKey {
+    case apiKeyTagPolicy = "api_key_tag_policy"
     case isFilteredModelCatalogEnabled = "is_filtered_model_catalog_enabled"
   }
 }

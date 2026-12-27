@@ -19,8 +19,8 @@ public struct OpenAILiveSessionUsageUpdated: Codable, Sendable {
 
   public init(
     eventId: String,
-    kind: OpenAILiveSessionUsageUpdated.Kind,
     usage: OpenAILiveSessionUsage,
+    kind: OpenAILiveSessionUsageUpdated.Kind = .sessionUsageUpdated,
     clientEventId: String? = nil,
     contextWindow: OpenAILiveContextWindowUsage? = nil
   ) {

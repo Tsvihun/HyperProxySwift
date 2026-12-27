@@ -14,6 +14,7 @@ public struct MistralNumericStatistics: Codable, Sendable {
   public var avg: Double?
   public var count: Int?
   public var expectedCount: Int?
+  public var histogram: [MistralHistogramBin]?
   public var max: Double?
   public var min: Double?
   public var sampleCount: Int?
@@ -28,6 +29,7 @@ public struct MistralNumericStatistics: Codable, Sendable {
     avg: Double? = nil,
     count: Int? = nil,
     expectedCount: Int? = nil,
+    histogram: [MistralHistogramBin]? = nil,
     max: Double? = nil,
     min: Double? = nil,
     sampleCount: Int? = nil,
@@ -41,6 +43,7 @@ public struct MistralNumericStatistics: Codable, Sendable {
     self.avg = avg
     self.count = count
     self.expectedCount = expectedCount
+    self.histogram = histogram
     self.max = max
     self.min = min
     self.sampleCount = sampleCount
@@ -56,6 +59,7 @@ public struct MistralNumericStatistics: Codable, Sendable {
     case avg
     case count
     case expectedCount = "expected_count"
+    case histogram
     case max
     case min
     case sampleCount = "sample_count"

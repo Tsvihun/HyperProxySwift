@@ -26,6 +26,7 @@ public struct ElevenLabsListAuthConnectionsResponse: Codable, Sendable {
   public enum AuthConnectionsElement: Codable, Sendable {
     case oAuth2ClientCredsResponse(ElevenLabsOAuth2ClientCredsResponse)
     case refreshTokenAuthResponse(ElevenLabsRefreshTokenAuthResponse)
+    case oAuth2PasswordGrantResponse(ElevenLabsOAuth2PasswordGrantResponse)
     case basicAuthResponse(ElevenLabsBasicAuthResponse)
     case bearerAuthResponse(ElevenLabsBearerAuthResponse)
     case oAuth2JwtResponse(ElevenLabsOAuth2JWTResponse)
@@ -46,6 +47,10 @@ public struct ElevenLabsListAuthConnectionsResponse: Codable, Sendable {
       }
       if let value = try? container.decode(ElevenLabsRefreshTokenAuthResponse.self) {
         self = .refreshTokenAuthResponse(value)
+        return
+      }
+      if let value = try? container.decode(ElevenLabsOAuth2PasswordGrantResponse.self) {
+        self = .oAuth2PasswordGrantResponse(value)
         return
       }
       if let value = try? container.decode(ElevenLabsBasicAuthResponse.self) {
@@ -97,6 +102,8 @@ public struct ElevenLabsListAuthConnectionsResponse: Codable, Sendable {
       case .oAuth2ClientCredsResponse(let value):
         try container.encode(value)
       case .refreshTokenAuthResponse(let value):
+        try container.encode(value)
+      case .oAuth2PasswordGrantResponse(let value):
         try container.encode(value)
       case .basicAuthResponse(let value):
         try container.encode(value)

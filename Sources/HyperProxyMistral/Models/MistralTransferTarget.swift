@@ -34,6 +34,7 @@ public struct MistralTransferTarget: Codable, Sendable {
   public enum Destination: Codable, Sendable {
     case phoneDestination(MistralPhoneDestination)
     case sipDestination(MistralSipDestination)
+    case amazonConnectDestination(MistralAmazonConnectDestination)
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -41,7 +42,11 @@ public struct MistralTransferTarget: Codable, Sendable {
         self = .phoneDestination(value)
         return
       }
-      self = .sipDestination(try container.decode(MistralSipDestination.self))
+      if let value = try? container.decode(MistralSipDestination.self) {
+        self = .sipDestination(value)
+        return
+      }
+      self = .amazonConnectDestination(try container.decode(MistralAmazonConnectDestination.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -50,6 +55,8 @@ public struct MistralTransferTarget: Codable, Sendable {
       case .phoneDestination(let value):
         try container.encode(value)
       case .sipDestination(let value):
+        try container.encode(value)
+      case .amazonConnectDestination(let value):
         try container.encode(value)
       }
     }

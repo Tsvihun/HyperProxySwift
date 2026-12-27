@@ -14,12 +14,12 @@ public struct OpenAIBetaResponseContentPartBufferCreateEvent: Codable, Sendable 
   public var bufferId: String
   public var content: OpenAIBetaContentPartBufferAudio
   public var streamId: String?
-  public var kind: OpenAIBetaResponseContentPartBufferCreateEvent.Kind
+  public var kind: OpenAIContentPartBufferCreateKind
 
   public init(
     bufferId: String,
     content: OpenAIBetaContentPartBufferAudio,
-    kind: OpenAIBetaResponseContentPartBufferCreateEvent.Kind,
+    kind: OpenAIContentPartBufferCreateKind = .contentPartBufferCreate,
     streamId: String? = nil
   ) {
     self.bufferId = bufferId
@@ -33,9 +33,5 @@ public struct OpenAIBetaResponseContentPartBufferCreateEvent: Codable, Sendable 
     case content
     case streamId = "stream_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case contentPartBufferCreate = "content_part_buffer.create"
   }
 }

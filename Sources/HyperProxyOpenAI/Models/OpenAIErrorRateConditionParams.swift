@@ -14,13 +14,13 @@ public struct OpenAIErrorRateConditionParams: Codable, Sendable {
   public var statusClass: OpenAIErrorStatusClass?
   public var statusCodes: [Int]?
   public var threshold: Double
-  public var kind: OpenAIErrorRateConditionParams.Kind
+  public var kind: OpenAIErrorRateKind
   public var windowSeconds: Int
 
   public init(
     threshold: Double,
-    kind: OpenAIErrorRateConditionParams.Kind,
     windowSeconds: Int,
+    kind: OpenAIErrorRateKind = .errorRate,
     statusClass: OpenAIErrorStatusClass? = nil,
     statusCodes: [Int]? = nil
   ) {
@@ -37,9 +37,5 @@ public struct OpenAIErrorRateConditionParams: Codable, Sendable {
     case threshold
     case kind = "type"
     case windowSeconds = "window_seconds"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case errorRate = "error_rate"
   }
 }

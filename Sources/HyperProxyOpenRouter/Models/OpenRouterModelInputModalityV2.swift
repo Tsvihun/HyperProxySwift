@@ -16,6 +16,7 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
   case video(OpenRouterModelInputModalityV2.Video)
   case audio(OpenRouterModelInputModalityV2.Audio)
   case file(OpenRouterModelInputModalityV2.File)
+  case decisions(OpenRouterModelInputModalityV2.Decisions)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -35,8 +36,12 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
       self = .audio(value)
       return
     }
-    self = .file(
-      try container.decode(OpenRouterModelInputModalityV2.File.self))
+    if let value = try? container.decode(OpenRouterModelInputModalityV2.File.self) {
+      self = .file(value)
+      return
+    }
+    self = .decisions(
+      try container.decode(OpenRouterModelInputModalityV2.Decisions.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -51,6 +56,8 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
     case .audio(let value):
       try container.encode(value)
     case .file(let value):
+      try container.encode(value)
+    case .decisions(let value):
       try container.encode(value)
     }
   }
@@ -188,8 +195,12 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
       public var formats: OpenRouterModelInputModalityV2.Image.SupportedInputs.Formats?
       public var maxContentSizeBytes:
         OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxContentSizeBytes?
+      public var maxPixels: OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxPixels?
+      public var maxTotalContentSizeBytes:
+        OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxTotalContentSizeBytes?
       public var references: OpenRouterModelInputModalityV2.Image.SupportedInputs.References?
       public var role: OpenRouterModelInputModalityV2.Image.SupportedInputs.Role?
+      public var sideLength: OpenRouterModelInputModalityV2.Image.SupportedInputs.SideLength?
       public var sources: OpenRouterModelInputModalityV2.Image.SupportedInputs.Sources?
 
       public init(
@@ -198,15 +209,22 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
         maxContentSizeBytes: OpenRouterModelInputModalityV2.Image.SupportedInputs
           .MaxContentSizeBytes? =
           nil,
+        maxPixels: OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxPixels? = nil,
+        maxTotalContentSizeBytes:
+          OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxTotalContentSizeBytes? = nil,
         references: OpenRouterModelInputModalityV2.Image.SupportedInputs.References? = nil,
         role: OpenRouterModelInputModalityV2.Image.SupportedInputs.Role? = nil,
+        sideLength: OpenRouterModelInputModalityV2.Image.SupportedInputs.SideLength? = nil,
         sources: OpenRouterModelInputModalityV2.Image.SupportedInputs.Sources? = nil
       ) {
         self.detailLevels = detailLevels
         self.formats = formats
         self.maxContentSizeBytes = maxContentSizeBytes
+        self.maxPixels = maxPixels
+        self.maxTotalContentSizeBytes = maxTotalContentSizeBytes
         self.references = references
         self.role = role
+        self.sideLength = sideLength
         self.sources = sources
       }
 
@@ -214,8 +232,11 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
         case detailLevels = "detail_levels"
         case formats
         case maxContentSizeBytes = "max_content_size_bytes"
+        case maxPixels = "max_pixels"
+        case maxTotalContentSizeBytes = "max_total_content_size_bytes"
         case references
         case role
+        case sideLength = "side_length"
         case sources
       }
 
@@ -318,6 +339,66 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
         }
       }
 
+      public struct MaxPixels: Codable, Sendable {
+        public var unit: OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxPixels.Unit?
+        public var value: Int
+
+        public init(
+          value: Int,
+          unit: OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxPixels.Unit? = nil
+        ) {
+          self.unit = unit
+          self.value = value
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case unit
+          case value
+        }
+
+        public enum Unit: String, Codable,
+          Hashable, Sendable
+        {
+          case second = "second"
+          case pixel = "pixel"
+          case byte = "byte"
+          case token = "token"
+          case character = "character"
+        }
+      }
+
+      public struct MaxTotalContentSizeBytes: Codable,
+        Sendable
+      {
+        public var unit:
+          OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxTotalContentSizeBytes.Unit?
+        public var value: Int
+
+        public init(
+          value: Int,
+          unit: OpenRouterModelInputModalityV2.Image.SupportedInputs.MaxTotalContentSizeBytes
+            .Unit? = nil
+        ) {
+          self.unit = unit
+          self.value = value
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case unit
+          case value
+        }
+
+        public enum Unit: String,
+          Codable, Hashable, Sendable
+        {
+          case second = "second"
+          case pixel = "pixel"
+          case byte = "byte"
+          case token = "token"
+          case character = "character"
+        }
+      }
+
       public struct References: Codable, Sendable {
         public var max: Int?
         public var min: Int?
@@ -389,6 +470,48 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
           case reference = "reference"
           case firstFrame = "first_frame"
           case lastFrame = "last_frame"
+        }
+      }
+
+      public struct SideLength: Codable, Sendable {
+        public var max: Int?
+        public var min: Int?
+        public var kind: OpenRouterModelInputModalityV2.Image.SupportedInputs.SideLength.Kind
+        public var unit: OpenRouterModelInputModalityV2.Image.SupportedInputs.SideLength.Unit?
+
+        public init(
+          kind: OpenRouterModelInputModalityV2.Image.SupportedInputs.SideLength.Kind,
+          max: Int? = nil,
+          min: Int? = nil,
+          unit: OpenRouterModelInputModalityV2.Image.SupportedInputs.SideLength.Unit? = nil
+        ) {
+          self.max = max
+          self.min = min
+          self.kind = kind
+          self.unit = unit
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case max
+          case min
+          case kind = "type"
+          case unit
+        }
+
+        public enum Kind: String, Codable,
+          Hashable, Sendable
+        {
+          case integer = "integer"
+        }
+
+        public enum Unit: String, Codable,
+          Hashable, Sendable
+        {
+          case second = "second"
+          case pixel = "pixel"
+          case byte = "byte"
+          case token = "token"
+          case character = "character"
         }
       }
 
@@ -988,6 +1111,157 @@ public enum OpenRouterModelInputModalityV2: Codable, Sendable {
         {
           case url = "url"
           case base64 = "base64"
+        }
+      }
+    }
+  }
+
+  public struct Decisions: Codable, Sendable {
+    public var passthroughParameters: [String: OpenRouterParameterDescriptor]?
+    public var supportedInputs: OpenRouterModelInputModalityV2.Decisions.SupportedInputs?
+    public var kind: OpenRouterModelInputModalityV2.Decisions.Kind
+
+    public init(
+      kind: OpenRouterModelInputModalityV2.Decisions.Kind,
+      passthroughParameters: [String: OpenRouterParameterDescriptor]? = nil,
+      supportedInputs: OpenRouterModelInputModalityV2.Decisions.SupportedInputs? = nil
+    ) {
+      self.passthroughParameters = passthroughParameters
+      self.supportedInputs = supportedInputs
+      self.kind = kind
+    }
+
+    enum CodingKeys: String, CodingKey {
+      case passthroughParameters = "passthrough_parameters"
+      case supportedInputs = "supported_inputs"
+      case kind = "type"
+    }
+
+    public enum Kind: String, Codable, Hashable, Sendable {
+      case decisions = "decisions"
+    }
+
+    public struct SupportedInputs: Codable, Sendable {
+      public var assets: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.Assets?
+      public var mediaParts: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.MediaParts?
+      public var state: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.State?
+
+      public init(
+        assets: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.Assets? = nil,
+        mediaParts: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.MediaParts? = nil,
+        state: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.State? = nil
+      ) {
+        self.assets = assets
+        self.mediaParts = mediaParts
+        self.state = state
+      }
+
+      enum CodingKeys: String, CodingKey {
+        case assets
+        case mediaParts = "media_parts"
+        case state
+      }
+
+      public struct Assets: Codable, Sendable {
+        public var kind: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.Assets.Kind
+        public var values:
+          [OpenRouterModelInputModalityV2.Decisions.SupportedInputs.Assets.ValuesElement]
+
+        public init(
+          kind: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.Assets.Kind,
+          values: [OpenRouterModelInputModalityV2.Decisions.SupportedInputs.Assets.ValuesElement]
+        ) {
+          self.kind = kind
+          self.values = values
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case kind = "type"
+          case values
+        }
+
+        public enum Kind: String, Codable,
+          Hashable, Sendable
+        {
+          case enumValue = "enum"
+        }
+
+        public enum ValuesElement: String, Codable,
+          Hashable, Sendable
+        {
+          case png = "png"
+          case jpg = "jpg"
+          case jpeg = "jpeg"
+          case webp = "webp"
+          case pdf = "pdf"
+        }
+      }
+
+      public struct MediaParts: Codable, Sendable {
+        public var kind: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.MediaParts.Kind
+        public var values:
+          [OpenRouterModelInputModalityV2.Decisions.SupportedInputs.MediaParts.ValuesElement]
+
+        public init(
+          kind: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.MediaParts.Kind,
+          values: [OpenRouterModelInputModalityV2.Decisions.SupportedInputs.MediaParts
+            .ValuesElement]
+        ) {
+          self.kind = kind
+          self.values = values
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case kind = "type"
+          case values
+        }
+
+        public enum Kind: String, Codable,
+          Hashable, Sendable
+        {
+          case enumValue = "enum"
+        }
+
+        public enum ValuesElement: String,
+          Codable, Hashable, Sendable
+        {
+          case imageUrl = "image_url"
+          case inputAudio = "input_audio"
+          case videoUrl = "video_url"
+          case file = "file"
+        }
+      }
+
+      public struct State: Codable, Sendable {
+        public var kind: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.State.Kind
+        public var values:
+          [OpenRouterModelInputModalityV2.Decisions.SupportedInputs.State.ValuesElement]
+
+        public init(
+          kind: OpenRouterModelInputModalityV2.Decisions.SupportedInputs.State.Kind,
+          values: [OpenRouterModelInputModalityV2.Decisions.SupportedInputs.State.ValuesElement]
+        ) {
+          self.kind = kind
+          self.values = values
+        }
+
+        enum CodingKeys: String, CodingKey {
+          case kind = "type"
+          case values
+        }
+
+        public enum Kind: String, Codable, Hashable,
+          Sendable
+        {
+          case enumValue = "enum"
+        }
+
+        public enum ValuesElement: String, Codable,
+          Hashable, Sendable
+        {
+          case string = "string"
+          case object = "object"
+          case array = "array"
         }
       }
     }

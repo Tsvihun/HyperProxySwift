@@ -11,6 +11,10 @@ import Foundation
 import HyperProxyCore
 
 public enum OpenAISessionInputParam: Codable, Sendable {
+  case sessionInputParamAgentSessionInputSetOutcome(
+    OpenAISessionInputParamAgentSessionInputSetOutcome)
+  case sessionInputParamAgentSessionInputClearOutcome(
+    OpenAISessionInputParamAgentSessionInputClearOutcome)
   case agentInputMcpApprovalRequestResult(
     OpenAIAgentInputMcpApprovalRequestResult)
   case agentInputComputerUseApprovalRequestResult(
@@ -22,6 +26,15 @@ public enum OpenAISessionInputParam: Codable, Sendable {
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
+    if let value = try? container.decode(OpenAISessionInputParamAgentSessionInputSetOutcome.self) {
+      self = .sessionInputParamAgentSessionInputSetOutcome(value)
+      return
+    }
+    if let value = try? container.decode(OpenAISessionInputParamAgentSessionInputClearOutcome.self)
+    {
+      self = .sessionInputParamAgentSessionInputClearOutcome(value)
+      return
+    }
     if let value = try? container.decode(
       OpenAIAgentInputMcpApprovalRequestResult.self)
     {
@@ -49,6 +62,10 @@ public enum OpenAISessionInputParam: Codable, Sendable {
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
+    case .sessionInputParamAgentSessionInputSetOutcome(let value):
+      try container.encode(value)
+    case .sessionInputParamAgentSessionInputClearOutcome(let value):
+      try container.encode(value)
     case .agentInputMcpApprovalRequestResult(let value):
       try container.encode(value)
     case .agentInputComputerUseApprovalRequestResult(let value):

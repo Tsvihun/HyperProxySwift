@@ -14,6 +14,7 @@ public struct MistralSpeechRequest: Codable, Sendable {
   public var conversationHistory: [MistralSpeechRequestConversationHistoryItem]?
   public var expressiveness: Double?
   public var input: String
+  public var language: String?
   public var metadata: MistralMetadataDict?
   public var model: String?
   public var phonemeHints: [String: [MistralIPAPhoneme]]?
@@ -22,12 +23,14 @@ public struct MistralSpeechRequest: Codable, Sendable {
   public var responseFormat: MistralSpeechOutputFormat?
   public var stream: Bool?
   public var voiceId: String?
+  public var voiceLocale: String?
   public var watermarking: Bool?
 
   public init(
     input: String,
     conversationHistory: [MistralSpeechRequestConversationHistoryItem]? = nil,
     expressiveness: Double? = nil,
+    language: String? = nil,
     metadata: MistralMetadataDict? = nil,
     model: String? = nil,
     phonemeHints: [String: [MistralIPAPhoneme]]? = nil,
@@ -36,11 +39,13 @@ public struct MistralSpeechRequest: Codable, Sendable {
     responseFormat: MistralSpeechOutputFormat? = nil,
     stream: Bool? = nil,
     voiceId: String? = nil,
+    voiceLocale: String? = nil,
     watermarking: Bool? = nil
   ) {
     self.conversationHistory = conversationHistory
     self.expressiveness = expressiveness
     self.input = input
+    self.language = language
     self.metadata = metadata
     self.model = model
     self.phonemeHints = phonemeHints
@@ -49,6 +54,7 @@ public struct MistralSpeechRequest: Codable, Sendable {
     self.responseFormat = responseFormat
     self.stream = stream
     self.voiceId = voiceId
+    self.voiceLocale = voiceLocale
     self.watermarking = watermarking
   }
 
@@ -56,6 +62,7 @@ public struct MistralSpeechRequest: Codable, Sendable {
     case conversationHistory = "conversation_history"
     case expressiveness
     case input
+    case language
     case metadata
     case model
     case phonemeHints = "phoneme_hints"
@@ -64,6 +71,7 @@ public struct MistralSpeechRequest: Codable, Sendable {
     case responseFormat = "response_format"
     case stream
     case voiceId = "voice_id"
+    case voiceLocale = "voice_locale"
     case watermarking
   }
 }

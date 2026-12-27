@@ -14,6 +14,7 @@ public struct MistralWorkflowExecutionTraceOTelResponse: Codable, Sendable {
   public var dataSource: String
   public var deploymentName: String?
   public var endTime: String?
+  public var error: MistralExecutionError?
   public var executionId: String
   public var otelTraceData: MistralTempoGetTraceResponse?
   public var otelTraceId: String?
@@ -39,6 +40,7 @@ public struct MistralWorkflowExecutionTraceOTelResponse: Codable, Sendable {
     status: MistralWorkflowExecutionStatus?,
     workflowName: String,
     deploymentName: String? = nil,
+    error: MistralExecutionError? = nil,
     otelTraceData: MistralTempoGetTraceResponse? = nil,
     otelTraceId: String? = nil,
     parentExecutionId: String? = nil,
@@ -51,6 +53,7 @@ public struct MistralWorkflowExecutionTraceOTelResponse: Codable, Sendable {
     self.dataSource = dataSource
     self.deploymentName = deploymentName
     self.endTime = endTime
+    self.error = error
     self.executionId = executionId
     self.otelTraceData = otelTraceData
     self.otelTraceId = otelTraceId
@@ -71,6 +74,7 @@ public struct MistralWorkflowExecutionTraceOTelResponse: Codable, Sendable {
     case dataSource = "data_source"
     case deploymentName = "deployment_name"
     case endTime = "end_time"
+    case error
     case executionId = "execution_id"
     case otelTraceData = "otel_trace_data"
     case otelTraceId = "otel_trace_id"

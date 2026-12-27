@@ -18,6 +18,7 @@ public struct OpenRouterPricingOverride: Codable, Sendable {
   public var inputCacheWrite: String?
   public var inputCacheWrite1h: String?
   public var minPromptTokens: Double?
+  public var minUnitIndex: Double?
   public var prompt: String?
   public var utcDays: [OpenRouterPricingOverride.UtcDaysElement]?
   public var utcEnd: Double?
@@ -31,6 +32,7 @@ public struct OpenRouterPricingOverride: Codable, Sendable {
     inputCacheWrite: String? = nil,
     inputCacheWrite1h: String? = nil,
     minPromptTokens: Double? = nil,
+    minUnitIndex: Double? = nil,
     prompt: String? = nil,
     utcDays: [OpenRouterPricingOverride.UtcDaysElement]? = nil,
     utcEnd: Double? = nil,
@@ -43,6 +45,7 @@ public struct OpenRouterPricingOverride: Codable, Sendable {
     self.inputCacheWrite = inputCacheWrite
     self.inputCacheWrite1h = inputCacheWrite1h
     self.minPromptTokens = minPromptTokens
+    self.minUnitIndex = minUnitIndex
     self.prompt = prompt
     self.utcDays = utcDays
     self.utcEnd = utcEnd
@@ -57,6 +60,7 @@ public struct OpenRouterPricingOverride: Codable, Sendable {
     case inputCacheWrite = "input_cache_write"
     case inputCacheWrite1h = "input_cache_write_1h"
     case minPromptTokens = "min_prompt_tokens"
+    case minUnitIndex = "min_unit_index"
     case prompt
     case utcDays = "utc_days"
     case utcEnd = "utc_end"

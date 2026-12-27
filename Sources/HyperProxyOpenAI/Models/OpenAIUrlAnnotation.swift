@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIUrlAnnotation: Codable, Sendable {
   public var source: OpenAIUrlAnnotationSource
-  public var kind: OpenAIUrlAnnotation.Kind
+  public var kind: OpenAIUrlKind
 
   public init(
     source: OpenAIUrlAnnotationSource,
-    kind: OpenAIUrlAnnotation.Kind
+    kind: OpenAIUrlKind = .url
   ) {
     self.source = source
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIUrlAnnotation: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case source
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case url = "url"
   }
 }

@@ -13,18 +13,22 @@ import HyperProxyCore
 public struct AnthropicBetaDeletedOrganizationWebhookEndpoint: Codable, Sendable {
   public var id: String
   public var kind: AnthropicBetaDeletedOrganizationWebhookEndpoint.Kind
+  public var webhookEndpointId: String
 
   public init(
     id: String,
-    kind: AnthropicBetaDeletedOrganizationWebhookEndpoint.Kind
+    kind: AnthropicBetaDeletedOrganizationWebhookEndpoint.Kind,
+    webhookEndpointId: String
   ) {
     self.id = id
     self.kind = kind
+    self.webhookEndpointId = webhookEndpointId
   }
 
   enum CodingKeys: String, CodingKey {
     case id
     case kind = "type"
+    case webhookEndpointId = "webhook_endpoint_id"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

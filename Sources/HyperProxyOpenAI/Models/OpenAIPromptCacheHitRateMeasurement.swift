@@ -14,15 +14,15 @@ public struct OpenAIPromptCacheHitRateMeasurement: Codable, Sendable {
   public var cachedInputTokenCount: Int
   public var inputTokenCount: Int
   public var threshold: Double
-  public var kind: OpenAIPromptCacheHitRateMeasurement.Kind
+  public var kind: OpenAIPromptCacheHitRateKind
   public var value: Double
 
   public init(
     cachedInputTokenCount: Int,
     inputTokenCount: Int,
     threshold: Double,
-    kind: OpenAIPromptCacheHitRateMeasurement.Kind,
-    value: Double
+    value: Double,
+    kind: OpenAIPromptCacheHitRateKind = .promptCacheHitRate
   ) {
     self.cachedInputTokenCount = cachedInputTokenCount
     self.inputTokenCount = inputTokenCount
@@ -37,9 +37,5 @@ public struct OpenAIPromptCacheHitRateMeasurement: Codable, Sendable {
     case threshold
     case kind = "type"
     case value
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case promptCacheHitRate = "prompt_cache_hit_rate"
   }
 }

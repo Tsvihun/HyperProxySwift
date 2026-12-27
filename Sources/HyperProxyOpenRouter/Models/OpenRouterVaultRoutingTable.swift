@@ -316,15 +316,19 @@ public struct OpenRouterVaultRoutingTable: Codable, Sendable {
 
   public struct Google: Codable, Sendable {
     public var accounts: [OpenRouterVaultRoutingTable.Google.AccountsElement]
+    public var canSuggestLink: Bool?
 
     public init(
-      accounts: [OpenRouterVaultRoutingTable.Google.AccountsElement]
+      accounts: [OpenRouterVaultRoutingTable.Google.AccountsElement],
+      canSuggestLink: Bool? = nil
     ) {
       self.accounts = accounts
+      self.canSuggestLink = canSuggestLink
     }
 
     enum CodingKeys: String, CodingKey {
       case accounts
+      case canSuggestLink = "can_suggest_link"
     }
 
     public struct AccountsElement: Codable, Sendable {

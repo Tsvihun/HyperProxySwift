@@ -67,6 +67,7 @@ public struct OpenRouterListModelsUserParameters: Codable, Sendable {
     case opennessHighToLow = "openness-high-to-low"
     case multilingualHighToLow = "multilingual-high-to-low"
     case decisionHighToLow = "decision-high-to-low"
+    case codingAgentHighToLow = "coding-agent-high-to-low"
     case designArenaEloHighToLow = "design-arena-elo-high-to-low"
   }
 }

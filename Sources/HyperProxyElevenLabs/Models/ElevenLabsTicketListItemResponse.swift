@@ -13,10 +13,11 @@ import HyperProxyCore
 public struct ElevenLabsTicketListItemResponse: Codable, Sendable {
   public var assignee: ElevenLabsTicketListItemResponseAssigneeVariant?
   public var createdAtUnixSecs: Int
+  public var customFields: [String: String]
   public var deadlineAtUnixSecs: Int?
   public var id: String
   public var priority: ElevenLabsTicketPriority?
-  public var requester: ElevenLabsTicketRequesterResponse
+  public var requester: ElevenLabsTicketRequesterResponse?
   public var secondaryAssignee: ElevenLabsTicketListItemResponseSecondaryAssigneeVariant?
   public var sla: ElevenLabsTicketSLASummaryResponse?
   public var status: ElevenLabsTicketStatus
@@ -28,10 +29,11 @@ public struct ElevenLabsTicketListItemResponse: Codable, Sendable {
   public init(
     assignee: ElevenLabsTicketListItemResponseAssigneeVariant?,
     createdAtUnixSecs: Int,
+    customFields: [String: String],
     deadlineAtUnixSecs: Int?,
     id: String,
     priority: ElevenLabsTicketPriority?,
-    requester: ElevenLabsTicketRequesterResponse,
+    requester: ElevenLabsTicketRequesterResponse?,
     secondaryAssignee: ElevenLabsTicketListItemResponseSecondaryAssigneeVariant?,
     sla: ElevenLabsTicketSLASummaryResponse?,
     status: ElevenLabsTicketStatus,
@@ -42,6 +44,7 @@ public struct ElevenLabsTicketListItemResponse: Codable, Sendable {
   ) {
     self.assignee = assignee
     self.createdAtUnixSecs = createdAtUnixSecs
+    self.customFields = customFields
     self.deadlineAtUnixSecs = deadlineAtUnixSecs
     self.id = id
     self.priority = priority
@@ -58,6 +61,7 @@ public struct ElevenLabsTicketListItemResponse: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case assignee
     case createdAtUnixSecs = "created_at_unix_secs"
+    case customFields = "custom_fields"
     case deadlineAtUnixSecs = "deadline_at_unix_secs"
     case id
     case priority

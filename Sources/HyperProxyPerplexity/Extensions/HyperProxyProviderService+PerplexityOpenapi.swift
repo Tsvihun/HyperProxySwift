@@ -188,6 +188,82 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
     return try await call.decoded(PerplexityResponsesResponse.self)
   }
 
+  public func retrieveAgentStream(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) throws -> AsyncThrowingStream<PerplexityResponseStreamEvent, Error> {
+    let call = self.call(.retrieveAgent)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try call.events(decoding: PerplexityResponseStreamEvent.self)
+  }
+
+  public func retrieveAgentChild(
+    id: String,
+    agent: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityResponsesResponse {
+    let call = self.call(.retrieveAgentChild)
+      .path("id", id)
+      .path("agent", agent)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityResponsesResponse.self)
+  }
+
+  public func retrieveAgentChildStream(
+    id: String,
+    agent: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) throws -> AsyncThrowingStream<PerplexityResponseStreamEvent, Error> {
+    let call = self.call(.retrieveAgentChild)
+      .path("id", id)
+      .path("agent", agent)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try call.events(decoding: PerplexityResponseStreamEvent.self)
+  }
+
+  public func cancelAgentChild(
+    id: String,
+    agent: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityCancelAgentChildResponse {
+    let call = self.call(.cancelAgentChild)
+      .path("id", id)
+      .path("agent", agent)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityCancelAgentChildResponse.self)
+  }
+
+  public func createAgentBrowserLiveView(
+    id: String,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityCreateAgentBrowserLiveViewResponse {
+    let call = self.call(.createAgentBrowserLiveView)
+      .path("id", id)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    return try await call.decoded(PerplexityCreateAgentBrowserLiveViewResponse.self)
+  }
+
   public func cancelAgentResponse(
     id: String,
     query: [URLQueryItem] = [],
@@ -614,6 +690,34 @@ extension HyperProxyProviderService where Operation == PerplexityOperation {
       .headers(headers)
       .timeout(timeout)
     return try await call.decoded(PerplexityMonitorWebhookTest.self)
+  }
+
+  public func searchImages(
+    _ body: PerplexityMediaSearchRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityImageSearchResponse {
+    let call = self.call(.searchImages)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityImageSearchResponse.self)
+  }
+
+  public func searchVideos(
+    _ body: PerplexityMediaSearchRequest,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> PerplexityVideoSearchResponse {
+    let call = self.call(.searchVideos)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(PerplexityVideoSearchResponse.self)
   }
 
   public func listSkills(

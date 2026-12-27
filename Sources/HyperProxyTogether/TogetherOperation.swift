@@ -53,6 +53,8 @@ public enum TogetherOperation: String, HyperProxyCatalogOperation {
   case gpuClusterServiceList = "GPUClusterService.List"
   /// `POST v1/compute/clusters`
   case gpuClusterServiceCreate = "GPUClusterService.Create"
+  /// `GET v1/compute/clusters/capacity/check`
+  case capacityServiceCheckCapacity = "CapacityService.CheckCapacity"
   /// `GET v1/compute/clusters/storage/volumes`
   case sharedVolumeServiceList = "SharedVolumeService.List"
   /// `POST v1/compute/clusters/storage/volumes`

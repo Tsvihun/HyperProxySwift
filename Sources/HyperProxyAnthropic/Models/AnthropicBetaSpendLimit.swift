@@ -12,6 +12,7 @@ import HyperProxyCore
 
 public struct AnthropicBetaSpendLimit: Codable, Sendable {
   public var amount: String?
+  public var autoRaise: AnthropicBetaSpendLimitAutoRaise?
   public var createdAt: String
   public var currency: String
   public var id: String
@@ -30,9 +31,11 @@ public struct AnthropicBetaSpendLimit: Codable, Sendable {
     scope: AnthropicBetaOrgSpendLimitScope,
     kind: AnthropicBetaSpendLimit.Kind,
     updatedAt: String,
-    amount: String? = nil
+    amount: String? = nil,
+    autoRaise: AnthropicBetaSpendLimitAutoRaise? = nil
   ) {
     self.amount = amount
+    self.autoRaise = autoRaise
     self.createdAt = createdAt
     self.currency = currency
     self.id = id
@@ -45,6 +48,7 @@ public struct AnthropicBetaSpendLimit: Codable, Sendable {
 
   enum CodingKeys: String, CodingKey {
     case amount
+    case autoRaise = "auto_raise"
     case createdAt = "created_at"
     case currency
     case id

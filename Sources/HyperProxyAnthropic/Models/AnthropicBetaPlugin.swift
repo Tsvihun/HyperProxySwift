@@ -14,7 +14,7 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
   public var components: [AnthropicBetaPluginComponent]?
   public var contentScan: AnthropicBetaPluginContentScan?
   public var createdAt: String
-  public var createdBy: AnthropicBetaOrgPluginCreatedBy?
+  public var createdBy: AnthropicBetaPluginActor?
   public var description: String?
   public var displayName: String?
   public var id: String
@@ -22,11 +22,10 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
   public var manifestVersion: String?
   public var marketplaceId: String
   public var name: String
-  public var organizationInstallationPreference:
-    AnthropicBetaPlugin.OrganizationInstallationPreference?
+  public var organizationInstallationPreference: AnthropicBetaPluginInstallationPreference?
   public var organizationInstallationPreferenceInherited: Bool?
-  public var owner: AnthropicBetaOrgPluginOwner
-  public var reach: AnthropicBetaPlugin.Reach?
+  public var owner: AnthropicBetaPluginOwner
+  public var reach: AnthropicBetaPluginReach?
   public var servedVersionId: String
   public var servedVersionPinned: Bool
   public var kind: AnthropicBetaPlugin.Kind
@@ -38,21 +37,20 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
     latestVersionId: String,
     marketplaceId: String,
     name: String,
-    owner: AnthropicBetaOrgPluginOwner,
+    owner: AnthropicBetaPluginOwner,
     servedVersionId: String,
     servedVersionPinned: Bool,
     kind: AnthropicBetaPlugin.Kind,
     updatedAt: String,
     components: [AnthropicBetaPluginComponent]? = nil,
     contentScan: AnthropicBetaPluginContentScan? = nil,
-    createdBy: AnthropicBetaOrgPluginCreatedBy? = nil,
+    createdBy: AnthropicBetaPluginActor? = nil,
     description: String? = nil,
     displayName: String? = nil,
     manifestVersion: String? = nil,
-    organizationInstallationPreference: AnthropicBetaPlugin.OrganizationInstallationPreference? =
-      nil,
+    organizationInstallationPreference: AnthropicBetaPluginInstallationPreference? = nil,
     organizationInstallationPreferenceInherited: Bool? = nil,
-    reach: AnthropicBetaPlugin.Reach? = nil
+    reach: AnthropicBetaPluginReach? = nil
   ) {
     self.components = components
     self.contentScan = contentScan
@@ -100,20 +98,5 @@ public struct AnthropicBetaPlugin: Codable, Sendable {
 
   public enum Kind: String, Codable, Hashable, Sendable {
     case plugin = "plugin"
-  }
-
-  public enum OrganizationInstallationPreference: String, Codable, Hashable,
-    Sendable
-  {
-    case autoInstall = "auto_install"
-    case available = "available"
-    case notAvailable = "not_available"
-    case requiredValue = "required"
-  }
-
-  public enum Reach: String, Codable, Hashable, Sendable {
-    case contained = "contained"
-    case privileged = "privileged"
-    case remote = "remote"
   }
 }

@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct ElevenLabsEndProcedureToolResultSuccessModel: Codable, Sendable {
+  public var completionBehavior: ElevenLabsEndProcedureCompletionBehavior?
   public var message: String?
   public var procedureId: String
   public var procedureName: String
@@ -20,10 +21,12 @@ public struct ElevenLabsEndProcedureToolResultSuccessModel: Codable, Sendable {
   public init(
     procedureId: String,
     procedureName: String,
+    completionBehavior: ElevenLabsEndProcedureCompletionBehavior? = nil,
     message: String? = nil,
     resultType: ElevenLabsEndProcedureToolResultSuccessModel.ResultType? = nil,
     status: ElevenLabsSuccessStatus? = nil
   ) {
+    self.completionBehavior = completionBehavior
     self.message = message
     self.procedureId = procedureId
     self.procedureName = procedureName
@@ -32,6 +35,7 @@ public struct ElevenLabsEndProcedureToolResultSuccessModel: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case completionBehavior = "completion_behavior"
     case message
     case procedureId = "procedure_id"
     case procedureName = "procedure_name"

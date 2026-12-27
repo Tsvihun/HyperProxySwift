@@ -15,6 +15,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
   public var background: OpenRouterImageGenerationRequest.Background?
   public var frameCount: Int?
   public var frameDurationMs: Int?
+  public var imageEditDetails: [OpenRouterImageEditDetail]?
   public var inputReferences: [OpenRouterContentPartImage]?
   public var markup: OpenRouterImageGenerationRequest.Markup?
   public var model: String
@@ -39,6 +40,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     background: OpenRouterImageGenerationRequest.Background? = nil,
     frameCount: Int? = nil,
     frameDurationMs: Int? = nil,
+    imageEditDetails: [OpenRouterImageEditDetail]? = nil,
     inputReferences: [OpenRouterContentPartImage]? = nil,
     markup: OpenRouterImageGenerationRequest.Markup? = nil,
     n: Int? = nil,
@@ -60,6 +62,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     self.background = background
     self.frameCount = frameCount
     self.frameDurationMs = frameDurationMs
+    self.imageEditDetails = imageEditDetails
     self.inputReferences = inputReferences
     self.markup = markup
     self.model = model
@@ -84,6 +87,7 @@ public struct OpenRouterImageGenerationRequest: Codable, Sendable {
     case background
     case frameCount = "frame_count"
     case frameDurationMs = "frame_duration_ms"
+    case imageEditDetails = "image_edit_details"
     case inputReferences = "input_references"
     case markup
     case model

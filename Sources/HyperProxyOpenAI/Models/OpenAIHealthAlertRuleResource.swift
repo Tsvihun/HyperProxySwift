@@ -31,10 +31,10 @@ public struct OpenAIHealthAlertRuleResource: Codable, Sendable {
     id: String,
     name: String,
     notifications: OpenAIAlertRuleNotifications,
-    object: OpenAIHealthAlertRuleResource.Object,
     organizationId: String,
     updatedAt: Int,
-    version: Int
+    version: Int,
+    object: OpenAIHealthAlertRuleResource.Object = .healthAlertRule
   ) {
     self.condition = condition
     self.createdAt = createdAt
@@ -61,6 +61,10 @@ public struct OpenAIHealthAlertRuleResource: Codable, Sendable {
     case organizationId = "organization_id"
     case updatedAt = "updated_at"
     case version
+  }
+
+  public enum Object: String, Codable, Hashable, Sendable {
+    case healthAlertRule = "health.alert_rule"
   }
 
   public enum Condition: Codable, Sendable {
@@ -100,9 +104,5 @@ public struct OpenAIHealthAlertRuleResource: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case healthAlertRule = "health.alert_rule"
   }
 }

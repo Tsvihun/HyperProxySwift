@@ -30,6 +30,10 @@ public enum OpenRouterOutputItems: Codable, Sendable {
   case outputApplyPatchServerToolItem(OpenRouterOutputApplyPatchServerToolItem)
   case outputApplyPatchCallItem(OpenRouterOutputApplyPatchCallItem)
   case outputCompactionItem(OpenRouterOutputCompactionItem)
+  case reasoningDeadlineItem(OpenRouterReasoningDeadlineItem)
+  case currentTimeReminderItem(OpenRouterCurrentTimeReminderItem)
+  case clockCallItem(OpenRouterClockCallItem)
+  case clockCallOutputItem(OpenRouterClockCallOutputItem)
   case outputShellCallItem(OpenRouterOutputShellCallItem)
   case outputShellCallOutputItem(OpenRouterOutputShellCallOutputItem)
   case outputShellServerToolItem(OpenRouterOutputShellServerToolItem)
@@ -47,6 +51,8 @@ public enum OpenRouterOutputItems: Codable, Sendable {
   case outputCustomToolCallItem(OpenRouterOutputCustomToolCallItem)
   case outputToolSearchCallItem(OpenRouterOutputToolSearchCallItem)
   case outputArmorBlockedItem(OpenRouterOutputArmorBlockedItem)
+  case outputItemVideoMetadataCall(OpenRouterOutputItemVideoMetadataCall)
+  case outputItemVideoReadCall(OpenRouterOutputItemVideoReadCall)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -126,6 +132,22 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       self = .outputCompactionItem(value)
       return
     }
+    if let value = try? container.decode(OpenRouterReasoningDeadlineItem.self) {
+      self = .reasoningDeadlineItem(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterCurrentTimeReminderItem.self) {
+      self = .currentTimeReminderItem(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterClockCallItem.self) {
+      self = .clockCallItem(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterClockCallOutputItem.self) {
+      self = .clockCallOutputItem(value)
+      return
+    }
     if let value = try? container.decode(OpenRouterOutputShellCallItem.self) {
       self = .outputShellCallItem(value)
       return
@@ -190,7 +212,15 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       self = .outputToolSearchCallItem(value)
       return
     }
-    self = .outputArmorBlockedItem(try container.decode(OpenRouterOutputArmorBlockedItem.self))
+    if let value = try? container.decode(OpenRouterOutputArmorBlockedItem.self) {
+      self = .outputArmorBlockedItem(value)
+      return
+    }
+    if let value = try? container.decode(OpenRouterOutputItemVideoMetadataCall.self) {
+      self = .outputItemVideoMetadataCall(value)
+      return
+    }
+    self = .outputItemVideoReadCall(try container.decode(OpenRouterOutputItemVideoReadCall.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -234,6 +264,14 @@ public enum OpenRouterOutputItems: Codable, Sendable {
       try container.encode(value)
     case .outputCompactionItem(let value):
       try container.encode(value)
+    case .reasoningDeadlineItem(let value):
+      try container.encode(value)
+    case .currentTimeReminderItem(let value):
+      try container.encode(value)
+    case .clockCallItem(let value):
+      try container.encode(value)
+    case .clockCallOutputItem(let value):
+      try container.encode(value)
     case .outputShellCallItem(let value):
       try container.encode(value)
     case .outputShellCallOutputItem(let value):
@@ -267,6 +305,10 @@ public enum OpenRouterOutputItems: Codable, Sendable {
     case .outputToolSearchCallItem(let value):
       try container.encode(value)
     case .outputArmorBlockedItem(let value):
+      try container.encode(value)
+    case .outputItemVideoMetadataCall(let value):
+      try container.encode(value)
+    case .outputItemVideoReadCall(let value):
       try container.encode(value)
     }
   }

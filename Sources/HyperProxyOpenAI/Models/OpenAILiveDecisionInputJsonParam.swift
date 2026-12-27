@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAILiveDecisionInputJsonParam: Codable, Sendable {
   public var data: OpenAILiveDecisionInputJsonParam.DataValue
-  public var kind: OpenAILiveDecisionInputJsonParam.Kind
+  public var kind: OpenAIInputJsonKind
 
   public init(
     data: OpenAILiveDecisionInputJsonParam.DataValue,
-    kind: OpenAILiveDecisionInputJsonParam.Kind
+    kind: OpenAIInputJsonKind = .inputJson
   ) {
     self.data = data
     self.kind = kind
@@ -49,10 +49,6 @@ public struct OpenAILiveDecisionInputJsonParam: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case inputJson = "input_json"
   }
 }
 

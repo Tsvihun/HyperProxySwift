@@ -37,6 +37,7 @@ public enum OpenAIItemField: Codable, Sendable {
   case mcpToolCall(OpenAIMCPToolCall)
   case customToolCall(OpenAICustomToolCall)
   case customToolCallOutput(OpenAICustomToolCallOutput)
+  case responseConfigurationUpdate(OpenAIResponseConfigurationUpdate)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -140,7 +141,12 @@ public enum OpenAIItemField: Codable, Sendable {
       self = .customToolCall(value)
       return
     }
-    self = .customToolCallOutput(try container.decode(OpenAICustomToolCallOutput.self))
+    if let value = try? container.decode(OpenAICustomToolCallOutput.self) {
+      self = .customToolCallOutput(value)
+      return
+    }
+    self = .responseConfigurationUpdate(
+      try container.decode(OpenAIResponseConfigurationUpdate.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -197,6 +203,8 @@ public enum OpenAIItemField: Codable, Sendable {
     case .customToolCall(let value):
       try container.encode(value)
     case .customToolCallOutput(let value):
+      try container.encode(value)
+    case .responseConfigurationUpdate(let value):
       try container.encode(value)
     }
   }

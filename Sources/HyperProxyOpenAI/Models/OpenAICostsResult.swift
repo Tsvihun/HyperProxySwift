@@ -15,14 +15,14 @@ public struct OpenAICostsResult: Codable, Sendable {
   public var apiKeyId: String?
   public var apiSource: OpenAICostsResult.ApiSource?
   public var lineItem: String?
-  public var object: OpenAICostsResult.Object
+  public var object: OpenAIOrganizationCostsResultObject
   public var projectId: String?
   public var quantity: Double?
   public var quantityUnit: OpenAICostsResult.QuantityUnit?
   public var userId: String?
 
   public init(
-    object: OpenAICostsResult.Object = .organizationCostsResult,
+    object: OpenAIOrganizationCostsResultObject = .organizationCostsResult,
     amount: OpenAICostsResult.Amount? = nil,
     apiKeyId: String? = nil,
     apiSource: OpenAICostsResult.ApiSource? = nil,
@@ -155,9 +155,5 @@ public struct OpenAICostsResult: Codable, Sendable {
       case images = "images"
       case characters = "characters"
     }
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationCostsResult = "organization.costs.result"
   }
 }

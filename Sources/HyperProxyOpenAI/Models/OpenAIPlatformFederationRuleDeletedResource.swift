@@ -18,7 +18,8 @@ public struct OpenAIPlatformFederationRuleDeletedResource: Codable, Sendable {
   public init(
     deleted: Bool,
     id: String,
-    object: OpenAIPlatformFederationRuleDeletedResource.Object
+    object: OpenAIPlatformFederationRuleDeletedResource.Object =
+      .organizationWorkloadIdentityFederationRuleDeleted
   ) {
     self.deleted = deleted
     self.id = id
@@ -31,7 +32,9 @@ public struct OpenAIPlatformFederationRuleDeletedResource: Codable, Sendable {
     case object
   }
 
-  public enum Object: String, Codable, Hashable, Sendable {
+  public enum Object: String, Codable,
+    Hashable, Sendable
+  {
     case organizationWorkloadIdentityFederationRuleDeleted =
       "organization.workload_identity_federation_rule.deleted"
   }

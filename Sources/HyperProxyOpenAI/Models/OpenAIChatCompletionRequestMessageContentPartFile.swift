@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIChatCompletionRequestMessageContentPartFile: Codable, Sendable {
   public var file: OpenAIChatCompletionRequestMessageContentPartFile.File
   public var promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam?
-  public var kind: OpenAIChatCompletionRequestMessageContentPartFile.Kind
+  public var kind: OpenAIFileKind
 
   public init(
     file: OpenAIChatCompletionRequestMessageContentPartFile.File,
-    kind: OpenAIChatCompletionRequestMessageContentPartFile.Kind = .file,
+    kind: OpenAIFileKind = .file,
     promptCacheBreakpoint: OpenAIPromptCacheBreakpointParam? = nil
   ) {
     self.file = file
@@ -51,9 +51,5 @@ public struct OpenAIChatCompletionRequestMessageContentPartFile: Codable, Sendab
       case fileId = "file_id"
       case filename
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case file = "file"
   }
 }

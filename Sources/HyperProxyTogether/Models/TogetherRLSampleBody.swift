@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct TogetherRLSampleBody: Codable, Sendable {
+  public var captureStabilityInfo: Bool?
   public var modelInputs: [TogetherRLModelInput]
   public var numSamples: Int?
   public var promptLogprobs: Bool?
@@ -20,12 +21,14 @@ public struct TogetherRLSampleBody: Codable, Sendable {
 
   public init(
     modelInputs: [TogetherRLModelInput],
+    captureStabilityInfo: Bool? = nil,
     numSamples: Int? = nil,
     promptLogprobs: Bool? = nil,
     returnRoutedExperts: Bool? = nil,
     samplingParams: TogetherRLSamplingParams? = nil,
     topkPromptLogprobs: Int? = nil
   ) {
+    self.captureStabilityInfo = captureStabilityInfo
     self.modelInputs = modelInputs
     self.numSamples = numSamples
     self.promptLogprobs = promptLogprobs
@@ -35,6 +38,7 @@ public struct TogetherRLSampleBody: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case captureStabilityInfo = "capture_stability_info"
     case modelInputs = "model_inputs"
     case numSamples = "num_samples"
     case promptLogprobs = "prompt_logprobs"

@@ -13,12 +13,12 @@ import HyperProxyCore
 public struct OpenAIResponseOutputText: Codable, Sendable {
   public var annotations: [OpenAIResponseOutputText.AnnotationsElement]
   public var text: String
-  public var kind: OpenAIResponseOutputText.Kind
+  public var kind: OpenAIOutputTextKind
 
   public init(
     annotations: [OpenAIResponseOutputText.AnnotationsElement],
     text: String,
-    kind: OpenAIResponseOutputText.Kind
+    kind: OpenAIOutputTextKind = .outputText
   ) {
     self.annotations = annotations
     self.text = text
@@ -53,9 +53,5 @@ public struct OpenAIResponseOutputText: Codable, Sendable {
         try container.encode(value)
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case outputText = "output_text"
   }
 }

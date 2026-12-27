@@ -14,7 +14,7 @@ public struct OpenAIActiveStatus: Codable, Sendable {
   public var kind: OpenAIActiveStatus.Kind
 
   public init(
-    kind: OpenAIActiveStatus.Kind
+    kind: OpenAIActiveStatus.Kind = .active
   ) {
     self.kind = kind
   }

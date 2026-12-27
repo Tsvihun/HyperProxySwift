@@ -11,12 +11,12 @@ import Foundation
 import HyperProxyCore
 
 public struct PerplexityOrchestratorResponsesInputTokensDetails: Codable, Sendable {
-  public var cacheWriteTokens: Int?
+  public var cacheWriteTokens: Int
   public var cachedTokens: Int
 
   public init(
-    cachedTokens: Int,
-    cacheWriteTokens: Int? = nil
+    cacheWriteTokens: Int,
+    cachedTokens: Int
   ) {
     self.cacheWriteTokens = cacheWriteTokens
     self.cachedTokens = cachedTokens

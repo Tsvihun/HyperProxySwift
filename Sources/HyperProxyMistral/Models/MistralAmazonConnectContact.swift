@@ -19,11 +19,11 @@ public struct MistralAmazonConnectContact: Codable, Sendable {
   public var contextId: String
   public var instanceArn: String?
   public var instanceId: String?
-  public var kind: MistralAmazonConnectContact.Kind
+  public var kind: MistralAmazonConnectKind
 
   public init(
     contextId: String,
-    kind: MistralAmazonConnectContact.Kind = .amazonConnect,
+    kind: MistralAmazonConnectKind = .amazonConnect,
     calledNumber: String? = nil,
     callerNumber: String? = nil,
     channel: String? = nil,
@@ -53,9 +53,5 @@ public struct MistralAmazonConnectContact: Codable, Sendable {
     case instanceArn = "instance_arn"
     case instanceId = "instance_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case amazonConnect = "amazon_connect"
   }
 }

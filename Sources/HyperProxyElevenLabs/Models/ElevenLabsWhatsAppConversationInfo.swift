@@ -14,6 +14,7 @@ public struct ElevenLabsWhatsAppConversationInfo: Codable, Sendable {
   public var awaitingFirstUserMessage: Bool?
   public var callPermissionRequest: ElevenLabsWhatsAppCallPermissionRequest?
   public var callResult: ElevenLabsCallResult?
+  public var customerPhoneNumber: String?
   public var direction: ElevenLabsWhatsAppConversationInfo.Direction?
   public var openingMessage: ElevenLabsWhatsAppOpeningMessage?
   public var recipient: ElevenLabsWhatsAppRecipient?
@@ -21,6 +22,7 @@ public struct ElevenLabsWhatsAppConversationInfo: Codable, Sendable {
   public var whatsappUserId: String
 
   public init(
+    customerPhoneNumber: String?,
     whatsappUserId: String,
     awaitingFirstUserMessage: Bool? = nil,
     callPermissionRequest: ElevenLabsWhatsAppCallPermissionRequest? = nil,
@@ -33,6 +35,7 @@ public struct ElevenLabsWhatsAppConversationInfo: Codable, Sendable {
     self.awaitingFirstUserMessage = awaitingFirstUserMessage
     self.callPermissionRequest = callPermissionRequest
     self.callResult = callResult
+    self.customerPhoneNumber = customerPhoneNumber
     self.direction = direction
     self.openingMessage = openingMessage
     self.recipient = recipient
@@ -44,6 +47,7 @@ public struct ElevenLabsWhatsAppConversationInfo: Codable, Sendable {
     case awaitingFirstUserMessage = "awaiting_first_user_message"
     case callPermissionRequest = "call_permission_request"
     case callResult = "call_result"
+    case customerPhoneNumber = "customer_phone_number"
     case direction
     case openingMessage = "opening_message"
     case recipient

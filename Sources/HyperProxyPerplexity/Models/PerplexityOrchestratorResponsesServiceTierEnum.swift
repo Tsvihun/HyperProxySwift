@@ -13,6 +13,7 @@ import HyperProxyCore
 public enum PerplexityOrchestratorResponsesServiceTierEnum: String, Codable, Hashable, Sendable {
   case auto = "auto"
   case defaultValue = "default"
+  case fast = "fast"
   case flex = "flex"
   case priority = "priority"
 }

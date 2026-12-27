@@ -14,6 +14,7 @@ public enum OpenAIBetaFunctionAndCustomToolCallOutput: Codable, Sendable {
   case betaInputTextContent(OpenAIBetaInputTextContent)
   case betaInputImageContent(OpenAIBetaInputImageContent)
   case betaInputFileContent(OpenAIBetaInputFileContent)
+  case betaToolAudioContent(OpenAIBetaToolAudioContent)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -25,7 +26,11 @@ public enum OpenAIBetaFunctionAndCustomToolCallOutput: Codable, Sendable {
       self = .betaInputImageContent(value)
       return
     }
-    self = .betaInputFileContent(try container.decode(OpenAIBetaInputFileContent.self))
+    if let value = try? container.decode(OpenAIBetaInputFileContent.self) {
+      self = .betaInputFileContent(value)
+      return
+    }
+    self = .betaToolAudioContent(try container.decode(OpenAIBetaToolAudioContent.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -36,6 +41,8 @@ public enum OpenAIBetaFunctionAndCustomToolCallOutput: Codable, Sendable {
     case .betaInputImageContent(let value):
       try container.encode(value)
     case .betaInputFileContent(let value):
+      try container.encode(value)
+    case .betaToolAudioContent(let value):
       try container.encode(value)
     }
   }

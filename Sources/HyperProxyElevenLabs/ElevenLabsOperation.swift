@@ -137,6 +137,10 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case rebasePreviewRoute = "rebase.preview.route"
   /// `GET v1/convai/agents/{agent_id}/branches/{source_branch_id}/merge-preview`
   case mergePreviewRoute = "merge.preview.route"
+  /// `GET v1/convai/scoped/agents/{agent_id}/branches/{branch_id}/rebase-preview`
+  case rebasePreviewScopedRoute = "rebase.preview.scoped.route"
+  /// `GET v1/convai/scoped/agents/{agent_id}/branches/{source_branch_id}/merge-preview`
+  case mergePreviewScopedRoute = "merge.preview.scoped.route"
   /// `POST v1/text-to-voice`
   case createVoice = "create.voice"
   /// `POST v1/text-to-voice/create-previews`
@@ -241,6 +245,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case updateProcedureVisibilityRoute = "update.procedure.visibility.route"
   /// `POST v1/convai/agents/{agent_id}/branches/{branch_id}/rebase`
   case rebaseBranchRoute = "rebase.branch.route"
+  /// `POST v1/convai/agents/{agent_id}/branches/{branch_id}/revert`
+  case revertBranchRoute = "revert.branch.route"
   /// `POST v1/convai/agents/{agent_id}/branches/{source_branch_id}/merge`
   case mergeBranchIntoTarget = "merge.branch.into.target"
   /// `GET v1/convai/agents/{agent_id}/deployments`
@@ -597,6 +603,22 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case clearConversationGroupRoute = "clear.conversation.group.route"
   /// `PUT v1/convai/realtime/conversations/{conversation_id}/conversation-group`
   case setConversationGroupRoute = "set.conversation.group.route"
+  /// `POST v1/convai/scoped/agent/{agent_id}/llm-usage/calculate`
+  case getAgentLlmExpectedCostCalculationScoped = "get.agent.llm.expected.cost.calculation.scoped"
+  /// `GET v1/convai/scoped/agents/{agent_id}`
+  case getAgentScopedRoute = "get.agent.scoped.route"
+  /// `PATCH v1/convai/scoped/agents/{agent_id}`
+  case patchAgentScopedRoute = "patch.agent.scoped.route"
+  /// `POST v1/convai/scoped/agents/{agent_id}/drafts`
+  case createAgentDraftScopedRoute = "create.agent.draft.scoped.route"
+  /// `GET v1/convai/scoped/conversations/resolve`
+  case resolveConversationReferenceRouteScoped = "resolve.conversation.reference.route.scoped"
+  /// `GET v1/convai/scoped/conversations/{conversation_id}`
+  case getConversationHistoryRouteScoped = "get.conversation.history.route.scoped"
+  /// `GET v1/convai/scoped/test-invocations`
+  case listTestInvocationsRouteScoped = "list.test.invocations.route.scoped"
+  /// `GET v1/convai/scoped/test-invocations/{test_invocation_id}`
+  case getTestInvocationRouteScoped = "get.test.invocation.route.scoped"
   /// `GET v1/convai/secrets`
   case getSecretsRoute = "get.secrets.route"
   /// `POST v1/convai/secrets`
@@ -711,6 +733,8 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case dubbingLanguageDelete = "dubbing.language.delete"
   /// `GET v1/dubbing/project/{project_id}/language/{language_id}`
   case dubbingLanguageGet = "dubbing.language.get"
+  /// `PATCH v1/dubbing/project/{project_id}/language/{language_id}`
+  case dubbingLanguageUpdate = "dubbing.language.update"
   /// `GET v1/dubbing/project/{project_id}/language/{language_id}/transcript`
   case dubbingTargetTranscriptGet = "dubbing.target.transcript.get"
   /// `POST v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate`
@@ -805,6 +829,12 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case getSpeechHistoryItemById = "get.speech.history.item.by.id"
   /// `GET v1/history/{history_item_id}/audio`
   case historyRetrieveAudio = "history.retrieveAudio"
+  /// `POST v1/lipsync`
+  case dubbingLipsyncCreate = "dubbing.lipsync.create"
+  /// `DELETE v1/lipsync/{lipsync_id}`
+  case dubbingLipsyncDelete = "dubbing.lipsync.delete"
+  /// `GET v1/lipsync/{lipsync_id}`
+  case dubbingLipsyncGet = "dubbing.lipsync.get"
   /// `GET v1/models`
   case modelsList = "models.list"
   /// `POST v1/music`
@@ -887,12 +917,20 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case smbGetAsset = "smb.get.asset"
   /// `PUT v1/reception/assets/{asset_id}`
   case smbUpdateAsset = "smb.update.asset"
+  /// `GET v1/reception/conversations`
+  case receptionListConversations = "reception.list.conversations"
+  /// `GET v1/reception/conversations/{conversation_id}`
+  case receptionGetConversation = "reception.get.conversation"
+  /// `GET v1/reception/conversations/{conversation_id}/recording`
+  case receptionGetConversationRecording = "reception.get.conversation.recording"
   /// `GET v1/reception/customer-facing-agents`
   case smbListCustomerFacingAgents = "smb.list.customer.facing.agents"
   /// `PATCH v1/reception/customer-facing-agents/{agent_id}`
   case smbUpdateCustomerFacingAgent = "smb.update.customer.facing.agent"
   /// `POST v1/reception/customer-facing-agents/{agent_id}/activate`
   case smbActivateCustomerFacingAgent = "smb.activate.customer.facing.agent"
+  /// `GET v1/reception/customer-facing-agents/{agent_id}/conversations`
+  case receptionListReceptionistConversations = "reception.list.receptionist.conversations"
   /// `GET v1/reception/customer-facing-agents/{agent_id}/procedures`
   case smbListAgentProcedures = "smb.list.agent.procedures"
   /// `POST v1/reception/customer-facing-agents/{agent_id}/procedures`
@@ -1091,6 +1129,12 @@ public enum ElevenLabsOperation: String, HyperProxyCatalogOperation {
   case createTicketTag = "create.ticket.tag"
   /// `PATCH v1/support/tags/{tag_id}`
   case updateTicketTag = "update.ticket.tag"
+  /// `GET v1/support/ticket-custom-field-definitions`
+  case listTicketCustomFieldDefinitions = "list.ticket.custom.field.definitions"
+  /// `POST v1/support/ticket-custom-field-definitions`
+  case createTicketCustomFieldDefinition = "create.ticket.custom.field.definition"
+  /// `PATCH v1/support/ticket-custom-field-definitions/{field_id}`
+  case updateTicketCustomFieldDefinition = "update.ticket.custom.field.definition"
   /// `GET v1/support/tickets`
   case listTickets = "list.tickets"
   /// `POST v1/support/tickets`

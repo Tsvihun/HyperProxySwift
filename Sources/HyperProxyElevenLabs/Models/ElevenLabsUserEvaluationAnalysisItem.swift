@@ -13,7 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsUserEvaluationAnalysisItem: Codable, Sendable {
   public var conversationGoalPrompt: String
   public var kind: ElevenLabsUserEvaluationAnalysisItem.Kind?
-  public var llm: ElevenLabsLLM?
+  public var llm: ElevenLabsAnalysisLLM?
   public var name: String
   public var scoring: ElevenLabsUserEvaluationAnalysisItem.Scoring?
   public var source: ElevenLabsUserSource?
@@ -23,7 +23,7 @@ public struct ElevenLabsUserEvaluationAnalysisItem: Codable, Sendable {
     conversationGoalPrompt: String,
     name: String,
     kind: ElevenLabsUserEvaluationAnalysisItem.Kind? = nil,
-    llm: ElevenLabsLLM? = nil,
+    llm: ElevenLabsAnalysisLLM? = nil,
     scoring: ElevenLabsUserEvaluationAnalysisItem.Scoring? = nil,
     source: ElevenLabsUserSource? = nil,
     useKnowledgeBase: Bool? = nil

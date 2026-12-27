@@ -13,18 +13,22 @@ import HyperProxyCore
 public struct AnthropicAgentDeletedVault: Codable, Sendable {
   public var id: String
   public var kind: AnthropicAgentDeletedVault.Kind
+  public var vaultId: String
 
   public init(
     id: String,
-    kind: AnthropicAgentDeletedVault.Kind
+    kind: AnthropicAgentDeletedVault.Kind,
+    vaultId: String
   ) {
     self.id = id
     self.kind = kind
+    self.vaultId = vaultId
   }
 
   enum CodingKeys: String, CodingKey {
     case id
     case kind = "type"
+    case vaultId = "vault_id"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

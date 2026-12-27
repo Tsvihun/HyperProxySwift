@@ -15,15 +15,15 @@ public struct OpenAILiveSessionClosed: Codable, Sendable {
   public var eventId: String
   public var reason: OpenAILiveSessionClosed.Reason
   public var session: OpenAILiveSessionResourceParam
-  public var kind: OpenAILiveSessionClosed.Kind
+  public var kind: OpenAISessionClosedKind
   public var usage: OpenAILiveSessionUsage
 
   public init(
     eventId: String,
     reason: OpenAILiveSessionClosed.Reason,
     session: OpenAILiveSessionResourceParam,
-    kind: OpenAILiveSessionClosed.Kind,
     usage: OpenAILiveSessionUsage,
+    kind: OpenAISessionClosedKind = .sessionClosed,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId
@@ -41,10 +41,6 @@ public struct OpenAILiveSessionClosed: Codable, Sendable {
     case session
     case kind = "type"
     case usage
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sessionClosed = "session.closed"
   }
 
   public enum Reason: Codable, Sendable {

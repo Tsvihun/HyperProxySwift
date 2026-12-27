@@ -28,11 +28,11 @@ public struct OpenAIChatSessionResource: Codable, Sendable {
     expiresAt: Int,
     id: String,
     maxRequestsPer1Minute: Int,
-    object: OpenAIChatSessionResource.Object,
     rateLimits: OpenAIChatSessionRateLimits,
     status: OpenAIChatSessionStatus,
     user: String,
-    workflow: OpenAIChatkitWorkflow
+    workflow: OpenAIChatkitWorkflow,
+    object: OpenAIChatSessionResource.Object = .chatkitSession
   ) {
     self.chatkitConfiguration = chatkitConfiguration
     self.clientSecret = clientSecret

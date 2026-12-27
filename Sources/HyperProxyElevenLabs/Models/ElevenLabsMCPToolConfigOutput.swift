@@ -20,6 +20,7 @@ public struct ElevenLabsMCPToolConfigOutput: Codable, Sendable {
   public var inputOverrides: [String: ElevenLabsMCPToolConfigOutputInputOverridesValue]?
   public var integrationType: ElevenLabsIntegrationType
   public var interruptionMode: ElevenLabsToolInterruptionMode?
+  public var largeResultHandling: ElevenLabsLargeResultHandling?
   public var mcpInputSchema: [String: HyperProxyJSONValue]?
   public var mcpServerId: String
   public var mcpServerName: String
@@ -49,6 +50,7 @@ public struct ElevenLabsMCPToolConfigOutput: Codable, Sendable {
     forcePreToolSpeech: Bool? = nil,
     inputOverrides: [String: ElevenLabsMCPToolConfigOutputInputOverridesValue]? = nil,
     interruptionMode: ElevenLabsToolInterruptionMode? = nil,
+    largeResultHandling: ElevenLabsLargeResultHandling? = nil,
     mcpInputSchema: [String: HyperProxyJSONValue]? = nil,
     parameters: ElevenLabsObjectJsonSchemaPropertyOutput? = nil,
     preToolSpeech: ElevenLabsPreToolSpeechMode? = nil,
@@ -67,6 +69,7 @@ public struct ElevenLabsMCPToolConfigOutput: Codable, Sendable {
     self.inputOverrides = inputOverrides
     self.integrationType = integrationType
     self.interruptionMode = interruptionMode
+    self.largeResultHandling = largeResultHandling
     self.mcpInputSchema = mcpInputSchema
     self.mcpServerId = mcpServerId
     self.mcpServerName = mcpServerName
@@ -92,6 +95,7 @@ public struct ElevenLabsMCPToolConfigOutput: Codable, Sendable {
     case inputOverrides = "input_overrides"
     case integrationType = "integration_type"
     case interruptionMode = "interruption_mode"
+    case largeResultHandling = "large_result_handling"
     case mcpInputSchema = "mcp_input_schema"
     case mcpServerId = "mcp_server_id"
     case mcpServerName = "mcp_server_name"

@@ -12,15 +12,15 @@ import HyperProxyCore
 
 public struct OpenAIDecisionsUsageBucket: Codable, Sendable {
   public var endTime: Int
-  public var object: OpenAIDecisionsUsageBucket.Object
+  public var object: OpenAIBucketObject
   public var results: [OpenAIDecisionsUsageResult]
   public var startTime: Int
 
   public init(
     endTime: Int,
-    object: OpenAIDecisionsUsageBucket.Object,
     results: [OpenAIDecisionsUsageResult],
-    startTime: Int
+    startTime: Int,
+    object: OpenAIBucketObject = .bucket
   ) {
     self.endTime = endTime
     self.object = object
@@ -33,9 +33,5 @@ public struct OpenAIDecisionsUsageBucket: Codable, Sendable {
     case object
     case results
     case startTime = "start_time"
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case bucket = "bucket"
   }
 }

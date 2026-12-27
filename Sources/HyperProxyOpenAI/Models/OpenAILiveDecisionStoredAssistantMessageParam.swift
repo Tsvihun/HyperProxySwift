@@ -14,15 +14,15 @@ public struct OpenAILiveDecisionStoredAssistantMessageParam: Codable, Sendable {
   public var content: OpenAILiveDecisionStoredAssistantMessageParam.Content
   public var id: String
   public var phase: OpenAILiveMessagePhase?
-  public var role: OpenAILiveDecisionStoredAssistantMessageParam.Role
-  public var kind: OpenAILiveDecisionStoredAssistantMessageParam.Kind?
+  public var role: OpenAIAssistantRole
+  public var kind: OpenAIMessageKind?
 
   public init(
     content: OpenAILiveDecisionStoredAssistantMessageParam.Content,
     id: String,
-    role: OpenAILiveDecisionStoredAssistantMessageParam.Role,
+    role: OpenAIAssistantRole = .assistant,
     phase: OpenAILiveMessagePhase? = nil,
-    kind: OpenAILiveDecisionStoredAssistantMessageParam.Kind? = nil
+    kind: OpenAIMessageKind? = nil
   ) {
     self.content = content
     self.id = id
@@ -87,14 +87,6 @@ public struct OpenAILiveDecisionStoredAssistantMessageParam: Codable, Sendable {
         }
       }
     }
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
-  }
-
-  public enum Role: String, Codable, Hashable, Sendable {
-    case assistant = "assistant"
   }
 }
 

@@ -12,14 +12,14 @@ import HyperProxyCore
 
 public struct PerplexityJSONSchemaFormat: Codable, Sendable {
   public var description: String?
-  public var name: String
+  public var name: String?
   public var schema: [String: HyperProxyJSONValue]
   public var strict: Bool?
 
   public init(
-    name: String,
     schema: [String: HyperProxyJSONValue],
     description: String? = nil,
+    name: String? = nil,
     strict: Bool? = nil
   ) {
     self.description = description

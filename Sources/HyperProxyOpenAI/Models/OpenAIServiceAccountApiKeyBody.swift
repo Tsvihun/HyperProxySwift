@@ -15,7 +15,7 @@ public struct OpenAIServiceAccountApiKeyBody: Codable, Sendable {
   public var expiresAt: Int?
   public var id: String
   public var name: String
-  public var object: OpenAIServiceAccountApiKeyBody.Object
+  public var object: OpenAIOrganizationProjectServiceAccountApiKeyObject
   public var spendLimit: OpenAIApiKeySpendLimitBody?
   public var value: String
 
@@ -23,8 +23,9 @@ public struct OpenAIServiceAccountApiKeyBody: Codable, Sendable {
     createdAt: Int,
     id: String,
     name: String,
-    object: OpenAIServiceAccountApiKeyBody.Object,
     value: String,
+    object: OpenAIOrganizationProjectServiceAccountApiKeyObject =
+      .organizationProjectServiceAccountApiKey,
     expiresAt: Int? = nil,
     spendLimit: OpenAIApiKeySpendLimitBody? = nil
   ) {
@@ -45,9 +46,5 @@ public struct OpenAIServiceAccountApiKeyBody: Codable, Sendable {
     case object
     case spendLimit = "spend_limit"
     case value
-  }
-
-  public enum Object: String, Codable, Hashable, Sendable {
-    case organizationProjectServiceAccountApiKey = "organization.project.service_account.api_key"
   }
 }

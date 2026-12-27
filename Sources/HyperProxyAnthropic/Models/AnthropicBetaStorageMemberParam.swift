@@ -13,6 +13,7 @@ import HyperProxyCore
 public enum AnthropicBetaStorageMemberParam: Codable, Sendable {
   case betaInternalStorageParam(AnthropicBetaInternalStorageParam)
   case betaExternalStorageMemberParam(AnthropicBetaExternalStorageMemberParam)
+  case betaNoStorageParam(AnthropicBetaNoStorageParam)
 
   public init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -20,8 +21,11 @@ public enum AnthropicBetaStorageMemberParam: Codable, Sendable {
       self = .betaInternalStorageParam(value)
       return
     }
-    self = .betaExternalStorageMemberParam(
-      try container.decode(AnthropicBetaExternalStorageMemberParam.self))
+    if let value = try? container.decode(AnthropicBetaExternalStorageMemberParam.self) {
+      self = .betaExternalStorageMemberParam(value)
+      return
+    }
+    self = .betaNoStorageParam(try container.decode(AnthropicBetaNoStorageParam.self))
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -30,6 +34,8 @@ public enum AnthropicBetaStorageMemberParam: Codable, Sendable {
     case .betaInternalStorageParam(let value):
       try container.encode(value)
     case .betaExternalStorageMemberParam(let value):
+      try container.encode(value)
+    case .betaNoStorageParam(let value):
       try container.encode(value)
     }
   }

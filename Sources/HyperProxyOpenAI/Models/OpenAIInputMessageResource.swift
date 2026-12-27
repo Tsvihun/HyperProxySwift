@@ -15,13 +15,13 @@ public struct OpenAIInputMessageResource: Codable, Sendable {
   public var id: String
   public var role: OpenAIInputMessageResource.Role
   public var status: OpenAIInputMessageResource.Status?
-  public var kind: OpenAIInputMessageResource.Kind
+  public var kind: OpenAIMessageKind
 
   public init(
     content: [OpenAIReturnedInputContent],
     id: String,
     role: OpenAIInputMessageResource.Role,
-    kind: OpenAIInputMessageResource.Kind,
+    kind: OpenAIMessageKind = .message,
     status: OpenAIInputMessageResource.Status? = nil
   ) {
     self.content = content
@@ -37,10 +37,6 @@ public struct OpenAIInputMessageResource: Codable, Sendable {
     case role
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case message = "message"
   }
 
   public enum Role: String, Codable, Hashable, Sendable {

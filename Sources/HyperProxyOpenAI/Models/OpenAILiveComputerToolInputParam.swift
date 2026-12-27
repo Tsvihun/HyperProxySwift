@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveComputerToolInputParam: Codable, Sendable {
-  public var kind: OpenAILiveComputerToolInputParam.Kind
+  public var kind: OpenAIComputerKind
 
   public init(
-    kind: OpenAILiveComputerToolInputParam.Kind
+    kind: OpenAIComputerKind = .computer
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case computer = "computer"
   }
 }

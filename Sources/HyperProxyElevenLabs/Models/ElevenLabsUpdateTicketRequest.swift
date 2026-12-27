@@ -13,6 +13,7 @@ import HyperProxyCore
 public struct ElevenLabsUpdateTicketRequest: Codable, Sendable {
   public var archived: ElevenLabsUpdateTicketRequest.Archived?
   public var assignee: ElevenLabsUpdateTicketRequestAssigneeVariant?
+  public var customFields: [String: String?]?
   public var deadlineAtUnixSecs: Int?
   public var priority: ElevenLabsTicketPriority?
   public var secondaryAssignee: ElevenLabsUpdateTicketRequestSecondaryAssigneeVariant?
@@ -24,6 +25,7 @@ public struct ElevenLabsUpdateTicketRequest: Codable, Sendable {
   public init(
     archived: ElevenLabsUpdateTicketRequest.Archived? = nil,
     assignee: ElevenLabsUpdateTicketRequestAssigneeVariant? = nil,
+    customFields: [String: String?]? = nil,
     deadlineAtUnixSecs: Int? = nil,
     priority: ElevenLabsTicketPriority? = nil,
     secondaryAssignee: ElevenLabsUpdateTicketRequestSecondaryAssigneeVariant? = nil,
@@ -34,6 +36,7 @@ public struct ElevenLabsUpdateTicketRequest: Codable, Sendable {
   ) {
     self.archived = archived
     self.assignee = assignee
+    self.customFields = customFields
     self.deadlineAtUnixSecs = deadlineAtUnixSecs
     self.priority = priority
     self.secondaryAssignee = secondaryAssignee
@@ -46,6 +49,7 @@ public struct ElevenLabsUpdateTicketRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case archived
     case assignee
+    case customFields = "custom_fields"
     case deadlineAtUnixSecs = "deadline_at_unix_secs"
     case priority
     case secondaryAssignee = "secondary_assignee"

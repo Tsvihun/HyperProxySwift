@@ -17,12 +17,12 @@ public struct OpenAIRealtimeTranslationOutputAudioDelta: Codable, Sendable {
   public var eventId: String
   public var format: OpenAIRealtimeTranslationOutputAudioDelta.Format?
   public var sampleRate: Int?
-  public var kind: OpenAIRealtimeTranslationOutputAudioDelta.Kind
+  public var kind: OpenAISessionOutputAudioDeltaKind
 
   public init(
     delta: String,
     eventId: String,
-    kind: OpenAIRealtimeTranslationOutputAudioDelta.Kind = .sessionOutputAudioDelta,
+    kind: OpenAISessionOutputAudioDeltaKind = .sessionOutputAudioDelta,
     channels: Int? = nil,
     elapsedMs: Int? = nil,
     format: OpenAIRealtimeTranslationOutputAudioDelta.Format? = nil,
@@ -49,9 +49,5 @@ public struct OpenAIRealtimeTranslationOutputAudioDelta: Codable, Sendable {
 
   public enum Format: String, Codable, Hashable, Sendable {
     case pcm16 = "pcm16"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case sessionOutputAudioDelta = "session.output_audio.delta"
   }
 }

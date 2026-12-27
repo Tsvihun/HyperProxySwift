@@ -19,7 +19,7 @@ public struct OpenAILiveDecisionItemDeleted: Codable, Sendable {
   public init(
     eventId: String,
     itemId: String,
-    kind: OpenAILiveDecisionItemDeleted.Kind,
+    kind: OpenAILiveDecisionItemDeleted.Kind = .decisionItemDeleted,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

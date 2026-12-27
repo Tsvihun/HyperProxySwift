@@ -14,6 +14,19 @@ public struct
   ElevenLabsRegenerateDubbingTargetRequest:
     Codable, Sendable
 {
+  public var lipsync: Bool?
+  public var segmentIds: [String]?
 
-  public init() {}
+  public init(
+    lipsync: Bool? = nil,
+    segmentIds: [String]? = nil
+  ) {
+    self.lipsync = lipsync
+    self.segmentIds = segmentIds
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case lipsync
+    case segmentIds = "segment_ids"
+  }
 }

@@ -11,19 +11,31 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterChatContentVideoInput: Codable, Sendable {
+  public var endOffset: String?
+  public var fps: Double?
   public var processing: OpenRouterChatContentVideoInput.Processing?
+  public var startOffset: String?
   public var url: String
 
   public init(
     url: String,
-    processing: OpenRouterChatContentVideoInput.Processing? = nil
+    endOffset: String? = nil,
+    fps: Double? = nil,
+    processing: OpenRouterChatContentVideoInput.Processing? = nil,
+    startOffset: String? = nil
   ) {
+    self.endOffset = endOffset
+    self.fps = fps
     self.processing = processing
+    self.startOffset = startOffset
     self.url = url
   }
 
   enum CodingKeys: String, CodingKey {
+    case endOffset = "end_offset"
+    case fps
     case processing
+    case startOffset = "start_offset"
     case url
   }
 

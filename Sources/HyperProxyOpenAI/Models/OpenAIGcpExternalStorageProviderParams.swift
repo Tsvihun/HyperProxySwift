@@ -12,17 +12,17 @@ import HyperProxyCore
 
 public struct OpenAIGcpExternalStorageProviderParams: Codable, Sendable {
   public var bucket: String
-  public var kind: OpenAIGcpExternalStorageProviderParams.Kind
+  public var kind: OpenAIGcpKind
   public var workloadIdentityPoolId: String
   public var workloadIdentityProjectNumber: String
   public var workloadIdentityProviderId: String
 
   public init(
     bucket: String,
-    kind: OpenAIGcpExternalStorageProviderParams.Kind,
     workloadIdentityPoolId: String,
     workloadIdentityProjectNumber: String,
-    workloadIdentityProviderId: String
+    workloadIdentityProviderId: String,
+    kind: OpenAIGcpKind = .gcp
   ) {
     self.bucket = bucket
     self.kind = kind
@@ -37,9 +37,5 @@ public struct OpenAIGcpExternalStorageProviderParams: Codable, Sendable {
     case workloadIdentityPoolId = "workload_identity_pool_id"
     case workloadIdentityProjectNumber = "workload_identity_project_number"
     case workloadIdentityProviderId = "workload_identity_provider_id"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case gcp = "gcp"
   }
 }

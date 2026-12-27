@@ -59,7 +59,7 @@ struct ProviderFreshnessTests {
 
   @Test("DeepSeek search and fetch preserve native fields, nullable results and route paths")
   func deepSeekTools() throws {
-    let request = DeepSeekSearchRequest(query: "Swift cancellation", count: 5, needContent: true)
+    let request = DeepSeekSearchRequest(count: 5, needContent: true, query: "Swift cancellation")
     let json = try #require(
       JSONSerialization.jsonObject(with: JSONEncoder().encode(request)) as? [String: Any])
     #expect(json["need_content"] as? Bool == true)
@@ -67,9 +67,15 @@ struct ProviderFreshnessTests {
     let result = try JSONDecoder().decode(
       DeepSeekSearchResponse.self,
       from: Data(
-        #"{"results":[{"rerank_score":2.4,"title":"Swift","url":"https://example.com","snippet":"s","summary":"summary","content":"body","site_name":null,"site_icon":null,"date":null,"authority":-1}]}"#
+        #"{"type":"text","results":[{"rerank_score":2.4,"title":"Swift","url":"https://example.com","snippet":"s","summary":"summary","content":"body","site_name":null,"site_icon":null,"date":null,"authority":-1}]}"#
           .utf8)
     )
+    #expect(result.kind == .text)
+    guard case .string(let body) = result.results.first?.content else {
+      Issue.record("Expected text content")
+      return
+    }
+    #expect(body == "body")
     #expect(result.results.first?.authority == -1)
     #expect(result.results.first?.siteName == nil)
     let paths = Set(HyperProxyProviders.deepSeek.routes.map(\.pathTemplate))
@@ -86,6 +92,36 @@ struct ProviderFreshnessTests {
       EachAIOrganizationBalance.self, from: Data(#"{"balance_usd":-0.001}"#.utf8))
     #expect(balance.balanceUsd == -0.001)
     #expect(HyperProxyProviders.eachAI.routes.contains { $0.pathTemplate == "v1/billing/balance" })
+  }
+
+  @Test("DeepSeek image search accepts a crop without a text query and decodes mixed content")
+  func deepSeekImageSearch() throws {
+    let request = DeepSeekSearchRequest(
+      image: .init(region: .init(xMin: 0.25), url: "https://example.com/input.png"),
+      kind: .imageToImage)
+    let json = try #require(
+      JSONSerialization.jsonObject(with: JSONEncoder().encode(request)) as? [String: Any])
+    #expect(json["type"] as? String == "image_to_image")
+    #expect(json["query"] == nil)
+    let image = try #require(json["image"] as? [String: Any])
+    #expect((image["region"] as? [String: Double])?["x_min"] == 0.25)
+    let payload = """
+      {"type":"image_to_image","results":[{
+        "rerank_score":2,"title":"Swift","url":"https://example.com","snippet":"","summary":"",
+        "content":[{"type":"text","text":"Bird"},{"type":"image","img_url":"https://example.com/bird.jpg"}],
+        "image":{"image_alt":"Swift","url":null,"thumbnail_url":null},
+        "site_name":null,"site_icon":null,"date":null,"authority":1
+      }]}
+      """
+    let response = try JSONDecoder().decode(DeepSeekSearchResponse.self, from: Data(payload.utf8))
+    let match = try #require(response.results.first)
+    #expect(match.image?.imageAlt == "Swift")
+    guard case .searchSegmentArray(let segments) = match.content else {
+      Issue.record("Expected ordered image search segments")
+      return
+    }
+    #expect(segments.first?.text == "Bird")
+    #expect(segments.last?.imgUrl == "https://example.com/bird.jpg")
   }
 
   @Test("DeepSeek server tools encode without a client schema and keep billable counts distinct")

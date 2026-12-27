@@ -50,5 +50,6 @@ public struct OpenRouterScimOrganizationRoleMapping: Codable, Sendable {
   public enum Role: String, Codable, Hashable, Sendable {
     case admin = "admin"
     case member = "member"
+    case viewer = "viewer"
   }
 }

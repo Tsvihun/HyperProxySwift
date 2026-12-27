@@ -26,7 +26,7 @@ public struct OpenAILiveDecisionEvent: Codable, Sendable {
     sourceEventId: String?,
     sourceEventType: OpenAILiveDecisionEventSourceEventTypeVariant?,
     triggerId: String?,
-    kind: OpenAILiveDecisionEvent.Kind
+    kind: OpenAILiveDecisionEvent.Kind = .decisionEvent
   ) {
     self.delegationId = delegationId
     self.event = event

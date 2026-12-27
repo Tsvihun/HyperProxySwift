@@ -14,20 +14,24 @@ public struct OpenAILiveSessionUsage: Codable, Sendable {
   public var activeSeconds: Int?
   public var pausedSeconds: Int?
   public var seconds: Int
+  public var videoSeconds: Int?
 
   public init(
     seconds: Int,
     activeSeconds: Int? = nil,
-    pausedSeconds: Int? = nil
+    pausedSeconds: Int? = nil,
+    videoSeconds: Int? = nil
   ) {
     self.activeSeconds = activeSeconds
     self.pausedSeconds = pausedSeconds
     self.seconds = seconds
+    self.videoSeconds = videoSeconds
   }
 
   enum CodingKeys: String, CodingKey {
     case activeSeconds = "active_seconds"
     case pausedSeconds = "paused_seconds"
     case seconds
+    case videoSeconds = "video_seconds"
   }
 }

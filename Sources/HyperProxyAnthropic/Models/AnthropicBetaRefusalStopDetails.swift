@@ -16,6 +16,7 @@ public struct AnthropicBetaRefusalStopDetails: Codable, Sendable {
   public var fallbackCreditToken: String?
   public var fallbackHasPrefillClaim: Bool?
   public var recommendedModel: String?
+  public var resumption: AnthropicBetaRefusalStopDetailsResumption?
   public var kind: AnthropicBetaRefusalStopDetails.Kind
 
   public init(
@@ -24,13 +25,15 @@ public struct AnthropicBetaRefusalStopDetails: Codable, Sendable {
     explanation: String? = nil,
     fallbackCreditToken: String? = nil,
     fallbackHasPrefillClaim: Bool? = nil,
-    recommendedModel: String? = nil
+    recommendedModel: String? = nil,
+    resumption: AnthropicBetaRefusalStopDetailsResumption? = nil
   ) {
     self.category = category
     self.explanation = explanation
     self.fallbackCreditToken = fallbackCreditToken
     self.fallbackHasPrefillClaim = fallbackHasPrefillClaim
     self.recommendedModel = recommendedModel
+    self.resumption = resumption
     self.kind = kind
   }
 
@@ -40,6 +43,7 @@ public struct AnthropicBetaRefusalStopDetails: Codable, Sendable {
     case fallbackCreditToken = "fallback_credit_token"
     case fallbackHasPrefillClaim = "fallback_has_prefill_claim"
     case recommendedModel = "recommended_model"
+    case resumption
     case kind = "type"
   }
 

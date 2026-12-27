@@ -69,6 +69,10 @@ extension HyperProxyProviderService where Operation == TogetherOperation {
   public var gpuClusterServiceCreate: HyperProxyProviderCall<TogetherOperation> {
     self.call(.gpuClusterServiceCreate)
   }
+  /// `GET v1/compute/clusters/capacity/check`
+  public var capacityServiceCheckCapacity: HyperProxyProviderCall<TogetherOperation> {
+    self.call(.capacityServiceCheckCapacity)
+  }
   /// `GET v1/compute/clusters/storage/volumes`
   public var sharedVolumeServiceList: HyperProxyProviderCall<TogetherOperation> {
     self.call(.sharedVolumeServiceList)

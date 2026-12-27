@@ -210,12 +210,8 @@ struct GeneratedProviderModulesTests {
       appKey: "hp_live_test"
     )
     #expect(service.definition.id == "stability")
-    #expect(
-      service.route(.v2alphaGenerationStableImageInpaintPost).operation
-        == StabilityOperation.v2alphaGenerationStableImageInpaintPost.rawValue)
-    #expect(
-      service.v2alphaGenerationStableImageInpaintPost.operation.rawValue
-        == StabilityOperation.v2alphaGenerationStableImageInpaintPost.rawValue)
+    #expect(service.route(.listFineTunes).operation == StabilityOperation.listFineTunes.rawValue)
+    #expect(service.listFineTunes.operation.rawValue == StabilityOperation.listFineTunes.rawValue)
   }
 
   @Test("Replicate operations match the catalog")
@@ -322,8 +318,8 @@ struct GeneratedProviderModulesTests {
     #expect(
       service.route(.adminGetAnalytics).operation == DeepLOperation.adminGetAnalytics.rawValue)
     #expect(
-      service.createVoiceTranslateJob.operation.rawValue
-        == DeepLOperation.createVoiceTranslateJob.rawValue)
+      service.pollQualityEvaluation.operation.rawValue
+        == DeepLOperation.pollQualityEvaluation.rawValue)
     #expect(
       service.admin.adminGetAnalytics.operation.rawValue
         == DeepLOperation.adminGetAnalytics.rawValue)

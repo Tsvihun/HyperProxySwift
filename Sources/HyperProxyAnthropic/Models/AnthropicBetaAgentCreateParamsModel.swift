@@ -35,6 +35,12 @@ public enum AnthropicBetaAgentCreateParamsModel: Codable, Sendable {
   }
 
   /// Provider-native value without the schema union wrapper.
+  public static var claudeOpus5_6: Self { .agentModelParam(.claudeOpus5_6) }
+
+  /// Provider-native value without the schema union wrapper.
+  public static var claudeSonnet5_6: Self { .agentModelParam(.claudeSonnet5_6) }
+
+  /// Provider-native value without the schema union wrapper.
   public static var claudeFable5_2: Self { .agentModelParam(.claudeFable5_2) }
 
   /// Provider-native value without the schema union wrapper.

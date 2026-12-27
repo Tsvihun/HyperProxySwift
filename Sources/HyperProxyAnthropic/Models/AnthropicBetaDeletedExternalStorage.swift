@@ -11,18 +11,22 @@ import Foundation
 import HyperProxyCore
 
 public struct AnthropicBetaDeletedExternalStorage: Codable, Sendable {
+  public var externalStorageId: String
   public var id: String
   public var kind: AnthropicBetaDeletedExternalStorage.Kind
 
   public init(
+    externalStorageId: String,
     id: String,
     kind: AnthropicBetaDeletedExternalStorage.Kind
   ) {
+    self.externalStorageId = externalStorageId
     self.id = id
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
+    case externalStorageId = "external_storage_id"
     case id
     case kind = "type"
   }

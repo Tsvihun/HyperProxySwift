@@ -11,19 +11,15 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAILiveNamespaceToolInputParam: Codable, Sendable {
-  public var kind: OpenAILiveNamespaceToolInputParam.Kind
+  public var kind: OpenAINamespaceKind
 
   public init(
-    kind: OpenAILiveNamespaceToolInputParam.Kind
+    kind: OpenAINamespaceKind = .namespace
   ) {
     self.kind = kind
   }
 
   enum CodingKeys: String, CodingKey {
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case namespace = "namespace"
   }
 }

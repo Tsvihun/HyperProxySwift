@@ -29,10 +29,6 @@ public enum DeepLOperation: String, HyperProxyCatalogOperation {
   case adminRenameDeveloperKey = "adminRenameDeveloperKey"
   /// `PUT v2/admin/developer-keys/limits`
   case adminSetDeveloperKeyUsageLimits = "adminSetDeveloperKeyUsageLimits"
-  /// `POST v1/jobs/voice/translate`
-  case createVoiceTranslateJob = "createVoiceTranslateJob"
-  /// `GET v1/jobs/voice/translate/{job_id}`
-  case getVoiceTranslateJobStatus = "getVoiceTranslateJobStatus"
   /// `GET v1/quality-evaluations/{job_id}`
   case pollQualityEvaluation = "pollQualityEvaluation"
   /// `POST v2/document`

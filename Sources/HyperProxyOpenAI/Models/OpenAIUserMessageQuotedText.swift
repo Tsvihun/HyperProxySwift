@@ -16,7 +16,7 @@ public struct OpenAIUserMessageQuotedText: Codable, Sendable {
 
   public init(
     text: String,
-    kind: OpenAIUserMessageQuotedText.Kind
+    kind: OpenAIUserMessageQuotedText.Kind = .quotedText
   ) {
     self.text = text
     self.kind = kind

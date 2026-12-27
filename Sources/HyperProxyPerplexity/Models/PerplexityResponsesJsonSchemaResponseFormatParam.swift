@@ -14,7 +14,7 @@ public struct PerplexityResponsesJsonSchemaResponseFormatParam: Codable, Sendabl
   public var description: String?
   public var name: String
   public var schema: [String: HyperProxyJSONValue]
-  public var strict: PerplexityResponsesJsonSchemaResponseFormatParam.Strict?
+  public var strict: Bool?
   public var kind: PerplexityResponsesJsonSchemaResponseFormatParam.Kind
 
   public init(
@@ -22,7 +22,7 @@ public struct PerplexityResponsesJsonSchemaResponseFormatParam: Codable, Sendabl
     schema: [String: HyperProxyJSONValue],
     kind: PerplexityResponsesJsonSchemaResponseFormatParam.Kind,
     description: String? = nil,
-    strict: PerplexityResponsesJsonSchemaResponseFormatParam.Strict? = nil
+    strict: Bool? = nil
   ) {
     self.description = description
     self.name = name
@@ -43,35 +43,5 @@ public struct PerplexityResponsesJsonSchemaResponseFormatParam: Codable, Sendabl
     Hashable, Sendable
   {
     case jsonSchema = "json_schema"
-  }
-
-  public enum Strict: Codable, Sendable {
-    case booleanTrue
-
-    public init(from decoder: any Decoder) throws {
-      let container = try decoder.singleValueContainer()
-      if let value = try? container.decode(Bool.self) {
-        switch value {
-        case true:
-          self = .booleanTrue
-          return
-        default:
-          break
-        }
-      }
-      throw DecodingError.dataCorruptedError(
-        in: container,
-        debugDescription:
-          "Expected a documented PerplexityResponsesJsonSchemaResponseFormatParam.Strict value."
-      )
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-      var container = encoder.singleValueContainer()
-      switch self {
-      case .booleanTrue:
-        try container.encode(true)
-      }
-    }
   }
 }

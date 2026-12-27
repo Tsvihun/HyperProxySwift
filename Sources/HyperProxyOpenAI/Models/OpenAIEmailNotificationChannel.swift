@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIEmailNotificationChannel: Codable, Sendable {
   public var recipients: [String]
   public var subjectPrefix: String?
-  public var kind: OpenAIEmailNotificationChannel.Kind
+  public var kind: OpenAIEmailKind
 
   public init(
     recipients: [String],
-    kind: OpenAIEmailNotificationChannel.Kind,
+    kind: OpenAIEmailKind = .email,
     subjectPrefix: String? = nil
   ) {
     self.recipients = recipients
@@ -29,9 +29,5 @@ public struct OpenAIEmailNotificationChannel: Codable, Sendable {
     case recipients
     case subjectPrefix = "subject_prefix"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case email = "email"
   }
 }

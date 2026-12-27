@@ -21,6 +21,7 @@ public struct OpenAISessionResource: Codable, Sendable {
   public var lastActiveAt: Int64
   public var metadata: [String: String]
   public var object: OpenAISessionResource.Object
+  public var outcome: OpenAISessionOutcomeResource?
   public var promptCacheOptions: OpenAIPromptCacheOptionsResource?
   public var requiredActions: [OpenAISessionRequiredActionResource]
   public var review: OpenAISessionReviewResource?
@@ -45,6 +46,7 @@ public struct OpenAISessionResource: Codable, Sendable {
     object: OpenAISessionResource.Object = .agentSession,
     accessPrograms: OpenAIAccessProgramsResource? = nil,
     expiresAfter: OpenAISessionExpirationResource? = nil,
+    outcome: OpenAISessionOutcomeResource? = nil,
     promptCacheOptions: OpenAIPromptCacheOptionsResource? = nil,
     review: OpenAISessionReviewResource? = nil
   ) {
@@ -58,6 +60,7 @@ public struct OpenAISessionResource: Codable, Sendable {
     self.lastActiveAt = lastActiveAt
     self.metadata = metadata
     self.object = object
+    self.outcome = outcome
     self.promptCacheOptions = promptCacheOptions
     self.requiredActions = requiredActions
     self.review = review
@@ -78,6 +81,7 @@ public struct OpenAISessionResource: Codable, Sendable {
     case lastActiveAt = "last_active_at"
     case metadata
     case object
+    case outcome
     case promptCacheOptions = "prompt_cache_options"
     case requiredActions = "required_actions"
     case review

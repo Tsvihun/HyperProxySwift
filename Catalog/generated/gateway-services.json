@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "providerCatalogSHA256": "ba5e594592e839558a1ffe13f4da3162d6890e07c2247e5a02624789479f6a6d",
+  "providerCatalogSHA256": "3526cd9766d9da05830bedb04c1c44d44080a03e777856b543e74e9ec126d25d",
   "providers": [
     {
       "id": "openai",
@@ -21,7 +21,7 @@
         "v1/embeddings",
         "v1/moderations"
       ],
-      "routeCount": 421
+      "routeCount": 433
     },
     {
       "id": "anthropic",
@@ -40,7 +40,7 @@
       "defaultAllowedPaths": [
         "v1/messages"
       ],
-      "routeCount": 327
+      "routeCount": 339
     },
     {
       "id": "gemini",
@@ -93,7 +93,7 @@
         "v1/embeddings",
         "v1/fim/completions"
       ],
-      "routeCount": 360
+      "routeCount": 380
     },
     {
       "id": "openrouter",
@@ -109,7 +109,7 @@
       "defaultAllowedPaths": [
         "api/v1/"
       ],
-      "routeCount": 204
+      "routeCount": 218
     },
     {
       "id": "perplexity",
@@ -126,7 +126,7 @@
         "chat/completions",
         "v1/agent"
       ],
-      "routeCount": 51
+      "routeCount": 56
     },
     {
       "id": "groq",
@@ -159,7 +159,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 203
+      "routeCount": 204
     },
     {
       "id": "fireworks",
@@ -193,7 +193,7 @@
         "v2beta/",
         "v1/generation/"
       ],
-      "routeCount": 36
+      "routeCount": 46
     },
     {
       "id": "replicate",
@@ -232,7 +232,7 @@
         "workflows/",
         "v1/"
       ],
-      "routeCount": 118
+      "routeCount": 119
     },
     {
       "id": "bfl",
@@ -252,7 +252,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 39
+      "routeCount": 40
     },
     {
       "id": "elevenlabs",
@@ -269,7 +269,7 @@
       "defaultAllowedPaths": [
         "v1/"
       ],
-      "routeCount": 605
+      "routeCount": 627
     },
     {
       "id": "eachai",
@@ -324,7 +324,7 @@
         "v1/",
         "v2/"
       ],
-      "routeCount": 73
+      "routeCount": 71
     }
   ]
 }

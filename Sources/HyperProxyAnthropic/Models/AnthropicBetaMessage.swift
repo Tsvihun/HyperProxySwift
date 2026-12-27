@@ -16,10 +16,11 @@ public struct AnthropicBetaMessage: Codable, Sendable {
   public var contextManagement: AnthropicBetaContextManagementResponse?
   public var diagnostics: AnthropicBetaDiagnostics?
   public var id: String
+  public var incompleteContent: [AnthropicBetaIncompleteContentBlock]?
   public var inputTransformations: [AnthropicBetaInputTransformation]?
   public var model: AnthropicModel
   public var role: AnthropicBetaMessage.Role
-  public var stopDetails: AnthropicBetaRefusalStopDetails?
+  public var stopDetails: AnthropicBetaStopDetails?
   public var stopReason: AnthropicBetaStopReason?
   public var stopSequence: String?
   public var kind: AnthropicBetaMessage.Kind
@@ -35,8 +36,9 @@ public struct AnthropicBetaMessage: Codable, Sendable {
     container: AnthropicBetaContainer? = nil,
     contextManagement: AnthropicBetaContextManagementResponse? = nil,
     diagnostics: AnthropicBetaDiagnostics? = nil,
+    incompleteContent: [AnthropicBetaIncompleteContentBlock]? = nil,
     inputTransformations: [AnthropicBetaInputTransformation]? = nil,
-    stopDetails: AnthropicBetaRefusalStopDetails? = nil,
+    stopDetails: AnthropicBetaStopDetails? = nil,
     stopReason: AnthropicBetaStopReason? = nil,
     stopSequence: String? = nil
   ) {
@@ -45,6 +47,7 @@ public struct AnthropicBetaMessage: Codable, Sendable {
     self.contextManagement = contextManagement
     self.diagnostics = diagnostics
     self.id = id
+    self.incompleteContent = incompleteContent
     self.inputTransformations = inputTransformations
     self.model = model
     self.role = role
@@ -61,6 +64,7 @@ public struct AnthropicBetaMessage: Codable, Sendable {
     case contextManagement = "context_management"
     case diagnostics
     case id
+    case incompleteContent = "incomplete_content"
     case inputTransformations = "input_transformations"
     case model
     case role

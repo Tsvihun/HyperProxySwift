@@ -20,6 +20,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
   public var limit: Int?
   public var maxAgeDays: Int?
   public var maxAgenticIndex: Double?
+  public var maxCodingAgentIndex: Double?
   public var maxCodingIndex: Double?
   public var maxCyberIndex: Double?
   public var maxDecisionIndex: Double?
@@ -37,6 +38,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
   public var maxToolSuccessRate: Double?
   public var minAgeDays: Int?
   public var minAgenticIndex: Double?
+  public var minCodingAgentIndex: Double?
   public var minCodingIndex: Double?
   public var minCyberIndex: Double?
   public var minDecisionIndex: Double?
@@ -74,6 +76,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     limit: Int? = nil,
     maxAgeDays: Int? = nil,
     maxAgenticIndex: Double? = nil,
+    maxCodingAgentIndex: Double? = nil,
     maxCodingIndex: Double? = nil,
     maxCyberIndex: Double? = nil,
     maxDecisionIndex: Double? = nil,
@@ -91,6 +94,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     maxToolSuccessRate: Double? = nil,
     minAgeDays: Int? = nil,
     minAgenticIndex: Double? = nil,
+    minCodingAgentIndex: Double? = nil,
     minCodingIndex: Double? = nil,
     minCyberIndex: Double? = nil,
     minDecisionIndex: Double? = nil,
@@ -127,6 +131,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     self.limit = limit
     self.maxAgeDays = maxAgeDays
     self.maxAgenticIndex = maxAgenticIndex
+    self.maxCodingAgentIndex = maxCodingAgentIndex
     self.maxCodingIndex = maxCodingIndex
     self.maxCyberIndex = maxCyberIndex
     self.maxDecisionIndex = maxDecisionIndex
@@ -144,6 +149,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     self.maxToolSuccessRate = maxToolSuccessRate
     self.minAgeDays = minAgeDays
     self.minAgenticIndex = minAgenticIndex
+    self.minCodingAgentIndex = minCodingAgentIndex
     self.minCodingIndex = minCodingIndex
     self.minCyberIndex = minCyberIndex
     self.minDecisionIndex = minDecisionIndex
@@ -182,6 +188,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     case limit
     case maxAgeDays = "max_age_days"
     case maxAgenticIndex = "max_agentic_index"
+    case maxCodingAgentIndex = "max_coding_agent_index"
     case maxCodingIndex = "max_coding_index"
     case maxCyberIndex = "max_cyber_index"
     case maxDecisionIndex = "max_decision_index"
@@ -199,6 +206,7 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     case maxToolSuccessRate = "max_tool_success_rate"
     case minAgeDays = "min_age_days"
     case minAgenticIndex = "min_agentic_index"
+    case minCodingAgentIndex = "min_coding_agent_index"
     case minCodingIndex = "min_coding_index"
     case minCyberIndex = "min_cyber_index"
     case minDecisionIndex = "min_decision_index"
@@ -274,10 +282,12 @@ public struct OpenRouterGetModelsParameters: Codable, Sendable {
     case opennessHighToLow = "openness-high-to-low"
     case multilingualHighToLow = "multilingual-high-to-low"
     case decisionHighToLow = "decision-high-to-low"
+    case codingAgentHighToLow = "coding-agent-high-to-low"
     case designArenaEloHighToLow = "design-arena-elo-high-to-low"
   }
 
   public enum Zdr: String, Codable, Hashable, Sendable {
     case trueValue = "true"
+    case strict = "strict"
   }
 }

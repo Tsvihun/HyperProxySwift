@@ -27,6 +27,7 @@ public enum OpenAILiveServerEvent2: Codable, Sendable {
   case liveInputTranscriptDelta(OpenAILiveInputTranscriptDelta)
   case liveOutputTranscriptDelta(OpenAILiveOutputTranscriptDelta)
   case liveDelegationCreated(OpenAILiveDelegationCreated)
+  case liveDelegationVideoDelta(OpenAILiveDelegationVideoDelta)
   case liveDecisionEvent(OpenAILiveDecisionEvent)
   case liveDecisionItemCreated(OpenAILiveDecisionItemCreated)
   case liveDecisionItemDeleted(OpenAILiveDecisionItemDeleted)
@@ -105,6 +106,10 @@ public enum OpenAILiveServerEvent2: Codable, Sendable {
     }
     if let value = try? container.decode(OpenAILiveDelegationCreated.self) {
       self = .liveDelegationCreated(value)
+      return
+    }
+    if let value = try? container.decode(OpenAILiveDelegationVideoDelta.self) {
+      self = .liveDelegationVideoDelta(value)
       return
     }
     if let value = try? container.decode(OpenAILiveDecisionEvent.self) {
@@ -192,6 +197,8 @@ public enum OpenAILiveServerEvent2: Codable, Sendable {
     case .liveOutputTranscriptDelta(let value):
       try container.encode(value)
     case .liveDelegationCreated(let value):
+      try container.encode(value)
+    case .liveDelegationVideoDelta(let value):
       try container.encode(value)
     case .liveDecisionEvent(let value):
       try container.encode(value)

@@ -11,16 +11,16 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenAIApiKeySpendLimitBody: Codable, Sendable {
-  public var currency: OpenAIApiKeySpendLimitBody.Currency
+  public var currency: OpenAIUSDCurrency
   public var enforcement: OpenAIApiKeySpendLimitEnforcementBody
-  public var interval: OpenAIApiKeySpendLimitBody.Interval
+  public var interval: OpenAIMonthInterval
   public var thresholdAmount: Int
 
   public init(
-    currency: OpenAIApiKeySpendLimitBody.Currency,
     enforcement: OpenAIApiKeySpendLimitEnforcementBody,
-    interval: OpenAIApiKeySpendLimitBody.Interval,
-    thresholdAmount: Int
+    thresholdAmount: Int,
+    currency: OpenAIUSDCurrency = .usd,
+    interval: OpenAIMonthInterval = .month
   ) {
     self.currency = currency
     self.enforcement = enforcement
@@ -33,13 +33,5 @@ public struct OpenAIApiKeySpendLimitBody: Codable, Sendable {
     case enforcement
     case interval
     case thresholdAmount = "threshold_amount"
-  }
-
-  public enum Currency: String, Codable, Hashable, Sendable {
-    case usd = "USD"
-  }
-
-  public enum Interval: String, Codable, Hashable, Sendable {
-    case month = "month"
   }
 }

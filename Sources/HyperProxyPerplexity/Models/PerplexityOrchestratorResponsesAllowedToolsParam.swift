@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct PerplexityOrchestratorResponsesAllowedToolsParam: Codable, Sendable {
   public var mode: PerplexityOrchestratorResponsesToolChoiceValueEnum?
-  public var tools: [PerplexityOrchestratorResponsesSpecificToolChoiceParam]
+  public var tools: [PerplexityOrchestratorResponsesSpecificFunctionParam]
   public var kind: PerplexityOrchestratorResponsesAllowedToolsParam.Kind
 
   public init(
-    tools: [PerplexityOrchestratorResponsesSpecificToolChoiceParam],
+    tools: [PerplexityOrchestratorResponsesSpecificFunctionParam],
     kind: PerplexityOrchestratorResponsesAllowedToolsParam.Kind,
     mode: PerplexityOrchestratorResponsesToolChoiceValueEnum? = nil
   ) {

@@ -15,11 +15,11 @@ public struct OpenAILiveFunctionToolInputParam: Codable, Sendable {
   public var name: String
   public var parameters: [String: HyperProxyJSONValue]?
   public var strict: Bool?
-  public var kind: OpenAILiveFunctionToolInputParam.Kind
+  public var kind: OpenAIFunctionKind
 
   public init(
     name: String,
-    kind: OpenAILiveFunctionToolInputParam.Kind,
+    kind: OpenAIFunctionKind = .function,
     description: String? = nil,
     parameters: [String: HyperProxyJSONValue]? = nil,
     strict: Bool? = nil
@@ -37,9 +37,5 @@ public struct OpenAILiveFunctionToolInputParam: Codable, Sendable {
     case parameters
     case strict
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case function = "function"
   }
 }

@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct OpenRouterPreviewWebSearchServerTool: Codable, Sendable {
+  public var allowUncappedNative: Bool?
   public var engine: OpenRouterWebSearchEngineEnum?
   public var filters: OpenRouterWebSearchDomainFilter?
   public var maxResults: Int?
@@ -23,6 +24,7 @@ public struct OpenRouterPreviewWebSearchServerTool: Codable, Sendable {
 
   public init(
     kind: OpenRouterPreviewWebSearchServerTool.Kind,
+    allowUncappedNative: Bool? = nil,
     engine: OpenRouterWebSearchEngineEnum? = nil,
     filters: OpenRouterWebSearchDomainFilter? = nil,
     maxResults: Int? = nil,
@@ -32,6 +34,7 @@ public struct OpenRouterPreviewWebSearchServerTool: Codable, Sendable {
     userLocation: OpenRouterPreviewWebSearchUserLocation? = nil,
     xSearch: OpenRouterXSearchOptions? = nil
   ) {
+    self.allowUncappedNative = allowUncappedNative
     self.engine = engine
     self.filters = filters
     self.maxResults = maxResults
@@ -44,6 +47,7 @@ public struct OpenRouterPreviewWebSearchServerTool: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case allowUncappedNative = "allow_uncapped_native"
     case engine
     case filters
     case maxResults = "max_results"

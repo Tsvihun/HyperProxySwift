@@ -17,14 +17,14 @@ public struct OpenAICreatePlatformWorkloadIdentityProviderBody: Codable, Sendabl
   public var enabled: Bool?
   public var issuer: String
   public var name: String
-  public var kind: OpenAICreatePlatformWorkloadIdentityProviderBody.Kind
+  public var kind: OpenAIOidcKind
   public var verification: OpenAICreatePlatformWorkloadIdentityProviderBody.Verification?
 
   public init(
     audience: String,
     issuer: String,
     name: String,
-    kind: OpenAICreatePlatformWorkloadIdentityProviderBody.Kind,
+    kind: OpenAIOidcKind = .oidc,
     attributeTransformations: [OpenAITransformationParam]? = nil,
     description: String? = nil,
     enabled: Bool? = nil,
@@ -49,12 +49,6 @@ public struct OpenAICreatePlatformWorkloadIdentityProviderBody: Codable, Sendabl
     case name
     case kind = "type"
     case verification
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case oidc = "oidc"
   }
 
   public enum Verification: Codable, Sendable {

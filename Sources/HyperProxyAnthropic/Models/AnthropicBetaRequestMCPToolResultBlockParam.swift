@@ -41,7 +41,7 @@ public struct AnthropicBetaRequestMCPToolResultBlockParam: Codable, Sendable {
 
   public enum Content: Codable, Sendable {
     case string(String)
-    case betaTextBlockParamArray([AnthropicBetaTextBlockParam])
+    case betaMCPToolResultContentParamArray([AnthropicBetaMCPToolResultContentParam])
 
     public init(from decoder: any Decoder) throws {
       let container = try decoder.singleValueContainer()
@@ -49,7 +49,8 @@ public struct AnthropicBetaRequestMCPToolResultBlockParam: Codable, Sendable {
         self = .string(value)
         return
       }
-      self = .betaTextBlockParamArray(try container.decode([AnthropicBetaTextBlockParam].self))
+      self = .betaMCPToolResultContentParamArray(
+        try container.decode([AnthropicBetaMCPToolResultContentParam].self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -57,7 +58,7 @@ public struct AnthropicBetaRequestMCPToolResultBlockParam: Codable, Sendable {
       switch self {
       case .string(let value):
         try container.encode(value)
-      case .betaTextBlockParamArray(let value):
+      case .betaMCPToolResultContentParamArray(let value):
         try container.encode(value)
       }
     }
@@ -75,7 +76,7 @@ extension AnthropicBetaRequestMCPToolResultBlockParam.Content: ExpressibleByStri
 }
 
 extension AnthropicBetaRequestMCPToolResultBlockParam.Content: ExpressibleByArrayLiteral {
-  public init(arrayLiteral elements: AnthropicBetaTextBlockParam...) {
-    self = .betaTextBlockParamArray(elements)
+  public init(arrayLiteral elements: AnthropicBetaMCPToolResultContentParam...) {
+    self = .betaMCPToolResultContentParamArray(elements)
   }
 }

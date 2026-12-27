@@ -11,6 +11,7 @@ import Foundation
 import HyperProxyCore
 
 public struct TogetherRLSampledSequence: Codable, Sendable {
+  public var captureKey: String?
   public var logprobs: [Double]?
   public var promptCacheHitTokens: Int
   public var routedExpertsKey: String?
@@ -21,9 +22,11 @@ public struct TogetherRLSampledSequence: Codable, Sendable {
     promptCacheHitTokens: Int,
     stopReason: TogetherRLStopReason,
     tokens: [TogetherRLSampledSequence.TokensElement],
+    captureKey: String? = nil,
     logprobs: [Double]? = nil,
     routedExpertsKey: String? = nil
   ) {
+    self.captureKey = captureKey
     self.logprobs = logprobs
     self.promptCacheHitTokens = promptCacheHitTokens
     self.routedExpertsKey = routedExpertsKey
@@ -32,6 +35,7 @@ public struct TogetherRLSampledSequence: Codable, Sendable {
   }
 
   enum CodingKeys: String, CodingKey {
+    case captureKey = "capture_key"
     case logprobs
     case promptCacheHitTokens = "prompt_cache_hit_tokens"
     case routedExpertsKey = "routed_experts_key"

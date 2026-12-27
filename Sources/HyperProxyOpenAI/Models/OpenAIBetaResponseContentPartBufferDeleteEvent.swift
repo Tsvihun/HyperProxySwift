@@ -13,11 +13,11 @@ import HyperProxyCore
 public struct OpenAIBetaResponseContentPartBufferDeleteEvent: Codable, Sendable {
   public var bufferId: String
   public var streamId: String?
-  public var kind: OpenAIBetaResponseContentPartBufferDeleteEvent.Kind
+  public var kind: OpenAIContentPartBufferDeleteKind
 
   public init(
     bufferId: String,
-    kind: OpenAIBetaResponseContentPartBufferDeleteEvent.Kind,
+    kind: OpenAIContentPartBufferDeleteKind = .contentPartBufferDelete,
     streamId: String? = nil
   ) {
     self.bufferId = bufferId
@@ -29,9 +29,5 @@ public struct OpenAIBetaResponseContentPartBufferDeleteEvent: Codable, Sendable 
     case bufferId = "buffer_id"
     case streamId = "stream_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case contentPartBufferDelete = "content_part_buffer.delete"
   }
 }

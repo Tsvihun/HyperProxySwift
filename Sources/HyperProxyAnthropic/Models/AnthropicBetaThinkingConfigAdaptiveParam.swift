@@ -35,6 +35,7 @@ public struct AnthropicBetaThinkingConfigAdaptiveParam: Codable, Sendable {
     case summarized = "summarized"
     case omitted = "omitted"
     case updates = "updates"
+    case titles = "titles"
   }
 
   public enum Kind: String, Codable, Hashable, Sendable {

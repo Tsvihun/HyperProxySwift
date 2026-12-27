@@ -37,17 +37,20 @@ public struct OpenRouterImageGenerationResponse: Codable, Sendable {
 
   public struct DataElement: Codable, Sendable {
     public var b64Json: String?
+    public var imageEditDetails: [OpenRouterImageEditDetail]?
     public var layer: OpenRouterImageGenerationLayer?
     public var mediaType: String?
     public var url: String?
 
     public init(
       b64Json: String? = nil,
+      imageEditDetails: [OpenRouterImageEditDetail]? = nil,
       layer: OpenRouterImageGenerationLayer? = nil,
       mediaType: String? = nil,
       url: String? = nil
     ) {
       self.b64Json = b64Json
+      self.imageEditDetails = imageEditDetails
       self.layer = layer
       self.mediaType = mediaType
       self.url = url
@@ -55,6 +58,7 @@ public struct OpenRouterImageGenerationResponse: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
       case b64Json = "b64_json"
+      case imageEditDetails = "image_edit_details"
       case layer
       case mediaType = "media_type"
       case url

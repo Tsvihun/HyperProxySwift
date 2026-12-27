@@ -36,7 +36,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
   public var previousResponseId: String?
   public var prompt: OpenRouterStoredPromptTemplate?
   public var promptCacheKey: String?
-  public var promptCacheOptions: OpenRouterPromptCacheOptions?
+  public var promptCacheOptions: OpenRouterPromptCacheOptionsEcho?
   public var reasoning: OpenRouterBaseReasoningConfig?
   public var safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]?
   public var safetyIdentifier: String?
@@ -52,6 +52,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
   public var truncation: OpenRouterTruncation?
   public var usage: OpenRouterOpenAIResponsesUsage?
   public var user: String?
+  public var warnings: [String]?
 
   public init(
     completedAt: Int,
@@ -84,7 +85,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     previousResponseId: String? = nil,
     prompt: OpenRouterStoredPromptTemplate? = nil,
     promptCacheKey: String? = nil,
-    promptCacheOptions: OpenRouterPromptCacheOptions? = nil,
+    promptCacheOptions: OpenRouterPromptCacheOptionsEcho? = nil,
     reasoning: OpenRouterBaseReasoningConfig? = nil,
     safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]? = nil,
     safetyIdentifier: String? = nil,
@@ -94,7 +95,8 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     topLogprobs: Int? = nil,
     truncation: OpenRouterTruncation? = nil,
     usage: OpenRouterOpenAIResponsesUsage? = nil,
-    user: String? = nil
+    user: String? = nil,
+    warnings: [String]? = nil
   ) {
     self.accessPrograms = accessPrograms
     self.alignment = alignment
@@ -137,6 +139,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     self.truncation = truncation
     self.usage = usage
     self.user = user
+    self.warnings = warnings
   }
 
   enum CodingKeys: String, CodingKey {
@@ -181,6 +184,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     case truncation
     case usage
     case user
+    case warnings
   }
 
   public struct WithAccessProgramsAndAlignmentAndError: Codable, Sendable {
@@ -195,6 +199,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
     public var serviceTier: String?
     public var text: OpenRouterTextExtendedConfig?
     public var usage: OpenRouterUsage?
+    public var warnings: [String]?
 
     public init(
       accessPrograms: OpenRouterOpenResponsesResultAccessPrograms? = nil,
@@ -207,7 +212,8 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       safeguardResults: [OpenRouterOpenResponsesResultSafeguardResultsItem]? = nil,
       serviceTier: String? = nil,
       text: OpenRouterTextExtendedConfig? = nil,
-      usage: OpenRouterUsage? = nil
+      usage: OpenRouterUsage? = nil,
+      warnings: [String]? = nil
     ) {
       self.accessPrograms = accessPrograms
       self.alignment = alignment
@@ -220,6 +226,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       self.serviceTier = serviceTier
       self.text = text
       self.usage = usage
+      self.warnings = warnings
     }
 
     enum CodingKeys: String, CodingKey {
@@ -234,6 +241,7 @@ public struct OpenRouterOpenResponsesResult: Codable, Sendable {
       case serviceTier = "service_tier"
       case text
       case usage
+      case warnings
     }
   }
 }

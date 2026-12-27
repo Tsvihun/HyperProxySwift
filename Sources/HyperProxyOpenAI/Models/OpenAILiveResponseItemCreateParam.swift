@@ -17,7 +17,7 @@ public struct OpenAILiveResponseItemCreateParam: Codable, Sendable {
 
   public init(
     item: OpenAIInputItem,
-    kind: OpenAILiveResponseItemCreateParam.Kind,
+    kind: OpenAILiveResponseItemCreateParam.Kind = .responseItemCreate,
     eventId: String? = nil
   ) {
     self.eventId = eventId

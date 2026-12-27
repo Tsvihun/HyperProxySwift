@@ -13,10 +13,11 @@ import HyperProxyCore
 public struct ElevenLabsCreateTicketRequest: Codable, Sendable {
   public var assignee: ElevenLabsCreateTicketRequestAssigneeVariant?
   public var author: ElevenLabsCreateTicketRequest.Author
+  public var customFields: [String: String]?
   public var deadlineAtUnixSecs: Int?
   public var description: String?
   public var priority: ElevenLabsTicketPriority?
-  public var requester: ElevenLabsCreateTicketRequest.Requester
+  public var requester: ElevenLabsCreateTicketRequestRequesterVariant?
   public var secondaryAssignee: ElevenLabsCreateTicketRequestSecondaryAssigneeVariant?
   public var subject: String
   public var subscribers: [ElevenLabsTicketSubscriberRequest]?
@@ -24,9 +25,10 @@ public struct ElevenLabsCreateTicketRequest: Codable, Sendable {
 
   public init(
     author: ElevenLabsCreateTicketRequest.Author,
-    requester: ElevenLabsCreateTicketRequest.Requester,
+    requester: ElevenLabsCreateTicketRequestRequesterVariant?,
     subject: String,
     assignee: ElevenLabsCreateTicketRequestAssigneeVariant? = nil,
+    customFields: [String: String]? = nil,
     deadlineAtUnixSecs: Int? = nil,
     description: String? = nil,
     priority: ElevenLabsTicketPriority? = nil,
@@ -36,6 +38,7 @@ public struct ElevenLabsCreateTicketRequest: Codable, Sendable {
   ) {
     self.assignee = assignee
     self.author = author
+    self.customFields = customFields
     self.deadlineAtUnixSecs = deadlineAtUnixSecs
     self.description = description
     self.priority = priority
@@ -49,6 +52,7 @@ public struct ElevenLabsCreateTicketRequest: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case assignee
     case author
+    case customFields = "custom_fields"
     case deadlineAtUnixSecs = "deadline_at_unix_secs"
     case description
     case priority
@@ -79,38 +83,6 @@ public struct ElevenLabsCreateTicketRequest: Codable, Sendable {
       case .ticketRequesterAuthorRequest(let value):
         try container.encode(value)
       case .ticketHumanAgentAuthorRequest(let value):
-        try container.encode(value)
-      }
-    }
-  }
-
-  public enum Requester: Codable, Sendable {
-    case ticketRequesterByUserIdRequest(ElevenLabsTicketRequesterByUserIdRequest)
-    case ticketRequesterByEmailRequest(ElevenLabsTicketRequesterByEmailRequest)
-    case ticketRequesterBySlackRequest(ElevenLabsTicketRequesterBySlackRequest)
-
-    public init(from decoder: any Decoder) throws {
-      let container = try decoder.singleValueContainer()
-      if let value = try? container.decode(ElevenLabsTicketRequesterByUserIdRequest.self) {
-        self = .ticketRequesterByUserIdRequest(value)
-        return
-      }
-      if let value = try? container.decode(ElevenLabsTicketRequesterByEmailRequest.self) {
-        self = .ticketRequesterByEmailRequest(value)
-        return
-      }
-      self = .ticketRequesterBySlackRequest(
-        try container.decode(ElevenLabsTicketRequesterBySlackRequest.self))
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-      var container = encoder.singleValueContainer()
-      switch self {
-      case .ticketRequesterByUserIdRequest(let value):
-        try container.encode(value)
-      case .ticketRequesterByEmailRequest(let value):
-        try container.encode(value)
-      case .ticketRequesterBySlackRequest(let value):
         try container.encode(value)
       }
     }

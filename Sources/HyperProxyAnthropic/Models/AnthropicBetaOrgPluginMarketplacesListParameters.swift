@@ -13,16 +13,16 @@ import HyperProxyCore
 public struct AnthropicBetaOrgPluginMarketplacesListParameters: Codable, Sendable {
   public var limit: Int?
   public var organizationId: String?
-  public var ownerType: AnthropicBetaOrgPluginMarketplacesListParameters.OwnerType?
+  public var ownerType: AnthropicBetaPluginOwnerType?
   public var page: String?
-  public var source: AnthropicBetaOrgPluginMarketplacesListParameters.Source?
+  public var source: AnthropicBetaPluginMarketplaceSource?
 
   public init(
     limit: Int? = nil,
     organizationId: String? = nil,
-    ownerType: AnthropicBetaOrgPluginMarketplacesListParameters.OwnerType? = nil,
+    ownerType: AnthropicBetaPluginOwnerType? = nil,
     page: String? = nil,
-    source: AnthropicBetaOrgPluginMarketplacesListParameters.Source? = nil
+    source: AnthropicBetaPluginMarketplaceSource? = nil
   ) {
     self.limit = limit
     self.organizationId = organizationId
@@ -37,22 +37,5 @@ public struct AnthropicBetaOrgPluginMarketplacesListParameters: Codable, Sendabl
     case ownerType = "owner_type"
     case page
     case source
-  }
-
-  public enum OwnerType: String, Codable,
-    Hashable, Sendable
-  {
-    case organization = "organization"
-    case user = "user"
-  }
-
-  public enum Source: String, Codable,
-    Hashable, Sendable
-  {
-    case directory = "directory"
-    case github = "github"
-    case gitlab = "gitlab"
-    case manual = "manual"
-    case publicGit = "public_git"
   }
 }

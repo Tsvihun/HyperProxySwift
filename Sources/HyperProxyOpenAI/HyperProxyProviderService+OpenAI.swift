@@ -245,6 +245,14 @@ extension HyperProxyProviderService where Operation == OpenAIOperation {
   public var listAgentSessionItems: HyperProxyProviderCall<OpenAIOperation> {
     self.call(.listAgentSessionItems)
   }
+  /// `GET v1/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations`
+  public var listAgentSessionOutcomeEvaluations: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.listAgentSessionOutcomeEvaluations)
+  }
+  /// `GET v1/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}`
+  public var getAgentSessionOutcomeEvaluation: HyperProxyProviderCall<OpenAIOperation> {
+    self.call(.getAgentSessionOutcomeEvaluation)
+  }
   /// `GET v1/agents/sessions/{session_id}/subagents`
   public var listAgentSessionSubagents: HyperProxyProviderCall<OpenAIOperation> {
     self.call(.listAgentSessionSubagents)

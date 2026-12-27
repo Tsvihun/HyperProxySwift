@@ -15,13 +15,13 @@ public struct OpenAILiveDecisionStoredCustomToolCallOutputParam: Codable, Sendab
   public var id: String
   public var output: OpenAILiveDecisionStoredCustomToolCallOutputParam.Output
   public var status: OpenAILiveFunctionCallItemStatus?
-  public var kind: OpenAILiveDecisionStoredCustomToolCallOutputParam.Kind
+  public var kind: OpenAICustomToolCallOutputKind
 
   public init(
     callId: String,
     id: String,
     output: OpenAILiveDecisionStoredCustomToolCallOutputParam.Output,
-    kind: OpenAILiveDecisionStoredCustomToolCallOutputParam.Kind,
+    kind: OpenAICustomToolCallOutputKind = .customToolCallOutput,
     status: OpenAILiveFunctionCallItemStatus? = nil
   ) {
     self.callId = callId
@@ -37,12 +37,6 @@ public struct OpenAILiveDecisionStoredCustomToolCallOutputParam: Codable, Sendab
     case output
     case status
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable,
-    Sendable
-  {
-    case customToolCallOutput = "custom_tool_call_output"
   }
 
   public enum Output: Codable, Sendable {

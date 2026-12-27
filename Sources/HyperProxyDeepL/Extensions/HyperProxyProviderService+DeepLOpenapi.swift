@@ -12,34 +12,6 @@ import HyperProxyCore
 import HyperProxyProviders
 
 extension HyperProxyProviderService where Operation == DeepLOperation {
-  public func createVoiceTranslateJob(
-    _ body: DeepLVoiceTranslateCreateJobRequest,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> DeepLVoiceTranslateCreateJobResponse {
-    let call = self.call(.createVoiceTranslateJob)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    let prepared = try call.json(body)
-    return try await prepared.decoded(DeepLVoiceTranslateCreateJobResponse.self)
-  }
-
-  public func getVoiceTranslateJobStatus(
-    jobId: String,
-    query: [URLQueryItem] = [],
-    headers: [String: String] = [:],
-    timeout: TimeInterval? = nil
-  ) async throws -> DeepLVoiceTranslateJobStatusResponse {
-    let call = self.call(.getVoiceTranslateJobStatus)
-      .path("job_id", jobId)
-      .query(query)
-      .headers(headers)
-      .timeout(timeout)
-    return try await call.decoded(DeepLVoiceTranslateJobStatusResponse.self)
-  }
-
   public func pollQualityEvaluation(
     jobId: String,
     query: [URLQueryItem] = [],

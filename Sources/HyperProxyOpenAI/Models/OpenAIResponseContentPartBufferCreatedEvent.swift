@@ -15,13 +15,13 @@ public struct OpenAIResponseContentPartBufferCreatedEvent: Codable, Sendable {
   public var content: OpenAIContentPartBufferAudio
   public var expiresAt: Int
   public var streamId: String?
-  public var kind: OpenAIResponseContentPartBufferCreatedEvent.Kind
+  public var kind: OpenAIContentPartBufferCreatedKind
 
   public init(
     bufferId: String,
     content: OpenAIContentPartBufferAudio,
     expiresAt: Int,
-    kind: OpenAIResponseContentPartBufferCreatedEvent.Kind,
+    kind: OpenAIContentPartBufferCreatedKind = .contentPartBufferCreated,
     streamId: String? = nil
   ) {
     self.bufferId = bufferId
@@ -37,9 +37,5 @@ public struct OpenAIResponseContentPartBufferCreatedEvent: Codable, Sendable {
     case expiresAt = "expires_at"
     case streamId = "stream_id"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case contentPartBufferCreated = "content_part_buffer.created"
   }
 }

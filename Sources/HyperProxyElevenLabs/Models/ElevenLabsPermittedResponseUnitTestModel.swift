@@ -1,0 +1,57 @@
+//
+//  ElevenLabsPermittedResponseUnitTestModel.swift
+//  HyperProxySwift
+//
+//  Created by HyperProxy on 13.09.2026.
+//  Copyright © 2026 HyperProxy. All rights reserved.
+//
+// Maintainer-generated release artifact. Do not edit by hand.
+
+import Foundation
+import HyperProxyCore
+
+public struct ElevenLabsPermittedResponseUnitTestModel: Codable, Sendable {
+  public var chatHistory: [ElevenLabsPermittedTranscript]?
+  public var conversationInitiationSource: ElevenLabsConversationInitiationSource?
+  public var dynamicVariables: [String: HyperProxyJSONValue]?
+  public var environment: String?
+  public var failureExamples: [ElevenLabsAgentFailureResponseExample]?
+  public var fromConversationMetadata: ElevenLabsPermittedTestFromConversationMetadata?
+  public var successCondition: String?
+  public var successExamples: [ElevenLabsAgentSuccessfulResponseExample]?
+  public var kind: ElevenLabsLlmKind?
+
+  public init(
+    chatHistory: [ElevenLabsPermittedTranscript]? = nil,
+    conversationInitiationSource: ElevenLabsConversationInitiationSource? = nil,
+    dynamicVariables: [String: HyperProxyJSONValue]? = nil,
+    environment: String? = nil,
+    failureExamples: [ElevenLabsAgentFailureResponseExample]? = nil,
+    fromConversationMetadata: ElevenLabsPermittedTestFromConversationMetadata? = nil,
+    successCondition: String? = nil,
+    successExamples: [ElevenLabsAgentSuccessfulResponseExample]? = nil,
+    kind: ElevenLabsLlmKind? = nil
+  ) {
+    self.chatHistory = chatHistory
+    self.conversationInitiationSource = conversationInitiationSource
+    self.dynamicVariables = dynamicVariables
+    self.environment = environment
+    self.failureExamples = failureExamples
+    self.fromConversationMetadata = fromConversationMetadata
+    self.successCondition = successCondition
+    self.successExamples = successExamples
+    self.kind = kind
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case chatHistory = "chat_history"
+    case conversationInitiationSource = "conversation_initiation_source"
+    case dynamicVariables = "dynamic_variables"
+    case environment
+    case failureExamples = "failure_examples"
+    case fromConversationMetadata = "from_conversation_metadata"
+    case successCondition = "success_condition"
+    case successExamples = "success_examples"
+    case kind = "type"
+  }
+}

@@ -15,7 +15,7 @@ public struct OpenAILiveClientDelegationParam: Codable, Sendable {
   public var kind: OpenAILiveClientDelegationParam.Kind
 
   public init(
-    kind: OpenAILiveClientDelegationParam.Kind,
+    kind: OpenAILiveClientDelegationParam.Kind = .client,
     acknowledgementDelayMs: Int? = nil
   ) {
     self.acknowledgementDelayMs = acknowledgementDelayMs

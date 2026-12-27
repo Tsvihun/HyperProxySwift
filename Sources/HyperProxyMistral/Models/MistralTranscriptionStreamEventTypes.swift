@@ -15,6 +15,7 @@ public enum MistralTranscriptionStreamEventTypes: String, Codable, Hashable, Sen
   case transcriptionSegment = "transcription.segment"
   case transcriptionTextDelta = "transcription.text.delta"
   case transcriptionDone = "transcription.done"
+  case transcriptionFlushDone = "transcription.flush_done"
   case turnStart = "turn.start"
   case turnEagerEnd = "turn.eager_end"
   case turnResume = "turn.resume"

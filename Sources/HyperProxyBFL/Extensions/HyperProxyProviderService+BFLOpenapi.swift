@@ -400,6 +400,20 @@ extension HyperProxyProviderService where Operation == BFLOperation {
     return try await prepared.decoded(BFLGenerateFluxToolsVideoUpscaleV1Response.self)
   }
 
+  public func generateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post(
+    _ body: BFLFlux3VideoUpscaleInputs,
+    query: [URLQueryItem] = [],
+    headers: [String: String] = [:],
+    timeout: TimeInterval? = nil
+  ) async throws -> BFLGenerateFluxToolsVideoUpscaleV2Response {
+    let call = self.call(.generateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post)
+      .query(query)
+      .headers(headers)
+      .timeout(timeout)
+    let prepared = try call.json(body)
+    return try await prepared.decoded(BFLGenerateFluxToolsVideoUpscaleV2Response.self)
+  }
+
   public func toolsVirtualTryOn(
     _ body: BFLFlux2KleinTryonInputs,
     query: [URLQueryItem] = [],

@@ -88,17 +88,20 @@ public struct OpenRouterChatUsage: Codable, Sendable {
   public struct PromptTokensDetails: Codable, Sendable {
     public var audioTokens: Int?
     public var cacheWriteTokens: Int?
+    public var cacheWriteTokensDetails: OpenRouterCacheWriteTokensDetails?
     public var cachedTokens: Int?
     public var videoTokens: Int?
 
     public init(
       audioTokens: Int? = nil,
       cacheWriteTokens: Int? = nil,
+      cacheWriteTokensDetails: OpenRouterCacheWriteTokensDetails? = nil,
       cachedTokens: Int? = nil,
       videoTokens: Int? = nil
     ) {
       self.audioTokens = audioTokens
       self.cacheWriteTokens = cacheWriteTokens
+      self.cacheWriteTokensDetails = cacheWriteTokensDetails
       self.cachedTokens = cachedTokens
       self.videoTokens = videoTokens
     }
@@ -106,6 +109,7 @@ public struct OpenRouterChatUsage: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
       case audioTokens = "audio_tokens"
       case cacheWriteTokens = "cache_write_tokens"
+      case cacheWriteTokensDetails = "cache_write_tokens_details"
       case cachedTokens = "cached_tokens"
       case videoTokens = "video_tokens"
     }

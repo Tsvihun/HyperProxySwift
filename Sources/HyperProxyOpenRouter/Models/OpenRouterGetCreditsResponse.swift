@@ -24,18 +24,26 @@ public struct OpenRouterGetCreditsResponse: Codable, Sendable {
   }
 
   public struct DataValue: Codable, Sendable {
+    public var grantCredits: Double?
+    public var grantUsage: Double?
     public var totalCredits: Double
     public var totalUsage: Double
 
     public init(
       totalCredits: Double,
-      totalUsage: Double
+      totalUsage: Double,
+      grantCredits: Double? = nil,
+      grantUsage: Double? = nil
     ) {
+      self.grantCredits = grantCredits
+      self.grantUsage = grantUsage
       self.totalCredits = totalCredits
       self.totalUsage = totalUsage
     }
 
     enum CodingKeys: String, CodingKey {
+      case grantCredits = "grant_credits"
+      case grantUsage = "grant_usage"
       case totalCredits = "total_credits"
       case totalUsage = "total_usage"
     }

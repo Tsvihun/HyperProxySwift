@@ -14,6 +14,7 @@ public struct PerplexityOrchestratorMessagesUsage: Codable, Sendable {
   public var cacheCreation: PerplexityOrchestratorMessagesCacheCreation?
   public var cacheCreationInputTokens: Int?
   public var cacheReadInputTokens: Int?
+  public var inferenceGeo: String?
   public var inputTokens: Int
   public var outputTokens: Int
   public var serviceTier: String?
@@ -24,11 +25,13 @@ public struct PerplexityOrchestratorMessagesUsage: Codable, Sendable {
     inputTokens: Int,
     outputTokens: Int,
     cacheCreation: PerplexityOrchestratorMessagesCacheCreation? = nil,
+    inferenceGeo: String? = nil,
     serviceTier: String? = nil
   ) {
     self.cacheCreation = cacheCreation
     self.cacheCreationInputTokens = cacheCreationInputTokens
     self.cacheReadInputTokens = cacheReadInputTokens
+    self.inferenceGeo = inferenceGeo
     self.inputTokens = inputTokens
     self.outputTokens = outputTokens
     self.serviceTier = serviceTier
@@ -38,6 +41,7 @@ public struct PerplexityOrchestratorMessagesUsage: Codable, Sendable {
     case cacheCreation = "cache_creation"
     case cacheCreationInputTokens = "cache_creation_input_tokens"
     case cacheReadInputTokens = "cache_read_input_tokens"
+    case inferenceGeo = "inference_geo"
     case inputTokens = "input_tokens"
     case outputTokens = "output_tokens"
     case serviceTier = "service_tier"

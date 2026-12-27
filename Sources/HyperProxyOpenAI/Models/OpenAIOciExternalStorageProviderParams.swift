@@ -14,13 +14,13 @@ public struct OpenAIOciExternalStorageProviderParams: Codable, Sendable {
   public var bucket: String
   public var region: String
   public var tenancyOcid: String
-  public var kind: OpenAIOciExternalStorageProviderParams.Kind
+  public var kind: OpenAIOciKind
 
   public init(
     bucket: String,
     region: String,
     tenancyOcid: String,
-    kind: OpenAIOciExternalStorageProviderParams.Kind
+    kind: OpenAIOciKind = .oci
   ) {
     self.bucket = bucket
     self.region = region
@@ -33,9 +33,5 @@ public struct OpenAIOciExternalStorageProviderParams: Codable, Sendable {
     case region
     case tenancyOcid = "tenancy_ocid"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case oci = "oci"
   }
 }

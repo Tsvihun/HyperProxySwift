@@ -21,7 +21,7 @@ public struct OpenAILiveThinkingAppended: Codable, Sendable {
     endMs: Int,
     eventId: String,
     startMs: Int,
-    kind: OpenAILiveThinkingAppended.Kind,
+    kind: OpenAILiveThinkingAppended.Kind = .sessionThinkingAppended,
     clientEventId: String? = nil
   ) {
     self.clientEventId = clientEventId

@@ -62,6 +62,10 @@ public struct MistralAdminCalls: Sendable {
   public var usersApiAdminAuditLogsGetAuditLogs: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminAuditLogsGetAuditLogs)
   }
+  /// `GET v1/admin/budget/seats`
+  public var adminListSeatBudgets: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminListSeatBudgets)
+  }
   /// `GET v1/admin/rate-limit`
   public var usersApiAdminRateLimitsGetRateLimits: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminRateLimitsGetRateLimits)
@@ -86,6 +90,14 @@ public struct MistralAdminCalls: Sendable {
   public var usersApiAdminSpendLimitsUpdateSpendLimits: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminSpendLimitsUpdateSpendLimits)
   }
+  /// `GET v1/admin/spending-cap`
+  public var adminGetSpendingCap: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetSpendingCap)
+  }
+  /// `POST v1/admin/spending-cap`
+  public var adminUpdateSpendingCap: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminUpdateSpendingCap)
+  }
   /// `GET v1/admin/spending-limits`
   public var adminListSpendingLimits: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.adminListSpendingLimits)
@@ -97,6 +109,22 @@ public struct MistralAdminCalls: Sendable {
   /// `GET v1/admin/spending-limits/applied`
   public var adminGetAppliedSpendingLimits: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.adminGetAppliedSpendingLimits)
+  }
+  /// `GET v1/admin/spending-limits/exemptions`
+  public var adminListSpendingLimitExemptions: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminListSpendingLimitExemptions)
+  }
+  /// `POST v1/admin/spending-limits/exemptions`
+  public var adminCreateSpendingLimitExemption: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminCreateSpendingLimitExemption)
+  }
+  /// `DELETE v1/admin/spending-limits/exemptions/{exemption_id}`
+  public var adminDeleteSpendingLimitExemption: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminDeleteSpendingLimitExemption)
+  }
+  /// `GET v1/admin/spending-limits/exemptions/{exemption_id}`
+  public var adminGetSpendingLimitExemption: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetSpendingLimitExemption)
   }
   /// `DELETE v1/admin/spending-limits/{limit_id}`
   public var adminDeleteSpendingLimit: HyperProxyProviderCall<MistralOperation> {
@@ -113,6 +141,10 @@ public struct MistralAdminCalls: Sendable {
   /// `GET v1/admin/spending-limits/{limit_id}/api-keys`
   public var adminGetSpendingLimitApiKeys: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.adminGetSpendingLimitApiKeys)
+  }
+  /// `GET v1/admin/spending-limits/{limit_id}/spend`
+  public var adminGetSpendingLimitSpend: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.adminGetSpendingLimitSpend)
   }
   /// `GET v1/admin/spending-limits/{limit_id}/users`
   public var adminGetSpendingLimitUsers: HyperProxyProviderCall<MistralOperation> {
@@ -212,6 +244,10 @@ public struct MistralAdminCalls: Sendable {
   public var usersApiAdminUsersDeleteInvite: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminUsersDeleteInvite)
   }
+  /// `POST v1/admin/users/single`
+  public var usersApiAdminUsersCreateUser: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.usersApiAdminUsersCreateUser)
+  }
   /// `DELETE v1/admin/users/{user_id}`
   public var usersApiAdminUsersDeleteUser: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.usersApiAdminUsersDeleteUser)
@@ -275,6 +311,10 @@ public struct MistralAdminCalls: Sendable {
   public var billingApiPublicGetBudget: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.billingApiPublicGetBudget)
   }
+  /// `GET v1/billing/spending-limits/me`
+  public var billingApiPublicGetMySpendingLimits: HyperProxyProviderCall<MistralOperation> {
+    self.service.call(.billingApiPublicGetMySpendingLimits)
+  }
   /// `GET v1/billing/subscription`
   public var billingApiPublicGetSubscription: HyperProxyProviderCall<MistralOperation> {
     self.service.call(.billingApiPublicGetSubscription)
@@ -323,6 +363,12 @@ public struct MistralAdminCalls: Sendable {
   {
     self.service.call(.updateServiceAccountV1ServiceAccountsServiceAccountIdPatch)
   }
+  /// `POST v1/service-accounts/{service_account_id}/resume`
+  public var resumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.service.call(.resumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost)
+  }
   /// `GET v1/service-accounts/{service_account_id}/roles`
   public var listServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGet:
     HyperProxyProviderCall<MistralOperation>
@@ -334,6 +380,12 @@ public struct MistralAdminCalls: Sendable {
     HyperProxyProviderCall<MistralOperation>
   {
     self.service.call(.setServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut)
+  }
+  /// `POST v1/service-accounts/{service_account_id}/suspend`
+  public var suspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost:
+    HyperProxyProviderCall<MistralOperation>
+  {
+    self.service.call(.suspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost)
   }
   /// `GET v1/users/me/organizations`
   public var usersApiListOrganizations: HyperProxyProviderCall<MistralOperation> {

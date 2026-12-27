@@ -13,4 +13,5 @@ import HyperProxyCore
 public enum ElevenLabsEndProcedureToolErrorStatus: String, Codable, Hashable, Sendable {
   case notFound = "not_found"
   case invalidId = "invalid_id"
+  case notActive = "not_active"
 }

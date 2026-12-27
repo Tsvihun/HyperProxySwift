@@ -16,6 +16,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
   public var embeddings: OpenRouterEmbeddings?
   public var extractions: OpenRouterExtractions?
   public var imageGeneration: OpenRouterImageGeneration?
+  public var realtime: OpenRouterRealtime?
   public var rerank: OpenRouterRerank?
   public var stt: OpenRouterSTT?
   public var textGeneration: OpenRouterTextGeneration?
@@ -29,6 +30,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
     embeddings: OpenRouterEmbeddings? = nil,
     extractions: OpenRouterExtractions? = nil,
     imageGeneration: OpenRouterImageGeneration? = nil,
+    realtime: OpenRouterRealtime? = nil,
     rerank: OpenRouterRerank? = nil,
     stt: OpenRouterSTT? = nil,
     textGeneration: OpenRouterTextGeneration? = nil,
@@ -41,6 +43,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
     self.embeddings = embeddings
     self.extractions = extractions
     self.imageGeneration = imageGeneration
+    self.realtime = realtime
     self.rerank = rerank
     self.stt = stt
     self.textGeneration = textGeneration
@@ -55,6 +58,7 @@ public struct OpenRouterPerfLast30mByWorkload: Codable, Sendable {
     case embeddings
     case extractions
     case imageGeneration = "image_generation"
+    case realtime
     case rerank
     case stt
     case textGeneration = "text_generation"

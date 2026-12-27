@@ -15,7 +15,7 @@ public struct OpenAIRateLimitUtilizationMeasurement: Codable, Sendable {
   public var metric: OpenAIRateLimitMetric
   public var rateLimitScope: String
   public var threshold: Double
-  public var kind: OpenAIRateLimitUtilizationMeasurement.Kind
+  public var kind: OpenAIRateLimitUtilizationKind
   public var value: Double
 
   public init(
@@ -23,8 +23,8 @@ public struct OpenAIRateLimitUtilizationMeasurement: Codable, Sendable {
     metric: OpenAIRateLimitMetric,
     rateLimitScope: String,
     threshold: Double,
-    kind: OpenAIRateLimitUtilizationMeasurement.Kind,
-    value: Double
+    value: Double,
+    kind: OpenAIRateLimitUtilizationKind = .rateLimitUtilization
   ) {
     self.consecutiveMinutes = consecutiveMinutes
     self.metric = metric
@@ -41,9 +41,5 @@ public struct OpenAIRateLimitUtilizationMeasurement: Codable, Sendable {
     case threshold
     case kind = "type"
     case value
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case rateLimitUtilization = "rate_limit_utilization"
   }
 }

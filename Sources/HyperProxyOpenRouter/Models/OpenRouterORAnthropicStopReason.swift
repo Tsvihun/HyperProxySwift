@@ -19,4 +19,5 @@ public enum OpenRouterORAnthropicStopReason: String, Codable, Hashable, Sendable
   case pauseTurn = "pause_turn"
   case refusal = "refusal"
   case compaction = "compaction"
+  case schemaEnforcementFailed = "schema_enforcement_failed"
 }

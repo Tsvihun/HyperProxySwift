@@ -16,6 +16,7 @@ public struct EachAIWorkflowsHostPublicWorkflowVersion: Codable, Sendable {
   public var definition: HyperProxyJSONValue?
   public var description: String
   public var exampleOutput: String?
+  public var exampleOutputs: [EachAIWorkflowsHostWorkflowExampleOutput]
   public var name: String
   public var slug: String
   public var status: EachAIWorkflowsHostPublicWorkflowVersion.Status
@@ -27,6 +28,7 @@ public struct EachAIWorkflowsHostPublicWorkflowVersion: Codable, Sendable {
   public init(
     createdAt: String,
     description: String,
+    exampleOutputs: [EachAIWorkflowsHostWorkflowExampleOutput],
     name: String,
     slug: String,
     status: EachAIWorkflowsHostPublicWorkflowVersion.Status,
@@ -43,6 +45,7 @@ public struct EachAIWorkflowsHostPublicWorkflowVersion: Codable, Sendable {
     self.definition = definition
     self.description = description
     self.exampleOutput = exampleOutput
+    self.exampleOutputs = exampleOutputs
     self.name = name
     self.slug = slug
     self.status = status
@@ -58,6 +61,7 @@ public struct EachAIWorkflowsHostPublicWorkflowVersion: Codable, Sendable {
     case definition
     case description
     case exampleOutput = "example_output"
+    case exampleOutputs = "example_outputs"
     case name
     case slug
     case status

@@ -18,7 +18,7 @@ public struct AnthropicBetaOrgPluginsListParameters: Codable, Sendable {
   public var limit: Int?
   public var marketplaceId: String?
   public var organizationId: String?
-  public var ownerType: AnthropicBetaOrgPluginsListParameters.OwnerType?
+  public var ownerType: AnthropicBetaPluginOwnerType?
   public var ownerUserId: String?
   public var page: String?
 
@@ -30,7 +30,7 @@ public struct AnthropicBetaOrgPluginsListParameters: Codable, Sendable {
     limit: Int? = nil,
     marketplaceId: String? = nil,
     organizationId: String? = nil,
-    ownerType: AnthropicBetaOrgPluginsListParameters.OwnerType? = nil,
+    ownerType: AnthropicBetaPluginOwnerType? = nil,
     ownerUserId: String? = nil,
     page: String? = nil
   ) {
@@ -205,13 +205,6 @@ public struct AnthropicBetaOrgPluginsListParameters: Codable, Sendable {
       }
 
     }
-  }
-
-  public enum OwnerType: String, Codable, Hashable,
-    Sendable
-  {
-    case organization = "organization"
-    case user = "user"
   }
 }
 

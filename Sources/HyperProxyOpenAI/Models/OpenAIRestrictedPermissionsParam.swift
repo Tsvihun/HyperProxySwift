@@ -12,11 +12,11 @@ import HyperProxyCore
 
 public struct OpenAIRestrictedPermissionsParam: Codable, Sendable {
   public var scopes: [String]
-  public var kind: OpenAIRestrictedPermissionsParam.Kind
+  public var kind: OpenAIRestrictedKind
 
   public init(
     scopes: [String],
-    kind: OpenAIRestrictedPermissionsParam.Kind
+    kind: OpenAIRestrictedKind = .restricted
   ) {
     self.scopes = scopes
     self.kind = kind
@@ -25,9 +25,5 @@ public struct OpenAIRestrictedPermissionsParam: Codable, Sendable {
   enum CodingKeys: String, CodingKey {
     case scopes
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case restricted = "restricted"
   }
 }

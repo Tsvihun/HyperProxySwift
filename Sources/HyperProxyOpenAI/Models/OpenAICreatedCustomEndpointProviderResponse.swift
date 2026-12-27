@@ -14,13 +14,13 @@ public struct OpenAICreatedCustomEndpointProviderResponse: Codable, Sendable {
   public var endpointUrl: String
   public var signingSecret: String
   public var signingSecretHint: String
-  public var kind: OpenAICreatedCustomEndpointProviderResponse.Kind
+  public var kind: OpenAICustomEndpointKind
 
   public init(
     endpointUrl: String,
     signingSecret: String,
     signingSecretHint: String,
-    kind: OpenAICreatedCustomEndpointProviderResponse.Kind
+    kind: OpenAICustomEndpointKind = .customEndpoint
   ) {
     self.endpointUrl = endpointUrl
     self.signingSecret = signingSecret
@@ -33,9 +33,5 @@ public struct OpenAICreatedCustomEndpointProviderResponse: Codable, Sendable {
     case signingSecret = "signing_secret"
     case signingSecretHint = "signing_secret_hint"
     case kind = "type"
-  }
-
-  public enum Kind: String, Codable, Hashable, Sendable {
-    case customEndpoint = "custom_endpoint"
   }
 }
