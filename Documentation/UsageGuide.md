@@ -199,6 +199,15 @@ switch on `HyperProxyServerSentEvent.event` yourself; a streaming call that
 receives a plain JSON response throws `HyperProxyError.notAnEventStream` instead
 of ending silently.
 
+## Subscriber budgets
+
+For projects using [subscriber tracking](https://hyperproxyai.com/docs/#subscribers),
+fetch a short-lived token from your app backend after sign-in. Pass
+`["X-HyperProxy-Subscriber": token]` in the gateway client's `defaultHeaders`
+alongside your existing device security configuration. Recreate the client
+when the token changes and discard it at sign-out. Keep the signing and events
+keys on your server. The analytics client ID alone cannot authorize a plan.
+
 ## Gateway routing controls
 
 Per-request steering of HyperProxy's gateway — none of these headers reach the

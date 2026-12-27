@@ -1,35 +1,54 @@
-# Device security probe
+# Check App Attest without an AI provider
 
-This small iOS app makes a real provider request through HyperProxy using either a fresh Apple
-DeviceCheck token or an App Attest short-lived device token. No app key, bypass token, Apple
-credential, or provider key is stored in the project.
+Use the **App Attest only** mode to see a real rejection and acceptance on a
+physical iPhone. You need a free HyperProxy test project, Xcode and an Apple
+developer team with App Attest enabled. You do not need an OpenAI account, AI
+service, HyperProxy app key or simulator bypass.
 
-The project links the surrounding SDK checkout. Use a dedicated **test project**
-with model-list access enabled; the probe sends `GET /v1/models`, not a generation.
-Test/live project mode, the app signature and the selected Apple environment must agree.
+For a [browser simulation](https://hyperproxyai.com/ai-gateway-swift-ios/#protection)
+you can try without signing in, switch between the two sample requests. Only
+the iPhone check below verifies a real App Attest device token.
 
-## Run it
+## Run the iPhone check
 
-1. Open `DeviceSecurityProbe.xcodeproj` in Xcode.
-2. Select the app target, choose your signing team, and replace
-   `com.hyperproxy.DeviceSecurityProbe` with a bundle identifier owned by that team.
-3. In the HyperProxy dashboard, configure the test project with the same Apple Team ID
-   and bundle ID; set the App Attest environment to match the development-signed build.
-4. For DeviceCheck, also upload the write-only DeviceCheck P8 and select the correct Apple
-   development/production environment.
-5. Set the OpenAI service protection mode to `device_check`, install the app on a physical iPhone,
-   paste the gateway URL and app key, select DeviceCheck, and run the probe.
-6. Change the service protection mode to `device_token`, paste the project public ID, select App
-   Attest, and run again.
+1. Clone or download the full [SDK repository](https://github.com/Tsvihun/HyperProxySwift).
+   Open `Examples/DeviceSecurityProbe/DeviceSecurityProbe.xcodeproj`. It uses
+   the surrounding HyperProxyCore package.
+2. Choose your signing team, set a bundle ID you own and enable the App Attest
+   capability. The included entitlement uses the development environment.
+3. In the [dashboard](https://app.hyperproxyai.com/), create a **test** project.
+   Under **Device Security**, save your Apple Team ID, the same bundle ID and
+   the development App Attest environment.
+4. Select your physical iPhone and run the app. Leave **App Attest only**
+   selected, enter the 16-character public project ID shown in **Setup** and
+   tap **Run real-device check**.
 
-`PASS` means Apple proof was accepted by HyperProxy and the provider returned a 2xx response.
-A failure by itself is not proof of accepted attestation. Distinguish a gateway
-rejection from an upstream provider refusal using the response and correlated
-HyperProxy request log. Never paste an app key or bypass secret into an issue.
+| Request to `POST /api/v1/attest/check` | Expected result |
+| --- | --- |
+| Project ID alone | HTTP 401 with `attestation_required` |
+| Same ID with a valid App Attest device token | HTTP 200 with `verified: true` and `provider_contacted: false` |
 
-App Attest development and production environments are separate. For TestFlight/App Store
-verification, set the entitlement to `production` and use a live project configured
-with the same Apple identity. A live project rejects development attestations. Per-request App Attest assertions are intended
-for HTTP bodies; realtime WebSockets should use DeviceCheck or App Attest `device_token` mode.
+The app requests a fresh device token for this check. HyperProxy checks the
+token against the project's current device registration, just as it does for a
+service in `device_token` mode. Both requests end at HyperProxy. A pass confirms
+that the device token is accepted. To protect AI calls, enable device protection
+on the service as well.
 
-The checked-in Xcode project is ready to open directly and requires no project-generation tooling.
+If the check fails, confirm the public project ID, signing team, bundle ID and
+environment. A simulator cannot produce real App Attest proof. For TestFlight
+or an App Store build, use the production entitlement and matching live project.
+
+## Optional verification through OpenAI
+
+The two modes labeled **+ OpenAI** send a real `GET /v1/models` request through
+your configured gateway. Use a separate test service with model-list access.
+
+- For **App Attest + OpenAI**, set the service to `device_token` mode, then
+  enter its gateway URL, app key and project public ID.
+- For **DeviceCheck + OpenAI**, configure the DeviceCheck P8 and matching
+  Apple environment in the dashboard. Choose `device_check` for your service,
+  then enter its gateway URL and app key.
+
+A pass here requires a successful response from the provider. Check request
+history to distinguish a device rejection from a provider error. Keep app keys,
+bypass secrets and Apple credentials out of issues and commits.

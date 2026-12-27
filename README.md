@@ -9,6 +9,10 @@ transport in a trusted environment.
 · [Usage guide](Documentation/UsageGuide.md) · [SwiftUI Playground](Examples/Playground)
 · [Issues](https://github.com/Tsvihun/HyperProxySwift/issues)
 
+Try the [browser simulation](https://hyperproxyai.com/ai-gateway-swift-ios/#protection)
+without an account, or [verify App Attest](Examples/DeviceSecurityProbe) on your iPhone
+with a free test project and no AI provider key.
+
 **SDK 0.7.0** shortens generated type and enum case names. When upgrading from
 0.6.x, update the package requirement and migrate affected call sites using the
 [changelog](CHANGELOG.md). Source decisions and app privacy requirements are
@@ -195,6 +199,8 @@ Do not post keys, customer data or exploitable details in a public issue.
 ## Documentation and support
 
 - [Detailed usage guide](Documentation/UsageGuide.md): transport, streaming, media and security.
+- [First request](Examples/FirstRequest): a standalone SwiftUI project with local tests
+  and an optional live OpenAI request.
 - [SwiftUI Playground](Examples/Playground): an MVVM iOS app for typed calls, JSON, SSE,
   uploads, WebSockets, and response diagnostics using your own gateway configuration.
   Its optional `HyperProxyPlayground` product exposes the same screen for other test apps.
