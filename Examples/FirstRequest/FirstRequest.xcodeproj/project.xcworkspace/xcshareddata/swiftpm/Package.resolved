@@ -1,0 +1,15 @@
+{
+  "originHash" : "2f58c1bb9d11b5d76d96f91fc6be955095ac1e8a4fa440ed3ec865d1294a2f01",
+  "pins" : [
+    {
+      "identity" : "hyperproxyswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Tsvihun/HyperProxySwift.git",
+      "state" : {
+        "revision" : "3da4d58c43322b2edd98183d207b815a222e8c16",
+        "version" : "0.7.0"
+      }
+    }
+  ],
+  "version" : 3
+}

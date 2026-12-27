@@ -35,6 +35,16 @@ jobs:
         run: node Scripts/check_release_provenance.mjs --release
       - name: Check handwritten Swift style
         run: python3 Scripts/check_swift_style.py
+      - name: Test standalone SwiftUI demo against its pinned release
+        run: |
+          simulator=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          runtimes = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for r in sorted(runtimes, reverse=True) if ".iOS-" in r
+                     for d in runtimes[r] if d["name"].startswith("iPhone")))')
+          xcodebuild test -project Examples/FirstRequest/FirstRequest.xcodeproj \
+            -scheme FirstRequest -destination "platform=iOS Simulator,id=$simulator" \
+            -disableAutomaticPackageResolution -parallel-testing-enabled NO -quiet
       - name: Test package
         run: swift test --disable-index-store
       - name: Typecheck README and every Swift documentation guide

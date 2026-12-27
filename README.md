@@ -75,6 +75,8 @@ See the [CocoaPods instructions](CocoaPods/README.md).
 
 ## Quick start: OpenAI in Swift
 
+[Run the First Request SwiftUI demo in the iOS Simulator](Examples/FirstRequest) with Xcode 26+.
+
 1. Configure an OpenAI service in your HyperProxy dashboard with your provider key.
 2. Copy the service's gateway URL and app key. Do not substitute the provider API key.
 3. Call the provider from an asynchronous context in your app:
